@@ -16,7 +16,7 @@
   "districtMap": "1945",
   "districtBoost": true,
   "allowDeadlock": false,
-    "randomAnswerOrder": true,
+  "randomAnswerOrder": true,
   "baseResults": {
     "szdp": {
       "szdp": 4,

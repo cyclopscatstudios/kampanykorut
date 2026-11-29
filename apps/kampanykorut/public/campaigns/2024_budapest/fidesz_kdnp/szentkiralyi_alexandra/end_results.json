@@ -16,12 +16,14 @@
       "title": "Karácsony Gergely marad",
       "subtitle": "Újabb öt év a Városházán",
       "description": "Karácsony Gergely megvédte főpolgármesteri székét, Szentkirályi Alexandra pedig alulmaradt. A kormánypárti kampány a fővárosi bírálatokra épített, de nem tudta elég szavazóval elhitetni, hogy a változást a Fidesz jelöltje hozza el. Budapest újabb öt évre ellenzéki vezetésű marad.",
-    "imageUri": "/images/2024_budapest/szentkiralyi_vereseg.png"    },
+      "imageUri": "/images/2024_budapest/szentkiralyi_vereseg.png"
+    },
     "vitezy_david": {
       "title": "Vitézy Dávid nyert",
       "subtitle": "Új korszak a Városházán",
       "description": "Vitézy Dávid lett Budapest főpolgármestere. A szakmai városvezetést ígérő jelölt a Karácsony-korszak lezárását akaró szavazók nagy részét maga mögé állította, köztük sok kormánypárti szimpatizánst is. A Fidesz–KDNP nem szerezte vissza a fővárost, és a Fővárosi Közgyűlésben kell kijelölnie, hogyan viszonyul az új városvezetéshez.",
-    "imageUri": "/images/2024_budapest/szentkiralyi_vereseg.png"    }
+      "imageUri": "/images/2024_budapest/szentkiralyi_vereseg.png"
+    }
   },
   "deadlock": {
     "title": "Holtverseny",
