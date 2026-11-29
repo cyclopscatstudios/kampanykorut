@@ -7,6 +7,8 @@
   },
   "districtMap": "budapest-districts",
   "districtBoost": true,
+  "randomAnswerOrder": true,
+  "allowDeadlock": false,
   "parties": [
     {
       "id": "karacsony_gergely",
