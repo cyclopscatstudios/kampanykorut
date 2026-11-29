@@ -2,7 +2,9 @@ import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import classNames from "classnames";
 import { t } from "i18next";
+import { Link } from "react-router-dom";
 import logo from "../../../../../../../brand-assets/svg/logo-horizontal-dark.svg";
+import { ABOUT_PAGE_PATH } from "../../aboutPage/AboutPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const HERO_BACKGROUND = "/parlament_night.webp";
@@ -62,6 +64,14 @@ export function LandingHero({
           className="h-9 w-auto md:h-10"
         />
         <nav className="flex items-center gap-4">
+          <Link
+            to={ABOUT_PAGE_PATH}
+            data-testid="landingAbout"
+            className="relative hidden items-center gap-1.5 rounded-sm text-sm font-bold text-slate-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue sm:inline-flex"
+          >
+            <Icon name="info-circle" color="currentColor" />
+            {t("aboutPage.hero.kicker")}
+          </Link>
           <Button
             variant="link"
             onClick={onOpenMenu}
@@ -138,6 +148,12 @@ export function LandingHero({
           <p className="text-sm text-slate-300">
             {t("landing.hero.randomStartHint")}
           </p>
+          <Link
+            to={ABOUT_PAGE_PATH}
+            className="self-start rounded-sm text-sm font-bold text-blue-400 underline underline-offset-4 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:hidden"
+          >
+            {t("landing.hero.aboutLink")}
+          </Link>
         </div>
         <figure className="flex min-w-0 flex-col gap-3">
           <img

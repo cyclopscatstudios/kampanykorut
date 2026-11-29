@@ -582,6 +582,7 @@
       "description": "Pick a campaign and a side, make decisions week by week, and see how many seats election night brings. Free, no sign-up, in your browser.",
       "chooseCampaign": "Choose a campaign",
       "randomStart": "Random campaign",
+      "aboutLink": "How does the game work?",
       "randomStartHint": "Random campaign starts a classic campaign with a random side.",
       "continue": "Continue",
       "continueDetail": "{{campaign}} · after {{turn}} turns",

@@ -1,4 +1,3 @@
-import "../newspaper/newspaper.css";
 import {
   isCampaignListed,
   useGetCampaigns,
@@ -22,7 +21,7 @@ import { LanguageSwitcher } from "../menu/landing/LanguageSwitcher";
 
 export const ABOUT_PAGE_PATH = "/a-jatekrol";
 
-const DISPLAY = "font-['Playfair_Display',Georgia,serif] font-black italic";
+const DISPLAY = "font-bold tracking-tight";
 
 const list = (
   key:
@@ -38,6 +37,7 @@ function Shot({
   height,
   className,
   priority,
+  tilt,
 }: {
   src: string;
   alt: string;
@@ -45,6 +45,7 @@ function Shot({
   height: number;
   className?: string;
   priority?: boolean;
+  tilt?: boolean;
 }) {
   return (
     <img
@@ -57,6 +58,8 @@ function Shot({
       decoding="async"
       className={classNames(
         "h-auto w-full rounded-md shadow-[0_18px_40px_-12px_rgba(0,0,0,0.75)] ring-1 ring-white/10",
+        tilt &&
+          "md:transform-[perspective(2400px)_rotateY(-8deg)_rotateX(4deg)] md:shadow-[0_32px_60px_-24px_rgba(0,0,0,0.85)]",
         className,
       )}
     />
@@ -66,7 +69,7 @@ function Shot({
 function SectionHeading({ children }: { children: ReactNode }) {
   return (
     <h2
-      className={`${DISPLAY} text-[2rem] leading-[1.05] text-[#efe6cf] text-balance md:text-5xl`}
+      className={`${DISPLAY} text-[2rem] leading-[1.05] text-white text-balance md:text-5xl`}
     >
       {children}
     </h2>
@@ -161,7 +164,7 @@ export function AboutPage() {
     allCampaigns.filter((campaign) => isCampaignListed(campaign)),
     "year",
   );
-  const quickStart = useQuickStart(campaigns);
+  const quickStart = () => useQuickStart(campaigns);
   const [isStartingRandom, setIsStartingRandom] = useState(false);
 
   const meta = useMemo(
@@ -184,7 +187,8 @@ export function AboutPage() {
   const randomStart = (placement: "hero" | "footer") => () => {
     track("about_start_clicked", { placement, target: "random_start" });
     setIsStartingRandom(true);
-    quickStart().finally(() => setIsStartingRandom(false));
+    quickStart();
+    () => setIsStartingRandom(false);
   };
 
   const steps = list("aboutPage.how.steps");
@@ -218,7 +222,7 @@ export function AboutPage() {
                 {t("aboutPage.hero.kicker")}
               </p>
               <h1
-                className={`${DISPLAY} text-[2.6rem] leading-none text-[#efe6cf] text-balance md:text-[4rem]`}
+                className={`${DISPLAY} text-[2.6rem] leading-none text-white text-balance md:text-[4rem]`}
               >
                 {t("aboutPage.hero.heading")}
               </h1>
@@ -241,6 +245,7 @@ export function AboutPage() {
                 width={1200}
                 height={750}
                 priority
+                tilt
               />
               <figcaption className="text-sm text-slate-400">
                 {t("aboutPage.hero.caption")}
@@ -272,6 +277,7 @@ export function AboutPage() {
                 alt={t("aboutPage.shots.classicQuestion")}
                 width={1200}
                 height={750}
+                tilt
               />
               <figcaption className="text-sm text-slate-400">
                 {t("aboutPage.how.caption")}
@@ -338,6 +344,7 @@ export function AboutPage() {
                   alt={t("aboutPage.shots.results")}
                   width={1200}
                   height={750}
+                  tilt
                 />
                 <figcaption className="text-sm text-slate-400">
                   {t("aboutPage.night.resultsCaption")}
@@ -361,6 +368,7 @@ export function AboutPage() {
                     alt={t("aboutPage.shots.mayoral")}
                     width={1200}
                     height={750}
+                    tilt
                   />
                   <figcaption className="text-sm text-slate-400">
                     {t("aboutPage.night.mayoralCaption")}
