@@ -2,7 +2,7 @@ name: Campaign API CI
 
 on:
   push:
-    branches: ["*"]
+    branches: [dev]
     paths:
       - "apps/campaign-api/**"
       - "shared/**"
@@ -18,6 +18,10 @@ on:
       - "yarn.lock"
       - "eslint.config.js"
       - ".github/workflows/campaign-api.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
