@@ -6,6 +6,7 @@
   "thresholdPercent": 5,
   "districtMap": "2011",
   "districtBoost": true,
+  "randomAnswerOrder": true,
   "baseResults": {
     "ellenzeki_osszefogas": {
       "ellenzeki_osszefogas": 3,
