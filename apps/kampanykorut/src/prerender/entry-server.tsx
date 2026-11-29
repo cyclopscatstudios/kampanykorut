@@ -1,8 +1,8 @@
 import "reflect-metadata";
 import "../di/container";
 import i18n from "@logic/i18n/i18n";
-import { renderToString } from "react-dom/server";
 import type { ReactElement } from "react";
+import { renderToString } from "react-dom/server";
 import {
   createStaticHandler,
   createStaticRouter,
