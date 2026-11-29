@@ -2,7 +2,7 @@ name: Kampánykörút CI
 
 on:
   push:
-    branches: ["*"]
+    branches: [dev]
     paths-ignore:
       - "apps/campaign-api/**"
       - ".github/workflows/campaign-api.yml"
@@ -10,6 +10,10 @@ on:
     paths-ignore:
       - "apps/campaign-api/**"
       - ".github/workflows/campaign-api.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
