@@ -182,6 +182,7 @@ export function QuestionCard({
         >
           <div
             data-question-title
+            data-tour="question-text"
             className="w-full mb-4 p-2 border-l-3 border-blue-500"
           >
             {affects && (
@@ -205,6 +206,7 @@ export function QuestionCard({
           <div
             ref={groupRef}
             role="radiogroup"
+            data-tour="answers"
             aria-labelledby={titleId}
             onKeyDown={onGroupKeyDown}
             className="w-full"
@@ -305,6 +307,7 @@ function WideActions({
           variant="tertiary"
           onClick={() => setCurrentView("MapView")}
           className="justify-self-start"
+          data-tour="question-map"
         >
           <Button.Icon name="map" />
           <Button.Text>{t("questionCard.buttons.mapView")}</Button.Text>
@@ -317,6 +320,7 @@ function WideActions({
             handleOnClick(answer);
           }}
           className="justify-self-end"
+          data-tour="question-next"
         >
           <Button.Text>{t("questionCard.buttons.continue")}</Button.Text>
         </Button>
@@ -360,6 +364,7 @@ function NarrowActions({
           variant="tertiary"
           onClick={() => setCurrentView("MapView")}
           className="shrink-0"
+          data-tour="question-map"
         >
           <Button.Icon name="map" />
           <Button.Text>{t("questionCard.buttons.mapView")}</Button.Text>
@@ -372,6 +377,7 @@ function NarrowActions({
             handleOnClick(answer);
           }}
           className="flex-1"
+          data-tour="question-next"
         >
           <Button.Text>{t("questionCard.buttons.continue")}</Button.Text>
           <Button.Icon name="arrow-right" />
@@ -409,7 +415,10 @@ function LocationLabel({
 
 function StrategicDecisionBadge() {
   return (
-    <div className="inline-flex items-center gap-2 py-1 pl-2 pr-3 bg-blue-400/10 border border-blue-400/40 rounded-full mb-2">
+    <div
+      data-tour="strategic-badge"
+      className="inline-flex items-center gap-2 py-1 pl-2 pr-3 bg-blue-400/10 border border-blue-400/40 rounded-full mb-2"
+    >
       <Icon
         name="exclamation-circle-fill"
         color="currentColor"

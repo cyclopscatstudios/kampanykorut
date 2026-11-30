@@ -18,6 +18,10 @@ export function FocusTab({
   onSelect: (focusId: string) => void;
 }) {
   const single = overview.branches.length === 1 && !overview.branches[0].title;
+  const currentIndex = overview.branches.reduce(
+    (current, branch, index) => (branch.state === "upcoming" ? current : index),
+    -1,
+  );
   return (
     <section
       aria-label={t("politicalDashboard.tabs.focuses")}
@@ -35,6 +39,7 @@ export function FocusTab({
           }
           recommendedFocusIds={recommendedFocusIds}
           onSelect={onSelect}
+          isCurrent={index === currentIndex}
         />
       ))}
       <p className="m-0 text-center text-sm text-slate-400">
@@ -49,11 +54,13 @@ function BranchSection({
   heading,
   recommendedFocusIds,
   onSelect,
+  isCurrent,
 }: {
   branch: FocusBranchView;
   heading?: string;
   recommendedFocusIds: string[];
   onSelect: (focusId: string) => void;
+  isCurrent: boolean;
 }) {
   const schedule =
     branch.state === "upcoming"
@@ -72,6 +79,7 @@ function BranchSection({
     <section
       aria-label={heading}
       data-testid={`focusBranch-${branch.id}`}
+      data-tour={isCurrent ? "focus-branch" : undefined}
       data-state={branch.state}
       className="flex flex-col gap-3"
     >

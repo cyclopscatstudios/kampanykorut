@@ -21,6 +21,7 @@ export function FocusRequiredNote({ className }: { className?: string }) {
     <div
       role="status"
       data-testid="focusRequiredNote"
+      data-tour="focus-required"
       className={classNames("flex items-center gap-3", className)}
     >
       <PoliticalEmblem size={28} />

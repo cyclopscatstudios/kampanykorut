@@ -32,7 +32,7 @@ export function NewspaperButton({
     : t("newspaper.entry.label");
 
   return (
-    <div className="relative flex items-center">
+    <div className="relative flex items-center" data-tour="newspaper">
       <Tooltip content={label} position="bottom">
         <div className="relative z-30">
           <Button

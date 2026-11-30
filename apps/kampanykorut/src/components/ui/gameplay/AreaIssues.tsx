@@ -63,7 +63,12 @@ export function AreaIssues({
     return null;
   }
   return (
-    <div ref={ref} className="flex flex-col gap-1.5" data-testid="areaIssues">
+    <div
+      ref={ref}
+      className="flex flex-col gap-1.5"
+      data-testid="areaIssues"
+      data-tour="area-issues"
+    >
       {collapsible ? (
         <button
           type="button"

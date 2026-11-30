@@ -12,6 +12,7 @@ import {
   hasUnreadEdition,
   isCityDistrictMap,
   isIntroPending,
+  isStrategicMode,
   PollsterEngine,
   shouldOpenEdition,
 } from "@shared/domain";
@@ -27,6 +28,8 @@ import { container } from "tsyringe";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
+import { startTutorial, useTutorialRun } from "../tutorial/tutorialStore";
+import { getMapTour, getQuestionTour } from "../tutorial/tutorialTours";
 import { AdvisorModal } from "./AdvisorModal";
 import { EventAnnouncementDialog } from "./EventAnnouncementDialog";
 import { GameChrome } from "./GameChrome";
@@ -99,6 +102,18 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     () => buildNewspaperEditions(state, config),
     [state, config],
   );
+  const tutorialRun = useTutorialRun();
+  const strategic = isStrategicMode(config);
+  const pendingTutorial = getPendingTutorial();
+  useEffect(() => {
+    if (pendingTutorial) {
+      startTutorial(pendingTutorial, {
+        replay: false,
+        campaignId: state.activeCampaignId,
+      });
+    }
+  }, [pendingTutorial, state.activeCampaignId]);
+
   const hasUnreadPaper = hasUnreadEdition(state);
   const autoOpenPaper = settings.newspaperAutoOpen !== false;
   const isArrivalOpen =
@@ -109,6 +124,8 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !flow.pendingAdvisor &&
     !pendingAnnouncement &&
     !isIntroOpen &&
+    !tutorialRun &&
+    !pendingTutorial &&
     flow.currentView === "MapView";
 
   const openArchive = () => {
@@ -138,6 +155,28 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
       trackOnce(runProperties.run_id, "first_question_viewed", runProperties);
     }
   }, [flow.currentView, state.turn, runProperties]);
+
+  // The guide waits for the intro, announcements and advisor feedback, and
+  // only greets a campaign that has not started yet.
+  function getPendingTutorial() {
+    if (
+      tutorialRun ||
+      state.turn !== 0 ||
+      state.isEnded ||
+      isIntroOpen ||
+      pendingAnnouncement ||
+      flow.pendingAdvisor
+    ) {
+      return undefined;
+    }
+    const tour =
+      flow.currentView === "QuestionView"
+        ? getQuestionTour(strategic)
+        : flow.currentView === "MapView"
+          ? getMapTour(strategic)
+          : undefined;
+    return tour && !settings.tutorialSeen?.[tour] ? tour : undefined;
+  }
 
   const closeIntro = () => {
     track("campaign_intro_closed", runProperties);
@@ -178,6 +217,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
 
   return (
     <GameChrome
+      tutorialPage={flow.currentView === "QuestionView" ? "question" : "map"}
       state={state}
       config={config}
       pollsterData={state.pollingOpnions ?? null}

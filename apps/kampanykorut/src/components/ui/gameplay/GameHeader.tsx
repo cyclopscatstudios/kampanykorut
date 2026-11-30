@@ -41,6 +41,7 @@ export interface GameHeaderProps {
     config?: CampaignConfig,
   ) => void;
   onResumeQuestion?: () => void;
+  onStartTutorial?: () => void;
 }
 
 export function GameHeader({
@@ -51,6 +52,7 @@ export function GameHeader({
   state,
   config,
   onResumeQuestion,
+  onStartTutorial,
 }: GameHeaderProps) {
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const pollsterEngine = container.resolve(PollsterEngine);
@@ -80,6 +82,7 @@ export function GameHeader({
     pollsterData,
     handlePollsterChange,
     onResumeQuestion,
+    onStartTutorial,
     pollsters,
     hidePollsters: endResultsScreen,
     politicalStatus:
@@ -149,6 +152,7 @@ function TurnBadge({
     <Tooltip content={t("gameHeader.turnsTooltip")} position="bottom">
       <div
         data-frost
+        data-tour="turns"
         className="h-10 flex items-baseline gap-1.5 bg-blue-400/10 rounded-md border border-blue-50/10 px-3 pt-[7px]"
       >
         <Text as="span" color="lightBlue" size="lg" className="tabular-nums">
@@ -174,6 +178,7 @@ interface HeaderContentProps {
     config?: CampaignConfig,
   ) => void;
   onResumeQuestion?: () => void;
+  onStartTutorial?: () => void;
   pollsters: ReturnType<PollsterEngine["getPollsters"]>;
   hidePollsters: boolean;
   politicalStatus?: {
@@ -217,6 +222,7 @@ function NarrowHeader({
   hidePollsters,
   politicalStatus,
   onResumeQuestion,
+  onStartTutorial,
 }: HeaderContentProps) {
   const { settings, updateSettings } = useSettings();
   return (
@@ -241,7 +247,11 @@ function NarrowHeader({
           )}
         </div>
         <div className="flex items-center justify-end">
-          <NarrowMenu activeDialog={activeDialog} onOpen={onOpen} />
+          <NarrowMenu
+            activeDialog={activeDialog}
+            onOpen={onOpen}
+            onStartTutorial={onStartTutorial}
+          />
         </div>
       </div>
       {state && config && (
@@ -262,7 +272,10 @@ function NarrowHeader({
               <ResumeQuestionButton onClick={onResumeQuestion} labeled />
             )}
           </div>
-          <div className="flex min-w-0 items-center justify-end">
+          <div
+            data-tour="map-menu"
+            className="flex min-w-0 items-center justify-end"
+          >
             <PollsterPicker
               options={hidePollsters ? [] : getPollsterOptions(pollsters)}
               selectedId={pollsterData?.selectedPollsterId}
@@ -280,12 +293,18 @@ function NarrowHeader({
 function NarrowMenu({
   activeDialog,
   onOpen,
-}: Pick<HeaderContentProps, "activeDialog" | "onOpen">) {
+  onStartTutorial,
+}: Pick<HeaderContentProps, "activeDialog" | "onOpen" | "onStartTutorial">) {
   return (
     <Menu
       align="right"
       trigger={
-        <Button variant="tertiary" iconOnly>
+        <Button
+          variant="tertiary"
+          iconOnly
+          data-tour="game-menu"
+          aria-label={t("gameMenuBar.openMenu")}
+        >
           <Button.Icon name="list" color="white" size="medium" />
         </Button>
       }
@@ -317,6 +336,14 @@ function NarrowMenu({
           {t("gameMenuBar.settings")}
         </div>
       </MenuItem>
+      {onStartTutorial && (
+        <MenuItem onClick={onStartTutorial}>
+          <div className="flex items-center gap-2">
+            <Icon name="question-circle-fill" color="blue" />
+            {t("gameMenuBar.tutorial")}
+          </div>
+        </MenuItem>
+      )}
       <MenuItem onClick={() => onOpen("bugReporter")}>
         <div className="flex items-center gap-2">
           <Icon
@@ -350,6 +377,7 @@ function WideHeader({
   hidePollsters,
   politicalStatus,
   onResumeQuestion,
+  onStartTutorial,
 }: HeaderContentProps) {
   const { settings, updateSettings } = useSettings();
   return (
@@ -372,6 +400,7 @@ function WideHeader({
             <Button
               variant="tertiary"
               testId="pollsterMenu"
+              data-tour="map-menu"
               aria-label={t("gameMenuBar.mapMenu.label")}
             >
               <Button.Icon name="map-fill" color="white" size="medium" />
@@ -430,10 +459,28 @@ function WideHeader({
         </div>
       )}
       <div className="flex items-center justify-center gap-2">
+        {onStartTutorial && (
+          <Tooltip content={t("gameMenuBar.tutorial")} position="bottom">
+            <Button
+              variant="tertiary"
+              aria-label={t("gameMenuBar.tutorial")}
+              onClick={onStartTutorial}
+              data-tour="help"
+              testId="tutorialButton"
+            >
+              <Button.Icon
+                name="question-circle-fill"
+                color="white"
+                size="medium"
+              />
+            </Button>
+          </Tooltip>
+        )}
         <Tooltip content={t("gameMenuBar.save")} position="bottom">
           <Button
             variant="tertiary"
             aria-label={t("gameMenuBar.save")}
+            data-tour="save"
             onClick={() => onOpen("saveGame")}
           >
             <Button.Icon

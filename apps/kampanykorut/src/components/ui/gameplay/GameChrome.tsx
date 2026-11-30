@@ -1,7 +1,15 @@
+import { isStrategicMode } from "@shared/domain";
 import { CampaignConfig, CampaignState, PollingOpnions } from "@shared/types";
 import type { ReactNode } from "react";
 import { CheatPanel } from "../../../debug/cheat/CheatPanel";
 import { useNavigation } from "../../../hooks/navigationHook";
+import { TutorialOverlay } from "../tutorial/TutorialOverlay";
+import { startTutorial } from "../tutorial/tutorialStore";
+import {
+  getMapTour,
+  getQuestionTour,
+  type TutorialPage,
+} from "../tutorial/tutorialTours";
 import { GameDialogs } from "./GameDialogs";
 import { GameHeader } from "./GameHeader";
 import { useDialogState } from "./hooks/useDialogState";
@@ -17,6 +25,7 @@ interface GameChromeProps {
     config?: CampaignConfig,
   ) => void;
   onResumeQuestion?: () => void;
+  tutorialPage?: TutorialPage;
 }
 
 export function GameChrome({
@@ -26,9 +35,21 @@ export function GameChrome({
   pollsterData,
   handlePollsterChange,
   onResumeQuestion,
+  tutorialPage,
 }: GameChromeProps) {
   const dialogs = useDialogState();
   const { goToMainMenu } = useNavigation();
+  const strategic = isStrategicMode(config);
+  const startGuide =
+    state && (tutorialPage === "map" || tutorialPage === "question")
+      ? () =>
+          startTutorial(
+            tutorialPage === "question"
+              ? getQuestionTour(strategic)
+              : getMapTour(strategic),
+            { replay: true, campaignId: state.activeCampaignId },
+          )
+      : undefined;
 
   return (
     <>
@@ -40,6 +61,7 @@ export function GameChrome({
         pollsterData={pollsterData}
         handlePollsterChange={handlePollsterChange}
         onResumeQuestion={onResumeQuestion}
+        onStartTutorial={startGuide}
       />
       <GameMain>
         <GameDialogs
@@ -52,6 +74,9 @@ export function GameChrome({
         />
         {children}
       </GameMain>
+      {tutorialPage && (
+        <TutorialOverlay page={tutorialPage} state={state} config={config} />
+      )}
       <CheatPanel state={state} />
     </>
   );

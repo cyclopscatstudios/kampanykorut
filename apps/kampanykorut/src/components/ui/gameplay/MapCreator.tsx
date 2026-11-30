@@ -123,11 +123,13 @@ export function MapCreator({
             className="w-full"
             overlay={mapOverlay}
             changes={changes}
+            tourId="district-picker"
           />
         ) : (
           <div
             style={{ width: mapWidth, height: mapHeight }}
             data-surface="card"
+            data-tour="district-picker"
             className="overflow-y-auto overscroll-contain rounded-md bg-blue-400/10 border border-blue-50/10 pt-4"
           >
             <DistrictList

@@ -27,7 +27,10 @@ export function BottomBar({
 
   return (
     <CommonWrapper block fullHeight={false}>
-      <div className="h-20 bg-dark-blue flex justify-between items-center">
+      <div
+        data-tour="visit"
+        className="h-20 bg-dark-blue flex justify-between items-center"
+      >
         {data ? (
           <>
             <div className="flex items-center px-5">

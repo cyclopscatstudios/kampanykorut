@@ -121,7 +121,10 @@ export function MobileMapView({
       )}
       <div className="mx-4 mb-3 flex items-center gap-2">
         {mapOverlay && <div className="shrink-0">{mapOverlay}</div>}
-        <div className="flex flex-1 gap-1 rounded-[10px] border border-white/8 bg-white/4 p-0.75">
+        <div
+          data-tour="district-picker"
+          className="flex flex-1 gap-1 rounded-[10px] border border-white/8 bg-white/4 p-0.75"
+        >
           {(["list", "map"] as const).map((option) => (
             <Button
               key={option}
@@ -297,6 +300,7 @@ function MobileMap({
             variant="tertiary"
             size="sm"
             className="shrink-0"
+            data-tour="estimate"
           >
             <Button.Icon name="bar-chart-fill" size="xs" color="lightBlue" />
             {t("estimatePanel.mobile.open")}
