@@ -58,5 +58,37 @@
         "label": "Változással"
       }
     ]
+  },
+  {
+    "id": "round2_q1",
+    "round": 2,
+    "title": "Két forduló között",
+    "question": "Teszt kérdés: mivel mozgósítasz a második fordulóra?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Házról házra járunk"
+      },
+      {
+        "id": "B",
+        "label": "Nagygyűlést tartunk"
+      }
+    ]
+  },
+  {
+    "id": "round2_q2",
+    "round": 2,
+    "title": "Hajrá",
+    "question": "Teszt kérdés: kit szólítasz meg a hajrában?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A sárgák szavazóit"
+      },
+      {
+        "id": "B",
+        "label": "A bizonytalanokat"
+      }
+    ]
   }
 ]

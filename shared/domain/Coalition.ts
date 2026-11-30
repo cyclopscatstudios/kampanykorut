@@ -10,6 +10,7 @@ import { getParliamentaryConfig } from "./ElectionType";
 import { getMajorityThresholds } from "./Majority";
 import { isStrategicMode } from "./PoliticalDashboard";
 import { isProportionalElection } from "./ProportionalSeatCalculator";
+import { isTwoRoundMixedElection } from "./TwoRoundMixedCalculator";
 
 type CoalitionConfig = Pick<
   CampaignConfig,
@@ -71,9 +72,12 @@ export function getMaxStrongCoalitionPartners(
 
 function getSeatSetup(state: CampaignState, config: CoalitionConfig) {
   const parliamentary = getParliamentaryConfig(config.electionConfig);
+  const twoRound = isTwoRoundMixedElection(parliamentary);
   if (
-    !isStrategicMode(config) ||
-    !isProportionalElection(parliamentary) ||
+    !(
+      twoRound ||
+      (isStrategicMode(config) && isProportionalElection(parliamentary))
+    ) ||
     !state.results
   ) {
     return undefined;

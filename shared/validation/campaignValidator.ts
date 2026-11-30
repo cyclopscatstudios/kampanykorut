@@ -736,8 +736,31 @@ function checkQuestions(
     questions.set(question.id, { index, answers });
   });
   checkQuestionAlternatives(ctx, file, data);
+  checkQuestionRounds(ctx, file, data);
   checkQuestionConditions(ctx, file, data, questions, eventIds);
   return questions;
+}
+
+function checkQuestionRounds(ctx: Context, file: string, data: unknown[]) {
+  let secondRoundSeen = false;
+  data.forEach((question, index) => {
+    if (!isObject(question)) return;
+    const path = `/${index}/round`;
+    const error = (message: string) =>
+      report(ctx, "error", "question-invalid", file, path, message);
+    if (question.round === undefined || question.round === 1) {
+      if (secondRoundSeen) {
+        error("first-round questions must come before the second-round ones");
+      }
+      return;
+    }
+    if (question.round !== 2) {
+      error("round must be 1 or 2");
+    } else if (ctx.electionType !== "two-round-mixed") {
+      error("second-round questions need a two-round-mixed election");
+    }
+    secondRoundSeen = true;
+  });
 }
 
 function checkQuestionAlternatives(

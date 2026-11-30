@@ -23,5 +23,6 @@ export * from "./ResultModifier";
 export * from "./ResultModifier.utils";
 export * from "./ResultTransformer";
 export * from "./SeatCountView";
+export * from "./TwoRound";
 export * from "./TwoRoundMixedCalculator";
 export * from "./VoterEnvironment";

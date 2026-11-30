@@ -638,6 +638,16 @@
     "label": "Campaign event",
     "close": "Continue"
   },
+  "roundBreak": {
+    "label": "Between the rounds",
+    "title": "The first round is over",
+    "decided": "Districts decided",
+    "won": "Your wins",
+    "runoffs": "Your run-offs",
+    "withdrawals": "Suggested withdrawals",
+    "withdrawalsHint": "Where you are third and an ally is ahead of you, your candidate withdraws.",
+    "continue": "On to the second round"
+  },
   "newspaper": {
     "entry": {
       "label": "Newspaper",

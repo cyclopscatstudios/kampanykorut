@@ -11,11 +11,13 @@ import {
   forPlayerSide,
   getParliamentaryConfig,
   getPlayerVoteKey,
+  getRoundBreakSummary,
   getVisibleParties,
   markIntroSeen,
   markNewspaperRead,
   needsCoalitionOffer,
   publishNewspaperEdition,
+  recommendWithdrawals,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
@@ -211,6 +213,47 @@ export function useElectionState(campaignId: string) {
     goToFinalResults(campaignId, sessionId);
   };
 
+  const transfers = (() => {
+    const election = getParliamentaryConfig(config.electionConfig)?.election;
+    return election?.type === "two-round-mixed"
+      ? election.transfers
+      : undefined;
+  })();
+
+  const suggestedWithdrawals = useMemo(
+    () =>
+      gameState.twoRound?.awaitingSecondRound && playerSideId
+        ? recommendWithdrawals(gameState.results, playerSideId, transfers)
+        : [],
+    [gameState.twoRound, gameState.results, playerSideId, transfers],
+  );
+
+  const roundBreakSummary = useMemo(
+    () =>
+      getRoundBreakSummary(
+        gameState.results,
+        playerSideId,
+        suggestedWithdrawals,
+      ),
+    [gameState.results, playerSideId, suggestedWithdrawals],
+  );
+
+  const startSecondRound = (): CampaignState => {
+    const next = campaignEngine.startSecondRound(
+      gameState,
+      suggestedWithdrawals,
+      currentHistory ?? [],
+      config.electionConfig,
+      playerSideId && playerCandidateId
+        ? config.playableSides?.[playerSideId]?.[playerCandidateId]
+            ?.campaignStrategies
+        : undefined,
+    );
+    setGameState(next);
+    saveSession("campaignState", next);
+    return next;
+  };
+
   const acknowledgeAnnouncement = (eventId: string) => {
     const next = acknowledge(gameState, eventId);
     if (next === gameState) {
@@ -321,6 +364,8 @@ export function useElectionState(campaignId: string) {
     processAnswer,
     commitTurn,
     finishCampaign,
+    roundBreakSummary,
+    startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
     markNewspaperRead: markNewspaperAsRead,

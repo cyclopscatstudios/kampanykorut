@@ -288,6 +288,15 @@ function runCampaign(
       turn: state.turn,
       results: state.results!,
     });
+    if (state.twoRound?.awaitingSecondRound) {
+      state = campaignEngine.startSecondRound(
+        state,
+        undefined,
+        history,
+        config.electionConfig,
+        campaignStrategies,
+      );
+    }
   }
 
   return { state, history };

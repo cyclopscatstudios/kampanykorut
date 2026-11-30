@@ -578,6 +578,22 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("wants second-round questions last and only in a two-round election", () => {
+      const result = validate((f) => {
+        toTwoRound()(f);
+        file(f, "side/questions.json")[0].round = 2;
+      });
+      expect(result.map((d) => [d.code, d.path])).toEqual([
+        ["question-invalid", "/1/round"],
+      ]);
+      const proportional = validate((f) => {
+        file(f, "side/questions.json").at(-1).round = 2;
+      });
+      expect(proportional.map((d) => d.message)).toEqual([
+        "second-round questions need a two-round-mixed election",
+      ]);
+    });
+
     it("reports two-round rules and shares that would create votes", () => {
       const result = validate((f) => {
         toTwoRound({

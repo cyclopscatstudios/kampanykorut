@@ -10,6 +10,7 @@ import {
   buildNewspaperEditions,
   getPendingAnnouncement,
   hasUnreadEdition,
+  isAwaitingSecondRound,
   isCityDistrictMap,
   isIntroPending,
   PollsterEngine,
@@ -34,6 +35,7 @@ import { GameView } from "./GameView";
 import { useGameFlow } from "./hooks/useGameFlow";
 import { useVisitChange } from "./hooks/useVisitChange";
 import { getMapView } from "./mapView";
+import { RoundBreakDialog } from "./RoundBreakDialog";
 import { resolvePlayerKey } from "./visitChange.utils";
 
 const log = createLogger("MainGameScreen");
@@ -47,6 +49,8 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     processAnswer,
     commitTurn,
     finishCampaign,
+    roundBreakSummary,
+    startSecondRound,
     acknowledgeAnnouncement,
     markNewspaperRead,
     markIntroSeen,
@@ -95,6 +99,20 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     }
   }, [isFinaleAcknowledged, dispatch]);
 
+  const isRoundBreakOpen =
+    isAwaitingSecondRound(state) &&
+    !flow.pendingAdvisor &&
+    !pendingAnnouncement &&
+    flow.currentView === "MapView";
+
+  const continueToSecondRound = () => {
+    const next = startSecondRound();
+    dispatch({
+      type: "CHANGE_VIEW",
+      view: next.isEnded ? "VoteCountingView" : "MapView",
+    });
+  };
+
   const editions = useMemo(
     () => buildNewspaperEditions(state, config),
     [state, config],
@@ -106,6 +124,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     shouldOpenEdition(state) &&
     !isArchiveOpen &&
     !state.isEnded &&
+    !isAwaitingSecondRound(state) &&
     !flow.pendingAdvisor &&
     !pendingAnnouncement &&
     !isIntroOpen &&
@@ -220,6 +239,11 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
           pendingAnnouncement &&
           acknowledgeAnnouncement(pendingAnnouncement.eventId)
         }
+      />
+      <RoundBreakDialog
+        open={isRoundBreakOpen}
+        summary={roundBreakSummary}
+        onContinue={continueToSecondRound}
       />
       <NewspaperDialog
         open={isArrivalOpen || isArchiveOpen}
