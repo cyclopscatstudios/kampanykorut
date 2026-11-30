@@ -44,6 +44,11 @@ export function MapWrapper({
 }) {
   const initialView = view ?? { x: 0, y: 0, w: width, h: height };
   const [viewBox, setViewBox] = useState<ViewBox>(initialView);
+  const [size, setSize] = useState({ width, height });
+  if (size.width !== width || size.height !== height) {
+    setSize({ width, height });
+    setViewBox(initialView);
+  }
 
   const wheel = useWheelZoom(setViewBox, width, height);
 

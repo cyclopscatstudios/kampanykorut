@@ -8,7 +8,8 @@ import {
 } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, type RefObject, useRef, useState } from "react";
+import { useResizeObserver } from "usehooks-ts";
 import { getWinnerResultByCandidateList } from "../map.utils";
 import { BottomBar } from "./BottomBar";
 import { DistrictList } from "./DistrictList";
@@ -22,9 +23,11 @@ import {
 } from "./visitChange.utils";
 import { VisitChangeSummary } from "./VisitChangeSummary";
 
-const MAP_HEIGHT = 450;
+const MAX_MAP_HEIGHT = 450;
+const MIN_MAP_HEIGHT = 280;
 const MAIN_MAP_WIDTH = 700;
 const SIDE_PANEL_WIDTH = 402;
+const ROW_GAP = 16;
 const MAP_VIEW_MODES = ["map", "list"] as const;
 type MapViewMode = (typeof MAP_VIEW_MODES)[number];
 
@@ -59,6 +62,18 @@ export function MapCreator({
 }: MapCreatorProps) {
   const swingFactor = getSwingFactorByDistrict(selectedDistrict);
   const [view, setView] = useState<MapViewMode>("map");
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { width: rowWidth = 0, height: rowHeight = 0 } = useResizeObserver({
+    ref: rowRef as RefObject<HTMLDivElement>,
+  });
+  const mapWidth = Math.min(
+    MAIN_MAP_WIDTH,
+    Math.floor(rowWidth) - SIDE_PANEL_WIDTH - ROW_GAP,
+  );
+  const mapHeight = Math.max(
+    MIN_MAP_HEIGHT,
+    Math.min(MAX_MAP_HEIGHT, Math.floor(rowHeight)),
+  );
   const isCityMap = isCityDistrictMap(electionConfig);
   const changes = visitChange
     ? getMapChanges(visitChange.change, visitChange.partyId)
@@ -67,8 +82,8 @@ export function MapCreator({
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)
     : undefined;
   return (
-    <div className="flex flex-col h-full justify-center items-center">
-      <div className="w-[1118px] flex items-center gap-1.5 mb-2">
+    <div className="flex flex-col h-full overflow-y-auto items-center py-3 px-4">
+      <div className="w-full max-w-[1118px] flex items-center gap-1.5 mb-2 mt-auto">
         {MAP_VIEW_MODES.map((mode) => (
           <Button
             key={mode}
@@ -91,11 +106,15 @@ export function MapCreator({
           />
         )}
       </div>
-      <div className="flex gap-4 mb-4">
-        {view === "map" ? (
+      <div
+        ref={rowRef}
+        style={{ minHeight: MIN_MAP_HEIGHT, maxHeight: MAX_MAP_HEIGHT }}
+        className="flex flex-1 justify-center gap-4 mb-4 w-full max-w-[1118px]"
+      >
+        {rowHeight === 0 ? null : view === "map" ? (
           <MapWrapper
-            width={MAIN_MAP_WIDTH}
-            height={MAP_HEIGHT}
+            width={mapWidth}
+            height={mapHeight}
             districts={districts}
             results={candidateListData}
             handleDistrict={setSelectedDistrict}
@@ -107,7 +126,7 @@ export function MapCreator({
           />
         ) : (
           <div
-            style={{ width: MAIN_MAP_WIDTH, height: MAP_HEIGHT }}
+            style={{ width: mapWidth, height: mapHeight }}
             data-surface="card"
             className="overflow-y-auto overscroll-contain rounded-md bg-blue-400/10 border border-blue-50/10 pt-4"
           >
@@ -123,22 +142,24 @@ export function MapCreator({
             />
           </div>
         )}
-        <MapSidePanel
-          width={SIDE_PANEL_WIDTH}
-          height={MAP_HEIGHT}
-          capitalCity={capitalCity}
-          candidateListData={candidateListData}
-          selectedDistrict={selectedDistrict}
-          setSelectedDistrict={setSelectedDistrict}
-          swingFactor={swingFactor}
-          nationalPercentages={nationalPercentages}
-          electionConfig={electionConfig}
-          isCityMap={isCityMap}
-          changes={changes}
-          visitChange={visitChange?.change}
-        />
+        {rowHeight > 0 && (
+          <MapSidePanel
+            width={SIDE_PANEL_WIDTH}
+            height={mapHeight}
+            capitalCity={capitalCity}
+            candidateListData={candidateListData}
+            selectedDistrict={selectedDistrict}
+            setSelectedDistrict={setSelectedDistrict}
+            swingFactor={swingFactor}
+            nationalPercentages={nationalPercentages}
+            electionConfig={electionConfig}
+            isCityMap={isCityMap}
+            changes={changes}
+            visitChange={visitChange?.change}
+          />
+        )}
       </div>
-      <div className="w-[1118px]">
+      <div className="w-full max-w-[1118px] mb-auto">
         <BottomBar
           data={selectedDistrict}
           onClick={() => setCurrentView("QuestionView")}
