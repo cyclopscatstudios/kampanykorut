@@ -1,14 +1,13 @@
-import { track } from "@logic/infra/posthog/track";
 import type { TutorialId } from "@shared/types";
 import { useSyncExternalStore } from "react";
-import { TUTORIAL_TOURS, type TutorialStep } from "./tutorialTours";
+import { getTourSteps, type TutorialLayout } from "./tutorialTours";
 
 export interface TutorialRun {
   tour: TutorialId;
+  sessionId: string;
+  layout: TutorialLayout;
   index: number;
   direction: 1 | -1;
-  // The campaign the run belongs to, so it cannot leak into another one.
-  campaignId?: string;
 }
 
 // The running tour outlives the page that started it: the strategic tour walks
@@ -29,8 +28,8 @@ export const tutorialStore = {
       listeners.delete(listener);
     };
   },
-  start(tour: TutorialId, campaignId?: string) {
-    set({ tour, index: 0, direction: 1, campaignId });
+  start(tour: TutorialId, sessionId: string, layout: TutorialLayout) {
+    set({ tour, sessionId, layout, index: 0, direction: 1 });
   },
   goTo(index: number, direction: 1 | -1 = 1) {
     if (run) set({ ...run, index: Math.max(0, index), direction });
@@ -43,29 +42,26 @@ export const tutorialStore = {
       set({ ...run, index: run.index - 1, direction: -1 });
     }
   },
+  // A missing target is passed in the direction the player was going.
+  skipMissing() {
+    if (!run) return;
+    const previous = getTourSteps(run.tour, run.layout)[run.index - 1];
+    if (run.direction < 0 && previous?.target) {
+      set({ ...run, index: run.index - 1 });
+    } else {
+      set({ ...run, index: run.index + 1, direction: 1 });
+    }
+  },
   stop() {
     set(null);
   },
 };
 
-export function useTutorialRun(): TutorialRun | null {
-  return useSyncExternalStore(
+export function useTutorialRun(sessionId: string): TutorialRun | null {
+  const current = useSyncExternalStore(
     tutorialStore.subscribe,
     tutorialStore.get,
     tutorialStore.get,
   );
-}
-
-export function getActiveStep(
-  current: TutorialRun | null,
-): TutorialStep | undefined {
-  return current ? TUTORIAL_TOURS[current.tour][current.index] : undefined;
-}
-
-export function startTutorial(
-  tour: TutorialId,
-  { replay, campaignId }: { replay: boolean; campaignId?: string },
-) {
-  track("tutorial_started", { tour, replay, campaign_id: campaignId });
-  tutorialStore.start(tour, campaignId);
+  return current?.sessionId === sessionId ? current : null;
 }

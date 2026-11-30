@@ -1,12 +1,17 @@
-import { StateEngine } from "@logic/application";
-import { track } from "@logic/infra/posthog/track";
 import {
-  getMajorityThresholds,
-  getParliamentaryConfig,
-  getSelectedFocusIds,
-  getTotalTurns,
-  isProportionalElection,
-} from "@shared/domain";
+  closeTutorial,
+  findStepOnPage,
+  getStepProgress,
+  getTourSteps,
+  getTutorialCopy,
+  isStepReady,
+  type TutorialCopy,
+  type TutorialPage,
+  type TutorialRun,
+  type TutorialStep,
+  tutorialStore,
+  useTutorialRun,
+} from "@logic/application/tutorial";
 import type { CampaignConfig, CampaignState } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
@@ -17,11 +22,11 @@ import {
   type ReactNode,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { container } from "tsyringe";
 import { useMediaQuery } from "usehooks-ts";
 import { useNavigation } from "../../../hooks/navigationHook";
 import {
@@ -30,17 +35,6 @@ import {
   clipToViewport,
   placeBubble,
 } from "./tutorialPlacement";
-import {
-  type TutorialRun,
-  tutorialStore,
-  useTutorialRun,
-} from "./tutorialStore";
-import {
-  findStepOnPage,
-  TUTORIAL_TOURS,
-  type TutorialPage,
-  type TutorialStep,
-} from "./tutorialTours";
 
 function stepCopy(
   key: string,
@@ -57,12 +51,20 @@ const BUBBLE_WIDTH = 320;
 
 interface TutorialOverlayProps {
   page: TutorialPage;
+  sessionId: string;
   state?: CampaignState;
   config?: CampaignConfig;
+  hasSelectedDistrict?: boolean;
 }
 
-export function TutorialOverlay({ page, state, config }: TutorialOverlayProps) {
-  const run = useTutorialRun();
+export function TutorialOverlay({
+  page,
+  sessionId,
+  state,
+  config,
+  hasSelectedDistrict = false,
+}: TutorialOverlayProps) {
+  const run = useTutorialRun(sessionId);
   if (!run || !state || !config) {
     return null;
   }
@@ -73,6 +75,7 @@ export function TutorialOverlay({ page, state, config }: TutorialOverlayProps) {
       page={page}
       state={state}
       config={config}
+      hasSelectedDistrict={hasSelectedDistrict}
     />
   );
 }
@@ -82,29 +85,30 @@ interface ActiveTutorialProps {
   page: TutorialPage;
   state: CampaignState;
   config: CampaignConfig;
+  hasSelectedDistrict: boolean;
 }
 
-function ActiveTutorial({ run, page, state, config }: ActiveTutorialProps) {
-  const steps = TUTORIAL_TOURS[run.tour];
+function ActiveTutorial({
+  run,
+  page,
+  state,
+  config,
+  hasSelectedDistrict,
+}: ActiveTutorialProps) {
+  const steps = getTourSteps(run.tour, run.layout);
   const step = steps[run.index];
   const { goToCampaign, goToPoliticalDashboard } = useNavigation();
   const isDesktop = useMediaQuery("(min-width: 768px)");
-  const copy = useTutorialCopy(state, config);
-
-  const close = (outcome: "completed" | "skipped") => {
-    track("tutorial_closed", {
-      tour: run.tour,
-      outcome,
-      step: step?.id ?? "end",
-      campaign_id: state.activeCampaignId,
-    });
-    tutorialStore.stop();
-  };
+  const copy = useMemo(() => getTutorialCopy(state, config), [state, config]);
+  const campaignId = state.activeCampaignId;
+  const closeRef = useRef((outcome: "completed" | "skipped") =>
+    closeTutorial(run, outcome, campaignId),
+  );
 
   const isPastEnd = !step;
   useEffect(() => {
-    if (isPastEnd) close("completed");
-  });
+    if (isPastEnd) closeRef.current("completed");
+  }, [isPastEnd]);
 
   const isOtherPage = Boolean(step) && step.page !== page;
   useEffect(() => {
@@ -112,33 +116,33 @@ function ActiveTutorial({ run, page, state, config }: ActiveTutorialProps) {
     const timer = setTimeout(() => {
       const index = findStepOnPage(steps, run.index, page);
       if (index === undefined) {
-        close("completed");
+        closeRef.current("completed");
       } else {
         tutorialStore.goTo(index);
       }
     }, PAGE_CHANGE_GRACE_MS);
     return () => clearTimeout(timer);
-  }, [isOtherPage, page, run.index]);
+  }, [isOtherPage, page, run.index, steps]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close("skipped");
+      if (event.key === "Escape") closeRef.current("skipped");
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  });
+  }, []);
 
   if (isPastEnd || isOtherPage) {
     return null;
   }
 
-  const sessionId = container.resolve(StateEngine).getSessionId();
   const isLast = run.index >= steps.length - 1;
+  const close = closeRef.current;
   const next = () => {
     if (step.action === "openDashboard") {
-      goToPoliticalDashboard(state.activeCampaignId, sessionId);
+      goToPoliticalDashboard(campaignId, run.sessionId);
     } else if (step.action === "closeDashboard") {
-      goToCampaign(state.activeCampaignId, sessionId);
+      goToCampaign(campaignId, run.sessionId);
     }
     if (isLast) {
       close("completed");
@@ -161,30 +165,18 @@ function ActiveTutorial({ run, page, state, config }: ActiveTutorialProps) {
   }
 
   const previous = steps[run.index - 1];
-  const targeted = steps.filter((s) => s.target);
+  const { position, total } = getStepProgress(steps, run.index);
   return createPortal(
-    <TutorialSpotlight
-      step={step}
-      onMissing={() => {
-        if (run.direction < 0 && previous?.target) {
-          tutorialStore.goTo(run.index - 1, -1);
-        } else {
-          tutorialStore.goTo(run.index + 1);
-        }
-      }}
-    >
+    <TutorialSpotlight step={step} onMissing={tutorialStore.skipMissing}>
       {(placementTarget) => (
         <TutorialBubble
           step={step}
           copyKey={step.id === "regions" && !copy.seats ? "district" : step.id}
           copy={copy}
           target={placementTarget}
-          position={targeted.indexOf(step)}
-          total={targeted.length}
-          ready={
-            step.waitFor !== "focusSelected" ||
-            getSelectedFocusIds(state).length > 0
-          }
+          position={position}
+          total={total}
+          ready={isStepReady(step, { state, hasSelectedDistrict })}
           nextLabel={
             isLast
               ? t("tutorial.buttons.done")
@@ -194,52 +186,13 @@ function ActiveTutorial({ run, page, state, config }: ActiveTutorialProps) {
           }
           canGoBack={Boolean(previous?.target) && previous?.page === step.page}
           onNext={next}
-          onBack={() => tutorialStore.back()}
+          onBack={tutorialStore.back}
           onSkip={() => close("skipped")}
         />
       )}
     </TutorialSpotlight>,
     document.body,
   );
-}
-
-export interface TutorialCopy {
-  [key: string]: string | number | undefined;
-  turns: number;
-  year: string;
-  leader?: string;
-  seats?: number;
-  listSeats?: number;
-  regionalSeats?: number;
-  majority?: number;
-}
-
-function useTutorialCopy(
-  state: CampaignState,
-  config: CampaignConfig,
-): TutorialCopy {
-  const electionConfig = config.electionConfig;
-  const parliamentary = getParliamentaryConfig(electionConfig);
-  const proportional =
-    parliamentary && isProportionalElection(parliamentary)
-      ? parliamentary
-      : undefined;
-  const leader = electionConfig.parties.find(
-    (party) => party.id === state.playerSide?.partyId,
-  )?.leader;
-  return {
-    turns: getTotalTurns(state, config),
-    year: String(electionConfig.year ?? ""),
-    leader,
-    seats: proportional?.allSeats,
-    listSeats: proportional?.listSeats,
-    regionalSeats: proportional
-      ? proportional.allSeats - proportional.listSeats
-      : undefined,
-    majority: proportional
-      ? getMajorityThresholds(proportional.allSeats).simple
-      : undefined,
-  };
 }
 
 function findTarget(id: string): HTMLElement | undefined {
@@ -330,7 +283,7 @@ function TutorialSpotlight({
       height: rect.height,
     },
   ];
-  if (!step.waitFor) {
+  if (!step.waitFor && !step.interactive) {
     blockers.push({
       top: rect.top,
       left: rect.left,
@@ -400,7 +353,7 @@ function TutorialBubble({
     if (height !== size.height || width !== size.width) {
       setSize({ width, height });
     }
-  });
+  }, [showDetail, width, size.height, size.width]);
 
   useEffect(() => {
     nextRef.current?.querySelector("button")?.focus();
@@ -451,7 +404,7 @@ function TutorialBubble({
         {stepCopy(copyKey, "text", copy)}
       </p>
       {showDetail && (
-        <p className="absolute inset-x-4 top-16 z-10 m-0 rounded-md bg-slate-50 px-3 py-2.5 text-[13px] leading-[19px] text-slate-900 shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+        <p className="m-0 rounded-md bg-slate-50 px-3 py-2.5 text-[13px] leading-[19px] text-slate-900">
           {detail}
         </p>
       )}

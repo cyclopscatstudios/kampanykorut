@@ -1,6 +1,11 @@
 import { StateEngine, useElectionState } from "@logic/application";
 import { useSettings } from "@logic/application/hooks/useSettings";
 import {
+  getPendingTutorial,
+  startTutorial,
+  useTutorialRun,
+} from "@logic/application/tutorial";
+import {
   getLoadDurationBucket,
   getRunProperties,
 } from "@logic/infra/posthog/events";
@@ -24,10 +29,10 @@ import {
 } from "@shared/types";
 import { useEffect, useMemo, useState } from "react";
 import { container } from "tsyringe";
+import { useMediaQuery } from "usehooks-ts";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
-import { tutorialStore, useTutorialRun } from "../tutorial/tutorialStore";
 import { AdvisorModal } from "./AdvisorModal";
 import { EventAnnouncementDialog } from "./EventAnnouncementDialog";
 import { GameChrome } from "./GameChrome";
@@ -100,17 +105,31 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     () => buildNewspaperEditions(state, config),
     [state, config],
   );
-  const storedRun = useTutorialRun();
-  // A run left over from another campaign (e.g. after browser Back) is stale.
-  const tutorialRun =
-    storedRun && storedRun.campaignId === state.activeCampaignId
-      ? storedRun
-      : null;
+  const tutorialRun = useTutorialRun(sessionId);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const pendingTutorial = getPendingTutorial({
+    run: tutorialRun,
+    state,
+    config,
+    settings,
+    view:
+      flow.currentView === "QuestionView"
+        ? "question"
+        : flow.currentView === "MapView"
+          ? "map"
+          : undefined,
+    isBusy: Boolean(isIntroOpen || pendingAnnouncement || flow.pendingAdvisor),
+  });
   useEffect(() => {
-    if (storedRun && !tutorialRun) {
-      tutorialStore.stop();
+    if (pendingTutorial) {
+      startTutorial(pendingTutorial, {
+        sessionId,
+        layout: isDesktop ? "desktop" : "mobile",
+        replay: false,
+        campaignId: state.activeCampaignId,
+      });
     }
-  }, [storedRun, tutorialRun]);
+  }, [pendingTutorial, sessionId, isDesktop, state.activeCampaignId]);
 
   const hasUnreadPaper = hasUnreadEdition(state);
   const autoOpenPaper = settings.newspaperAutoOpen !== false;
@@ -123,6 +142,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !pendingAnnouncement &&
     !isIntroOpen &&
     !tutorialRun &&
+    !pendingTutorial &&
     flow.currentView === "MapView";
 
   const openArchive = () => {
@@ -193,6 +213,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
   return (
     <GameChrome
       tutorialPage={flow.currentView === "QuestionView" ? "question" : "map"}
+      hasSelectedDistrict={Boolean(flow.selectedDistrict)}
       state={state}
       config={config}
       pollsterData={state.pollingOpnions ?? null}

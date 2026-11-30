@@ -1,15 +1,18 @@
-import { isStrategicMode } from "@shared/domain";
-import { CampaignConfig, CampaignState, PollingOpnions } from "@shared/types";
-import type { ReactNode } from "react";
-import { CheatPanel } from "../../../debug/cheat/CheatPanel";
-import { useNavigation } from "../../../hooks/navigationHook";
-import { TutorialOverlay } from "../tutorial/TutorialOverlay";
-import { startTutorial } from "../tutorial/tutorialStore";
+import { StateEngine } from "@logic/application";
 import {
   getMapTour,
   getQuestionTour,
+  startTutorial,
   type TutorialPage,
-} from "../tutorial/tutorialTours";
+} from "@logic/application/tutorial";
+import { isStrategicMode } from "@shared/domain";
+import { CampaignConfig, CampaignState, PollingOpnions } from "@shared/types";
+import type { ReactNode } from "react";
+import { container } from "tsyringe";
+import { useMediaQuery } from "usehooks-ts";
+import { CheatPanel } from "../../../debug/cheat/CheatPanel";
+import { useNavigation } from "../../../hooks/navigationHook";
+import { TutorialOverlay } from "../tutorial/TutorialOverlay";
 import { GameDialogs } from "./GameDialogs";
 import { GameHeader } from "./GameHeader";
 import { useDialogState } from "./hooks/useDialogState";
@@ -26,6 +29,7 @@ interface GameChromeProps {
   ) => void;
   onResumeQuestion?: () => void;
   tutorialPage?: TutorialPage;
+  hasSelectedDistrict?: boolean;
 }
 
 export function GameChrome({
@@ -36,10 +40,13 @@ export function GameChrome({
   handlePollsterChange,
   onResumeQuestion,
   tutorialPage,
+  hasSelectedDistrict,
 }: GameChromeProps) {
   const dialogs = useDialogState();
   const { goToMainMenu } = useNavigation();
   const strategic = isStrategicMode(config);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const sessionId = container.resolve(StateEngine).getSessionId();
   const startGuide =
     state && (tutorialPage === "map" || tutorialPage === "question")
       ? () =>
@@ -47,7 +54,12 @@ export function GameChrome({
             tutorialPage === "question"
               ? getQuestionTour(strategic)
               : getMapTour(strategic),
-            { replay: true, campaignId: state.activeCampaignId },
+            {
+              sessionId,
+              layout: isDesktop ? "desktop" : "mobile",
+              replay: true,
+              campaignId: state.activeCampaignId,
+            },
           )
       : undefined;
 
@@ -75,7 +87,13 @@ export function GameChrome({
         {children}
       </GameMain>
       {tutorialPage && (
-        <TutorialOverlay page={tutorialPage} state={state} config={config} />
+        <TutorialOverlay
+          page={tutorialPage}
+          sessionId={sessionId}
+          state={state}
+          config={config}
+          hasSelectedDistrict={hasSelectedDistrict}
+        />
       )}
       <CheatPanel state={state} />
     </>

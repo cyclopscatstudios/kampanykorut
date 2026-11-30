@@ -830,17 +830,17 @@
     "steps": {
       "district": {
         "title": "Válassz körzetet",
-        "text": "Kattints egy körzetre a térképen vagy a listában. Ott fogsz kampányolni.",
+        "text": "Kattints egy körzetre a térképen vagy a listában, utána mehetünk tovább.",
         "detail": "Minden folt egy választókerület. A színe azt mutatja, ki vezet ott most."
       },
       "estimate": {
         "title": "Nézd meg az esélyeidet",
-        "text": "A becslés megmutatja, ki vezet a körzetben, és mennyire szoros.",
+        "text": "A becslés megmutatja, ki vezet országosan és az egyes körzetekben.",
         "detail": "Billegő körzetben egy jó válasz is fordíthat. A biztos körzetekre kevésbé érdemes időt szánni."
       },
       "visit": {
         "title": "Indulj kampányolni",
-        "text": "Ha kiválasztottál egy körzetet, innen látogatsz el oda. Egy látogatás egy kérdés.",
+        "text": "Ezzel a gombbal látogatsz el a kiválasztott körzetbe. Egy látogatás egy kérdés.",
         "detail": "A magas ingadozású körzetekben nagyobbat mozdul a hangulat, akár a te javadra, akár ellened."
       },
       "turns": {
@@ -852,16 +852,6 @@
         "title": "Kutatók és nézetek",
         "text": "Válts közvélemény-kutatót vagy térképnézetet.",
         "detail": "A kutatók eltérően mérnek. Az átlag a legmegbízhatóbb, de egy-egy kutató korábban jelezheti a fordulatot."
-      },
-      "newspaper": {
-        "title": "Hírlap",
-        "text": "Fontos események után új lapszám jelenik meg. Itt visszaolvashatod.",
-        "detail": "A hírek megmutatják, mi történt az országban, és mire figyelnek most a választók."
-      },
-      "save": {
-        "title": "Mentés bármikor",
-        "text": "Elmentheted a játékot, és később ott folytathatod.",
-        "detail": "A mentések ebben a böngészőben maradnak, 30 napig."
       },
       "menu": {
         "title": "Minden más itt van",
@@ -930,7 +920,7 @@
       },
       "regions": {
         "title": "Régiók, nem körzetek",
-        "text": "Listákra szavaznak: a régiók a szavazatarány szerint osztják a mandátumokat.",
+        "text": "Listákra szavaznak, a régiók szavazatarány szerint osztják a mandátumokat. Kattints egy régióra.",
         "detail": "{{regionalSeats}} területi és {{listSeats}} országos listás mandátum van. A többséghez {{majority}} kell, különben koalíciót kell kötnöd."
       },
       "issues": {
@@ -940,7 +930,7 @@
       },
       "visitStrategic": {
         "title": "Indulj kampányolni",
-        "text": "{{turns}} forduló van, minden látogatás egy kérdés.",
+        "text": "Ezzel a gombbal látogatsz el a régióba. {{turns}} forduló van, minden látogatás egy kérdés.",
         "detail": "A stratégiai döntéssel jelölt kérdések a későbbi kérdéseket és eseményeket is befolyásolják."
       },
       "strategicBadge": {

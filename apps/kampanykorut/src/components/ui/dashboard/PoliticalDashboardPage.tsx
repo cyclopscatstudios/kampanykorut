@@ -3,6 +3,7 @@ import {
   createCampaignEngine,
   StateEngine,
 } from "@logic/application";
+import { getActiveStep, useTutorialRun } from "@logic/application/tutorial";
 import {
   autoSelectCompletedFocus,
   buildDashboardOverview,
@@ -28,7 +29,6 @@ import { useParams } from "../../../hooks/useParamsHook";
 import { getCampaignBadgeInfo } from "../gameplay/campaignBadge.utils";
 import { GameChrome } from "../gameplay/GameChrome";
 import { focusToast } from "../gameplay/toaster";
-import { getActiveStep, useTutorialRun } from "../tutorial/tutorialStore";
 import { ChronicleTab } from "./ChronicleTab";
 import { FocusTab } from "./FocusTab";
 import { OverviewTab } from "./OverviewTab";
@@ -67,7 +67,9 @@ export function PoliticalDashboardPage() {
       : null,
   );
   const [tab, setTab] = useState<DashboardTab>("overview");
-  const tutorialTab = getActiveStep(useTutorialRun())?.dashboardTab;
+  const tutorialTab = getActiveStep(
+    useTutorialRun(stateEngine.getSessionId()),
+  )?.dashboardTab;
   const [syncedTutorialTab, setSyncedTutorialTab] = useState<
     DashboardTab | undefined
   >();

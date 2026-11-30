@@ -27,10 +27,7 @@ export function BottomBar({
 
   return (
     <CommonWrapper block fullHeight={false}>
-      <div
-        data-tour="visit"
-        className="h-20 bg-dark-blue flex justify-between items-center"
-      >
+      <div className="h-20 bg-dark-blue flex justify-between items-center">
         {data ? (
           <>
             <div className="flex items-center px-5">
@@ -78,7 +75,7 @@ export function BottomBar({
                   </div>
                 </>
               )}
-              <div className="px-5">
+              <div data-tour="visit" className="px-5">
                 <Button
                   onClick={onClick}
                   disabled={visitBlocked}

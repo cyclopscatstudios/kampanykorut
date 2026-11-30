@@ -2,6 +2,8 @@ import type { IconName, TutorialId } from "@shared/types";
 
 export type TutorialPage = "map" | "question" | "dashboard";
 
+export type TutorialLayout = "desktop" | "mobile";
+
 export type TutorialDashboardTab =
   | "overview"
   | "focuses"
@@ -20,7 +22,9 @@ export interface TutorialStep {
   dashboardTab?: TutorialDashboardTab;
   // The step lets the highlighted element be used, and moves on only once the
   // player has done what it asks.
-  waitFor?: "focusSelected";
+  waitFor?: "focusSelected" | "districtSelected";
+  interactive?: boolean;
+  desktopOnly?: boolean;
 }
 
 const welcome: TutorialStep = {
@@ -34,6 +38,7 @@ const visit: TutorialStep = {
   page: "map",
   target: "visit",
   icon: "arrow-right-circle-fill",
+  interactive: true,
 };
 
 const help: TutorialStep = {
@@ -41,6 +46,7 @@ const help: TutorialStep = {
   page: "map",
   target: "help",
   icon: "question-circle-fill",
+  desktopOnly: true,
 };
 
 const menu: TutorialStep = {
@@ -61,24 +67,24 @@ export const TUTORIAL_TOURS: Record<TutorialId, TutorialStep[]> = {
   classic: [
     welcome,
     {
+      id: "estimate",
+      page: "map",
+      target: "estimate",
+      icon: "bar-chart-fill",
+      desktopOnly: true,
+    },
+    { id: "turns", page: "map", target: "turns", icon: "hourglass-split" },
+    { id: "pollsters", page: "map", target: "map-menu", icon: "map-fill" },
+    menu,
+    help,
+    {
       id: "district",
       page: "map",
       target: "district-picker",
       icon: "geo-alt-fill",
+      waitFor: "districtSelected",
     },
-    { id: "estimate", page: "map", target: "estimate", icon: "bar-chart-fill" },
     visit,
-    { id: "turns", page: "map", target: "turns", icon: "hourglass-split" },
-    { id: "pollsters", page: "map", target: "map-menu", icon: "map-fill" },
-    { id: "newspaper", page: "map", target: "newspaper", icon: "newspaper" },
-    {
-      id: "save",
-      page: "map",
-      target: "save",
-      icon: "file-earmark-arrow-down-fill",
-    },
-    menu,
-    help,
   ],
   classicQuestion: [
     {
@@ -150,16 +156,17 @@ export const TUTORIAL_TOURS: Record<TutorialId, TutorialStep[]> = {
       icon: "arrow-left",
       action: "closeDashboard",
     },
+    menu,
+    help,
     {
       id: "regions",
       page: "map",
       target: "district-picker",
       icon: "pie-chart-fill",
+      waitFor: "districtSelected",
     },
     { id: "issues", page: "map", target: "area-issues", icon: "fire" },
     { ...visit, id: "visitStrategic" },
-    menu,
-    help,
   ],
   strategicQuestion: [
     {
@@ -179,6 +186,37 @@ export const TUTORIAL_TOURS: Record<TutorialId, TutorialStep[]> = {
   ],
 };
 
+const tourCache = new Map<string, TutorialStep[]>();
+
+export function getTourSteps(
+  tour: TutorialId,
+  layout: TutorialLayout,
+): TutorialStep[] {
+  const key = `${tour}-${layout}`;
+  let steps = tourCache.get(key);
+  if (!steps) {
+    steps = TUTORIAL_TOURS[tour].filter(
+      (step) => layout === "desktop" || !step.desktopOnly,
+    );
+    tourCache.set(key, steps);
+  }
+  return steps;
+}
+
+export function getStepProgress(
+  steps: TutorialStep[],
+  index: number,
+): { position: number; total: number } {
+  let position = 0;
+  let total = 0;
+  steps.forEach((step, i) => {
+    if (!step.target) return;
+    if (i < index) position++;
+    total++;
+  });
+  return { position, total };
+}
+
 export function getMapTour(strategic: boolean): TutorialId {
   return strategic ? "strategic" : "classic";
 }
@@ -187,8 +225,12 @@ export function getQuestionTour(strategic: boolean): TutorialId {
   return strategic ? "strategicQuestion" : "classicQuestion";
 }
 
-// The first step from `from` onwards that lives on `page`, used when
-// the player leaves the page a step is waiting on.
+export function getFollowUpTour(tour: TutorialId): TutorialId | undefined {
+  if (tour === "classic") return "classicQuestion";
+  if (tour === "strategic") return "strategicQuestion";
+  return undefined;
+}
+
 export function findStepOnPage(
   steps: TutorialStep[],
   from: number,
