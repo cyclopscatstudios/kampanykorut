@@ -68,6 +68,10 @@ import {
   splitPartyListData,
   splitPartyListVotes,
 } from "./ResultTransformer/PartySplit";
+import {
+  calculateTwoRoundMixedResults,
+  isTwoRoundMixedElection,
+} from "./TwoRoundMixedCalculator";
 
 const log = createLogger("CampaignEngine");
 
@@ -971,6 +975,19 @@ export class CampaignEngine {
       }
       return {
         results: calculateProportionalResults(candidateListData, parliamentary),
+      };
+    }
+    if (isTwoRoundMixedElection(parliamentary)) {
+      if (!candidateListData) {
+        log.error("Missing candidate data for two-round calculation");
+        return {};
+      }
+      return {
+        results: calculateTwoRoundMixedResults(
+          candidateListData,
+          partyListData,
+          parliamentary,
+        ),
       };
     }
     if (!electionConfig || !isMayoralElection(electionConfig)) {
