@@ -1,6 +1,7 @@
 import type {
   CalculateResults,
   CampaignState,
+  CandidateListData,
   DistrictWithdrawal,
   ElectionConfig,
   SecondRoundTransfers,
@@ -80,4 +81,61 @@ export function isWithdrawn(
       w.oevk === district.oevk &&
       w.party === party,
   );
+}
+
+export const VACANT_DISTRICT = "_vacant";
+
+export function getDecidingRoundRows(
+  rows: CandidateListData[],
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+): CandidateListData[] {
+  const districts = results?.twoRound?.districts;
+  if (!districts) return rows;
+  const index = new Map(districts.map((d) => [`${d.megyekod}-${d.oevk}`, d]));
+  return rows.map((row) => {
+    const district = index.get(`${row.megyekod}-${row.oevk}`);
+    if (!district) return row;
+    const votes = district.secondRound?.votes ?? district.firstRound.votes;
+    return { ...row, partok: { ...votes } };
+  });
+}
+
+export function getWinnerMapRows(
+  rows: CandidateListData[],
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+): CandidateListData[] {
+  const districts = results?.twoRound?.districts;
+  if (!districts) return rows;
+  const vacant = new Set(
+    districts.filter((d) => !d.winner).map((d) => `${d.megyekod}-${d.oevk}`),
+  );
+  return getDecidingRoundRows(rows, results).map((row) =>
+    vacant.has(`${row.megyekod}-${row.oevk}`)
+      ? { ...row, partok: { [VACANT_DISTRICT]: 0 } }
+      : row,
+  );
+}
+
+export interface RoundBreakSummary {
+  decided: number;
+  won: number;
+  runoffs: number;
+  withdrawals: number;
+}
+
+export function getRoundBreakSummary(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  party: string | undefined,
+  withdrawals: DistrictWithdrawal[],
+): RoundBreakSummary {
+  const districts = results?.twoRound?.districts ?? [];
+  const decided = districts.filter((d) => !d.secondRound);
+  return {
+    decided: decided.length,
+    won: decided.filter((d) => d.winner === party).length,
+    runoffs: districts.filter(
+      (d) => d.secondRound && party && d.finalists.includes(party),
+    ).length,
+    withdrawals: withdrawals.length,
+  };
 }

@@ -1,4 +1,3 @@
-import "reflect-metadata";
 import type {
   CampaignState,
   CandidateListData,
@@ -17,7 +16,12 @@ import { MayoralResultCalculator } from "./MayoralResultCalculator";
 import { PollsterEngine } from "./PollsterEngine";
 import { ResultModifier } from "./ResultModifier";
 import { CandidateWithdrawalTransformer } from "./ResultTransformer/CandidateWithdrawalTransformer";
-import { recommendWithdrawals } from "./TwoRound";
+import {
+  getRoundBreakSummary,
+  getWinnerMapRows,
+  recommendWithdrawals,
+  VACANT_DISTRICT,
+} from "./TwoRound";
 import type { TwoRoundMixedConfig } from "./TwoRoundMixedCalculator";
 
 const districts: CandidateListData[] = [
@@ -120,6 +124,20 @@ describe("two-round campaign flow", () => {
     expect(initial.currentQuestion?.id).toBe("q1");
   });
 
+  it("closes the first round at once when no first-round question is open", () => {
+    const hidden = {
+      ...questions[0],
+      requires: [{ questionId: "missing", answerId: "A" }],
+    };
+    const initial = createEngine([hidden, questions[1]]).createInitialState(
+      "1990",
+      null,
+      config,
+    );
+    expect(initial.twoRound?.awaitingSecondRound).toBe(true);
+    expect(initial.currentQuestion).toBeUndefined();
+  });
+
   it("stops between the rounds instead of asking a second-round question", () => {
     const state = firstRoundOver();
     expect(state.isEnded).toBe(false);
@@ -192,5 +210,34 @@ describe("two-round campaign flow", () => {
     );
     expect(done.isEnded).toBe(true);
     expect(done.twoRound?.round).toBe(2);
+  });
+
+  it("sums up the round break for the player", () => {
+    const state = firstRoundOver();
+    const withdrawals = [{ megyekod: 1, oevk: 1, party: "fkgp" }];
+    expect(getRoundBreakSummary(state.results, "fkgp", withdrawals)).toEqual({
+      decided: 1,
+      won: 0,
+      runoffs: 1,
+      withdrawals: 1,
+    });
+  });
+
+  it("paints the map with the deciding round and leaves vacant seats blank", () => {
+    const engine = createEngine();
+    const second = engine.startSecondRound(
+      firstRoundOver(engine),
+      [{ megyekod: 1, oevk: 1, party: "fkgp" }],
+      history,
+      config,
+    );
+    const results = structuredClone(second.results!);
+    results.twoRound!.districts[1].winner = null;
+    const [withdrawn, vacant] = getWinnerMapRows(
+      second.candidateListData,
+      results,
+    );
+    expect(Object.keys(withdrawn.partok).sort()).toEqual(["mdf", "szdsz"]);
+    expect(vacant.partok).toEqual({ [VACANT_DISTRICT]: 0 });
   });
 });

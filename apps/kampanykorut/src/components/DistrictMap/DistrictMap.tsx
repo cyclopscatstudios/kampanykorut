@@ -45,6 +45,8 @@ function getDistrictId(e: { target: EventTarget | null }) {
   return target?.closest<SVGPathElement>("path[data-id]")?.dataset.id ?? null;
 }
 
+const NO_WINNER_COLOR = "#64748b";
+
 export function DistrictMap({
   districts,
   result,
@@ -111,7 +113,7 @@ export function DistrictMap({
         const { winner, diffPercentage } = winnerResult;
         const partyColor =
           electionConfig?.parties.find((party) => party.id === winner)?.color ??
-          "";
+          NO_WINNER_COLOR;
 
         return {
           id,

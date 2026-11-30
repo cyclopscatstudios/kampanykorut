@@ -49,7 +49,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     processAnswer,
     commitTurn,
     finishCampaign,
-    suggestedWithdrawals,
+    roundBreakSummary,
     startSecondRound,
     acknowledgeAnnouncement,
     markNewspaperRead,
@@ -242,9 +242,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
       />
       <RoundBreakDialog
         open={isRoundBreakOpen}
-        results={state.results}
-        partyId={partyId}
-        withdrawals={suggestedWithdrawals}
+        summary={roundBreakSummary}
         onContinue={continueToSecondRound}
       />
       <NewspaperDialog

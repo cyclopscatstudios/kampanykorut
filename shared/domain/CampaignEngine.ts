@@ -184,13 +184,15 @@ export class CampaignEngine {
       electionConfig,
       0,
     );
-    const initialState = {
-      ...startState,
-      currentQuestion: position.currentQuestion,
-      answerEffects: position.answerEffects,
-      questionCursor: position.questionCursor,
-      decisionCount: position.decisionCount,
-    };
+    const initialState = this.isFirstRoundOver(startState, position)
+      ? this.closeFirstRound(startState, position, electionConfig)
+      : {
+          ...startState,
+          currentQuestion: position.currentQuestion,
+          answerEffects: position.answerEffects,
+          questionCursor: position.questionCursor,
+          decisionCount: position.decisionCount,
+        };
 
     const polls = this.pollsterEngine.getPolls(initialState);
 
