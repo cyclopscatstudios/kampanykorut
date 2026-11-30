@@ -77,6 +77,8 @@ export class ConfigEngine extends Emitter<CampaignConfig> {
         return "budapest_districts";
       case "1945":
         return "valasztokerulet_1945";
+      case "1990":
+        return "valasztokerulet_1990";
       default:
         log.error("Unknown district map type", { districtMapType });
         return "oevk_2011";
