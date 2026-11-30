@@ -5,10 +5,17 @@ import {
   PartyListVotes,
   Share,
 } from "@shared/types";
+import { inject, singleton } from "tsyringe";
+import { VoterEnvironment } from "../VoterEnvironment";
 
 const log = createLogger("NationalSwingTransform");
 
+@singleton()
 export class UnionSwingTransformer {
+  constructor(
+    @inject(VoterEnvironment) private voterEnvironment: VoterEnvironment,
+  ) {}
+
   applyUniformSwingToList(
     districtPartyData: PartyListData[],
     districtCandidateData: CandidateListData[],
@@ -92,18 +99,37 @@ export class UnionSwingTransformer {
     baseShare: Record<string, number>,
     targetShare: Record<string, number>,
     parties: Record<string, number | undefined>,
-    capacity: number,
+    eligibleVoters: number,
   ) {
     const partyDiffs = this.getDiff(baseShare, targetShare);
     const newVotes = this.applyDiffToDistrict(parties, partyDiffs);
     const sumNewVotes = this.sumVotes(newVotes);
+    const capacity = Math.max(
+      this.voterEnvironment.getVoteCapacity(eligibleVoters),
+      this.sumVotes(parties),
+    );
 
-    if (sumNewVotes > capacity) {
-      log.error("swing exceeds capacity, change ignored");
-      return parties;
+    if (sumNewVotes <= capacity) {
+      return newVotes;
     }
 
-    return newVotes;
+    log.debug("swing exceeds turnout cap, scaled down", {
+      sumNewVotes,
+      capacity,
+    });
+    return this.scaleVotes(newVotes, capacity / sumNewVotes);
+  }
+
+  private scaleVotes(
+    votes: Record<string, number | undefined>,
+    ratio: number,
+  ): Record<string, number | undefined> {
+    return Object.fromEntries(
+      Object.entries(votes).map(([party, count]) => [
+        party,
+        typeof count === "number" ? Math.floor(count * ratio) : count,
+      ]),
+    );
   }
 
   private getVoterCapacity(

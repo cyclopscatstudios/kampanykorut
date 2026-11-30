@@ -61,7 +61,7 @@ const campaignStateEngine = new StateEngine(
 );
 container.registerInstance(StateEngine, campaignStateEngine);
 
-const unionSwingTransformer = new UnionSwingTransformer();
+const unionSwingTransformer = new UnionSwingTransformer(voterEnvironment);
 container.registerInstance(UnionSwingTransformer, unionSwingTransformer);
 
 const voterShareTransformer = new VoteShareTransformer(voterEnvironment);
