@@ -58,8 +58,11 @@ export function recommendWithdrawals(
   results: Pick<CalculateResults, "twoRound"> | undefined,
   party: string,
   transfers?: SecondRoundTransfers,
+  ignore?: string,
 ): DistrictWithdrawal[] {
-  const allies = new Set(getAllies(party, transfers));
+  const allies = new Set(
+    getAllies(party, transfers).filter((ally) => ally !== ignore),
+  );
   if (!allies.size) return [];
   return (results?.twoRound?.districts ?? []).flatMap((district) => {
     if (!district.secondRound) return [];
@@ -83,7 +86,9 @@ export function recommendRivalWithdrawals(
   );
   return [...parties]
     .filter((party) => party !== playerParty)
-    .flatMap((party) => recommendWithdrawals(results, party, transfers));
+    .flatMap((party) =>
+      recommendWithdrawals(results, party, transfers, playerParty),
+    );
 }
 
 export function isWithdrawn(
@@ -171,7 +176,7 @@ export function buildDealOffer(
   transfers?: SecondRoundTransfers,
 ): Pick<SecondRoundDeal, "theirs" | "ours"> {
   const automatic = new Set(
-    recommendWithdrawals(results, partner, transfers).map(districtKey),
+    recommendWithdrawals(results, partner, transfers, player).map(districtKey),
   );
   const theirs: DistrictWithdrawal[] = [];
   const ours: DistrictWithdrawal[] = [];
@@ -203,7 +208,7 @@ function countAutomaticWithdrawals(
       })
       .map(districtKey),
   );
-  return recommendWithdrawals(results, partner, transfers).filter((w) =>
+  return recommendWithdrawals(results, partner, transfers, player).filter((w) =>
     behind.has(districtKey(w)),
   ).length;
 }

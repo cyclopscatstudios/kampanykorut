@@ -17,6 +17,7 @@ import { PollsterEngine } from "./PollsterEngine";
 import { ResultModifier } from "./ResultModifier";
 import { CandidateWithdrawalTransformer } from "./ResultTransformer/CandidateWithdrawalTransformer";
 import {
+  collectSecondRoundWithdrawals,
   getBargainingCounties,
   getBargainingRows,
   getDealPartners,
@@ -353,8 +354,17 @@ describe("bargaining between the rounds", () => {
     ]);
     expect(partners[0].offer.theirs).toEqual([
       { megyekod: 1, oevk: 1, party: "fkgp" },
+      { megyekod: 2, oevk: 1, party: "fkgp" },
     ]);
-    expect(partners[0].automatic).toBe(1);
+    expect(partners[0].automatic).toBe(0);
+    expect(
+      collectSecondRoundWithdrawals(
+        state.results,
+        "mdf",
+        [],
+        config.election.transfers,
+      ),
+    ).not.toContainEqual({ megyekod: 2, oevk: 1, party: "fkgp" });
   });
 
   it("applies an accepted deal to the second round", () => {
