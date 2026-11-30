@@ -593,8 +593,7 @@
     "campaigns": {
       "heading": "Available campaigns"
     },
-    "footer": "Kampánykörút — a free election simulation that runs in your browser.",
-    "footerPrivacy": "Privacy notice"
+    "footer": "Kampánykörút — a free election simulation that runs in your browser."
   },
   "news": {
     "heading": "What’s new",
@@ -809,5 +808,16 @@
       "results": "Election summary with the seat distribution in parliament",
       "mayoral": "Mayoral election result in the 2024 Budapest campaign"
     }
+  },
+  "contact": {
+    "label": "Contact",
+    "email": "Email",
+    "emailHint": "Write to us: {{email}}",
+    "github": "GitHub",
+    "githubHint": "The game is open source: see it on GitHub",
+    "bug": "Report a bug",
+    "bugHint": "Found a bug? Report it on GitHub",
+    "privacy": "Privacy",
+    "privacyHint": "Privacy notice"
   }
 }
