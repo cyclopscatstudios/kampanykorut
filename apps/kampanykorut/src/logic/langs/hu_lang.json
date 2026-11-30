@@ -705,7 +705,9 @@
     "districts": "{{count}} körzet",
     "toUs": "nektek",
     "toThem": "nekik",
-    "chanceHint": "Ekkora eséllyel fogadják el az ajánlatot. Kölcsönös ajánlatnál nagyobb."
+    "chanceHint": "Ekkora eséllyel fogadják el az ajánlatot. Kölcsönös ajánlatnál nagyobb.",
+    "automatic": "{{count}} körzetben magától visszalép nektek",
+    "automaticHint": "Ahol harmadik, és ti előtte álltok, alku nélkül is visszalép. Ott nincs miről tárgyalni."
   },
   "newspaper": {
     "entry": {

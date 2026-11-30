@@ -353,8 +353,8 @@ describe("bargaining between the rounds", () => {
     ]);
     expect(partners[0].offer.theirs).toEqual([
       { megyekod: 1, oevk: 1, party: "fkgp" },
-      { megyekod: 2, oevk: 1, party: "fkgp" },
     ]);
+    expect(partners[0].automatic).toBe(1);
   });
 
   it("applies an accepted deal to the second round", () => {

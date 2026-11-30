@@ -710,7 +710,9 @@
     "districts": "{{count}} districts",
     "toUs": "for you",
     "toThem": "for them",
-    "chanceHint": "The chance that they accept. Higher for a mutual offer."
+    "chanceHint": "The chance that they accept. Higher for a mutual offer.",
+    "automatic": "Withdraws for you on its own in {{count}} districts",
+    "automaticHint": "Where it is third behind you, it withdraws without a deal, so there is nothing to bargain over."
   },
   "newspaper": {
     "entry": {

@@ -412,9 +412,17 @@ function PartnerCard({
             {t("roundBreak.noTalks")}
           </span>
         ) : !canDeal ? (
-          <span className="text-[13px] text-slate-400">
-            {t("roundBreak.nothingToOffer")}
-          </span>
+          partner.automatic > 0 ? (
+            <Tooltip content={t("roundBreak.automaticHint")}>
+              <span className="text-[13px] font-semibold text-emerald-200">
+                {t("roundBreak.automatic", { count: partner.automatic })}
+              </span>
+            </Tooltip>
+          ) : (
+            <span className="text-[13px] text-slate-400">
+              {t("roundBreak.nothingToOffer")}
+            </span>
+          )
         ) : (
           <>
             <div className="flex items-center gap-2 text-[13px]">

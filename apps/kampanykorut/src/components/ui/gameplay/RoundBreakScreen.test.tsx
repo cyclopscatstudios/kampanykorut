@@ -56,6 +56,7 @@ function plan(overrides: Partial<SecondRoundPlan> = {}): SecondRoundPlan {
           theirs: [{ megyekod: 1, oevk: 3, party: "b" }],
           ours: [{ megyekod: 1, oevk: 2, party: "a" }],
         },
+        automatic: 0,
         chance: { mutual: 95, oneSided: 45 },
       },
     ],

@@ -396,7 +396,7 @@ export class CampaignEngine {
     ) {
       return state;
     }
-    const offer = buildDealOffer(state.results, player, partner);
+    const offer = buildDealOffer(state.results, player, partner, transfers);
     if (!offer.theirs.length) return state;
     const chance = getDealChance(
       getAffinity(player, partner, transfers),

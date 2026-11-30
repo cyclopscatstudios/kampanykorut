@@ -168,7 +168,11 @@ export function buildDealOffer(
   results: Pick<CalculateResults, "twoRound"> | undefined,
   player: string,
   partner: string,
+  transfers?: SecondRoundTransfers,
 ): Pick<SecondRoundDeal, "theirs" | "ours"> {
+  const automatic = new Set(
+    recommendWithdrawals(results, partner, transfers).map(districtKey),
+  );
   const theirs: DistrictWithdrawal[] = [];
   const ours: DistrictWithdrawal[] = [];
   for (const d of runoffs(results)) {
@@ -176,10 +180,32 @@ export function buildDealOffer(
     const their = d.finalists.indexOf(partner);
     if (mine < 0 || their < 0) continue;
     const place = { megyekod: d.megyekod, oevk: d.oevk };
-    if (their > mine) theirs.push({ ...place, party: partner });
-    else ours.push({ ...place, party: player });
+    if (their > mine) {
+      if (!automatic.has(districtKey(d))) {
+        theirs.push({ ...place, party: partner });
+      }
+    } else ours.push({ ...place, party: player });
   }
   return { theirs, ours };
+}
+
+function countAutomaticWithdrawals(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string,
+  partner: string,
+  transfers?: SecondRoundTransfers,
+) {
+  const behind = new Set(
+    runoffs(results)
+      .filter((d) => {
+        const mine = d.finalists.indexOf(player);
+        return mine >= 0 && d.finalists.indexOf(partner) > mine;
+      })
+      .map(districtKey),
+  );
+  return recommendWithdrawals(results, partner, transfers).filter((w) =>
+    behind.has(districtKey(w)),
+  ).length;
 }
 
 export function getDealChance(
@@ -303,6 +329,7 @@ export interface DealPartnerView {
   affinity: number;
   partner: boolean;
   offer: Pick<SecondRoundDeal, "theirs" | "ours">;
+  automatic: number;
   chance: Record<SecondRoundDealMode, number>;
   deal?: SecondRoundDeal;
 }
@@ -323,12 +350,19 @@ export function getDealPartners(
   return [...rivals]
     .map((party) => {
       const affinity = getAffinity(player, party, transfers);
-      const offer = buildDealOffer(results, player, party);
+      const offer = buildDealOffer(results, player, party, transfers);
+      const automatic = countAutomaticWithdrawals(
+        results,
+        player,
+        party,
+        transfers,
+      );
       return {
         party,
         affinity,
         partner: affinity >= ALLY_TRANSFER_PERCENT,
         offer,
+        automatic,
         chance: {
           mutual: getDealChance(affinity, offer, "mutual"),
           oneSided: getDealChance(affinity, offer, "oneSided"),
