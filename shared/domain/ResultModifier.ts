@@ -33,7 +33,6 @@ export class ResultModifier {
     "candidateListData" | "partyListData" | "partyListVotes"
   > | null {
     if (!appliedEffects?.length) {
-      log.error("No applied effects provided to ResultModifier");
       return null;
     }
 

@@ -233,15 +233,15 @@ export class CampaignEngine {
       playerVoteKey,
       history,
     );
-    const modified = this.resultModifier.apply(stanced, appliedEffects);
+    const votingData =
+      this.resultModifier.apply(stanced, appliedEffects) ?? stanced;
 
     const nextTurn = state.turn + 1;
     const candidateListData = withoutWithdrawnVotes(
-      this.resultModifier.filterUnwantedValues(modified?.candidateListData),
+      this.resultModifier.filterUnwantedValues(votingData.candidateListData),
       state.districtWithdrawals,
     );
-    const partyListData = modified?.partyListData;
-    const partyListVotes = modified?.partyListVotes;
+    const { partyListData, partyListVotes } = votingData;
 
     const calculated = this.calculateResults(
       candidateListData,
