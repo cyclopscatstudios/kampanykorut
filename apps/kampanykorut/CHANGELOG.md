@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.7.0...kampanykorut-v0.8.0) (2026-11-30)
+
+
+### Features
+
+* **about:** add the "A játékról" page at /a-jatekrol ([eab66eb](https://github.com/cyclopscatstudios/kampanykorut/commit/eab66eb0ad7ded962bd68e185251ab4e28bf2aae))
+* **about:** add the "A játékról" page at /a-jatekrol ([f7129b3](https://github.com/cyclopscatstudios/kampanykorut/commit/f7129b35a19036fa60ebd17401876db4f0fd0821))
+* enhance MapCreator with responsive dimensions and improved layout ([91d5216](https://github.com/cyclopscatstudios/kampanykorut/commit/91d52165627ac47709470fdd59bc970578a2fed1))
+* enhance MapCreator with responsive dimensions and improved layout ([d745ac9](https://github.com/cyclopscatstudios/kampanykorut/commit/d745ac92d7c0f646c007aae03d886ca9b196ed85))
+* **landing:** polish interactions and motion on the landing page ([4977ff9](https://github.com/cyclopscatstudios/kampanykorut/commit/4977ff93f251b2940b1b6f9891e22372b3fa3c35))
+* **landing:** polish interactions and motion on the landing page ([8d24e4b](https://github.com/cyclopscatstudios/kampanykorut/commit/8d24e4b1d14ea4586b9113125a02628e288c31b7))
+* **prerender:** refactor routing in entry-server for improved static rendering ([d405993](https://github.com/cyclopscatstudios/kampanykorut/commit/d4059933865f6a47771204500365e48408e597a5))
+
+
+### Bug Fixes
+
+* reorder import statement for consistency in entry-server ([70a0cd2](https://github.com/cyclopscatstudios/kampanykorut/commit/70a0cd2a91fca406f50e510053fc4de01ae2059f))
+* **side-selector:** square the top corners under the accent border on mobile ([99884e9](https://github.com/cyclopscatstudios/kampanykorut/commit/99884e9a1867957fb71567954b4963c0a3a813de))
+* **side-selector:** square the top corners under the accent border on mobile ([f61c063](https://github.com/cyclopscatstudios/kampanykorut/commit/f61c063594a981407da311858f85d7539190ff0f))
+* update seasonal theme label in language files for clarity ([d745ac9](https://github.com/cyclopscatstudios/kampanykorut/commit/d745ac92d7c0f646c007aae03d886ca9b196ed85))
+
 ## [0.7.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.6.0...kampanykorut-v0.7.0) (2026-11-27)
 
 
