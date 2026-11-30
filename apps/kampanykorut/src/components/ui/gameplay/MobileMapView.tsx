@@ -467,7 +467,7 @@ function DistrictSheetFooter({
   isReturning?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div data-tour="visit" className="flex flex-col gap-2">
       {visitBlocked && (
         <FocusRequiredNote className="flex-wrap justify-center" />
       )}

@@ -7,6 +7,8 @@ export interface TutorialRun {
   tour: TutorialId;
   index: number;
   direction: 1 | -1;
+  // The campaign the run belongs to, so it cannot leak into another one.
+  campaignId?: string;
 }
 
 // The running tour outlives the page that started it: the strategic tour walks
@@ -27,8 +29,8 @@ export const tutorialStore = {
       listeners.delete(listener);
     };
   },
-  start(tour: TutorialId) {
-    set({ tour, index: 0, direction: 1 });
+  start(tour: TutorialId, campaignId?: string) {
+    set({ tour, index: 0, direction: 1, campaignId });
   },
   goTo(index: number, direction: 1 | -1 = 1) {
     if (run) set({ ...run, index: Math.max(0, index), direction });
@@ -65,5 +67,5 @@ export function startTutorial(
   { replay, campaignId }: { replay: boolean; campaignId?: string },
 ) {
   track("tutorial_started", { tour, replay, campaign_id: campaignId });
-  tutorialStore.start(tour);
+  tutorialStore.start(tour, campaignId);
 }

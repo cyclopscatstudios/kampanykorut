@@ -28,7 +28,11 @@ import { container } from "tsyringe";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
-import { startTutorial, useTutorialRun } from "../tutorial/tutorialStore";
+import {
+  startTutorial,
+  tutorialStore,
+  useTutorialRun,
+} from "../tutorial/tutorialStore";
 import { getMapTour, getQuestionTour } from "../tutorial/tutorialTours";
 import { AdvisorModal } from "./AdvisorModal";
 import { EventAnnouncementDialog } from "./EventAnnouncementDialog";
@@ -102,7 +106,17 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     () => buildNewspaperEditions(state, config),
     [state, config],
   );
-  const tutorialRun = useTutorialRun();
+  const storedRun = useTutorialRun();
+  // A run left over from another campaign (e.g. after browser Back) is stale.
+  const tutorialRun =
+    storedRun && storedRun.campaignId === state.activeCampaignId
+      ? storedRun
+      : null;
+  useEffect(() => {
+    if (storedRun && !tutorialRun) {
+      tutorialStore.stop();
+    }
+  }, [storedRun, tutorialRun]);
   const strategic = isStrategicMode(config);
   const pendingTutorial = getPendingTutorial();
   useEffect(() => {

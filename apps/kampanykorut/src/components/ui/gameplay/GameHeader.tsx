@@ -233,6 +233,7 @@ function NarrowHeader({
             variant="tertiary"
             iconOnly
             data-header-logo
+          data-tour="game-menu"
             onClick={() => onOpen("gameMenu")}
           >
             <img src={logo} width="26" height="26" alt="Kampánykörút" />
