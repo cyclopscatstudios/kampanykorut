@@ -238,7 +238,7 @@ export function createCampaignMcpAdapter(publicDir: string) {
       voterEnvironment,
     );
     const resultModifier = new ResultModifier(
-      new UnionSwingTransformer(),
+      new UnionSwingTransformer(voterEnvironment),
       new VoteShareTransformer(voterEnvironment),
       districtVoteTransformer,
     );

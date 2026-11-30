@@ -14,6 +14,7 @@ export class VoterEnvironment {
   private voters: number = 0;
   private voterBases: VoterBase[] = [];
   private maxAvailableVoters: number = 0;
+  private maxTurnout: number = 100;
 
   constructor() {
     log.debug("VoterEnvironment initialized");
@@ -22,10 +23,12 @@ export class VoterEnvironment {
   configure(config: VoterEnvironmentConfig | null) {
     if (!config) {
       log.debug("Clearing VoterEnvironment config");
+      this.maxTurnout = 100;
       return;
     }
     log.debug("Configuring VoterEnvironment with config", { config });
     this.voters = this.getVoters(config.listData);
+    this.maxTurnout = config.maxTurnout;
     this.maxAvailableVoters =
       this.calculateMaxAvailableVoters(
         config.eligibleVoters,
@@ -36,6 +39,10 @@ export class VoterEnvironment {
 
   getAvailableVoters() {
     return this.maxAvailableVoters - this.voters;
+  }
+
+  getVoteCapacity(eligibleVoters: number) {
+    return Math.floor((eligibleVoters * this.maxTurnout) / 100);
   }
 
   setVoters(listData: CandidateListData[]) {
@@ -58,7 +65,7 @@ export class VoterEnvironment {
     const allVoteCount =
       Object.values(district.partok).reduce((a, b) => (a ?? 0) + (b ?? 0), 0) ??
       0;
-    return remainingVotesInDistrict - allVoteCount;
+    return this.getVoteCapacity(remainingVotesInDistrict) - allVoteCount;
   }
 
   private setVoterBase(list: CandidateListData[]) {

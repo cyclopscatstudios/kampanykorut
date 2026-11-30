@@ -27,7 +27,7 @@ function FullscreenBackground({
         <div
           data-frame
           className={classNames(
-            "size-full md:w-[1200px] md:h-[750px] bg-[rgba(15,23,42,0.92)] rounded-sm shadow-xl shadow-black/60 relative md:overflow-hidden",
+            "size-full md:w-[1200px] md:h-[750px] md:max-w-full md:max-h-full bg-[rgba(15,23,42,0.92)] rounded-sm shadow-xl shadow-black/60 relative md:overflow-hidden",
           )}
         >
           {winter && <FestiveLights />}

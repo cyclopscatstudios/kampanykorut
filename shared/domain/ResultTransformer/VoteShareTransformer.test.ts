@@ -93,6 +93,7 @@ describe("PipelineTransform", () => {
           },
         ],
       };
+      container.resolve(VoterEnvironment).configure(config);
 
       const result = pipelineTransform.distributeVotesByPartyShare(
         config.listData,
@@ -186,6 +187,11 @@ describe("PipelineTransform", () => {
           valasztopolgar: 15,
         },
       ];
+      container.resolve(VoterEnvironment).configure({
+        eligibleVoters: 20,
+        maxTurnout: 100,
+        listData: districts,
+      });
 
       const result = pipelineTransform.distributeVotesByPartyShare(
         districts,
@@ -217,6 +223,37 @@ describe("PipelineTransform", () => {
         expect(sum).toBeLessThanOrEqual(d.valasztopolgar!);
       }
     });
+  });
+  it("keeps new votes under the turnout cap", () => {
+    const districts: CandidateListData[] = [
+      {
+        megye: "A",
+        megyekod: 1,
+        oevk: 1,
+        partok: { "party-a": 0 },
+        telepules: "A",
+        valasztopolgar: 100,
+      },
+    ];
+    container.resolve(VoterEnvironment).configure({
+      eligibleVoters: 100,
+      maxTurnout: 80,
+      listData: districts,
+    });
+    const partyList = [
+      { megye: "A", megyekod: 1, oevk: 1, partok: { "party-a": 0 } },
+    ];
+
+    expect(
+      pipelineTransform.distributeVotesByPartyShare(districts, partyList, 81, {
+        "party-a": 1,
+      }),
+    ).toBeNull();
+    expect(
+      pipelineTransform.distributeVotesByPartyShare(districts, partyList, 80, {
+        "party-a": 1,
+      }),
+    ).not.toBeNull();
   });
   describe("modifyByMotivation", () => {
     it("should modify votes by motivation target", () => {
