@@ -1,6 +1,11 @@
 import { StateEngine, useElectionState } from "@logic/application";
 import { useSettings } from "@logic/application/hooks/useSettings";
 import {
+  getPendingTutorial,
+  startTutorial,
+  useTutorialRun,
+} from "@logic/application/tutorial";
+import {
   getLoadDurationBucket,
   getRunProperties,
 } from "@logic/infra/posthog/events";
@@ -12,7 +17,6 @@ import {
   hasUnreadEdition,
   isCityDistrictMap,
   isIntroPending,
-  isStrategicMode,
   PollsterEngine,
   shouldOpenEdition,
 } from "@shared/domain";
@@ -25,11 +29,10 @@ import {
 } from "@shared/types";
 import { useEffect, useMemo, useState } from "react";
 import { container } from "tsyringe";
+import { useMediaQuery } from "usehooks-ts";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
-import { startTutorial, useTutorialRun } from "../tutorial/tutorialStore";
-import { getMapTour, getQuestionTour } from "../tutorial/tutorialTours";
 import { AdvisorModal } from "./AdvisorModal";
 import { EventAnnouncementDialog } from "./EventAnnouncementDialog";
 import { GameChrome } from "./GameChrome";
@@ -102,17 +105,31 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     () => buildNewspaperEditions(state, config),
     [state, config],
   );
-  const tutorialRun = useTutorialRun();
-  const strategic = isStrategicMode(config);
-  const pendingTutorial = getPendingTutorial();
+  const tutorialRun = useTutorialRun(sessionId);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const pendingTutorial = getPendingTutorial({
+    run: tutorialRun,
+    state,
+    config,
+    settings,
+    view:
+      flow.currentView === "QuestionView"
+        ? "question"
+        : flow.currentView === "MapView"
+          ? "map"
+          : undefined,
+    isBusy: Boolean(isIntroOpen || pendingAnnouncement || flow.pendingAdvisor),
+  });
   useEffect(() => {
     if (pendingTutorial) {
       startTutorial(pendingTutorial, {
+        sessionId,
+        layout: isDesktop ? "desktop" : "mobile",
         replay: false,
         campaignId: state.activeCampaignId,
       });
     }
-  }, [pendingTutorial, state.activeCampaignId]);
+  }, [pendingTutorial, sessionId, isDesktop, state.activeCampaignId]);
 
   const hasUnreadPaper = hasUnreadEdition(state);
   const autoOpenPaper = settings.newspaperAutoOpen !== false;
@@ -156,28 +173,6 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     }
   }, [flow.currentView, state.turn, runProperties]);
 
-  // The guide waits for the intro, announcements and advisor feedback, and
-  // only greets a campaign that has not started yet.
-  function getPendingTutorial() {
-    if (
-      tutorialRun ||
-      state.turn !== 0 ||
-      state.isEnded ||
-      isIntroOpen ||
-      pendingAnnouncement ||
-      flow.pendingAdvisor
-    ) {
-      return undefined;
-    }
-    const tour =
-      flow.currentView === "QuestionView"
-        ? getQuestionTour(strategic)
-        : flow.currentView === "MapView"
-          ? getMapTour(strategic)
-          : undefined;
-    return tour && !settings.tutorialSeen?.[tour] ? tour : undefined;
-  }
-
   const closeIntro = () => {
     track("campaign_intro_closed", runProperties);
     markIntroSeen();
@@ -218,6 +213,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
   return (
     <GameChrome
       tutorialPage={flow.currentView === "QuestionView" ? "question" : "map"}
+      hasSelectedDistrict={Boolean(flow.selectedDistrict)}
       state={state}
       config={config}
       pollsterData={state.pollingOpnions ?? null}

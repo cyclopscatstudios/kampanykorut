@@ -458,7 +458,10 @@ function WideHeader({
           />
         </div>
       )}
-      <div className="flex items-center justify-center gap-2">
+      <div
+        data-tour="game-menu"
+        className="flex items-center justify-center gap-2"
+      >
         {onStartTutorial && (
           <Tooltip content={t("gameMenuBar.tutorial")} position="bottom">
             <Button
@@ -480,7 +483,6 @@ function WideHeader({
           <Button
             variant="tertiary"
             aria-label={t("gameMenuBar.save")}
-            data-tour="save"
             onClick={() => onOpen("saveGame")}
           >
             <Button.Icon

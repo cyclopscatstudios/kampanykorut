@@ -115,16 +115,16 @@ export function MobileMapView({
   );
 
   return (
-    <div className="h-full overflow-y-auto bg-[radial-gradient(90%_60%_at_50%_0%,rgba(40,80,160,0.12),transparent_60%)] pt-3">
+    <div
+      data-tour="district-picker"
+      className="h-full overflow-y-auto bg-[radial-gradient(90%_60%_at_50%_0%,rgba(40,80,160,0.12),transparent_60%)] pt-3"
+    >
       {visitBlocked && (
         <FocusRequiredNote className="mx-4 mb-3 flex-wrap rounded-[10px] bg-amber-400/8 px-3 py-2" />
       )}
       <div className="mx-4 mb-3 flex items-center gap-2">
         {mapOverlay && <div className="shrink-0">{mapOverlay}</div>}
-        <div
-          data-tour="district-picker"
-          className="flex flex-1 gap-1 rounded-[10px] border border-white/8 bg-white/4 p-0.75"
-        >
+        <div className="flex flex-1 gap-1 rounded-[10px] border border-white/8 bg-white/4 p-0.75">
           {(["list", "map"] as const).map((option) => (
             <Button
               key={option}
@@ -467,7 +467,7 @@ function DistrictSheetFooter({
   isReturning?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div data-tour="visit" className="flex flex-col gap-2">
       {visitBlocked && (
         <FocusRequiredNote className="flex-wrap justify-center" />
       )}

@@ -835,17 +835,17 @@
     "steps": {
       "district": {
         "title": "Pick a district",
-        "text": "Click a district on the map or in the list. That's where you'll campaign.",
+        "text": "Click a district on the map or in the list, then we'll move on.",
         "detail": "Each area is a constituency. Its colour shows who is ahead there right now."
       },
       "estimate": {
         "title": "Check your chances",
-        "text": "The estimate shows who leads in the district and how close it is.",
+        "text": "The estimate shows who leads nationally and in each district.",
         "detail": "In a toss-up one good answer can flip it. Safe districts are less worth your time."
       },
       "visit": {
         "title": "Go campaign",
-        "text": "Once you've picked a district, visit it from here. Each visit is one question.",
+        "text": "This button takes you to the district you picked. Each visit is one question.",
         "detail": "Opinion moves further in high-swing districts, for you or against you."
       },
       "turns": {
@@ -857,16 +857,6 @@
         "title": "Pollsters and views",
         "text": "Switch pollster or map view.",
         "detail": "Pollsters measure differently. The average is the most reliable, but a single pollster may spot a shift earlier."
-      },
-      "newspaper": {
-        "title": "Newspaper",
-        "text": "A new edition comes out after major events. You can reread them here.",
-        "detail": "The news shows what happened in the country and what voters are watching now."
-      },
-      "save": {
-        "title": "Save any time",
-        "text": "Save the game and pick it up later where you left off.",
-        "detail": "Saves stay in this browser for 30 days."
       },
       "menu": {
         "title": "Everything else is here",
@@ -935,7 +925,7 @@
       },
       "regions": {
         "title": "Regions, not districts",
-        "text": "People vote for lists: each region shares out its seats by vote share.",
+        "text": "People vote for lists: each region shares out its seats by vote share. Click a region.",
         "detail": "There are {{regionalSeats}} regional and {{listSeats}} national list seats. A majority takes {{majority}}; short of that you need a coalition."
       },
       "issues": {
@@ -945,7 +935,7 @@
       },
       "visitStrategic": {
         "title": "Go campaign",
-        "text": "You have {{turns}} rounds; every visit is one question.",
+        "text": "This button takes you to the region. You have {{turns}} rounds; every visit is one question.",
         "detail": "Questions marked as strategic decisions also shape later questions and events."
       },
       "strategicBadge": {

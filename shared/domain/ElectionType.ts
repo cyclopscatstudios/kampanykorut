@@ -46,3 +46,9 @@ export function hasCapitalInset(
 ): boolean {
   return config?.districtMap === "2011" || config?.districtMap === "2024";
 }
+
+export function getConstituencySeats(
+  config: Pick<ParliamentaryElectionConfig, "allSeats" | "listSeats">,
+): number {
+  return config.allSeats - config.listSeats;
+}

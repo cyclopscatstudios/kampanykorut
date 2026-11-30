@@ -1,4 +1,8 @@
-import { getParliamentaryConfig, isProportionalElection } from "@shared/domain";
+import {
+  getConstituencySeats,
+  getParliamentaryConfig,
+  isProportionalElection,
+} from "@shared/domain";
 import {
   CampaignConfig,
   CampaignState,
@@ -49,7 +53,7 @@ export function Overview({
         {seatConfig && (
           <>
             <MandateOverview
-              all={seatConfig.allSeats - seatConfig.listSeats}
+              all={getConstituencySeats(seatConfig)}
               mandates={party?.constituencySeats ?? 0}
               label={t(
                 proportional
