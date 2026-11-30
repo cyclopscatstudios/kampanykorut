@@ -1,6 +1,7 @@
 import type {
   CalculateResults,
   CandidateListData,
+  DistrictWithdrawal,
   Mandate,
   ParliamentaryElectionConfig,
   PartyListData,
@@ -29,14 +30,11 @@ export type TwoRoundMixedConfig = ParliamentaryElectionConfig & {
   election: TwoRoundMixedElectionDefinition;
 };
 
-export interface DistrictWithdrawal {
-  megyekod: number;
-  oevk: number;
-  party: string;
-}
-
 export interface TwoRoundOptions {
   withdrawals?: DistrictWithdrawal[];
+  // Votes after the first round closed: the second round is projected from
+  // these, while the first-round votes still decide fragments and finalists.
+  secondRoundBasis?: CandidateListData[];
 }
 
 export function isTwoRoundMixedElection(
@@ -268,6 +266,12 @@ export function calculateTwoRoundMixedResults(
     withdrawals.set(key(w), set);
   }
 
+  const basis = new Map(
+    (options.secondRoundBasis ?? []).map((row) => [
+      key(row),
+      cleanVotes(row.partok),
+    ]),
+  );
   const districtSeats: Record<string, number> = {};
   const districtFragments: PartyVotes = {};
   const districts: TwoRoundDistrictResult[] = [];
@@ -289,7 +293,7 @@ export function calculateTwoRoundMixedResults(
         withdrawals.get(key(row)),
       );
       const second = projectSecondRound(
-        votes,
+        basis.get(key(row)) ?? votes,
         finalists,
         transfers,
         rules.secondRoundTurnoutFactor,

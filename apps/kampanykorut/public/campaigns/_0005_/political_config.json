@@ -1,0 +1,22 @@
+{
+  "gameMode": "classic",
+  "coalition": {
+    "partners": [
+      {
+        "partyId": "yellow_party",
+        "acceptWhen": {
+          "type": "answer-selected",
+          "questionId": "round2_q2",
+          "answerId": "A"
+        },
+        "acceptReason": "Teszt: a sárgák emlékeznek, hogy a hajrában az ő szavazóikat szólítottad meg.",
+        "rejectReason": "Teszt: a sárgák nem érzik, hogy számítottál rájuk."
+      },
+      {
+        "partyId": "red_party",
+        "acceptReason": "Teszt: a vörösök nagykoalícióra is nyitottak.",
+        "rejectReason": "Teszt: a vörösök nemet mondanak."
+      }
+    ]
+  }
+}

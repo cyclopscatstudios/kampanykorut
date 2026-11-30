@@ -200,6 +200,15 @@ export function loadSide(campaign: string, side: string) {
         playerKey,
       );
       history.push({ questionId: question.id, answerId } as HistoryItem);
+      if (state.twoRound?.awaitingSecondRound) {
+        state = engine.startSecondRound(
+          state,
+          undefined,
+          history,
+          electionConfig,
+          strategies,
+        );
+      }
       state = autoSelectCompletedFocus(state, config, history);
       pickFocuses();
     }

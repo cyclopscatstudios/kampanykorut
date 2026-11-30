@@ -38,6 +38,25 @@ export interface CampaignState {
   pollingOpnions?: PollingOpnions;
   campaignView?: CampaignView;
   isBaseResultsAlreadyApplied: boolean;
+  twoRound?: TwoRoundState;
+}
+
+export interface DistrictWithdrawal {
+  megyekod: number;
+  oevk: number;
+  party: string;
+}
+
+// Between the rounds the first-round votes are frozen: they decide the
+// finalists and the fragment votes, while later answers move the second round.
+export interface TwoRoundState {
+  round: 1 | 2;
+  awaitingSecondRound?: boolean;
+  firstRound?: Pick<
+    CampaignState,
+    "candidateListData" | "partyListData" | "partyListVotes"
+  >;
+  withdrawals: DistrictWithdrawal[];
 }
 
 // "dormant": a party that only enters the race through a split-party event.

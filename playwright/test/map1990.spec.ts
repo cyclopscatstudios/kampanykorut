@@ -15,6 +15,7 @@ test("1990 map: two rounds in 176 districts, territorial and national lists", as
   const results = seedData?.state?.results;
 
   expect(seedData?.state?.isEnded).toBe(true);
+  expect(seedData?.state?.twoRound?.round).toBe(2);
   const seats = (
     key: "constituencySeats" | "territorialSeats" | "listSeats" | "totalSeats",
   ) => results?.mandates.reduce((sum, m) => sum + (m[key] ?? 0), 0) ?? 0;

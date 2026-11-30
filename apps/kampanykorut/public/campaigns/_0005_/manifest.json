@@ -25,6 +25,7 @@
           "answerEffect": "shared/answer_effects.json"
         }
       }
-    }
+    },
+    "politicalConfig": "political_config.json"
   }
 }

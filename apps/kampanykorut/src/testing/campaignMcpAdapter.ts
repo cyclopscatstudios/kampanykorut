@@ -464,6 +464,15 @@ export function createCampaignMcpAdapter(publicDir: string) {
               turn: state.turn,
               results: state.results!,
             });
+            if (state.twoRound?.awaitingSecondRound) {
+              state = engine.startSecondRound(
+                state,
+                undefined,
+                history,
+                config.electionConfig,
+                campaignStrategies,
+              );
+            }
           }
 
           const results = state.results;

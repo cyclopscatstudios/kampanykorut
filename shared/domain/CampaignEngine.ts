@@ -11,6 +11,7 @@ import {
   ConditionContext,
   Decision,
   DistrictRef,
+  DistrictWithdrawal,
   EffectType,
   ElectionConfig,
   FinalResults,
@@ -29,6 +30,7 @@ import {
   SplitPartyEffect,
   Strategy,
   StrategyReward,
+  TwoRoundState,
   WithdrawCandidateEffect,
   WithdrawDistrictCandidatesEffect,
 } from "@shared/types";
@@ -68,6 +70,11 @@ import {
   splitPartyListData,
   splitPartyListVotes,
 } from "./ResultTransformer/PartySplit";
+import {
+  getInitialTwoRoundState,
+  recommendRivalWithdrawals,
+  recommendWithdrawals,
+} from "./TwoRound";
 import {
   calculateTwoRoundMixedResults,
   isTwoRoundMixedElection,
@@ -149,6 +156,7 @@ export class CampaignEngine {
 
     const dormantParties = getDormantPartyStates(electionConfig?.parties);
     const questionVariants = pickQuestionVariants(this.questions, random);
+    const twoRound = getInitialTwoRoundState(electionConfig);
     const startState = {
       activeCampaignId: campaignId,
       turn: 0,
@@ -168,6 +176,7 @@ export class CampaignEngine {
       isBaseResultsAlreadyApplied: true,
       ...(campaignConfigVersion && { campaignConfigVersion }),
       ...(questionVariants && { questionVariants }),
+      ...(twoRound && { twoRound }),
     };
     const position = this.getQuestionPosition(
       startState,
@@ -253,6 +262,7 @@ export class CampaignEngine {
       electionConfig,
       partyListVotes,
       getInactiveCandidateIds(state),
+      state.twoRound,
     );
 
     const answered = {
@@ -290,21 +300,17 @@ export class CampaignEngine {
       electionConfig,
       this.getQuestionCursor(state) + 1,
     );
-    const settled = position.isEnded
-      ? this.applyFocusPenalties(afterEvents, answers, electionConfig)
-      : afterEvents;
-    const session = {
-      ...(position.isEnded && campaignStrategies
-        ? this.applyFinalStrategies(
-            settled,
-            state,
-            history,
-            campaignStrategies,
-            electionConfig,
-          )
-        : settled),
-      ...position,
-    };
+    const session = this.isFirstRoundOver(afterEvents, position)
+      ? this.closeFirstRound(afterEvents, position, electionConfig)
+      : this.settle(
+          afterEvents,
+          position,
+          state,
+          history,
+          answers,
+          electionConfig,
+          campaignStrategies,
+        );
 
     const { polls, pollsterId } = this.getPollsForPollster(
       session,
@@ -320,6 +326,147 @@ export class CampaignEngine {
         polls,
         pollsterId,
       ),
+    };
+  }
+
+  startSecondRound(
+    state: CampaignState,
+    playerWithdrawals: DistrictWithdrawal[] | undefined,
+    history: HistoryItem[],
+    electionConfig: ElectionConfig,
+    campaignStrategies?: Strategy[],
+  ): CampaignState {
+    const twoRound = state.twoRound;
+    if (!twoRound?.awaitingSecondRound) {
+      return state;
+    }
+    const parliamentary = getParliamentaryConfig(electionConfig);
+    const transfers = isTwoRoundMixedElection(parliamentary)
+      ? parliamentary.election.transfers
+      : undefined;
+    const player = state.playerSide?.partyId;
+    const withdrawals = [
+      ...(
+        playerWithdrawals ??
+        recommendWithdrawals(state.results, player ?? "", transfers)
+      ).filter((w) => w.party === player),
+      ...recommendRivalWithdrawals(state.results, player, transfers),
+    ];
+    const nextTwoRound = {
+      round: 2 as const,
+      firstRound: twoRound.firstRound,
+      withdrawals,
+    };
+    const started = {
+      ...state,
+      twoRound: nextTwoRound,
+      ...this.calculateResults(
+        state.candidateListData,
+        state.partyListData,
+        electionConfig,
+        state.partyListVotes,
+        getInactiveCandidateIds(state),
+        nextTwoRound,
+      ),
+    };
+    const position = this.getQuestionPosition(
+      started,
+      history,
+      electionConfig,
+      this.getQuestionCursor(state),
+    );
+    const session = this.settle(
+      started,
+      position,
+      started,
+      history,
+      history,
+      electionConfig,
+      campaignStrategies,
+    );
+    const { polls, pollsterId } = this.getPollsForPollster(
+      session,
+      electionConfig,
+      state.pollingOpnions?.selectedPollsterId,
+    );
+    return {
+      ...session,
+      pollingOpnions: this.getPollProjection(
+        session,
+        electionConfig,
+        polls,
+        pollsterId,
+      ),
+    };
+  }
+
+  private isFirstRoundOver(
+    state: CampaignState,
+    position: Pick<CampaignState, "currentQuestion" | "isEnded">,
+  ) {
+    return (
+      state.twoRound?.round === 1 &&
+      (position.isEnded || position.currentQuestion?.round === 2)
+    );
+  }
+
+  private closeFirstRound(
+    state: CampaignState,
+    position: ReturnType<CampaignEngine["getQuestionPosition"]>,
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    const twoRound = {
+      round: 1 as const,
+      awaitingSecondRound: true,
+      firstRound: {
+        candidateListData: state.candidateListData,
+        partyListData: state.partyListData,
+        partyListVotes: state.partyListVotes,
+      },
+      withdrawals: [],
+    };
+    return {
+      ...state,
+      twoRound,
+      ...this.calculateResults(
+        state.candidateListData,
+        state.partyListData,
+        electionConfig,
+        state.partyListVotes,
+        getInactiveCandidateIds(state),
+        twoRound,
+      ),
+      currentQuestion: undefined,
+      answerEffects: undefined,
+      questionCursor: position.questionCursor,
+      decisionCount: position.decisionCount,
+      isEnded: false,
+    };
+  }
+
+  private settle(
+    current: CampaignState,
+    position: ReturnType<CampaignEngine["getQuestionPosition"]>,
+    previous: CampaignState,
+    history: HistoryItem[],
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+    campaignStrategies?: Strategy[],
+  ): CampaignState {
+    const settled = position.isEnded
+      ? this.applyFocusPenalties(current, answers, electionConfig)
+      : current;
+    return {
+      ...(position.isEnded && campaignStrategies
+        ? this.applyFinalStrategies(
+            settled,
+            previous,
+            history,
+            campaignStrategies,
+            electionConfig,
+          )
+        : settled),
+      ...position,
     };
   }
 
@@ -366,6 +513,7 @@ export class CampaignEngine {
         electionConfig,
         strategyResult.partyListVotes,
         getInactiveCandidateIds(current),
+        current.twoRound,
       ),
     };
   }
@@ -725,6 +873,7 @@ export class CampaignEngine {
         electionConfig,
         current.partyListVotes,
         getInactiveCandidateIds(current),
+        current.twoRound,
       ),
     };
   }
@@ -966,6 +1115,7 @@ export class CampaignEngine {
     electionConfig: ElectionConfig | undefined,
     partyListVotes?: PartyListVotes,
     inactiveCandidateIds: string[] = [],
+    twoRound?: TwoRoundState,
   ): Pick<CampaignState, "results" | "mayoralResult"> {
     const parliamentary = getParliamentaryConfig(electionConfig);
     if (isProportionalElection(parliamentary)) {
@@ -982,11 +1132,16 @@ export class CampaignEngine {
         log.error("Missing candidate data for two-round calculation");
         return {};
       }
+      const firstRound = twoRound?.firstRound;
       return {
         results: calculateTwoRoundMixedResults(
-          candidateListData,
-          partyListData,
+          firstRound?.candidateListData ?? candidateListData,
+          firstRound ? firstRound.partyListData : partyListData,
           parliamentary,
+          {
+            withdrawals: twoRound?.withdrawals,
+            secondRoundBasis: firstRound ? candidateListData : undefined,
+          },
         ),
       };
     }

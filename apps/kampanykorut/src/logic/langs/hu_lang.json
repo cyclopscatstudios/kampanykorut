@@ -632,6 +632,16 @@
     "label": "Kampányesemény",
     "close": "Tovább"
   },
+  "roundBreak": {
+    "label": "Két forduló között",
+    "title": "Lezárult az első forduló",
+    "decided": "Eldőlt körzet",
+    "won": "Saját győzelem",
+    "runoffs": "Saját továbbjutás",
+    "withdrawals": "Ajánlott visszalépés",
+    "withdrawalsHint": "Ahol harmadik vagy, és egy szövetséges előtted áll, a jelölted visszalép.",
+    "continue": "Tovább a 2. fordulóra"
+  },
   "newspaper": {
     "entry": {
       "label": "Hírlap",

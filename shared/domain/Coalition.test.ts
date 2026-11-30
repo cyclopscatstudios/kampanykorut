@@ -133,6 +133,18 @@ describe("Coalition", () => {
     expect(needsCoalitionOffer(hung, classic)).toBe(false);
   });
 
+  it("offers a coalition after a two-round election in classic mode too", () => {
+    const twoRound = {
+      ...config,
+      electionConfig: {
+        ...config.electionConfig,
+        election: { type: "two-round-mixed", regions: [] },
+      },
+      politicalConfig: { ...config.politicalConfig!, gameMode: "classic" },
+    } as typeof config;
+    expect(needsCoalitionOffer(hung, twoRound)).toBe(true);
+  });
+
   it("answers every offer at once from the campaign conditions", () => {
     const offered = submitCoalitionOffer(hung, config, [], ["yellow"]);
 
