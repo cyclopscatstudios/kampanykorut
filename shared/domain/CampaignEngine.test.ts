@@ -51,6 +51,31 @@ describe("CampaignEngine", () => {
       mockPartyListData,
     );
   });
+  it("calculates results from the current votes when a turn has no vote effects", () => {
+    const settings = { showAdvisorFeedback: false, language: "en" } as const;
+    const unchanged = campaignEngine.processTurn(
+      campaignState,
+      getDecision([]),
+      [],
+      settings,
+      mockElectionConfig,
+    );
+    const zeroSwing = campaignEngine.processTurn(
+      campaignState,
+      getDecision([{ type: EffectType.UniformSwing, params: { party_a: 0 } }]),
+      [],
+      settings,
+      mockElectionConfig,
+    );
+
+    expect(unchanged.candidateListData).toEqual(
+      campaignState.candidateListData,
+    );
+    expect(unchanged.partyListData).toEqual(campaignState.partyListData);
+    expect(zeroSwing.results).toBeDefined();
+    expect(unchanged.results).toEqual(zeroSwing.results);
+  });
+
   it("should apply the party-swing typed decision", () => {
     const decision = getDecision([
       {
