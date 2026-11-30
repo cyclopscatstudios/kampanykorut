@@ -164,7 +164,7 @@ export function AboutPage() {
     allCampaigns.filter((campaign) => isCampaignListed(campaign)),
     "year",
   );
-  const quickStart = () => useQuickStart(campaigns);
+  const quickStart = useQuickStart(campaigns);
   const [isStartingRandom, setIsStartingRandom] = useState(false);
 
   const meta = useMemo(
@@ -186,9 +186,9 @@ export function AboutPage() {
 
   const randomStart = (placement: "hero" | "footer") => () => {
     track("about_start_clicked", { placement, target: "random_start" });
+    if (isStartingRandom) return;
     setIsStartingRandom(true);
-    quickStart();
-    () => setIsStartingRandom(false);
+    quickStart.start().finally(() => setIsStartingRandom(false));
   };
 
   const steps = list("aboutPage.how.steps");
