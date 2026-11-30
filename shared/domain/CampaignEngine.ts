@@ -184,13 +184,22 @@ export class CampaignEngine {
       electionConfig,
       0,
     );
-    const initialState = {
-      ...startState,
-      currentQuestion: position.currentQuestion,
-      answerEffects: position.answerEffects,
-      questionCursor: position.questionCursor,
-      decisionCount: position.decisionCount,
-    };
+    const initialState: CampaignState = this.isFirstRoundOver(
+      startState,
+      position,
+    )
+      ? this.closeFirstRound(
+          startState,
+          position,
+          electionConfig as ElectionConfig,
+        )
+      : {
+          ...startState,
+          currentQuestion: position.currentQuestion,
+          answerEffects: position.answerEffects,
+          questionCursor: position.questionCursor,
+          decisionCount: position.decisionCount,
+        };
 
     const polls = this.pollsterEngine.getPolls(initialState);
 
@@ -729,9 +738,11 @@ export class CampaignEngine {
 
       const reward = str.rewards
         .filter((r) => matchCount >= r.minMatches)
-        .reduce<
-          StrategyReward | undefined
-        >((best, current) => (!best || current.minMatches > best.minMatches ? current : best), undefined);
+        .reduce<StrategyReward | undefined>(
+          (best, current) =>
+            !best || current.minMatches > best.minMatches ? current : best,
+          undefined,
+        );
 
       log.debug(
         `campaign strategy for ${str.label} completed ${matchCount} matches${reward ? `, applying reward for ${reward.minMatches} matches` : ", no reward"}`,

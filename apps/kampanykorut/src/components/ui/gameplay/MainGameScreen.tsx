@@ -76,6 +76,10 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
   );
   const sessionId = stateEngine.getSessionId();
   const partyId = state.playerSide?.partyId;
+  const roundBreakSummary = useMemo(
+    () => getRoundBreakSummary(state.results, partyId, suggestedWithdrawals),
+    [state.results, partyId, suggestedWithdrawals],
+  );
   const candidateId = state.playerSide?.candidateId;
   const runProperties = useMemo(
     () => getRunProperties(sessionId, campaignId, { partyId, candidateId }),
@@ -242,9 +246,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
       />
       <RoundBreakDialog
         open={isRoundBreakOpen}
-        results={state.results}
-        partyId={partyId}
-        withdrawals={suggestedWithdrawals}
+        summary={roundBreakSummary}
         onContinue={continueToSecondRound}
       />
       <NewspaperDialog

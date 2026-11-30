@@ -1,4 +1,4 @@
-import type { CalculateResults, DistrictWithdrawal } from "@shared/types";
+import type { RoundBreakSummary } from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Text } from "@shared/ui/Text";
 import { t } from "i18next";
@@ -7,34 +7,20 @@ import { Heading } from "../Heading";
 
 export function RoundBreakDialog({
   open,
-  results,
-  partyId,
-  withdrawals,
+  summary,
   onContinue,
 }: {
   open: boolean;
-  results: CalculateResults | undefined;
-  partyId: string | undefined;
-  withdrawals: DistrictWithdrawal[];
+  summary: RoundBreakSummary;
   onContinue: () => void;
 }) {
-  const districts = results?.twoRound?.districts ?? [];
-  const decided = districts.filter((d) => !d.secondRound);
   const stats = [
-    { label: t("roundBreak.decided"), value: decided.length },
-    {
-      label: t("roundBreak.won"),
-      value: decided.filter((d) => d.winner === partyId).length,
-    },
-    {
-      label: t("roundBreak.runoffs"),
-      value: districts.filter(
-        (d) => d.secondRound && partyId && d.finalists.includes(partyId),
-      ).length,
-    },
+    { label: t("roundBreak.decided"), value: summary.decided },
+    { label: t("roundBreak.won"), value: summary.won },
+    { label: t("roundBreak.runoffs"), value: summary.runoffs },
     {
       label: t("roundBreak.withdrawals"),
-      value: withdrawals.length,
+      value: summary.withdrawals,
       hint: t("roundBreak.withdrawalsHint"),
     },
   ];
@@ -43,6 +29,8 @@ export function RoundBreakDialog({
     <Dialog
       open={open}
       onClose={onContinue}
+      closeOnBackdrop={false}
+      closeOnEsc={false}
       panelClassName="md:w-[520px]"
       buttons={{
         primary: (

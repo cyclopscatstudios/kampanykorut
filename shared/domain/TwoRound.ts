@@ -81,3 +81,27 @@ export function isWithdrawn(
       w.party === party,
   );
 }
+
+export type RoundBreakSummary = {
+  decided: number;
+  won: number;
+  runoffs: number;
+  withdrawals: number;
+};
+
+export function getRoundBreakSummary(
+  results: CalculateResults | undefined,
+  partyId: string | undefined,
+  withdrawals: DistrictWithdrawal[],
+): RoundBreakSummary {
+  const districts = results?.twoRound?.districts ?? [];
+  const decided = districts.filter((d) => !d.secondRound);
+  return {
+    decided: decided.length,
+    won: decided.filter((d) => d.winner === partyId).length,
+    runoffs: districts.filter(
+      (d) => d.secondRound && partyId && d.finalists.includes(partyId),
+    ).length,
+    withdrawals: withdrawals.length,
+  };
+}
