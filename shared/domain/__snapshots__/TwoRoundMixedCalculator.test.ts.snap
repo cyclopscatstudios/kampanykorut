@@ -1,0 +1,229 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`calculateTwoRoundMixedResults > matches the snapshot of a full mixed result 1`] = `
+{
+  "compensation": {
+    "losingVotes": {
+      "a": 300,
+      "b": 770,
+      "c": 600,
+    },
+    "total": {
+      "a": 875,
+      "b": 1150,
+      "c": 1200,
+    },
+    "winnerCompensation": {},
+  },
+  "constituencySeats": {
+    "a": 3,
+    "b": 1,
+  },
+  "listSeats": {
+    "b": 1,
+    "c": 1,
+  },
+  "mandates": [
+    {
+      "constituencySeats": 3,
+      "listSeats": 0,
+      "party": "a",
+      "territorialSeats": 1,
+      "totalSeats": 4,
+    },
+    {
+      "constituencySeats": 1,
+      "listSeats": 1,
+      "party": "b",
+      "territorialSeats": 1,
+      "totalSeats": 3,
+    },
+    {
+      "constituencySeats": 0,
+      "listSeats": 1,
+      "party": "c",
+      "territorialSeats": 0,
+      "totalSeats": 1,
+    },
+  ],
+  "percentages": {
+    "candidateListResults": {
+      "_other": 0.00911854103343465,
+      "_total": 1,
+      "a": 0.4194528875379939,
+      "ab": 0.0121580547112462,
+      "b": 0.3525835866261398,
+      "c": 0.182370820668693,
+      "ind": 0.0243161094224924,
+    },
+    "partyListResults": {
+      "_other": 0.00946372239747634,
+      "_total": 1,
+      "a": 0.4353312302839117,
+      "b": 0.3659305993690852,
+      "c": 0.1892744479495268,
+    },
+  },
+  "regions": [
+    {
+      "allocation": {
+        "a": 1,
+      },
+      "id": "t1",
+      "name": "T1",
+      "seats": 1,
+      "unfilled": 0,
+      "votes": {
+        "a": 850,
+        "b": 510,
+        "c": 250,
+      },
+    },
+    {
+      "allocation": {
+        "b": 1,
+      },
+      "id": "t2",
+      "name": "T2",
+      "seats": 1,
+      "unfilled": 0,
+      "votes": {
+        "_other": 30,
+        "a": 530,
+        "b": 650,
+        "c": 350,
+      },
+    },
+  ],
+  "totals": {
+    "candidateListResults": {
+      "_other": 30,
+      "_total": 3290,
+      "a": 1380,
+      "ab": 40,
+      "b": 1160,
+      "c": 600,
+      "ind": 80,
+    },
+    "partyListResults": {
+      "_other": 30,
+      "_total": 3170,
+      "a": 1380,
+      "b": 1160,
+      "c": 600,
+    },
+  },
+  "twoRound": {
+    "districts": [
+      {
+        "finalists": [],
+        "firstRound": {
+          "turnout": 65.38461538461539,
+          "valid": true,
+          "votes": {
+            "a": 520,
+            "ab": 40,
+            "b": 200,
+            "c": 90,
+          },
+        },
+        "megyekod": 1,
+        "oevk": 1,
+        "secondRound": undefined,
+        "winner": "a",
+      },
+      {
+        "finalists": [
+          "a",
+          "b",
+          "c",
+        ],
+        "firstRound": {
+          "turnout": 67.6923076923077,
+          "valid": true,
+          "votes": {
+            "a": 330,
+            "b": 310,
+            "c": 160,
+            "ind": 80,
+          },
+        },
+        "megyekod": 1,
+        "oevk": 2,
+        "secondRound": {
+          "turnout": 43.07692307692308,
+          "valid": true,
+          "votes": {
+            "a": 231,
+            "b": 217,
+            "c": 112,
+          },
+        },
+        "winner": "a",
+      },
+      {
+        "finalists": [
+          "a",
+          "b",
+        ],
+        "firstRound": {
+          "turnout": 55.38461538461539,
+          "valid": true,
+          "votes": {
+            "a": 250,
+            "b": 240,
+            "c": 230,
+          },
+        },
+        "megyekod": 2,
+        "oevk": 3,
+        "secondRound": {
+          "turnout": 35,
+          "valid": true,
+          "votes": {
+            "a": 239,
+            "b": 216,
+          },
+        },
+        "winner": "a",
+      },
+      {
+        "finalists": [
+          "b",
+          "a",
+          "c",
+        ],
+        "firstRound": {
+          "turnout": 64.61538461538461,
+          "valid": true,
+          "votes": {
+            "_other": 30,
+            "a": 280,
+            "b": 410,
+            "c": 120,
+          },
+        },
+        "megyekod": 2,
+        "oevk": 4,
+        "secondRound": {
+          "turnout": 43.61538461538462,
+          "valid": true,
+          "votes": {
+            "a": 196,
+            "b": 287,
+            "c": 84,
+          },
+        },
+        "winner": "b",
+      },
+    ],
+    "nationalSeats": 2,
+    "thresholdParties": [
+      "a",
+      "b",
+      "c",
+    ],
+    "vacantSeats": 0,
+  },
+}
+`;
