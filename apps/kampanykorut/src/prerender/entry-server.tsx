@@ -1,8 +1,13 @@
 import "reflect-metadata";
 import "../di/container";
 import i18n from "@logic/i18n/i18n";
+import type { ReactElement } from "react";
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router";
+import {
+  createStaticHandler,
+  createStaticRouter,
+  StaticRouterProvider,
+} from "react-router";
 import {
   buildCampaignJsonLd,
   buildCampaignPageData,
@@ -27,6 +32,21 @@ export {
   ogImagePath,
 };
 
+async function renderWithRouter(path: string, element: ReactElement) {
+  const { query, dataRoutes } = createStaticHandler([{ path: "*", element }]);
+  const context = await query(new Request(`http://localhost${path}`));
+  if (context instanceof Response) {
+    throw new Error(`Unexpected response while prerendering ${path}`);
+  }
+  return renderToString(
+    <StaticRouterProvider
+      router={createStaticRouter(dataRoutes, context)}
+      context={context}
+      hydrate={false}
+    />,
+  );
+}
+
 export async function renderCampaignPage(
   template: string,
   data: CampaignPageData,
@@ -34,12 +54,11 @@ export async function renderCampaignPage(
 ) {
   await i18n.changeLanguage("hu");
   const meta = buildCampaignPageMeta(data);
-  const body = renderToString(
-    <StaticRouter location={meta.path}>
-      <NewsPageLayout>
-        <CampaignPageView data={data} onStart={() => {}} onBack={() => {}} />
-      </NewsPageLayout>
-    </StaticRouter>,
+  const body = await renderWithRouter(
+    meta.path,
+    <NewsPageLayout>
+      <CampaignPageView data={data} onStart={() => {}} onBack={() => {}} />
+    </NewsPageLayout>,
   );
   return applyMetaToHtml(
     template,
@@ -58,18 +77,17 @@ export async function renderLandingPage(
 ) {
   await i18n.changeLanguage("hu");
   const noop = () => {};
-  const body = renderToString(
-    <StaticRouter location="/">
-      <div className="min-h-screen w-full bg-[#0f172a] text-slate-100">
-        <LandingHero
-          onChooseCampaign={noop}
-          onRandomStart={noop}
-          onOpenMenu={noop}
-        />
-        <CampaignsSection campaigns={campaigns} onOpenCampaign={noop} />
-        <LandingFooter />
-      </div>
-    </StaticRouter>,
+  const body = await renderWithRouter(
+    "/",
+    <div className="min-h-screen w-full bg-[#0f172a] text-slate-100">
+      <LandingHero
+        onChooseCampaign={noop}
+        onRandomStart={noop}
+        onOpenMenu={noop}
+      />
+      <CampaignsSection campaigns={campaigns} onOpenCampaign={noop} />
+      <LandingFooter />
+    </div>,
   );
   return template.replace(
     '<div id="root"></div>',

@@ -9,6 +9,7 @@ import { ImageWrapper } from "../ImageWrapper";
 import {
   formatShare,
   formatVotes,
+  getMayoralEndResultAsset,
   getMayoralHeadline,
   getWithdrawnCandidates,
 } from "./mayoralResult.utils";
@@ -34,12 +35,11 @@ export function MayoralSummaryPage({
 
   const { outcome, standings, margin } = mayoralResult;
   const headline = getMayoralHeadline(outcome, playerCandidateId);
-  const asset =
-    headline === "victory"
-      ? endResults?.playerSideVictory
-      : headline === "defeat"
-        ? endResults?.playerSideDefeat
-        : endResults?.deadlock;
+  const asset = getMayoralEndResultAsset(
+    endResults,
+    outcome,
+    playerCandidateId,
+  );
 
   const fallbackTitle =
     outcome.kind === "winner"
@@ -63,25 +63,31 @@ export function MayoralSummaryPage({
           {asset?.subtitle ?? t("endResult.mayoral.subtitle")}
         </Text>
       </div>
-      <div className="flex flex-col md:flex-row gap-4 md:gap-6 px-3 md:px-6 pt-5 pb-5">
-        {asset && (
-          <div className="basis-full md:basis-1/2 flex flex-col gap-3">
+      <div className="flex flex-col gap-4 px-3 md:px-6 pt-5 pb-5">
+        {(asset?.imageUri || asset?.description) && (
+          <div className="flex flex-col md:flex-row gap-4 md:gap-6">
             {asset.imageUri && (
-              <ImageWrapper
-                src={asset.imageUri}
-                type="final"
-                className={`object-cover rounded-xl ${
-                  headline === "victory" ? "" : "grayscale"
-                }`}
-              />
+              <div className="basis-full md:basis-1/2">
+                <ImageWrapper
+                  src={asset.imageUri}
+                  type="final"
+                  className={`object-cover rounded-xl ${
+                    headline === "victory" ? "" : "grayscale"
+                  }`}
+                />
+              </div>
             )}
-            <Text color="gray" className="leading-relaxed">
-              {asset.description}
-            </Text>
+            {asset.description && (
+              <div className="basis-full md:basis-1/2">
+                <Text color="gray" className="leading-relaxed">
+                  {asset.description}
+                </Text>
+              </div>
+            )}
           </div>
         )}
         <div
-          className={`basis-full ${asset ? "md:basis-1/2" : ""} flex flex-col gap-3`}
+          className="flex flex-col gap-3 rounded-xl border border-slate-200/65 p-3 md:p-4 dark:border-slate-700 dark:bg-slate-800/50"
           data-testid="mayoralStandings"
         >
           {standings.map((standing) => {
@@ -123,7 +129,7 @@ export function MayoralSummaryPage({
             );
           })}
           {margin && (
-            <Text size={isDesktop ? undefined : "xs"}>
+            <Text size={isDesktop ? "sm" : "xs"}>
               {t("endResult.mayoral.margin", {
                 votes: formatVotes(margin.votes),
                 points: margin.percentagePoints.toFixed(2),

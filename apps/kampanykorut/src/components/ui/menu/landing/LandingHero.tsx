@@ -1,7 +1,10 @@
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
+import classNames from "classnames";
 import { t } from "i18next";
+import { Link } from "react-router-dom";
 import logo from "../../../../../../../brand-assets/svg/logo-horizontal-dark.svg";
+import { ABOUT_PAGE_PATH } from "../../aboutPage/AboutPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const HERO_BACKGROUND = "/parlament_night.webp";
@@ -11,6 +14,14 @@ const MAP_PREVIEW = {
   height: 650,
 };
 
+function revealWhenLoaded(img: HTMLImageElement | null) {
+  if (!img || img.complete) return;
+  img.dataset.loading = "";
+  const reveal = () => delete img.dataset.loading;
+  img.addEventListener("load", reveal, { once: true });
+  img.addEventListener("error", reveal, { once: true });
+}
+
 export interface ContinueInfo {
   campaign: string;
   turn: number;
@@ -19,6 +30,7 @@ export interface ContinueInfo {
 interface LandingHeroProps {
   onChooseCampaign: () => void;
   onRandomStart: () => void;
+  onRandomIntent?: () => void;
   isStartingRandom?: boolean;
   onOpenMenu: () => void;
   continueInfo?: ContinueInfo;
@@ -28,6 +40,7 @@ interface LandingHeroProps {
 export function LandingHero({
   onChooseCampaign,
   onRandomStart,
+  onRandomIntent,
   isStartingRandom,
   onOpenMenu,
   continueInfo,
@@ -51,11 +64,19 @@ export function LandingHero({
           className="h-9 w-auto md:h-10"
         />
         <nav className="flex items-center gap-4">
+          <Link
+            to={ABOUT_PAGE_PATH}
+            data-testid="landingAbout"
+            className="relative hidden items-center gap-1.5 rounded-sm text-sm font-bold text-slate-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue sm:inline-flex"
+          >
+            <Icon name="info-circle" color="currentColor" />
+            {t("aboutPage.hero.kicker")}
+          </Link>
           <Button
             variant="link"
             onClick={onOpenMenu}
             testId="landingMenu"
-            className="text-slate-200 hover:text-white"
+            className="relative text-slate-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-white"
           >
             <Button.Icon name="list" />
             <Button.Text>{t("landing.hero.menu")}</Button.Text>
@@ -107,17 +128,32 @@ export function LandingHero({
               variant="hero"
               size="lg"
               onClick={onRandomStart}
-              disabled={isStartingRandom}
+              onPointerEnter={onRandomIntent}
+              onFocus={onRandomIntent}
+              onTouchStart={onRandomIntent}
               aria-busy={isStartingRandom}
               testId="landingRandomStart"
             >
-              <Button.Icon name="dice-5-fill" />
+              <span
+                className={classNames(
+                  "flex",
+                  isStartingRandom && "motion-safe:animate-dice-roll",
+                )}
+              >
+                <Button.Icon name="dice-5-fill" />
+              </span>
               <Button.Text>{t("landing.hero.randomStart")}</Button.Text>
             </Button>
           </div>
           <p className="text-sm text-slate-300">
             {t("landing.hero.randomStartHint")}
           </p>
+          <Link
+            to={ABOUT_PAGE_PATH}
+            className="self-start rounded-sm text-sm font-bold text-blue-400 underline underline-offset-4 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:hidden"
+          >
+            {t("landing.hero.aboutLink")}
+          </Link>
         </div>
         <figure className="flex min-w-0 flex-col gap-3">
           <img
@@ -126,7 +162,8 @@ export function LandingHero({
             height={MAP_PREVIEW.height}
             alt={t("landing.hero.mapAlt")}
             fetchPriority="high"
-            className="h-auto w-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
+            ref={revealWhenLoaded}
+            className="h-auto w-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-[opacity,scale] duration-500 ease-out-strong data-loading:scale-[0.98] data-loading:opacity-0 motion-reduce:data-loading:scale-100"
           />
           <figcaption className="text-sm text-slate-300">
             {t("landing.hero.mapCaption")}

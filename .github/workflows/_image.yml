@@ -69,4 +69,4 @@ jobs:
             VITE_POSTHOG_HOST=${{ secrets.VITE_POSTHOG_HOST }}
             VITE_TURNSTILE_SITE_KEY=${{ vars.VITE_TURNSTILE_SITE_KEY }}
           cache-from: type=gha,scope=${{ inputs.app }}
-          cache-to: type=gha,mode=max,scope=${{ inputs.app }}
+          cache-to: ${{ inputs.push && format('type=gha,mode=max,scope={0}', inputs.app) || '' }}

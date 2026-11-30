@@ -36,7 +36,7 @@
       "label": "Hírlap lapszámainak automatikus megjelenítése"
     },
     "seasonalTheme": {
-      "label": "Ünnepi téli téma (hóesés, jeges gombok)"
+      "label": "Ünnepi téli téma"
     }
   },
   "loadSavedGamesMenu": {
@@ -577,6 +577,7 @@
       "description": "Válassz kampányt és oldalt, dönts hétről hétre, és nézd meg, hány mandátumot hoz a választás éjszakája. Ingyenes, regisztráció nélkül, a böngésződben.",
       "chooseCampaign": "Kampány választása",
       "randomStart": "Véletlen kampány",
+      "aboutLink": "Hogyan működik a játék?",
       "randomStartHint": "A Véletlen kampány egy klasszikus kampányt indít véletlenszerű oldallal.",
       "continue": "Folytatás",
       "continueDetail": "{{campaign}} · {{turn}} forduló után",
@@ -712,5 +713,86 @@
     },
     "expiryHint": "A mentések 30 nap után automatikusan törlődnek.",
     "expiryLabel": "30 napig őrizzük"
+  },
+  "aboutPage": {
+    "meta": {
+      "title": "A játékról – választási szimulátor | Kampánykörút",
+      "description": "Mi a Kampánykörút? Böngészős magyar választási szimulátor valódi választókerületekkel, Klasszikus és Stratégiai móddal, az 1957-es alternatív történelemtől a 2026-os választásig."
+    },
+    "hero": {
+      "kicker": "A játékról",
+      "heading": "Te vezeted a kampányt. A választás éjszakáján kiderül, jól döntöttél-e.",
+      "description": "A Kampánykörútban egy magyar választási kampányt vezetsz. Körzetről körzetre járod az országot, kérdésekre válaszolsz, és a végén a valódi választási szabályok szerint derül ki, hány mandátumot hoztak a döntéseid.",
+      "facts": "Ingyenes, regisztráció nélkül játszható, böngészőben és telefonon is.",
+      "caption": "Körzetválasztás a 2026-os kampányban: becsült állás hibahatárral, még a látogatás előtt."
+    },
+    "how": {
+      "heading": "Így zajlik egy kampány",
+      "steps": [
+        "Kiválasztasz egy kampányt, egy pártot és a jelöltjét. Minden oldal játszható.",
+        "Fordulónként kijelölsz egy körzetet a térképen, és megnézed, hogy állsz ott.",
+        "Ellátogatsz oda, és egy kérdésre válaszolsz: interjú, vita, botrány vagy stratégiai döntés.",
+        "A válaszod hat a szavazatarányokra, a szavazók lelkesedésére és a kampány lendületére. A tanácsadóid elmondják, mit gondolnak róla.",
+        "A választás éjszakáján a játék kiszámolja az eredményt: egyéni, listás és kompenzációs mandátumokat."
+      ],
+      "caption": "Egy kérdés a 2026-os kampányból, Hódmezővásárhelyen."
+    },
+    "modes": {
+      "heading": "Két játékmód",
+      "description": "A kampányok klasszikus vagy stratégiai módban játszhatók. Hogy egy kampányt milyen módban indíthatsz, azt a kampányválasztóban a neve mellett látod.",
+      "classic": {
+        "summary": "Kérdés-válasz kampány. Interjúkon, vitákon és kampányeseményeken dől el, hogyan alakul a választás.",
+        "features": [
+          "Fordulónként egy körzetlátogatás és egy kérdés, négy válaszlehetőséggel",
+          "Körzeti és országos becslés hibahatárral",
+          "Tanácsadói visszajelzés a döntéseid után",
+          "Kampányesemények, amelyek a korábbi válaszaidtól függenek"
+        ],
+        "where": "Klasszikus kampányok: 2022, 2024 (Budapest) és 2026. Telefonon is végigjátszhatók."
+      },
+      "strategic": {
+        "summary": "A kérdések mellett hosszabb távon is építed a pártodat: irányt választasz, ügyekben foglalsz állást, és az sem mindegy, hogyan állsz a többi párttal.",
+        "features": [
+          "Fókuszfa: elágazásonként egy irányt követsz, és ez új lehetőségeket nyit vagy zár le",
+          "Ügyek a térségben: régiónként más kérdések számítanak, és a válaszaid alakítják, hol állsz bennük",
+          "Politikai helyzet oldal: itt követed a pártok közti viszonyokat és a kampány eddigi eseményeit",
+          "Hírlap, amely lapszámonként beszámol a kampány fejleményeiről",
+          "Koalíciós ajánlat, ha a választás után nincs meg a többséged"
+        ],
+        "where": "Stratégiai kampány: A forradalom öröksége (1957), három játszható párttal."
+      }
+    },
+    "night": {
+      "heading": "A választás éjszakája",
+      "description": "A kampány végén a játék a magyar választási rendszer szerint kiszámolja az eredményt, és megmutatja, mi vezetett hozzá.",
+      "features": [
+        "Összefoglaló a parlament mandátumeloszlásával",
+        "Választási térkép körzetenkénti eredménnyel",
+        "Statisztikák: egyéni és listás mandátumok, legszorosabb körzetek, részvétel",
+        "Előzmények: minden forduló döntése visszanézhető",
+        "Egyes kampányokban jelvényeket is szerezhetsz",
+        "Megosztható eredménykártya és újrajátszás egy kattintással"
+      ],
+      "resultsCaption": "Országgyűlési eredmény a 2022-es kampány végén.",
+      "mayoralCaption": "A 2024-es budapesti kampány főpolgármester-választással és kerületi eredményekkel zárul."
+    },
+    "campaigns": {
+      "heading": "Elérhető kampányok",
+      "description": "Valódi választások és alternatív történelmi helyzetek. Kattints egy kampányra, és megnézheted a hátterét meg a játszható oldalakat."
+    },
+    "cta": {
+      "heading": "Indulhat a kampány",
+      "description": "Válassz kampányt és oldalt, vagy indíts egy véletlen kampányt. A játék automatikusan ment, később folytathatod."
+    },
+    "shots": {
+      "classicMap": "Magyarország választókerületi térképe a játékban, kijelölt körzettel és becsült állással",
+      "classicQuestion": "Kampánykérdés négy válaszlehetőséggel a 2026-os kampányban",
+      "mobileQuestion": "Kampánykérdés telefonos nézetben",
+      "strategicFocus": "A Politikai helyzet oldal Fókuszok füle az 1957-es kampányban",
+      "strategicIssues": "Régiós térkép az ügyek erősségével az 1957-es kampányban",
+      "coalition": "Koalíciós ajánlat a választás után az 1957-es kampányban",
+      "results": "Választási összefoglaló a parlament mandátumeloszlásával",
+      "mayoral": "Főpolgármester-választási eredmény a 2024-es budapesti kampányban"
+    }
   }
 }
