@@ -19,7 +19,7 @@ import { sortCampaigns } from "../menu/campaignSelector/campaignSelector.utils";
 import { LandingFooter } from "../menu/landing/LandingFooter";
 import { LanguageSwitcher } from "../menu/landing/LanguageSwitcher";
 
-export const ABOUT_PAGE_PATH = "/a-jatekrol";
+export const ABOUT_PAGE_PATH = "/about-the-game";
 
 const DISPLAY = "font-bold tracking-tight";
 
