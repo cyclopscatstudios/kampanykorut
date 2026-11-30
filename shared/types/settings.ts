@@ -16,5 +16,4 @@ export interface GameSettings {
   newspaperAutoOpen?: boolean;
   seasonalTheme?: boolean;
   mapView?: "classic" | "detailed";
-  tutorialSeen?: Partial<Record<TutorialId, boolean>>;
 }

@@ -4,7 +4,6 @@ import type { CampaignState } from "@shared/types";
 import { TestBridge } from "./testBridge";
 
 export const test = base.extend<{
-  showTutorials: boolean;
   seedCampaign: (
     campaignId: string,
     partyId?: string,
@@ -18,27 +17,13 @@ export const test = base.extend<{
   ) => Promise<{ sessionId: string; state: CampaignState | null } | undefined>;
   getCampaignState: () => Promise<CampaignState | undefined>;
 }>({
-  showTutorials: [false, { option: true }],
-  page: async ({ page, showTutorials }, use) => {
-    await page.addInitScript((showTutorials) => {
-      const storage = (globalThis as any).localStorage;
-      storage.setItem("kampanykorut_debugMode", "true");
-      if (showTutorials) return;
-      const stored = storage.getItem("kampanykorut_settings");
-      const language = (globalThis as any).navigator.language.startsWith("hu")
-        ? "hu"
-        : "en";
-      const settings = stored
-        ? JSON.parse(stored)
-        : { showAdvisorFeedback: true, language, analyticsEnabled: true };
-      settings.tutorialSeen = {
-        classic: true,
-        classicQuestion: true,
-        strategic: true,
-        strategicQuestion: true,
-      };
-      storage.setItem("kampanykorut_settings", JSON.stringify(settings));
-    }, showTutorials);
+  page: async ({ page }, use) => {
+    await page.addInitScript(() => {
+      (globalThis as any).localStorage.setItem(
+        "kampanykorut_debugMode",
+        "true",
+      );
+    });
 
     await page.goto("/menu");
     for (const id of ["low-resolution-warning", "development-warning"]) {

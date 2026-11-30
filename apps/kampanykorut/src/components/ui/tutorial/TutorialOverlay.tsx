@@ -1,5 +1,4 @@
 import { StateEngine } from "@logic/application";
-import { useSettings } from "@logic/application/hooks/useSettings";
 import { track } from "@logic/infra/posthog/track";
 import {
   getMajorityThresholds,
@@ -38,7 +37,6 @@ import {
 } from "./tutorialStore";
 import {
   findStepOnPage,
-  getFollowUpTour,
   TUTORIAL_TOURS,
   type TutorialPage,
   type TutorialStep,
@@ -89,18 +87,11 @@ interface ActiveTutorialProps {
 function ActiveTutorial({ run, page, state, config }: ActiveTutorialProps) {
   const steps = TUTORIAL_TOURS[run.tour];
   const step = steps[run.index];
-  const { settings, updateSettings } = useSettings();
   const { goToCampaign, goToPoliticalDashboard } = useNavigation();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const copy = useTutorialCopy(state, config);
 
   const close = (outcome: "completed" | "skipped") => {
-    const seen = { ...settings.tutorialSeen, [run.tour]: true };
-    const followUp = getFollowUpTour(run.tour);
-    if (outcome === "skipped" && followUp) {
-      seen[followUp] = true;
-    }
-    updateSettings({ tutorialSeen: seen });
     track("tutorial_closed", {
       tour: run.tour,
       outcome,
@@ -460,7 +451,7 @@ function TutorialBubble({
         {stepCopy(copyKey, "text", copy)}
       </p>
       {showDetail && (
-        <p className="m-0 rounded-md bg-slate-50 px-3 py-2.5 text-[13px] leading-[19px] text-slate-900">
+        <p className="absolute inset-x-4 top-16 z-10 m-0 rounded-md bg-slate-50 px-3 py-2.5 text-[13px] leading-[19px] text-slate-900 shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
           {detail}
         </p>
       )}

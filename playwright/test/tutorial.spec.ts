@@ -17,7 +17,6 @@ async function finishTour(page: Page) {
 test.use({
   locale: "hu-HU",
   viewport: { width: 1440, height: 900 },
-  showTutorials: true,
 });
 
 test("the classic tour walks the map and can be replayed", async ({
@@ -33,6 +32,7 @@ test("the classic tour walks the map and can be replayed", async ({
   const intro = page.getByTestId("campaignIntroConfirm");
   if (await intro.isVisible()) await intro.click();
 
+  await page.getByTestId("tutorialButton").click();
   await page.getByTestId("tutorialStart").click();
   const bubble = page.getByTestId("tutorialBubble");
   await expect(bubble).toContainText("Válassz körzetet");
@@ -59,6 +59,7 @@ test("the strategic tour opens the dashboard and returns to the map", async ({
   );
   await page.getByTestId("campaignIntroConfirm").click();
 
+  await page.getByTestId("tutorialButton").click();
   await page.getByTestId("tutorialStart").click();
   const next = page.getByTestId("tutorialNext");
   await next.click();

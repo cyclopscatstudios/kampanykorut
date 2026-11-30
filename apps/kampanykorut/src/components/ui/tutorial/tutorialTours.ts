@@ -187,12 +187,6 @@ export function getQuestionTour(strategic: boolean): TutorialId {
   return strategic ? "strategicQuestion" : "classicQuestion";
 }
 
-export function getFollowUpTour(tour: TutorialId): TutorialId | undefined {
-  if (tour === "classic") return "classicQuestion";
-  if (tour === "strategic") return "strategicQuestion";
-  return undefined;
-}
-
 // The first step from `from` onwards that lives on `page`, used when
 // the player leaves the page a step is waiting on.
 export function findStepOnPage(
