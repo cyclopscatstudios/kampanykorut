@@ -50,6 +50,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     commitTurn,
     finishCampaign,
     roundBreakSummary,
+    secondRoundPlan,
     startSecondRound,
     acknowledgeAnnouncement,
     markNewspaperRead,
@@ -243,6 +244,8 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
       <RoundBreakDialog
         open={isRoundBreakOpen}
         summary={roundBreakSummary}
+        plan={secondRoundPlan}
+        parties={config.electionConfig.parties}
         onContinue={continueToSecondRound}
       />
       <NewspaperDialog

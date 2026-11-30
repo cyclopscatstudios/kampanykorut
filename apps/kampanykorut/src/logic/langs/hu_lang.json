@@ -122,6 +122,7 @@
         "partyListResults": "Pártlistás eredmény",
         "regionalSeats": "Területi mandátumok",
         "nationalSeats": "Kompenzációs mandátumok",
+        "nationalListSeats": "Országos listás mandátumok",
         "totalSeats": "Összesen {{seats}}/{{all}} mandátum",
         "rankingTabs": {
           "victories": "Győzelmek",
@@ -145,7 +146,10 @@
     "electionMap": {
       "winner": "Győztes",
       "seats": "{{count}} mandátum",
-      "regionSeats": "A régió {{count}} mandátuma"
+      "regionSeats": "A régió {{count}} mandátuma",
+      "round": "{{round}}. forduló",
+      "vacant": "A mandátum betöltetlen maradt",
+      "withdrawn": "visszalépett"
     },
     "achievements": {
       "completed": "Megszerezve",
@@ -641,7 +645,40 @@
     "runoffs": "Saját továbbjutás",
     "withdrawals": "Ajánlott visszalépés",
     "withdrawalsHint": "Ahol harmadik vagy, és egy szövetséges előtted áll, a jelölted visszalép.",
-    "continue": "Tovább a 2. fordulóra"
+    "continue": "Tovább a 2. fordulóra",
+    "toBargain": "Tovább az alkuhoz",
+    "bargainTitle": "Visszaléptetés és alku",
+    "bargainHint": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet. A visszalépő jelölt 1. fordulós szavazata töredékként az országos listára megy.",
+    "ownTab": "Saját jelöltjeid",
+    "dealTab": "Alku a pártokkal",
+    "recommended": "ajánlott: visszalépés",
+    "recommendedHint": "Itt harmadik vagy, és egy szövetséges előtted áll. A szavazóid nagy része hozzá vándorol.",
+    "stay": "Indul",
+    "withdraw": "Visszalép",
+    "lockedOurs": "Megállapodás: visszalépsz",
+    "lockedTheirs": "Partner visszalép neked",
+    "noRunoffs": "Egyik körzetben sem jutottál 2. fordulóba.",
+    "projected": "Várható egyéni győzelem",
+    "projectedHint": "Becslés a mostani beállításokkal. A fordulók közti kérdések még mozdítanak rajta.",
+    "counts": "{{stay}} indul · {{withdraw}} visszalép",
+    "reset": "Ajánlott beállítás",
+    "finish": "Alku lezárása",
+    "close": "közeli",
+    "far": "távoli",
+    "affinityHint": "A szavazóik ekkora része menne hozzátok a 2. fordulóban: {{percent}}%.",
+    "give": "{{count}} körzet nektek",
+    "take": "{{count}} körzet nekik",
+    "giveHint": "Ahol mögöttetek állnak, és visszaléphetnének.",
+    "takeHint": "Ahol előttetek állnak; kölcsönös alkunál itt ti léptek vissza.",
+    "mutual": "Kölcsönös",
+    "oneSided": "Csak ők",
+    "chance": "Esély: {{percent}}%",
+    "offer": "Ajánlat",
+    "accepted": "Megállapodtatok",
+    "rejected": "Elutasította",
+    "noTalks": "Nem tárgyal veled",
+    "nothingToOffer": "Nincs körzet, ahol nektek léphetnének vissza.",
+    "noPartners": "Egyik 2. fordulós ellenfeled sem közeli párt."
   },
   "newspaper": {
     "entry": {

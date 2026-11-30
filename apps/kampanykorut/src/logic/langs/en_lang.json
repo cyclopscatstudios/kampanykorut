@@ -123,6 +123,7 @@
         "partyListResults": "Party list results",
         "regionalSeats": "Regional seats",
         "nationalSeats": "Compensation seats",
+        "nationalListSeats": "National list seats",
         "totalSeats": "Total: {{seats}}/{{all}} seats",
         "rankingTabs": {
           "victories": "Victories",
@@ -146,7 +147,10 @@
     "electionMap": {
       "winner": "Winner",
       "seats": "{{count}} seats",
-      "regionSeats": "{{count}} seats in the region"
+      "regionSeats": "{{count}} seats in the region",
+      "round": "Round {{round}}",
+      "vacant": "The seat stays vacant",
+      "withdrawn": "withdrew"
     },
     "achievements": {
       "completed": "Earned",
@@ -646,7 +650,40 @@
     "runoffs": "Your run-offs",
     "withdrawals": "Suggested withdrawals",
     "withdrawalsHint": "Where you are third and an ally is ahead of you, your candidate withdraws.",
-    "continue": "On to the second round"
+    "continue": "On to the second round",
+    "toBargain": "On to the bargaining",
+    "bargainTitle": "Withdrawals and deals",
+    "bargainHint": "Candidates can withdraw before the second round, and nobody takes their place. A withdrawn candidate's first-round votes still count for the national list.",
+    "ownTab": "Your candidates",
+    "dealTab": "Deals with parties",
+    "recommended": "suggested: withdraw",
+    "recommendedHint": "You are third here and an ally is ahead of you. Most of your voters move to them.",
+    "stay": "Runs",
+    "withdraw": "Withdraws",
+    "lockedOurs": "Deal: you withdraw",
+    "lockedTheirs": "Partner withdraws for you",
+    "noRunoffs": "You are not in any second-round race.",
+    "projected": "Expected district wins",
+    "projectedHint": "An estimate with the current settings. The questions between the rounds can still move it.",
+    "counts": "{{stay}} run · {{withdraw}} withdraw",
+    "reset": "Suggested setup",
+    "finish": "Close the bargaining",
+    "close": "close",
+    "far": "distant",
+    "affinityHint": "This share of their voters would move to you in the second round: {{percent}}%.",
+    "give": "{{count}} districts for you",
+    "take": "{{count}} districts for them",
+    "giveHint": "Where they are behind you and could withdraw.",
+    "takeHint": "Where they are ahead of you; in a mutual deal you withdraw here.",
+    "mutual": "Mutual",
+    "oneSided": "Only them",
+    "chance": "Chance: {{percent}}%",
+    "offer": "Offer",
+    "accepted": "Deal agreed",
+    "rejected": "Turned down",
+    "noTalks": "Won't talk to you",
+    "nothingToOffer": "There is no district where they could withdraw for you.",
+    "noPartners": "None of your second-round rivals is a close party."
   },
   "newspaper": {
     "entry": {

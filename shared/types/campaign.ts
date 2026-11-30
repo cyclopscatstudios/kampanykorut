@@ -57,6 +57,17 @@ export interface TwoRoundState {
     "candidateListData" | "partyListData" | "partyListVotes"
   >;
   withdrawals: DistrictWithdrawal[];
+  deals?: SecondRoundDeal[];
+}
+
+export type SecondRoundDealMode = "mutual" | "oneSided";
+
+export interface SecondRoundDeal {
+  party: string;
+  mode: SecondRoundDealMode;
+  accepted: boolean;
+  theirs: DistrictWithdrawal[];
+  ours: DistrictWithdrawal[];
 }
 
 // "dormant": a party that only enters the race through a split-party event.

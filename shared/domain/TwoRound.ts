@@ -4,13 +4,25 @@ import type {
   CandidateListData,
   DistrictWithdrawal,
   ElectionConfig,
+  SecondRoundDeal,
+  SecondRoundDealMode,
   SecondRoundTransfers,
+  TwoRoundDistrictResult,
   TwoRoundState,
 } from "@shared/types";
 import { getParliamentaryConfig } from "./ElectionType";
 import { isTwoRoundMixedElection } from "./TwoRoundMixedCalculator";
 
 export const ALLY_TRANSFER_PERCENT = 30;
+
+export function getSecondRoundTransfers(
+  electionConfig: ElectionConfig | undefined,
+): SecondRoundTransfers | undefined {
+  const config = getParliamentaryConfig(electionConfig);
+  return isTwoRoundMixedElection(config)
+    ? config.election.transfers
+    : undefined;
+}
 
 export function getInitialTwoRoundState(
   electionConfig: ElectionConfig | undefined,
@@ -137,5 +149,262 @@ export function getRoundBreakSummary(
       (d) => d.secondRound && party && d.finalists.includes(party),
     ).length,
     withdrawals: withdrawals.length,
+  };
+}
+
+const districtKey = (d: Pick<DistrictWithdrawal, "megyekod" | "oevk">) =>
+  `${d.megyekod}-${d.oevk}`;
+
+export const withdrawalKey = (w: DistrictWithdrawal) =>
+  `${districtKey(w)}-${w.party}`;
+
+function uniqueWithdrawals(list: DistrictWithdrawal[]) {
+  return [...new Map(list.map((w) => [withdrawalKey(w), w])).values()];
+}
+
+const runoffs = (results: Pick<CalculateResults, "twoRound"> | undefined) =>
+  (results?.twoRound?.districts ?? []).filter((d) => d.secondRound);
+
+export function getAffinity(
+  party: string,
+  other: string,
+  transfers: SecondRoundTransfers = {},
+) {
+  return Math.max(
+    transfers[party]?.[other] ?? 0,
+    transfers[other]?.[party] ?? 0,
+  );
+}
+
+export function isDealPartner(
+  player: string,
+  party: string,
+  transfers?: SecondRoundTransfers,
+) {
+  return getAffinity(player, party, transfers) >= ALLY_TRANSFER_PERCENT;
+}
+
+export function buildDealOffer(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string,
+  partner: string,
+): Pick<SecondRoundDeal, "theirs" | "ours"> {
+  const theirs: DistrictWithdrawal[] = [];
+  const ours: DistrictWithdrawal[] = [];
+  for (const d of runoffs(results)) {
+    const mine = d.finalists.indexOf(player);
+    const their = d.finalists.indexOf(partner);
+    if (mine < 0 || their < 0) continue;
+    const place = { megyekod: d.megyekod, oevk: d.oevk };
+    if (their > mine) theirs.push({ ...place, party: partner });
+    else ours.push({ ...place, party: player });
+  }
+  return { theirs, ours };
+}
+
+export function getDealChance(
+  affinity: number,
+  offer: Pick<SecondRoundDeal, "theirs" | "ours">,
+  mode: SecondRoundDealMode,
+) {
+  if (!offer.theirs.length) return 0;
+  const balance = Math.min(offer.ours.length / offer.theirs.length, 1.25);
+  const chance =
+    mode === "mutual" && offer.ours.length
+      ? affinity + 40 * balance
+      : affinity - 15;
+  return Math.round(Math.min(Math.max(chance, 5), 95));
+}
+
+export function getDealWithdrawals(deals: SecondRoundDeal[] = []) {
+  return deals
+    .filter((deal) => deal.accepted)
+    .flatMap((deal) =>
+      deal.mode === "mutual" ? [...deal.theirs, ...deal.ours] : deal.theirs,
+    );
+}
+
+export function collectSecondRoundWithdrawals(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string | undefined,
+  playerWithdrawals: DistrictWithdrawal[] | undefined,
+  transfers: SecondRoundTransfers | undefined,
+  deals?: SecondRoundDeal[],
+): DistrictWithdrawal[] {
+  const dealt = getDealWithdrawals(deals);
+  const helped = new Set(
+    dealt.filter((w) => w.party !== player).map(districtKey),
+  );
+  const own = (
+    playerWithdrawals ?? recommendWithdrawals(results, player ?? "", transfers)
+  ).filter((w) => w.party === player && !helped.has(districtKey(w)));
+  return uniqueWithdrawals([
+    ...own,
+    ...dealt,
+    ...recommendRivalWithdrawals(results, player, transfers),
+  ]);
+}
+
+export interface BargainingRow {
+  megyekod: number;
+  oevk: number;
+  name: string;
+  rank: number;
+  recommended: boolean;
+  withdrawn: boolean;
+  lockedBy?: "ours" | "theirs";
+  shares: { party: string; percent: number }[];
+}
+
+function firstRoundShares(district: TwoRoundDistrictResult) {
+  const votes = district.firstRound.votes;
+  const total = Object.values(votes).reduce((sum, v) => sum + v, 0);
+  return district.finalists.map((party) => ({
+    party,
+    percent: total > 0 ? ((votes[party] ?? 0) / total) * 100 : 0,
+  }));
+}
+
+export function getBargainingRows(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  rows: CandidateListData[],
+  player: string,
+  transfers: SecondRoundTransfers | undefined,
+  chosen: Set<string>,
+  deals: SecondRoundDeal[] = [],
+): BargainingRow[] {
+  const names = new Map(rows.map((r) => [districtKey(r), r.megye]));
+  const recommended = new Set(
+    recommendWithdrawals(results, player, transfers).map(districtKey),
+  );
+  const accepted = deals.filter((deal) => deal.accepted);
+  const ours = new Set(
+    accepted
+      .filter((deal) => deal.mode === "mutual")
+      .flatMap((deal) => deal.ours.map(districtKey)),
+  );
+  const theirs = new Set(
+    accepted.flatMap((deal) => deal.theirs.map(districtKey)),
+  );
+  return runoffs(results)
+    .filter((d) => d.finalists.includes(player))
+    .map((d) => {
+      const key = districtKey(d);
+      const lockedBy = ours.has(key)
+        ? ("ours" as const)
+        : theirs.has(key)
+          ? ("theirs" as const)
+          : undefined;
+      return {
+        megyekod: d.megyekod,
+        oevk: d.oevk,
+        name: `${names.get(key) ?? d.megyekod} ${d.oevk}.`,
+        rank: d.finalists.indexOf(player) + 1,
+        recommended: recommended.has(key),
+        withdrawn: lockedBy === "ours" || (!lockedBy && chosen.has(key)),
+        lockedBy,
+        shares: firstRoundShares(d),
+      };
+    })
+    .sort(
+      (a, b) =>
+        Number(b.recommended) - Number(a.recommended) ||
+        Number(Boolean(b.lockedBy)) - Number(Boolean(a.lockedBy)) ||
+        b.rank - a.rank ||
+        a.megyekod - b.megyekod ||
+        a.oevk - b.oevk,
+    );
+}
+
+export interface DealPartnerView {
+  party: string;
+  affinity: number;
+  partner: boolean;
+  offer: Pick<SecondRoundDeal, "theirs" | "ours">;
+  chance: Record<SecondRoundDealMode, number>;
+  deal?: SecondRoundDeal;
+}
+
+export function getDealPartners(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string,
+  transfers: SecondRoundTransfers | undefined,
+  deals: SecondRoundDeal[] = [],
+): DealPartnerView[] {
+  const rivals = new Set<string>();
+  for (const d of runoffs(results)) {
+    if (!d.finalists.includes(player)) continue;
+    for (const party of d.finalists) {
+      if (party !== player && !party.startsWith("_")) rivals.add(party);
+    }
+  }
+  return [...rivals]
+    .map((party) => {
+      const affinity = getAffinity(player, party, transfers);
+      const offer = buildDealOffer(results, player, party);
+      return {
+        party,
+        affinity,
+        partner: affinity >= ALLY_TRANSFER_PERCENT,
+        offer,
+        chance: {
+          mutual: getDealChance(affinity, offer, "mutual"),
+          oneSided: getDealChance(affinity, offer, "oneSided"),
+        },
+        deal: deals.find((deal) => deal.party === party),
+      };
+    })
+    .sort(
+      (a, b) =>
+        Number(b.partner) - Number(a.partner) || b.affinity - a.affinity,
+    );
+}
+
+export function getChosenWithdrawals(
+  chosen: Set<string>,
+  player: string,
+): DistrictWithdrawal[] {
+  return [...chosen].map((key) => {
+    const [megyekod, oevk] = key.split("-").map(Number);
+    return { megyekod, oevk, party: player };
+  });
+}
+
+export function getInitialChoice(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string,
+  transfers?: SecondRoundTransfers,
+) {
+  return new Set(
+    recommendWithdrawals(results, player, transfers).map(districtKey),
+  );
+}
+
+export interface SeatTier {
+  won: number;
+  all: number;
+}
+
+export function getTwoRoundSeatTiers(
+  results: Pick<CalculateResults, "twoRound" | "regions" | "mandates">,
+  party: string,
+): Record<"constituency" | "territorial" | "national", SeatTier> | undefined {
+  const twoRound = results.twoRound;
+  if (!twoRound) return undefined;
+  const mandate = results.mandates.find((m) => m.party === party);
+  const territorialSeats = (results.regions ?? []).reduce(
+    (sum, r) => sum + r.seats - (r.unfilled ?? 0),
+    0,
+  );
+  return {
+    constituency: {
+      won: mandate?.constituencySeats ?? 0,
+      all: twoRound.districts.length,
+    },
+    territorial: {
+      won: mandate?.territorialSeats ?? 0,
+      all: territorialSeats,
+    },
+    national: { won: mandate?.listSeats ?? 0, all: twoRound.nationalSeats },
   };
 }

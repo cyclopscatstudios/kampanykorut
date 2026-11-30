@@ -54,7 +54,7 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     globals: true,
     environment: "jsdom",
-    include: ["**/*.test.ts", "../../shared/**/*.test.ts"],
+    include: ["**/*.test.ts", "**/*.test.tsx", "../../shared/**/*.test.ts"],
     silent: false,
     onConsoleLog() {
       return false;

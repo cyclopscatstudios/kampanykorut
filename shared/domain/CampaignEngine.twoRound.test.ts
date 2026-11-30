@@ -17,7 +17,10 @@ import { PollsterEngine } from "./PollsterEngine";
 import { ResultModifier } from "./ResultModifier";
 import { CandidateWithdrawalTransformer } from "./ResultTransformer/CandidateWithdrawalTransformer";
 import {
+  getBargainingRows,
+  getDealPartners,
   getRoundBreakSummary,
+  getTwoRoundSeatTiers,
   getWinnerMapRows,
   recommendWithdrawals,
   VACANT_DISTRICT,
@@ -82,9 +85,9 @@ const history = [{ questionId: "q1", answerId: "A" }] as HistoryItem[];
 
 const settings = { showAdvisorFeedback: false, language: "hu" as const };
 
-const createEngine = (qs = questions) =>
+const createEngine = (qs = questions, rows = districts) =>
   new CampaignEngine(
-    districts,
+    rows,
     qs,
     [],
     container.resolve(ResultModifier),
@@ -239,5 +242,120 @@ describe("two-round campaign flow", () => {
     );
     expect(Object.keys(withdrawn.partok).sort()).toEqual(["mdf", "szdsz"]);
     expect(vacant.partok).toEqual({ [VACANT_DISTRICT]: 0 });
+  });
+});
+
+describe("bargaining between the rounds", () => {
+  const rows: CandidateListData[] = [
+    { ...districts[0], partok: { mdf: 300, fkgp: 250, szdsz: 150 } },
+    { ...districts[1], partok: { szdsz: 300, mdf: 250, fkgp: 150 } },
+  ];
+
+  function between(player = "mdf") {
+    const engine = createEngine(questions, rows);
+    const initial = {
+      ...engine.createInitialState("1990", null, config),
+      playerSide: { partyId: player },
+    };
+    return {
+      engine,
+      state: engine.processTurn(
+        initial,
+        answer("q1", { mdf: 0 }),
+        [],
+        settings,
+        config,
+      ),
+    };
+  }
+
+  it("lists the player's run-offs with the recommended withdrawals first", () => {
+    const { state } = between("fkgp");
+    const view = getBargainingRows(
+      state.results,
+      state.candidateListData!,
+      "fkgp",
+      config.election.transfers,
+      new Set(["2-1"]),
+    );
+    expect(
+      view.map((r) => [r.name, r.rank, r.recommended, r.withdrawn]),
+    ).toEqual([
+      ["B 1.", 3, true, true],
+      ["A 1.", 2, false, false],
+    ]);
+  });
+
+  it("offers deals only to close parties", () => {
+    const { state } = between();
+    const partners = getDealPartners(
+      state.results,
+      "mdf",
+      config.election.transfers,
+    );
+    expect(partners.map((p) => [p.party, p.partner])).toEqual([
+      ["fkgp", true],
+      ["szdsz", false],
+    ]);
+    expect(partners[0].offer.theirs).toEqual([
+      { megyekod: 1, oevk: 1, party: "fkgp" },
+      { megyekod: 2, oevk: 1, party: "fkgp" },
+    ]);
+  });
+
+  it("applies an accepted deal to the second round", () => {
+    const { engine, state } = between();
+    const dealt = engine.proposeDeal(state, "fkgp", "mutual", config, () => 0);
+    expect(dealt.twoRound?.deals?.[0]).toMatchObject({
+      party: "fkgp",
+      accepted: true,
+    });
+    expect(engine.proposeDeal(dealt, "fkgp", "mutual", config, () => 0)).toBe(
+      dealt,
+    );
+    const second = engine.startSecondRound(dealt, [], history, config);
+    const [first] = second.results!.twoRound!.districts;
+    expect(first.finalists).toEqual(["mdf", "szdsz"]);
+  });
+
+  it("keeps the rivals in the race when the deal is turned down", () => {
+    const { engine, state } = between();
+    const refused = engine.proposeDeal(
+      state,
+      "fkgp",
+      "mutual",
+      config,
+      () => 1,
+    );
+    expect(refused.twoRound?.deals?.[0].accepted).toBe(false);
+    expect(engine.proposeDeal(state, "szdsz", "mutual", config, () => 0)).toBe(
+      state,
+    );
+    const second = engine.startSecondRound(refused, [], history, config);
+    expect(second.results!.twoRound!.districts[0].finalists).toContain("fkgp");
+  });
+
+  it("previews the run-off winners for the chosen withdrawals", () => {
+    const { engine, state } = between("fkgp");
+    const stay = engine.previewSecondRound(state, [], config)!;
+    const leave = engine.previewSecondRound(
+      state,
+      [{ megyekod: 2, oevk: 1, party: "fkgp" }],
+      config,
+    )!;
+    expect(stay.districts[1].finalists).toContain("fkgp");
+    expect(leave.districts[1].finalists).not.toContain("fkgp");
+    expect(state.twoRound?.awaitingSecondRound).toBe(true);
+  });
+
+  it("splits the seats into district, territorial and national tiers", () => {
+    const { engine, state } = between();
+    const done = engine.startSecondRound(state, [], [], config);
+    const tiers = getTwoRoundSeatTiers(done.results!, "mdf")!;
+    expect(tiers.constituency.all).toBe(2);
+    expect(tiers.territorial.all + tiers.national.all).toBeLessThanOrEqual(6);
+    expect(
+      tiers.constituency.won + tiers.territorial.won + tiers.national.won,
+    ).toBe(done.results!.mandates.find((m) => m.party === "mdf")!.totalSeats);
   });
 });

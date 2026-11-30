@@ -1,12 +1,15 @@
 import { CampaignConfig, District, RawParty } from "@shared/types";
+import { Button } from "@shared/ui/Button";
 import { Text } from "@shared/ui/Text";
 import { t } from "i18next";
+import { useState } from "react";
 import { Badge } from "../../Badge";
 import { CommonWrapper } from "../../CommonWrapper";
 import {
   type Candidate,
   getPartyById,
   getResultTitle,
+  type TwoRoundPanel,
 } from "./electionMap.utils";
 
 interface DistrictResultProps {
@@ -14,6 +17,7 @@ interface DistrictResultProps {
   candidates: Candidate[];
   config: CampaignConfig;
   regionSeats?: number;
+  twoRound?: TwoRoundPanel;
 }
 
 export function DistrictResult({
@@ -21,7 +25,16 @@ export function DistrictResult({
   candidates,
   config,
   regionSeats,
+  twoRound,
 }: DistrictResultProps) {
+  const [picked, setPicked] = useState<{ key: string; round: 1 | 2 } | null>(
+    null,
+  );
+  const districtKey = district ? `${district.megyekod}-${district.oevk}` : "";
+  const round =
+    picked?.key === districtKey ? picked.round : twoRound?.decidingRound;
+  const shown =
+    twoRound?.rounds.find((r) => r.round === round)?.candidates ?? candidates;
   return (
     <CommonWrapper fullHeight={false} className="w-full md:w-auto min-w-0">
       <div
@@ -39,9 +52,38 @@ export function DistrictResult({
             </Text>
           )}
         </div>
+        {twoRound && (
+          <div className="mt-2 flex flex-col items-center gap-1">
+            {twoRound.rounds.length > 1 && (
+              <div role="tablist" className="flex gap-4">
+                {twoRound.rounds.map((r) => (
+                  <Button
+                    key={r.round}
+                    role="tab"
+                    aria-selected={round === r.round}
+                    variant="subtab"
+                    size="sm"
+                    selected={round === r.round}
+                    onClick={() =>
+                      setPicked({ key: districtKey, round: r.round })
+                    }
+                    testId={`districtRound-${r.round}`}
+                  >
+                    {t("endResult.electionMap.round", { round: r.round })}
+                  </Button>
+                ))}
+              </div>
+            )}
+            {twoRound.vacant && (
+              <Text size="xs" color="yellow">
+                {t("endResult.electionMap.vacant")}
+              </Text>
+            )}
+          </div>
+        )}
         <div className="">
           <div className="md:max-h-[400px] md:overflow-y-auto md:pr-2">
-            {candidates.map((candidate) => {
+            {shown.map((candidate) => {
               const party = getPartyById(candidate.party, config);
               return (
                 <CandidateResult
@@ -79,6 +121,11 @@ function CandidateResult({
             </Text>
             {candidate.name !== party?.name && (
               <Text size="xs">{party?.name ?? "Független"}</Text>
+            )}
+            {candidate.withdrawn && (
+              <Text size="xs" color="gray">
+                {t("endResult.electionMap.withdrawn")}
+              </Text>
             )}
           </div>
         </div>

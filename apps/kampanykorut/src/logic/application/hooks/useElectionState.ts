@@ -17,7 +17,6 @@ import {
   markNewspaperRead,
   needsCoalitionOffer,
   publishNewspaperEdition,
-  recommendWithdrawals,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
@@ -34,6 +33,7 @@ import { container } from "tsyringe";
 import { useNavigation } from "../../../hooks/navigationHook";
 import { ConfigEngine } from "../ConfigEngine";
 import { createCampaignEngine } from "../createCampaignEngine";
+import { useSecondRoundPlan } from "./useSecondRoundPlan";
 import { useSettings } from "./useSettings";
 import { useStateEngine } from "./useStateEngine";
 
@@ -213,35 +213,33 @@ export function useElectionState(campaignId: string) {
     goToFinalResults(campaignId, sessionId);
   };
 
-  const transfers = (() => {
-    const election = getParliamentaryConfig(config.electionConfig)?.election;
-    return election?.type === "two-round-mixed"
-      ? election.transfers
-      : undefined;
-  })();
+  const commitState = (next: CampaignState) => {
+    if (next === gameState) return;
+    setGameState(next);
+    saveSession("campaignState", next);
+  };
 
-  const suggestedWithdrawals = useMemo(
-    () =>
-      gameState.twoRound?.awaitingSecondRound && playerSideId
-        ? recommendWithdrawals(gameState.results, playerSideId, transfers)
-        : [],
-    [gameState.twoRound, gameState.results, playerSideId, transfers],
-  );
+  const secondRoundPlan = useSecondRoundPlan({
+    state: gameState,
+    electionConfig: config.electionConfig,
+    engine: campaignEngine,
+    commit: commitState,
+  });
 
   const roundBreakSummary = useMemo(
     () =>
       getRoundBreakSummary(
         gameState.results,
         playerSideId,
-        suggestedWithdrawals,
+        secondRoundPlan.withdrawals,
       ),
-    [gameState.results, playerSideId, suggestedWithdrawals],
+    [gameState.results, playerSideId, secondRoundPlan.withdrawals],
   );
 
   const startSecondRound = (): CampaignState => {
     const next = campaignEngine.startSecondRound(
       gameState,
-      suggestedWithdrawals,
+      secondRoundPlan.withdrawals,
       currentHistory ?? [],
       config.electionConfig,
       playerSideId && playerCandidateId
@@ -365,6 +363,7 @@ export function useElectionState(campaignId: string) {
     commitTurn,
     finishCampaign,
     roundBreakSummary,
+    secondRoundPlan,
     startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
