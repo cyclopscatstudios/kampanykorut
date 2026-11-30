@@ -22,6 +22,7 @@ import {
   getBargainingRows,
   getDealPartners,
   getFirstRoundOverview,
+  getPartnerDealChance,
   getTwoRoundSeatTiers,
   getWinnerMapRows,
   isDecidedInFirstRound,
@@ -369,17 +370,51 @@ describe("bargaining between the rounds", () => {
 
   it("applies an accepted deal to the second round", () => {
     const { engine, state } = between();
-    const dealt = engine.proposeDeal(state, "fkgp", "mutual", config, () => 0);
+    const dealt = engine.proposeDeal(
+      state,
+      "fkgp",
+      "mutual",
+      config,
+      0,
+      () => 0,
+    );
     expect(dealt.twoRound?.deals?.[0]).toMatchObject({
       party: "fkgp",
       accepted: true,
     });
-    expect(engine.proposeDeal(dealt, "fkgp", "mutual", config, () => 0)).toBe(
-      dealt,
-    );
+    expect(
+      engine.proposeDeal(dealt, "fkgp", "mutual", config, 0, () => 0),
+    ).toBe(dealt);
     const second = engine.startSecondRound(dealt, [], history, config);
     const [first] = second.results!.twoRound!.districts;
     expect(first.finalists).toEqual(["mdf", "szdsz"]);
+  });
+
+  it("raises the chance for every district the player gives up", () => {
+    const { engine, state } = between();
+    const [partner] = getDealPartners(
+      state.results,
+      "mdf",
+      config.election.transfers,
+    );
+    expect(partner.sweeteners).toBe(1);
+    expect(getPartnerDealChance(partner, "mutual", 1)).toBe(
+      partner.affinity + 5 + 12,
+    );
+    const dealt = engine.proposeDeal(
+      state,
+      "fkgp",
+      "mutual",
+      config,
+      1,
+      () => 0,
+    );
+    expect(dealt.twoRound?.deals?.[0].ours).toEqual([
+      { megyekod: 1, oevk: 1, party: "mdf" },
+    ]);
+    expect(dealt.twoRound?.deals?.[0].theirs).toEqual([
+      { megyekod: 2, oevk: 1, party: "fkgp" },
+    ]);
   });
 
   it("keeps the rivals in the race when the deal is turned down", () => {
@@ -389,12 +424,13 @@ describe("bargaining between the rounds", () => {
       "fkgp",
       "mutual",
       config,
+      0,
       () => 1,
     );
     expect(refused.twoRound?.deals?.[0].accepted).toBe(false);
-    expect(engine.proposeDeal(state, "szdsz", "mutual", config, () => 0)).toBe(
-      state,
-    );
+    expect(
+      engine.proposeDeal(state, "szdsz", "mutual", config, 0, () => 0),
+    ).toBe(state);
     const second = engine.startSecondRound(refused, [], history, config);
     expect(second.results!.twoRound!.districts[0].finalists).toContain("fkgp");
   });

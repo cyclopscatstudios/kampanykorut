@@ -1,8 +1,9 @@
-import type {
-  BargainingCounty,
-  BargainingRow,
-  BargainingTileStatus,
-  DealPartnerView,
+import {
+  type BargainingCounty,
+  type BargainingRow,
+  type BargainingTileStatus,
+  type DealPartnerView,
+  getPartnerDealChance,
 } from "@shared/domain";
 import type { RawParty, SecondRoundDealMode } from "@shared/types";
 import { Button } from "@shared/ui/Button";
@@ -120,7 +121,9 @@ export function BargainingStep({
                     key={partner.party}
                     partner={partner}
                     info={party(partner.party)}
-                    onPropose={(mode) => plan.propose(partner.party, mode)}
+                    onPropose={(mode, extra) =>
+                      plan.propose(partner.party, mode, extra)
+                    }
                   />
                 ))}
               </div>
@@ -360,27 +363,40 @@ function PartnerCard({
 }: {
   partner: DealPartnerView;
   info?: RawParty;
-  onPropose: (mode: SecondRoundDealMode) => void;
+  onPropose: (mode: SecondRoundDealMode, extra: number) => void;
 }) {
-  const hasMutual = partner.offer.ours.length > 0;
+  const hasMutual = partner.offer.ours.length > 0 || partner.sweeteners > 0;
   const [mode, setMode] = useState<SecondRoundDealMode>(
     hasMutual ? "mutual" : "oneSided",
   );
+  const [extra, setExtra] = useState(
+    partner.offer.ours.length > 0 ? 0 : Math.min(1, partner.sweeteners),
+  );
   const level = Math.min(5, Math.round(partner.affinity / 20));
   const canDeal = partner.partner && partner.offer.theirs.length > 0;
-  const chance = partner.chance[mode];
+  const given = mode === "mutual" ? extra : 0;
+  const chance = getPartnerDealChance(partner, mode, given);
+  const gets = partner.deal
+    ? partner.deal.theirs.length
+    : partner.offer.theirs.length - given;
+  const gives = partner.deal
+    ? partner.deal.ours.length
+    : partner.offer.ours.length + given;
+  const showGives = partner.deal
+    ? partner.deal.mode === "mutual"
+    : mode === "mutual";
   const name = info?.name ?? partner.party;
 
   return (
     <div
       className={classNames(
-        "grid grid-cols-[48px_1fr] items-center gap-x-3.5 gap-y-3 rounded-lg bg-slate-900/45 p-3.5 md:h-24 md:grid-cols-[48px_1fr_230px_150px] md:py-0",
+        "grid grid-cols-[48px_1fr] items-center gap-x-3.5 gap-y-3 rounded-lg bg-slate-900/45 p-3.5 md:grid-cols-[48px_minmax(0,1fr)_150px] md:py-3",
         !partner.partner && "opacity-55",
       )}
       data-testid="dealPartner"
     >
       <div
-        className="flex size-12 items-center justify-center rounded-full text-[13px] font-extrabold text-white"
+        className="flex size-12 items-center justify-center rounded-full text-[13px] font-extrabold text-white md:row-span-2"
         style={{ backgroundColor: info?.color ?? "#64748b" }}
       >
         {shortName(name)}
@@ -406,7 +422,7 @@ function PartnerCard({
           </span>
         </Tooltip>
       </div>
-      <div className="col-span-2 md:col-span-1">
+      <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-2">
         {!partner.partner ? (
           <span className="text-[13px] text-slate-400">
             {t("roundBreak.noTalks")}
@@ -429,22 +445,18 @@ function PartnerCard({
               <Tooltip content={t("roundBreak.giveHint")}>
                 <span>
                   <b className="text-emerald-200">
-                    {t("roundBreak.districts", {
-                      count: partner.offer.theirs.length,
-                    })}
+                    {t("roundBreak.districts", { count: gets })}
                   </b>{" "}
                   <span className="text-slate-400">{t("roundBreak.toUs")}</span>
                 </span>
               </Tooltip>
-              {mode === "mutual" && (
+              {showGives && (
                 <>
                   <SwapSmallIcon />
                   <Tooltip content={t("roundBreak.takeHint")}>
                     <span>
                       <b className="text-amber-200">
-                        {t("roundBreak.districts", {
-                          count: partner.offer.ours.length,
-                        })}
+                        {t("roundBreak.districts", { count: gives })}
                       </b>{" "}
                       <span className="text-slate-400">
                         {t("roundBreak.toThem")}
@@ -455,24 +467,60 @@ function PartnerCard({
               )}
             </div>
             {hasMutual && !partner.deal && (
-              <div className="mt-2 flex w-fit gap-1 rounded-lg bg-slate-400/10 p-[3px]">
-                {(["mutual", "oneSided"] as const).map((m) => (
-                  <Button
-                    key={m}
-                    size="sm"
-                    variant="tab"
-                    selected={mode === m}
-                    onClick={() => setMode(m)}
-                  >
-                    {t(`roundBreak.${m}`)}
-                  </Button>
-                ))}
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <div className="flex w-fit gap-1 rounded-lg bg-slate-400/10 p-[3px]">
+                  {(["mutual", "oneSided"] as const).map((m) => (
+                    <Button
+                      key={m}
+                      size="sm"
+                      variant="tab"
+                      selected={mode === m}
+                      onClick={() => setMode(m)}
+                    >
+                      {t(`roundBreak.${m}`)}
+                    </Button>
+                  ))}
+                </div>
+                {mode === "mutual" && partner.sweeteners > 0 && (
+                  <Tooltip content={t("roundBreak.sweetenHint")}>
+                    <div
+                      className="flex items-center gap-1 rounded-lg bg-amber-400/10 p-[3px]"
+                      data-testid="dealSweeten"
+                    >
+                      <Button
+                        size="sm"
+                        variant="tertiary"
+                        iconOnly
+                        aria-label={t("roundBreak.sweetenLess")}
+                        disabled={extra <= 0}
+                        onClick={() => setExtra(extra - 1)}
+                        testId="dealSweetenLess"
+                      >
+                        <Button.Icon name="dash" />
+                      </Button>
+                      <span className="min-w-14 text-center text-xs font-bold text-amber-200">
+                        +{extra} {t("roundBreak.sweeten")}
+                      </span>
+                      <Button
+                        size="sm"
+                        variant="tertiary"
+                        iconOnly
+                        aria-label={t("roundBreak.sweetenMore")}
+                        disabled={extra >= partner.sweeteners || chance >= 95}
+                        onClick={() => setExtra(extra + 1)}
+                        testId="dealSweetenMore"
+                      >
+                        <Button.Icon name="plus" />
+                      </Button>
+                    </div>
+                  </Tooltip>
+                )}
               </div>
             )}
           </>
         )}
       </div>
-      <div className="col-span-2 flex flex-col gap-1.5 md:col-span-1">
+      <div className="col-span-2 flex flex-col gap-1.5 md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:self-center">
         {canDeal && !partner.deal && (
           <>
             <Tooltip content={t("roundBreak.chanceHint")} block>
@@ -498,7 +546,7 @@ function PartnerCard({
             </Tooltip>
             <Button
               size="sm"
-              onClick={() => onPropose(mode)}
+              onClick={() => onPropose(mode, given)}
               testId="dealOffer"
             >
               {t("roundBreak.offer")}

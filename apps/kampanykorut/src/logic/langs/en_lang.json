@@ -710,9 +710,13 @@
     "districts": "{{count}} districts",
     "toUs": "for you",
     "toThem": "for them",
-    "chanceHint": "The chance that they accept. Higher for a mutual offer.",
+    "chanceHint": "The chance that they accept. Every district you give adds 12%.",
     "automatic": "Withdraws for you on its own in {{count}} districts",
-    "automaticHint": "Where it is third behind you, it withdraws without a deal, so there is nothing to bargain over."
+    "automaticHint": "Where it is third behind you, it withdraws without a deal, so there is nothing to bargain over.",
+    "sweeten": "districts",
+    "sweetenLess": "Give one district less",
+    "sweetenMore": "Give one more district",
+    "sweetenHint": "A district where you lead and they are second: you withdraw for them there. Every district you give adds 12% to the chance."
   },
   "newspaper": {
     "entry": {

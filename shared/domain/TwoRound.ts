@@ -18,6 +18,8 @@ import {
 } from "./TwoRoundMixedCalculator";
 
 export const ALLY_TRANSFER_PERCENT = 30;
+export const DEAL_MUTUAL_BONUS = 5;
+export const DEAL_DISTRICT_BONUS = 12;
 
 export function getSecondRoundTransfers(
   electionConfig: ElectionConfig | undefined,
@@ -169,11 +171,32 @@ export function isDealPartner(
   return getAffinity(player, party, transfers) >= ALLY_TRANSFER_PERCENT;
 }
 
+export function getDealSweeteners(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string,
+  partner: string,
+): DistrictWithdrawal[] {
+  return runoffs(results)
+    .filter((d) => d.finalists[0] === player && d.finalists[1] === partner)
+    .map((d) => ({
+      district: d,
+      margin:
+        (d.firstRound.votes[player] ?? 0) - (d.firstRound.votes[partner] ?? 0),
+    }))
+    .sort((a, b) => a.margin - b.margin)
+    .map(({ district }) => ({
+      megyekod: district.megyekod,
+      oevk: district.oevk,
+      party: player,
+    }));
+}
+
 export function buildDealOffer(
   results: Pick<CalculateResults, "twoRound"> | undefined,
   player: string,
   partner: string,
   transfers?: SecondRoundTransfers,
+  extra = 0,
 ): Pick<SecondRoundDeal, "theirs" | "ours"> {
   const automatic = new Set(
     recommendWithdrawals(results, partner, transfers, player).map(districtKey),
@@ -190,6 +213,22 @@ export function buildDealOffer(
         theirs.push({ ...place, party: partner });
       }
     } else ours.push({ ...place, party: player });
+  }
+  if (extra > 0) {
+    const given = new Set(
+      getDealSweeteners(results, player, partner)
+        .slice(0, extra)
+        .map(districtKey),
+    );
+    for (const d of runoffs(results)) {
+      if (given.has(districtKey(d))) {
+        theirs.splice(
+          theirs.findIndex((w) => districtKey(w) === districtKey(d)),
+          1,
+        );
+        ours.push({ megyekod: d.megyekod, oevk: d.oevk, party: player });
+      }
+    }
   }
   return { theirs, ours };
 }
@@ -213,16 +252,22 @@ function countAutomaticWithdrawals(
   ).length;
 }
 
+export const dealCounts = (
+  offer: Pick<SecondRoundDeal, "theirs" | "ours">,
+) => ({
+  theirs: offer.theirs.length,
+  ours: offer.ours.length,
+});
+
 export function getDealChance(
   affinity: number,
-  offer: Pick<SecondRoundDeal, "theirs" | "ours">,
+  offer: { theirs: number; ours: number },
   mode: SecondRoundDealMode,
 ) {
-  if (!offer.theirs.length) return 0;
-  const balance = Math.min(offer.ours.length / offer.theirs.length, 1.25);
+  if (!offer.theirs) return 0;
   const chance =
-    mode === "mutual" && offer.ours.length
-      ? affinity + 40 * balance
+    mode === "mutual" && offer.ours
+      ? affinity + DEAL_MUTUAL_BONUS + DEAL_DISTRICT_BONUS * offer.ours
       : affinity - 15;
   return Math.round(Math.min(Math.max(chance, 5), 95));
 }
@@ -335,8 +380,25 @@ export interface DealPartnerView {
   partner: boolean;
   offer: Pick<SecondRoundDeal, "theirs" | "ours">;
   automatic: number;
+  sweeteners: number;
   chance: Record<SecondRoundDealMode, number>;
   deal?: SecondRoundDeal;
+}
+
+export function getPartnerDealChance(
+  partner: Pick<DealPartnerView, "affinity" | "offer" | "sweeteners">,
+  mode: SecondRoundDealMode,
+  extra = 0,
+) {
+  const given = mode === "mutual" ? Math.min(extra, partner.sweeteners) : 0;
+  return getDealChance(
+    partner.affinity,
+    {
+      theirs: partner.offer.theirs.length - given,
+      ours: partner.offer.ours.length + given,
+    },
+    mode,
+  );
 }
 
 export function getDealPartners(
@@ -368,9 +430,10 @@ export function getDealPartners(
         partner: affinity >= ALLY_TRANSFER_PERCENT,
         offer,
         automatic,
+        sweeteners: getDealSweeteners(results, player, party).length,
         chance: {
-          mutual: getDealChance(affinity, offer, "mutual"),
-          oneSided: getDealChance(affinity, offer, "oneSided"),
+          mutual: getDealChance(affinity, dealCounts(offer), "mutual"),
+          oneSided: getDealChance(affinity, dealCounts(offer), "oneSided"),
         },
         deal: deals.find((deal) => deal.party === party),
       };

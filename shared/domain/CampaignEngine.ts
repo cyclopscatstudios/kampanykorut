@@ -74,6 +74,7 @@ import {
 import {
   buildDealOffer,
   collectSecondRoundWithdrawals,
+  dealCounts,
   getAffinity,
   getDealChance,
   getInitialTwoRoundState,
@@ -383,6 +384,7 @@ export class CampaignEngine {
     partner: string,
     mode: SecondRoundDealMode,
     electionConfig: ElectionConfig,
+    extra = 0,
     random: () => number = Math.random,
   ): CampaignState {
     const twoRound = state.twoRound;
@@ -396,11 +398,17 @@ export class CampaignEngine {
     ) {
       return state;
     }
-    const offer = buildDealOffer(state.results, player, partner, transfers);
+    const offer = buildDealOffer(
+      state.results,
+      player,
+      partner,
+      transfers,
+      mode === "mutual" ? extra : 0,
+    );
     if (!offer.theirs.length) return state;
     const chance = getDealChance(
       getAffinity(player, partner, transfers),
-      offer,
+      dealCounts(offer),
       mode,
     );
     const deal = {

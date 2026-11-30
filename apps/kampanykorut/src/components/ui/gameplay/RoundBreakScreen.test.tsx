@@ -57,6 +57,7 @@ function plan(overrides: Partial<SecondRoundPlan> = {}): SecondRoundPlan {
           ours: [{ megyekod: 1, oevk: 2, party: "a" }],
         },
         automatic: 0,
+        sweeteners: 2,
         chance: { mutual: 95, oneSided: 45 },
       },
     ],
@@ -99,7 +100,7 @@ describe("RoundBreakScreen", () => {
 
     fireEvent.click(screen.getByTestId("bargainTab-deal"));
     fireEvent.click(screen.getByTestId("dealOffer"));
-    expect(p.propose).toHaveBeenCalledWith("b", "mutual");
+    expect(p.propose).toHaveBeenCalledWith("b", "mutual", 0);
 
     fireEvent.click(screen.getByTestId("roundBreakContinue"));
     expect(onContinue).toHaveBeenCalled();

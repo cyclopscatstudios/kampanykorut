@@ -705,9 +705,13 @@
     "districts": "{{count}} körzet",
     "toUs": "nektek",
     "toThem": "nekik",
-    "chanceHint": "Ekkora eséllyel fogadják el az ajánlatot. Kölcsönös ajánlatnál nagyobb.",
+    "chanceHint": "Ekkora eséllyel fogadják el. Minden körzet, amit nekik adsz, +12%.",
     "automatic": "{{count}} körzetben magától visszalép nektek",
-    "automaticHint": "Ahol harmadik, és ti előtte álltok, alku nélkül is visszalép. Ott nincs miről tárgyalni."
+    "automaticHint": "Ahol harmadik, és ti előtte álltok, alku nélkül is visszalép. Ott nincs miről tárgyalni.",
+    "sweeten": "körzet",
+    "sweetenLess": "Egy körzettel kevesebbet adok",
+    "sweetenMore": "Egy körzettel többet adok",
+    "sweetenHint": "Olyan körzet, ahol te vezetsz és ők a másodikak: ott visszalépsz nekik. Minden odaadott körzet +12% esély."
   },
   "newspaper": {
     "entry": {

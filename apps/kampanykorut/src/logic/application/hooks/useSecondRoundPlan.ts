@@ -142,8 +142,8 @@ export function useSecondRoundPlan({
     ),
     toggle,
     reset: () => setPlan({ source, chosen: null }),
-    propose: (party: string, mode: SecondRoundDealMode) =>
-      commit(engine.proposeDeal(state, party, mode, electionConfig)),
+    propose: (party: string, mode: SecondRoundDealMode, extra = 0) =>
+      commit(engine.proposeDeal(state, party, mode, electionConfig, extra)),
   };
 }
 
