@@ -1,10 +1,6 @@
 import { StateEngine, useElectionState } from "@logic/application";
 import { useSettings } from "@logic/application/hooks/useSettings";
-import {
-  getPendingTutorial,
-  startTutorial,
-  useTutorialRun,
-} from "@logic/application/tutorial";
+import { useTutorialRun } from "@logic/application/tutorial";
 import {
   getLoadDurationBucket,
   getRunProperties,
@@ -29,7 +25,6 @@ import {
 } from "@shared/types";
 import { useEffect, useMemo, useState } from "react";
 import { container } from "tsyringe";
-import { useMediaQuery } from "usehooks-ts";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
@@ -106,30 +101,6 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     [state, config],
   );
   const tutorialRun = useTutorialRun(sessionId);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
-  const pendingTutorial = getPendingTutorial({
-    run: tutorialRun,
-    state,
-    config,
-    settings,
-    view:
-      flow.currentView === "QuestionView"
-        ? "question"
-        : flow.currentView === "MapView"
-          ? "map"
-          : undefined,
-    isBusy: Boolean(isIntroOpen || pendingAnnouncement || flow.pendingAdvisor),
-  });
-  useEffect(() => {
-    if (pendingTutorial) {
-      startTutorial(pendingTutorial, {
-        sessionId,
-        layout: isDesktop ? "desktop" : "mobile",
-        replay: false,
-        campaignId: state.activeCampaignId,
-      });
-    }
-  }, [pendingTutorial, sessionId, isDesktop, state.activeCampaignId]);
 
   const hasUnreadPaper = hasUnreadEdition(state);
   const autoOpenPaper = settings.newspaperAutoOpen !== false;
@@ -142,7 +113,6 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !pendingAnnouncement &&
     !isIntroOpen &&
     !tutorialRun &&
-    !pendingTutorial &&
     flow.currentView === "MapView";
 
   const openArchive = () => {

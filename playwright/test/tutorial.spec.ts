@@ -39,9 +39,21 @@ async function openCampaign(
   const seed = await seedCampaign(id, party, candidate);
   await page.goto(`/game/${id}?sessionId=${seed?.sessionId}`);
   const intro = page.getByTestId("campaignIntroConfirm");
-  await intro.or(page.getByTestId("tutorialWelcome")).first().waitFor();
+  const menu = page.locator('[data-tour="game-menu"]');
+  await intro.or(menu).first().waitFor();
   if (await intro.isVisible()) await intro.click();
+  await openGuide(page);
   await page.getByTestId("tutorialStart").click();
+}
+
+async function openGuide(page: Page) {
+  const button = page.getByTestId("tutorialButton");
+  if (await button.isVisible()) {
+    await button.click();
+  } else {
+    await page.locator('[data-tour="game-menu"]').click();
+    await page.getByText("Útmutató", { exact: true }).click();
+  }
 }
 
 const pickMapDistrict = (page: Page) => () =>
@@ -52,7 +64,7 @@ test.use({ locale: "hu-HU" });
 test.describe("desktop", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("the classic tour ends on the visit button and hands over to the question", async ({
+  test("the classic tour ends on the visit button", async ({
     page,
     seedCampaign,
   }) => {
@@ -64,6 +76,9 @@ test.describe("desktop", () => {
     await walkToLastStep(page, pickMapDistrict(page));
 
     await page.getByTestId("visitDistrict").click();
+    await expect(page.getByTestId("tutorialBubble")).toBeHidden();
+
+    await openGuide(page);
     await expect(page.getByTestId("tutorialBubble")).toContainText(
       "Mi a helyzet?",
     );
@@ -81,7 +96,7 @@ test.describe("desktop", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("tutorialWelcome")).toBeHidden();
 
-    await page.getByTestId("tutorialButton").click();
+    await openGuide(page);
     await expect(page.getByTestId("tutorialWelcome")).toBeVisible();
   });
 
@@ -135,8 +150,6 @@ test.describe("mobile", () => {
       "Indulj kampányolni",
     );
     await page.getByTestId("visitDistrict").click();
-    await expect(page.getByTestId("tutorialBubble")).toContainText(
-      "Mi a helyzet?",
-    );
+    await expect(page.getByTestId("tutorialBubble")).toBeHidden();
   });
 });

@@ -225,12 +225,6 @@ export function getQuestionTour(strategic: boolean): TutorialId {
   return strategic ? "strategicQuestion" : "classicQuestion";
 }
 
-export function getFollowUpTour(tour: TutorialId): TutorialId | undefined {
-  if (tour === "classic") return "classicQuestion";
-  if (tour === "strategic") return "strategicQuestion";
-  return undefined;
-}
-
 export function findStepOnPage(
   steps: TutorialStep[],
   from: number,
