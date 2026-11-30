@@ -234,7 +234,7 @@ describe("two-round campaign flow", () => {
     const results = structuredClone(second.results!);
     results.twoRound!.districts[1].winner = null;
     const [withdrawn, vacant] = getWinnerMapRows(
-      second.candidateListData,
+      second.candidateListData!,
       results,
     );
     expect(Object.keys(withdrawn.partok).sort()).toEqual(["mdf", "szdsz"]);

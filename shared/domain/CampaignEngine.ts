@@ -185,7 +185,11 @@ export class CampaignEngine {
       0,
     );
     const initialState = this.isFirstRoundOver(startState, position)
-      ? this.closeFirstRound(startState, position, electionConfig)
+      ? this.closeFirstRound(
+          startState,
+          position,
+          electionConfig as ElectionConfig,
+        )
       : {
           ...startState,
           currentQuestion: position.currentQuestion,
