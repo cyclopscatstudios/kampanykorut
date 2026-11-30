@@ -1,4 +1,4 @@
-import { BUG_REPORT_GITHUB_REPO } from "@logic/application/bugReport/bugReportApi";
+import { GITHUB_REPO_NAME } from "@logic/application/bugReport/bugReportApi";
 import { PRIVACY_PATH } from "@logic/application/privacyPath";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import type { IconName } from "@shared/types";
@@ -8,7 +8,7 @@ import classNames from "classnames";
 import { Link } from "react-router-dom";
 
 const CONTACT_EMAIL = "hello@kampanykorut.hu";
-const GITHUB_URL = `https://github.com/${BUG_REPORT_GITHUB_REPO}`;
+const GITHUB_URL = `https://github.com/${GITHUB_REPO_NAME}`;
 
 type ContactLink = {
   id: string;
@@ -41,13 +41,6 @@ export function ContactLinks({ iconOnly, className }: ContactLinksProps) {
       label: t("contact.github"),
       hint: t("contact.githubHint"),
       href: GITHUB_URL,
-    },
-    {
-      id: "bug",
-      icon: "bug-fill",
-      label: t("contact.bug"),
-      hint: t("contact.bugHint"),
-      href: `${GITHUB_URL}/issues/new?labels=bug`,
     },
     {
       id: "privacy",
