@@ -57,10 +57,6 @@ import {
   isProportionalElection,
 } from "./ProportionalSeatCalculator";
 import {
-  calculateTwoRoundMixedResults,
-  isTwoRoundMixedElection,
-} from "./TwoRoundMixedCalculator";
-import {
   countEligibleQuestions,
   findNextQuestionIndex,
   pickQuestionVariants,
@@ -72,6 +68,10 @@ import {
   splitPartyListData,
   splitPartyListVotes,
 } from "./ResultTransformer/PartySplit";
+import {
+  calculateTwoRoundMixedResults,
+  isTwoRoundMixedElection,
+} from "./TwoRoundMixedCalculator";
 
 const log = createLogger("CampaignEngine");
 
