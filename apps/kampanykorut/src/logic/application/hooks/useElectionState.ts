@@ -11,7 +11,6 @@ import {
   forPlayerSide,
   getParliamentaryConfig,
   getPlayerVoteKey,
-  getRoundBreakSummary,
   getVisibleParties,
   markIntroSeen,
   markNewspaperRead,
@@ -226,16 +225,6 @@ export function useElectionState(campaignId: string) {
     commit: commitState,
   });
 
-  const roundBreakSummary = useMemo(
-    () =>
-      getRoundBreakSummary(
-        gameState.results,
-        playerSideId,
-        secondRoundPlan.withdrawals,
-      ),
-    [gameState.results, playerSideId, secondRoundPlan.withdrawals],
-  );
-
   const startSecondRound = (): CampaignState => {
     const next = campaignEngine.startSecondRound(
       gameState,
@@ -362,7 +351,6 @@ export function useElectionState(campaignId: string) {
     processAnswer,
     commitTurn,
     finishCampaign,
-    roundBreakSummary,
     secondRoundPlan,
     startSecondRound,
     getFinalResults,

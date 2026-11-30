@@ -41,6 +41,7 @@ interface MapCreatorProps {
   nationalPercentages?: Record<string, number>;
   electionConfig: ElectionConfig;
   visitBlocked?: boolean;
+  decided?: boolean;
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
@@ -56,6 +57,7 @@ export function MapCreator({
   nationalPercentages,
   electionConfig,
   visitBlocked,
+  decided,
   isReturning,
   mapOverlay,
   visitChange,
@@ -165,6 +167,7 @@ export function MapCreator({
           onClick={() => setCurrentView("QuestionView")}
           swingFactor={swingFactor}
           visitBlocked={visitBlocked}
+          decided={decided}
           isReturning={isReturning}
         />
       </div>

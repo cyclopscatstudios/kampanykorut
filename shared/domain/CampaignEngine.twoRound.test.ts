@@ -17,11 +17,13 @@ import { PollsterEngine } from "./PollsterEngine";
 import { ResultModifier } from "./ResultModifier";
 import { CandidateWithdrawalTransformer } from "./ResultTransformer/CandidateWithdrawalTransformer";
 import {
+  getBargainingCounties,
   getBargainingRows,
   getDealPartners,
-  getRoundBreakSummary,
+  getFirstRoundOverview,
   getTwoRoundSeatTiers,
   getWinnerMapRows,
+  isDecidedInFirstRound,
   recommendWithdrawals,
   VACANT_DISTRICT,
 } from "./TwoRound";
@@ -215,15 +217,41 @@ describe("two-round campaign flow", () => {
     expect(done.twoRound?.round).toBe(2);
   });
 
-  it("sums up the round break for the player", () => {
+  it("sums up the first round for the player", () => {
     const state = firstRoundOver();
-    const withdrawals = [{ megyekod: 1, oevk: 1, party: "fkgp" }];
-    expect(getRoundBreakSummary(state.results, "fkgp", withdrawals)).toEqual({
+    const overview = getFirstRoundOverview(
+      state.results,
+      state.candidateListData!,
+      "fkgp",
+      config,
+    );
+    expect(overview).toMatchObject({
+      districts: 2,
       decided: 1,
       won: 0,
       runoffs: 1,
-      withdrawals: 1,
+      inRunoff: 1,
+      validTurnout: 50,
+      qualify: 15,
     });
+    expect(overview.turnout).toBeGreaterThan(0);
+    expect(overview.lists.map((l) => l.party)).toContain("fkgp");
+  });
+
+  it("closes the districts decided in the first round to visits", () => {
+    const engine = createEngine();
+    const between = firstRoundOver(engine);
+    const decided = between.results!.twoRound!.districts.find(
+      (d) => !d.secondRound,
+    )!;
+    const runoff = between.results!.twoRound!.districts.find(
+      (d) => d.secondRound,
+    )!;
+    expect(isDecidedInFirstRound(between, decided)).toBe(false);
+    const second = engine.startSecondRound(between, [], history, config);
+    expect(isDecidedInFirstRound(second, decided)).toBe(true);
+    expect(isDecidedInFirstRound(second, runoff)).toBe(false);
+    expect(isDecidedInFirstRound(second, null)).toBe(false);
   });
 
   it("paints the map with the deciding round and leaves vacant seats blank", () => {
@@ -284,6 +312,32 @@ describe("bargaining between the rounds", () => {
       ["B 1.", 3, true, true],
       ["A 1.", 2, false, false],
     ]);
+    expect(view.flatMap((r) => r.shares.map((s) => s.party))).not.toContain(
+      "fkgp",
+    );
+  });
+
+  it("groups every district by county for the bargaining map", () => {
+    const { state } = between("fkgp");
+    const view = getBargainingRows(
+      state.results,
+      state.candidateListData!,
+      "fkgp",
+      config.election.transfers,
+      new Set(["2-1"]),
+    );
+    const counties = getBargainingCounties(
+      state.results,
+      state.candidateListData!,
+      "fkgp",
+      view,
+    );
+    expect(counties.map((c) => [c.name, c.tiles.map((t) => t.status)])).toEqual(
+      [
+        ["A", ["stay"]],
+        ["B", ["withdraw"]],
+      ],
+    );
   });
 
   it("offers deals only to close parties", () => {

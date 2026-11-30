@@ -1,8 +1,10 @@
 import {
   type CampaignEngine,
+  getBargainingCounties,
   getBargainingRows,
   getChosenWithdrawals,
   getDealPartners,
+  getFirstRoundOverview,
   getInitialChoice,
   getSecondRoundTransfers,
 } from "@shared/domain";
@@ -93,6 +95,29 @@ export function useSecondRoundPlan({
     return (preview?.districts ?? []).filter((d) => d.winner === player).length;
   }, [awaiting, engine, state, withdrawals, electionConfig, player]);
 
+  const overview = useMemo(
+    () =>
+      getFirstRoundOverview(
+        state.results,
+        state.candidateListData ?? [],
+        player,
+        electionConfig,
+      ),
+    [state.results, state.candidateListData, player, electionConfig],
+  );
+  const counties = useMemo(
+    () =>
+      awaiting
+        ? getBargainingCounties(
+            state.results,
+            state.candidateListData ?? [],
+            player,
+            rows,
+          )
+        : [],
+    [awaiting, state.results, state.candidateListData, player, rows],
+  );
+
   const toggle = (row: { megyekod: number; oevk: number }) => {
     const key = `${row.megyekod}-${row.oevk}`;
     const next = new Set(chosen);
@@ -102,6 +127,9 @@ export function useSecondRoundPlan({
   };
 
   return {
+    player,
+    overview,
+    counties,
     rows,
     partners,
     withdrawals,

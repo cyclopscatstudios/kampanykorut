@@ -11,7 +11,11 @@ import type {
   TwoRoundState,
 } from "@shared/types";
 import { getParliamentaryConfig } from "./ElectionType";
-import { isTwoRoundMixedElection } from "./TwoRoundMixedCalculator";
+import {
+  DEFAULT_TWO_ROUND_RULES,
+  getTwoRoundRules,
+  isTwoRoundMixedElection,
+} from "./TwoRoundMixedCalculator";
 
 export const ALLY_TRANSFER_PERCENT = 30;
 
@@ -128,30 +132,6 @@ export function getWinnerMapRows(
   );
 }
 
-export interface RoundBreakSummary {
-  decided: number;
-  won: number;
-  runoffs: number;
-  withdrawals: number;
-}
-
-export function getRoundBreakSummary(
-  results: Pick<CalculateResults, "twoRound"> | undefined,
-  party: string | undefined,
-  withdrawals: DistrictWithdrawal[],
-): RoundBreakSummary {
-  const districts = results?.twoRound?.districts ?? [];
-  const decided = districts.filter((d) => !d.secondRound);
-  return {
-    decided: decided.length,
-    won: decided.filter((d) => d.winner === party).length,
-    runoffs: districts.filter(
-      (d) => d.secondRound && party && d.finalists.includes(party),
-    ).length,
-    withdrawals: withdrawals.length,
-  };
-}
-
 const districtKey = (d: Pick<DistrictWithdrawal, "megyekod" | "oevk">) =>
   `${d.megyekod}-${d.oevk}`;
 
@@ -256,13 +236,15 @@ export interface BargainingRow {
   shares: { party: string; percent: number }[];
 }
 
-function firstRoundShares(district: TwoRoundDistrictResult) {
+function firstRoundShares(district: TwoRoundDistrictResult, player: string) {
   const votes = district.firstRound.votes;
   const total = Object.values(votes).reduce((sum, v) => sum + v, 0);
-  return district.finalists.map((party) => ({
-    party,
-    percent: total > 0 ? ((votes[party] ?? 0) / total) * 100 : 0,
-  }));
+  return district.finalists
+    .filter((party) => party !== player)
+    .map((party) => ({
+      party,
+      percent: total > 0 ? ((votes[party] ?? 0) / total) * 100 : 0,
+    }));
 }
 
 export function getBargainingRows(
@@ -303,7 +285,7 @@ export function getBargainingRows(
         recommended: recommended.has(key),
         withdrawn: lockedBy === "ours" || (!lockedBy && chosen.has(key)),
         lockedBy,
-        shares: firstRoundShares(d),
+        shares: firstRoundShares(d, player),
       };
     })
     .sort(
@@ -407,4 +389,142 @@ export function getTwoRoundSeatTiers(
     },
     national: { won: mandate?.listSeats ?? 0, all: twoRound.nationalSeats },
   };
+}
+
+export function isDecidedInFirstRound(
+  state: Pick<CampaignState, "twoRound" | "results">,
+  district: Pick<DistrictWithdrawal, "megyekod" | "oevk"> | null | undefined,
+) {
+  if (state.twoRound?.round !== 2 || !district) return false;
+  const row = state.results?.twoRound?.districts.find(
+    (d) => d.megyekod === district.megyekod && d.oevk === district.oevk,
+  );
+  return Boolean(row && !row.secondRound);
+}
+
+export interface FirstRoundOverview {
+  turnout: number;
+  districts: number;
+  decided: number;
+  won: number;
+  runoffs: number;
+  inRunoff: number;
+  threshold: number;
+  validTurnout: number;
+  qualify: number;
+  lists: { party: string; percent: number; seats: number; passed: boolean }[];
+  unfilled: number;
+}
+
+export function getFirstRoundOverview(
+  results:
+    | Pick<CalculateResults, "twoRound" | "regions" | "mandates">
+    | undefined,
+  rows: CandidateListData[],
+  player: string,
+  electionConfig: ElectionConfig | undefined,
+): FirstRoundOverview {
+  const districts = results?.twoRound?.districts ?? [];
+  const voters = new Map(rows.map((r) => [districtKey(r), r.valasztopolgar]));
+  let weighted = 0;
+  let weight = 0;
+  for (const d of districts) {
+    const w = voters.get(districtKey(d)) ?? 1;
+    weighted += d.firstRound.turnout * w;
+    weight += w;
+  }
+  const decided = districts.filter((d) => !d.secondRound);
+  const listVotes: Record<string, number> = {};
+  for (const region of results?.regions ?? []) {
+    for (const [party, v] of Object.entries(region.votes)) {
+      listVotes[party] = (listVotes[party] ?? 0) + v;
+    }
+  }
+  const listTotal = Object.values(listVotes).reduce((sum, v) => sum + v, 0);
+  const passed = new Set(results?.twoRound?.thresholdParties ?? []);
+  const config = getParliamentaryConfig(electionConfig);
+  const rules = isTwoRoundMixedElection(config)
+    ? getTwoRoundRules(config.election)
+    : DEFAULT_TWO_ROUND_RULES;
+  return {
+    turnout: weight > 0 ? weighted / weight : 0,
+    districts: districts.length,
+    decided: decided.length,
+    won: decided.filter((d) => d.winner === player).length,
+    runoffs: districts.length - decided.length,
+    inRunoff: districts.filter(
+      (d) => d.secondRound && d.finalists.includes(player),
+    ).length,
+    threshold: config?.thresholdPercent ?? 0,
+    validTurnout: rules.firstRoundTurnoutPercent,
+    qualify: rules.qualifyPercent,
+    lists: Object.entries(listVotes)
+      .filter(([party, v]) => !party.startsWith("_") && v > 0)
+      .map(([party, v]) => ({
+        party,
+        percent: listTotal > 0 ? (v / listTotal) * 100 : 0,
+        seats:
+          results?.mandates.find((m) => m.party === party)?.territorialSeats ??
+          0,
+        passed: passed.has(party),
+      }))
+      .sort((a, b) => b.percent - a.percent),
+    unfilled: (results?.regions ?? []).reduce(
+      (sum, r) => sum + (r.unfilled ?? 0),
+      0,
+    ),
+  };
+}
+
+export type BargainingTileStatus =
+  | "stay"
+  | "withdraw"
+  | "helped"
+  | "won"
+  | "out";
+
+export interface BargainingTile {
+  megyekod: number;
+  oevk: number;
+  status: BargainingTileStatus;
+  row?: BargainingRow;
+}
+
+export interface BargainingCounty {
+  megyekod: number;
+  name: string;
+  tiles: BargainingTile[];
+}
+
+export function getBargainingCounties(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  rows: CandidateListData[],
+  player: string,
+  bargainingRows: BargainingRow[],
+): BargainingCounty[] {
+  const names = new Map(rows.map((r) => [r.megyekod, r.megye]));
+  const byKey = new Map(bargainingRows.map((r) => [districtKey(r), r]));
+  const counties = new Map<number, BargainingCounty>();
+  for (const d of results?.twoRound?.districts ?? []) {
+    const row = byKey.get(districtKey(d));
+    const status: BargainingTileStatus = row
+      ? row.lockedBy === "theirs"
+        ? "helped"
+        : row.withdrawn
+          ? "withdraw"
+          : "stay"
+      : !d.secondRound && d.winner === player
+        ? "won"
+        : "out";
+    const county = counties.get(d.megyekod) ?? {
+      megyekod: d.megyekod,
+      name: names.get(d.megyekod) ?? String(d.megyekod),
+      tiles: [],
+    };
+    county.tiles.push({ megyekod: d.megyekod, oevk: d.oevk, status, row });
+    counties.set(d.megyekod, county);
+  }
+  return [...counties.values()]
+    .map((c) => ({ ...c, tiles: c.tiles.sort((a, b) => a.oevk - b.oevk) }))
+    .sort((a, b) => a.megyekod - b.megyekod);
 }
