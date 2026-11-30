@@ -76,6 +76,12 @@ function ranked(votes: PartyVotes): [string, number][] {
     .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
 }
 
+function pluralityWinner(votes: PartyVotes): string | null {
+  const [leader, runnerUp] = ranked(votes);
+  if (!leader || leader[1] <= 0) return null;
+  return runnerUp && runnerUp[1] === leader[1] ? null : leader[0];
+}
+
 export interface FirstRound {
   turnout: number;
   valid: boolean;
@@ -141,13 +147,12 @@ export function projectSecondRound(
       ([target]) => target !== "_abstain" && target !== party,
     );
     const share = moving.reduce((total, [, pct]) => total + pct, 0);
-    const reachable = moving.filter(([target]) => present.has(target));
-    const reachableShare = reachable.reduce((total, [, pct]) => total + pct, 0);
-    if (share <= 0 || reachableShare <= 0) continue;
-
-    const transferred = v * turnoutFactor * (Math.min(share, 100) / 100);
-    for (const [target, pct] of reachable) {
-      add(result, target, (transferred * pct) / reachableShare);
+    if (share <= 0) continue;
+    const scale = share > 100 ? 100 / share : 1;
+    for (const [target, pct] of moving) {
+      if (present.has(target)) {
+        add(result, target, (v * turnoutFactor * pct * scale) / 100);
+      }
     }
   }
 
@@ -298,7 +303,7 @@ export function calculateTwoRoundMixedResults(
         row.valasztopolgar > 0 ? (sum(second) / row.valasztopolgar) * 100 : 0;
       const valid = turnout > rules.secondRoundTurnoutPercent;
       secondRound = { votes: second, turnout, valid };
-      winner = valid ? (ranked(second)[0]?.[0] ?? null) : null;
+      winner = valid ? pluralityWinner(second) : null;
       if (!first.valid && valid) fragmentVotes = second;
     }
 

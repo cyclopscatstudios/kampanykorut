@@ -74,7 +74,7 @@ describe("projectSecondRound", () => {
     ).toEqual({ a: 600, b: 400 });
   });
 
-  it("rescales a transfer row onto the targets still on the ballot", () => {
+  it("sends home the share meant for a candidate no longer on the ballot", () => {
     expect(
       projectSecondRound(
         { a: 1000, b: 800, c: 400 },
@@ -82,7 +82,18 @@ describe("projectSecondRound", () => {
         { c: { a: 30, d: 30, b: 20 } },
         1,
       ),
-    ).toEqual({ a: 1000 + 192, b: 800 + 128 });
+    ).toEqual({ a: 1000 + 120, b: 800 + 80 });
+  });
+
+  it("never moves more voters than the party had", () => {
+    expect(
+      projectSecondRound(
+        { a: 1000, b: 800, c: 400 },
+        ["a", "b"],
+        { c: { a: 150, b: 50 } },
+        1,
+      ),
+    ).toEqual({ a: 1300, b: 900 });
   });
 
   it("sends voters home when their party has no transfer row", () => {
@@ -216,6 +227,16 @@ describe("calculateTwoRoundMixedResults", () => {
     expect(result.twoRound!.vacantSeats).toBe(1);
   });
 
+  it("leaves the seat empty when the run-off leaders tie", () => {
+    const result = calculateTwoRoundMixedResults(
+      [district(1, { a: 300, b: 300, c: 100 })],
+      undefined,
+      config({ rules: { minFinalists: 2 } }),
+    );
+    expect(result.twoRound!.districts[0].winner).toBeNull();
+    expect(result.twoRound!.vacantSeats).toBe(1);
+  });
+
   it("counts the first-round votes of losing party candidates as fragments", () => {
     const result = calculateTwoRoundMixedResults(
       [district(1, { a: 300, b: 280, c: 100 })],
@@ -292,6 +313,22 @@ describe("calculateTwoRoundMixedResults", () => {
         m.constituencySeats + (m.territorialSeats ?? 0) + m.listSeats,
       );
     }
+  });
+
+  it("matches the snapshot of a full mixed result", () => {
+    const rows = [
+      district(1, { a: 520, b: 200, c: 90, ab: 40 }, 1300, 1),
+      district(2, { a: 330, b: 310, c: 160, ind: 80 }, 1300, 1),
+      district(3, { a: 250, b: 240, c: 230 }, 1300, 2),
+      district(4, { b: 410, a: 280, c: 120, _other: 30 }, 1300, 2),
+    ];
+    const result = calculateTwoRoundMixedResults(
+      rows,
+      undefined,
+      config({ transfers: { c: { a: 40, b: 30 }, ab: { a: 50, b: 50 } } }),
+      { withdrawals: [{ megyekod: 2, oevk: 3, party: "c" }] },
+    );
+    expect(result).toMatchSnapshot();
   });
 
   it("uses the territorial list votes when they are given", () => {

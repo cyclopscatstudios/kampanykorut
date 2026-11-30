@@ -1506,7 +1506,30 @@ function checkRegionCoverage(ctx: Context, file: string, data: unknown) {
   }
 }
 
-function checkTwoRoundRules(ctx: Context, file: string, election: Json) {
+const TWO_ROUND_PERCENT_RULES = new Set([
+  "firstRoundTurnoutPercent",
+  "majorityPercent",
+  "qualifyPercent",
+  "secondRoundTurnoutPercent",
+]);
+
+function checkTwoRoundRule(key: string, value: unknown): string | undefined {
+  if (!(key in DEFAULT_TWO_ROUND_RULES)) return `unknown rule "${key}"`;
+  if (!isFiniteNumber(value)) return `${key} must be a number`;
+  if (TWO_ROUND_PERCENT_RULES.has(key) && (value < 0 || value > 100)) {
+    return `${key} must be a percent between 0 and 100`;
+  }
+  if (key === "secondRoundTurnoutFactor" && (value < 0 || value > 1)) {
+    return `${key} must be between 0 and 1`;
+  }
+  if (key === "minFinalists" && (!Number.isInteger(value) || value < 1)) {
+    return `${key} must be a positive whole number`;
+  }
+  return undefined;
+}
+
+function checkTwoRoundRules(ctx: Context, file: string, data: Json) {
+  const election = data.election as Json;
   const error = (path: string, message: string) =>
     report(ctx, "error", "election-config-invalid", file, path, message);
   if (election.rules !== undefined) {
@@ -1514,16 +1537,32 @@ function checkTwoRoundRules(ctx: Context, file: string, election: Json) {
       error("/election/rules", "rules must be an object");
     } else {
       for (const [key, value] of Object.entries(election.rules)) {
-        if (!(key in DEFAULT_TWO_ROUND_RULES)) {
-          error(`/election/rules/${key}`, `unknown rule "${key}"`);
-        } else if (!isFiniteNumber(value) || value < 0) {
-          error(
-            `/election/rules/${key}`,
-            `${key} must be a non-negative number`,
-          );
-        }
+        const message = checkTwoRoundRule(key, value);
+        if (message) error(`/election/rules/${key}`, message);
       }
     }
+  }
+  if (Array.isArray(data.parties)) {
+    data.parties.forEach((party, i) => {
+      if (!isObject(party) || party.jointOf === undefined) return;
+      const path = `/parties/${i}/jointOf`;
+      if (!isObject(party.jointOf)) {
+        error(path, "jointOf must be an object of party -> percent");
+        return;
+      }
+      let total = 0;
+      for (const [member, pct] of Object.entries(party.jointOf)) {
+        checkParty(ctx, file, `${path}/${member}`, member);
+        if (!isFiniteNumber(pct) || pct < 0) {
+          error(`${path}/${member}`, "a share must be a non-negative percent");
+        } else {
+          total += pct;
+        }
+      }
+      if (total > 100) {
+        error(path, `shares add up to ${total}%, more than 100%`);
+      }
+    });
   }
   if (election.transfers === undefined) {
     return;
@@ -1534,12 +1573,15 @@ function checkTwoRoundRules(ctx: Context, file: string, election: Json) {
   }
   for (const [party, row] of Object.entries(election.transfers)) {
     const path = `/election/transfers/${party}`;
+    if (!party.startsWith("_")) checkParty(ctx, file, path, party);
     if (!isObject(row)) {
       error(path, "a transfer row must be an object of percents");
       continue;
     }
     let total = 0;
     for (const [target, pct] of Object.entries(row)) {
+      if (target !== "_abstain")
+        checkParty(ctx, file, `${path}/${target}`, target);
       if (!isFiniteNumber(pct) || pct < 0) {
         error(`${path}/${target}`, "a transfer must be a non-negative percent");
       } else if (target !== "_abstain") {
@@ -1596,9 +1638,6 @@ function checkElectionConfig(
   }
   if (electionType === "proportional" || electionType === "two-round-mixed") {
     checkProportionalRegions(ctx, file, data, regionsFile);
-  }
-  if (electionType === "two-round-mixed") {
-    checkTwoRoundRules(ctx, file, data.election as Json);
   }
   if (!DISTRICT_MAPS.includes(String(data.districtMap))) {
     report(
@@ -1666,6 +1705,9 @@ function checkElectionConfig(
         );
       }
     });
+  }
+  if (electionType === "two-round-mixed") {
+    checkTwoRoundRules(ctx, file, data);
   }
   if (isObject(data.partyListVotes)) {
     for (const [party, votes] of Object.entries(data.partyListVotes)) {

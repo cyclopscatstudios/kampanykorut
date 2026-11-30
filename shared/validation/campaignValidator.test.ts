@@ -568,13 +568,39 @@ describe("validateCampaign", () => {
       const result = validate(
         toTwoRound({
           rules: { qualifyPercent: -1, runoff: 2 },
-          transfers: { party_b: { party_a: 80, party_c: 30 } },
+          transfers: { party_b: { party_a: 110 } },
         }),
       );
       expect(result.map((d) => d.path)).toEqual([
         "/election/rules/qualifyPercent",
         "/election/rules/runoff",
         "/election/transfers/party_b",
+      ]);
+    });
+
+    it("reports two-round rules and shares that would create votes", () => {
+      const result = validate((f) => {
+        toTwoRound({
+          rules: {
+            secondRoundTurnoutFactor: 2,
+            firstRoundTurnoutPercent: 101,
+            minFinalists: 2.5,
+          },
+          transfers: { party_b: { party_x: 20 } },
+        })(f);
+        electionConfig(f).parties.push({
+          id: "joint",
+          name: "Joint",
+          color: "#000",
+          jointOf: { party_a: 75, party_b: 75 },
+        });
+      });
+      expect(result.map((d) => d.path)).toEqual([
+        "/election/rules/secondRoundTurnoutFactor",
+        "/election/rules/firstRoundTurnoutPercent",
+        "/election/rules/minFinalists",
+        expect.stringMatching(/^\/parties\/\d+\/jointOf$/),
+        "/election/transfers/party_b/party_x",
       ]);
     });
 
