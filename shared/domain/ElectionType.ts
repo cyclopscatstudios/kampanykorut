@@ -44,5 +44,9 @@ export function isCityDistrictMap(
 export function hasCapitalInset(
   config: Pick<ElectionConfig, "districtMap"> | undefined,
 ): boolean {
-  return config?.districtMap === "2011" || config?.districtMap === "2024";
+  return (
+    config?.districtMap === "2011" ||
+    config?.districtMap === "2024" ||
+    config?.districtMap === "1990"
+  );
 }

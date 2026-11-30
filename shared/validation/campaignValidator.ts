@@ -50,7 +50,7 @@ const EFFECT_TYPES = [
   "issue-stance",
 ];
 
-const DISTRICT_MAPS = ["2011", "2024", "budapest-districts", "1945"];
+const DISTRICT_MAPS = ["2011", "2024", "budapest-districts", "1945", "1990"];
 
 const ELECTION_TYPES = ["parliamentary", "mayoral", "proportional"];
 

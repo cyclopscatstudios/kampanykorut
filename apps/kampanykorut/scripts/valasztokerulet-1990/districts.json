@@ -1,0 +1,2871 @@
+[
+  {
+    "maz": "01",
+    "evk": "01",
+    "seat": "Budapest I. kerület",
+    "settlements": ["I. kerület", "II. kerület"],
+    "seeds": [
+      [817, 465],
+      [826, 461]
+    ]
+  },
+  {
+    "maz": "01",
+    "evk": "02",
+    "seat": "Budapest II. kerület",
+    "settlements": ["II. kerület"],
+    "seeds": [[793, 446]]
+  },
+  {
+    "maz": "01",
+    "evk": "03",
+    "seat": "Budapest III. kerület",
+    "settlements": ["III. kerület"],
+    "seeds": [[834, 442]]
+  },
+  {
+    "maz": "01",
+    "evk": "04",
+    "seat": "Budapest III. kerület",
+    "settlements": ["III. kerület"],
+    "seeds": [[834, 420]]
+  },
+  {
+    "maz": "01",
+    "evk": "05",
+    "seat": "Budapest IV. kerület",
+    "settlements": ["IV. kerület"],
+    "seeds": [[859, 423]]
+  },
+  {
+    "maz": "01",
+    "evk": "06",
+    "seat": "Budapest IV. kerület",
+    "settlements": ["IV. kerület", "XV. kerület"],
+    "seeds": [[881, 425]]
+  },
+  {
+    "maz": "01",
+    "evk": "07",
+    "seat": "Budapest V. kerület",
+    "settlements": ["V. kerület", "XIII. kerület"],
+    "seeds": [[836, 475]]
+  },
+  {
+    "maz": "01",
+    "evk": "08",
+    "seat": "Budapest VI. kerület",
+    "settlements": ["VI. kerület"],
+    "seeds": [[845, 474]]
+  },
+  {
+    "maz": "01",
+    "evk": "09",
+    "seat": "Budapest VII. kerület",
+    "settlements": ["VII. kerület"],
+    "seeds": [[859, 477]]
+  },
+  {
+    "maz": "01",
+    "evk": "10",
+    "seat": "Budapest VIII. kerület",
+    "settlements": ["VII. kerület", "VIII. kerület"],
+    "seeds": [[849, 483]]
+  },
+  {
+    "maz": "01",
+    "evk": "11",
+    "seat": "Budapest VIII. kerület",
+    "settlements": ["VIII. kerület"],
+    "seeds": [[865, 489]]
+  },
+  {
+    "maz": "01",
+    "evk": "12",
+    "seat": "Budapest IX. kerület",
+    "settlements": ["IX. kerület"],
+    "seeds": [[844, 491]]
+  },
+  {
+    "maz": "01",
+    "evk": "13",
+    "seat": "Budapest XX. kerület",
+    "settlements": ["IX. kerület", "XX. kerület"],
+    "seeds": [[861, 510]]
+  },
+  {
+    "maz": "01",
+    "evk": "14",
+    "seat": "Budapest X. kerület",
+    "settlements": ["X. kerület"],
+    "seeds": [[888, 489]]
+  },
+  {
+    "maz": "01",
+    "evk": "15",
+    "seat": "Budapest XI. kerület",
+    "settlements": ["XI. kerület"],
+    "seeds": [[834, 493]]
+  },
+  {
+    "maz": "01",
+    "evk": "16",
+    "seat": "Budapest XI. kerület",
+    "settlements": ["XI. kerület"],
+    "seeds": [[831, 506]]
+  },
+  {
+    "maz": "01",
+    "evk": "17",
+    "seat": "Budapest XI. kerület",
+    "settlements": ["XI. kerület"],
+    "seeds": [[811, 507]]
+  },
+  {
+    "maz": "01",
+    "evk": "18",
+    "seat": "Budapest XII. kerület",
+    "settlements": ["XII. kerület"],
+    "seeds": [[802, 480]]
+  },
+  {
+    "maz": "01",
+    "evk": "19",
+    "seat": "Budapest XIII. kerület",
+    "settlements": ["XIII. kerület"],
+    "seeds": [[844, 461]]
+  },
+  {
+    "maz": "01",
+    "evk": "20",
+    "seat": "Budapest XIII. kerület",
+    "settlements": ["XIII. kerület"],
+    "seeds": [[855, 448]]
+  },
+  {
+    "maz": "01",
+    "evk": "21",
+    "seat": "Budapest XIV. kerület",
+    "settlements": ["XIV. kerület"],
+    "seeds": [[867, 466]]
+  },
+  {
+    "maz": "01",
+    "evk": "22",
+    "seat": "Budapest XIV. kerület",
+    "settlements": ["XIV. kerület"],
+    "seeds": [[886, 471]]
+  },
+  {
+    "maz": "01",
+    "evk": "23",
+    "seat": "Budapest XV. kerület",
+    "settlements": ["XV. kerület"],
+    "seeds": [[890, 447]]
+  },
+  {
+    "maz": "01",
+    "evk": "24",
+    "seat": "Budapest XVI. kerület",
+    "settlements": ["XVI. kerület"],
+    "seeds": [[908, 465]]
+  },
+  {
+    "maz": "01",
+    "evk": "25",
+    "seat": "Budapest XVII. kerület",
+    "settlements": ["XVII. kerület"],
+    "seeds": [[952, 497]]
+  },
+  {
+    "maz": "01",
+    "evk": "26",
+    "seat": "Budapest XVIII. kerület",
+    "settlements": ["X. kerület", "XVIII. kerület"],
+    "seeds": [[909, 513]]
+  },
+  {
+    "maz": "01",
+    "evk": "27",
+    "seat": "Budapest XVIII. kerület",
+    "settlements": ["XVIII. kerület"],
+    "seeds": [[914, 538]]
+  },
+  {
+    "maz": "01",
+    "evk": "28",
+    "seat": "Budapest XIX. kerület",
+    "settlements": ["XIX. kerület"],
+    "seeds": [[888, 516]]
+  },
+  {
+    "maz": "01",
+    "evk": "29",
+    "seat": "Budapest XX. kerület",
+    "settlements": ["XX. kerület"],
+    "seeds": [[885, 559]]
+  },
+  {
+    "maz": "01",
+    "evk": "30",
+    "seat": "Budapest XXI. kerület",
+    "settlements": ["XXI. kerület"],
+    "seeds": [[844, 522]]
+  },
+  {
+    "maz": "01",
+    "evk": "31",
+    "seat": "Budapest XXI. kerület",
+    "settlements": ["XXI. kerület"],
+    "seeds": [[856, 548]]
+  },
+  {
+    "maz": "01",
+    "evk": "32",
+    "seat": "Budapest XXII. kerület",
+    "settlements": ["XXII. kerület"],
+    "seeds": [[808, 547]]
+  },
+  {
+    "maz": "02",
+    "evk": "01",
+    "seat": "Pécs",
+    "settlements": ["Pécs", "Berkesd", "Kozármisleny", "Nagykozár"],
+    "seeds": [[314, 497]]
+  },
+  {
+    "maz": "02",
+    "evk": "02",
+    "seat": "Pécs",
+    "settlements": ["Pécs", "Abaliget", "Kővágószőlős", "Orfű"],
+    "seeds": [[289, 490]]
+  },
+  {
+    "maz": "02",
+    "evk": "03",
+    "seat": "Pécs",
+    "settlements": ["Pécs", "Görcsöny", "Pellérd", "Pogány"],
+    "seeds": [[295, 507]]
+  },
+  {
+    "maz": "02",
+    "evk": "04",
+    "seat": "Komló",
+    "settlements": [
+      "Komló",
+      "Baranyajenő",
+      "Bikal",
+      "Egyházaskozár",
+      "Gödre",
+      "Hosszúhetény",
+      "Magyaregregy",
+      "Magyarhertelend",
+      "Magyarszék",
+      "Mágocs",
+      "Mázaszászvár",
+      "Mindszentgodisa",
+      "Sásd",
+      "Vásárosdombó"
+    ],
+    "seeds": [[303, 464]]
+  },
+  {
+    "maz": "02",
+    "evk": "05",
+    "seat": "Mohács",
+    "settlements": [
+      "Mohács",
+      "Babarc",
+      "Bóly",
+      "Dunaszekcső",
+      "Erzsébet",
+      "Geresdlak",
+      "Hidas",
+      "Himesháza",
+      "Homorúd",
+      "Kölked",
+      "Lánycsók",
+      "Lippó",
+      "Majs",
+      "Mecseknádasd",
+      "Nagynyárád",
+      "Olasz",
+      "Pécsvárad",
+      "Somberek",
+      "Szederkény",
+      "Véménd"
+    ],
+    "seeds": [[351, 504]]
+  },
+  {
+    "maz": "02",
+    "evk": "06",
+    "seat": "Siklós",
+    "settlements": [
+      "Siklós",
+      "Baksa",
+      "Beremend",
+      "Bogádmindszent",
+      "Csányoszró",
+      "Drávaszabolcs",
+      "Egerág",
+      "Egyházasharaszti",
+      "Harkány",
+      "Kémes",
+      "Magyarbóly",
+      "Magyarmecske",
+      "Nagyharsány",
+      "Sellye",
+      "Szalánta",
+      "Újpetre",
+      "Vajszló",
+      "Villány"
+    ],
+    "seeds": [[311, 534]]
+  },
+  {
+    "maz": "02",
+    "evk": "07",
+    "seat": "Szigetvár",
+    "settlements": [
+      "Szigetvár",
+      "Almamellék",
+      "Bicsérd",
+      "Bükkösd",
+      "Dencsháza",
+      "Dobsza",
+      "Drávafok",
+      "Felsőszentmárton",
+      "Hetvehely",
+      "Ibafa",
+      "Kétújfalu",
+      "Királyegyháza",
+      "Mozsgó",
+      "Nagypeterd",
+      "Somogyapáti",
+      "Somogyhárságy",
+      "Szabadszentkirály",
+      "Szentlászló",
+      "Szentlőrinc"
+    ],
+    "seeds": [[250, 495]]
+  },
+  {
+    "maz": "03",
+    "evk": "01",
+    "seat": "Kecskemét",
+    "settlements": ["Kecskemét"],
+    "seeds": [[485, 336]]
+  },
+  {
+    "maz": "03",
+    "evk": "02",
+    "seat": "Kecskemét",
+    "settlements": ["Kecskemét"],
+    "seeds": [[504, 339]]
+  },
+  {
+    "maz": "03",
+    "evk": "03",
+    "seat": "Tiszakécske",
+    "settlements": [
+      "Tiszakécske",
+      "Ágasegyháza",
+      "Ballószög",
+      "Bugac",
+      "Gátér",
+      "Helvécia",
+      "Jakabszállás",
+      "Kunszállás",
+      "Lakitelek",
+      "Nyárlőrinc",
+      "Orgovány",
+      "Pálmonostora",
+      "Szentkirály",
+      "Tiszaalpár",
+      "Tiszaug",
+      "Városföld"
+    ],
+    "seeds": [[485, 371]]
+  },
+  {
+    "maz": "03",
+    "evk": "04",
+    "seat": "Kunszentmiklós",
+    "settlements": [
+      "Kunszentmiklós",
+      "Apostag",
+      "Dunaegyháza",
+      "Dunavecse",
+      "Fülöpháza",
+      "Kerekegyháza",
+      "Kunadacs",
+      "Kunbaracs",
+      "Ladánybene",
+      "Lajosmizse",
+      "Solt",
+      "Szabadszállás",
+      "Szalkszentmárton",
+      "Tass"
+    ],
+    "seeds": [[422, 336]]
+  },
+  {
+    "maz": "03",
+    "evk": "05",
+    "seat": "Kiskunfélegyháza",
+    "settlements": [
+      "Kiskunfélegyháza",
+      "Csólyospálos",
+      "Jászszentlászló",
+      "Kiskunmajsa",
+      "Kömpöc",
+      "Petőfiszállás"
+    ],
+    "seeds": [[515, 368]]
+  },
+  {
+    "maz": "03",
+    "evk": "06",
+    "seat": "Kiskőrös",
+    "settlements": [
+      "Kiskőrös",
+      "Akasztó",
+      "Bócsa",
+      "Csengőd",
+      "Fülöpszállás",
+      "Imrehegy",
+      "Izsák",
+      "Kaskantyú",
+      "Kecel",
+      "Páhi",
+      "Soltszentimre",
+      "Soltvadkert",
+      "Tabdi"
+    ],
+    "seeds": [[447, 389]]
+  },
+  {
+    "maz": "03",
+    "evk": "07",
+    "seat": "Kalocsa",
+    "settlements": [
+      "Kalocsa",
+      "Bátya",
+      "Császártöltés",
+      "Dunapataj",
+      "Dunaszentbenedek",
+      "Dusnok",
+      "Fajsz",
+      "Foktő",
+      "Géderlak",
+      "Hajós",
+      "Harta",
+      "Homokmégy",
+      "Miske",
+      "Nemesnádudvar",
+      "Ordas",
+      "Öregcsertő",
+      "Szakmár",
+      "Uszód"
+    ],
+    "seeds": [[412, 430]]
+  },
+  {
+    "maz": "03",
+    "evk": "08",
+    "seat": "Kiskunhalas",
+    "settlements": [
+      "Kiskunhalas",
+      "Balotaszállás",
+      "Harkakötöny",
+      "Kelebia",
+      "Kisszállás",
+      "Kunfehértó",
+      "Pirtó",
+      "Szank",
+      "Tázlár",
+      "Tompa",
+      "Zsana"
+    ],
+    "seeds": [[469, 435]]
+  },
+  {
+    "maz": "03",
+    "evk": "09",
+    "seat": "Baja",
+    "settlements": [
+      "Baja",
+      "Bátmonostor",
+      "Csátalja",
+      "Dávod",
+      "Dunafalva",
+      "Érsekcsanád",
+      "Hercegszántó",
+      "Nagybaracska",
+      "Sükösd",
+      "Szeremle",
+      "Vaskút"
+    ],
+    "seeds": [[399, 483]]
+  },
+  {
+    "maz": "03",
+    "evk": "10",
+    "seat": "Bácsalmás",
+    "settlements": [
+      "Bácsalmás",
+      "Bácsbokod",
+      "Bácsborsód",
+      "Bácsszőlős",
+      "Borota",
+      "Csávoly",
+      "Csikéria",
+      "Felsőszentiván",
+      "Gara",
+      "Jánoshalma",
+      "Katymár",
+      "Kunbaja",
+      "Madaras",
+      "Mátételke",
+      "Mélykút",
+      "Rém",
+      "Tataháza"
+    ],
+    "seeds": [[447, 477]]
+  },
+  {
+    "maz": "04",
+    "evk": "01",
+    "seat": "Békéscsaba",
+    "settlements": ["Békéscsaba"],
+    "seeds": [[678, 377]]
+  },
+  {
+    "maz": "04",
+    "evk": "02",
+    "seat": "Gyula",
+    "settlements": [
+      "Elek",
+      "Geszt",
+      "Gyula",
+      "Kétegyháza",
+      "Kötegyán",
+      "Lőkösháza",
+      "Mezőgyán",
+      "Méhkerék",
+      "Sarkad",
+      "Sarkadkeresztúr"
+    ],
+    "seeds": [[724, 364]]
+  },
+  {
+    "maz": "04",
+    "evk": "03",
+    "seat": "Békés",
+    "settlements": [
+      "Békés",
+      "Bélmegyer",
+      "Doboz",
+      "Kamut",
+      "Kétsoprony",
+      "Köröstarcsa",
+      "Mezőberény",
+      "Murony",
+      "Tarhos",
+      "Telekgerendás"
+    ],
+    "seeds": [[671, 349]]
+  },
+  {
+    "maz": "04",
+    "evk": "04",
+    "seat": "Szeghalom",
+    "settlements": [
+      "Biharugra",
+      "Bucsa",
+      "Dévaványa",
+      "Ecsegfalva",
+      "Füzesgyarmat",
+      "Kertészsziget",
+      "Körösladány",
+      "Körösnagyharsány",
+      "Körösújfalu",
+      "Okány",
+      "Szeghalom",
+      "Vésztő",
+      "Zsadány"
+    ],
+    "seeds": [[674, 306]]
+  },
+  {
+    "maz": "04",
+    "evk": "05",
+    "seat": "Szarvas",
+    "settlements": [
+      "Békésszentandrás",
+      "Csabacsüd",
+      "Gyomaendrőd",
+      "Hunya",
+      "Kardos",
+      "Kondoros",
+      "Szarvas"
+    ],
+    "seeds": [[632, 350]]
+  },
+  {
+    "maz": "04",
+    "evk": "06",
+    "seat": "Orosháza",
+    "settlements": [
+      "Békéssámson",
+      "Csanádapáca",
+      "Csorvás",
+      "Gádoros",
+      "Gerendás",
+      "Kardoskút",
+      "Nagyszénás",
+      "Orosháza",
+      "Pusztaföldvár",
+      "Tótkomlós"
+    ],
+    "seeds": [[635, 397]]
+  },
+  {
+    "maz": "04",
+    "evk": "07",
+    "seat": "Mezőkovácsháza",
+    "settlements": [
+      "Battonya",
+      "Dombegyház",
+      "Kaszaper",
+      "Kevermes",
+      "Kunágota",
+      "Magyarbánhegyes",
+      "Medgyesbodzás",
+      "Medgyesegyháza",
+      "Mezőhegyes",
+      "Mezőkovácsháza",
+      "Nagybánhegyes",
+      "Nagykamarás",
+      "Újkígyós",
+      "Végegyháza"
+    ],
+    "seeds": [[672, 429]]
+  },
+  {
+    "maz": "05",
+    "evk": "01",
+    "seat": "Miskolc",
+    "settlements": [
+      "Miskolc",
+      "Alsózsolca",
+      "Arnót",
+      "Felsőzsolca",
+      "Gesztely",
+      "Hernádnémeti",
+      "Szirmabesenyő"
+    ],
+    "seeds": [[658, 114]]
+  },
+  {
+    "maz": "05",
+    "evk": "02",
+    "seat": "Miskolc",
+    "settlements": ["Miskolc"],
+    "seeds": [[602, 119]]
+  },
+  {
+    "maz": "05",
+    "evk": "03",
+    "seat": "Miskolc",
+    "settlements": ["Miskolc", "Kistokaj", "Mályi", "Nyékládháza"],
+    "seeds": [[632, 125]]
+  },
+  {
+    "maz": "05",
+    "evk": "04",
+    "seat": "Miskolc",
+    "settlements": ["Miskolc", "Bükkszentkereszt", "Répáshuta"],
+    "seeds": [[635, 109]]
+  },
+  {
+    "maz": "05",
+    "evk": "05",
+    "seat": "Ózd",
+    "settlements": [
+      "Ózd",
+      "Arló",
+      "Borsodnádasd",
+      "Domaháza",
+      "Hangony",
+      "Járdánháza"
+    ],
+    "seeds": [[560, 100]]
+  },
+  {
+    "maz": "05",
+    "evk": "06",
+    "seat": "Sajószentpéter",
+    "settlements": [
+      "Sajószentpéter",
+      "Alacska",
+      "Bánhorváti",
+      "Boldva",
+      "Borsodbóta",
+      "Csernely",
+      "Csokvaomány",
+      "Dédestapolcsány",
+      "Múcsony",
+      "Nagybarca",
+      "Nekézseny",
+      "Parasznya",
+      "Sajóbábony",
+      "Sajókeresztúr",
+      "Sajóvámos",
+      "Sáta",
+      "Tardona"
+    ],
+    "seeds": [[629, 94]]
+  },
+  {
+    "maz": "05",
+    "evk": "07",
+    "seat": "Kazincbarcika",
+    "settlements": [
+      "Kazincbarcika",
+      "Bánréve",
+      "Királd",
+      "Putnok",
+      "Sajókaza",
+      "Sajóvelezd",
+      "Vadna"
+    ],
+    "seeds": [[587, 81]]
+  },
+  {
+    "maz": "05",
+    "evk": "08",
+    "seat": "Edelény",
+    "settlements": [
+      "Edelény",
+      "Aggtelek",
+      "Bódvaszilas",
+      "Felsőnyárád",
+      "Hangács",
+      "Hídvégardó",
+      "Izsófalva",
+      "Kurityán",
+      "Lak",
+      "Perkupa",
+      "Ragály",
+      "Rakaca",
+      "Rudabánya",
+      "Szalonna",
+      "Szendrő",
+      "Szendrőlád",
+      "Szin",
+      "Szögliget",
+      "Zádorfalva"
+    ],
+    "seeds": [[616, 55]]
+  },
+  {
+    "maz": "05",
+    "evk": "09",
+    "seat": "Encs",
+    "settlements": [
+      "Encs",
+      "Abaújszántó",
+      "Abaújvár",
+      "Alsóvadász",
+      "Aszaló",
+      "Baktakék",
+      "Boldogkőváralja",
+      "Felsővadász",
+      "Forró",
+      "Gönc",
+      "Halmaj",
+      "Hernádkércs",
+      "Hernádvécse",
+      "Hidasnémeti",
+      "Homrogd",
+      "Ináncs",
+      "Krasznokvajda",
+      "Méra",
+      "Novajidrány",
+      "Onga",
+      "Selyeb",
+      "Szalaszend",
+      "Szikszó",
+      "Telkibánya",
+      "Vilmány",
+      "Vizsoly"
+    ],
+    "seeds": [[667, 66]]
+  },
+  {
+    "maz": "05",
+    "evk": "10",
+    "seat": "Sátoraljaújhely",
+    "settlements": [
+      "Sátoraljaújhely",
+      "Alsóberecki",
+      "Bodroghalom",
+      "Bodrogolaszi",
+      "Cigánd",
+      "Erdőhorváti",
+      "Füzérkomlós",
+      "Hercegkút",
+      "Hollóháza",
+      "Karcsa",
+      "Mikóháza",
+      "Nagyrozvágy",
+      "Pácin",
+      "Pálháza",
+      "Ricse",
+      "Sárospatak",
+      "Tolcsva",
+      "Vajdácska",
+      "Zemplénagárd"
+    ],
+    "seeds": [[729, 66]]
+  },
+  {
+    "maz": "05",
+    "evk": "11",
+    "seat": "Szerencs",
+    "settlements": [
+      "Szerencs",
+      "Baskó",
+      "Bekecs",
+      "Bodrogkeresztúr",
+      "Csobaj",
+      "Erdőbénye",
+      "Golop",
+      "Györgytarló",
+      "Kenézlő",
+      "Legyesbénye",
+      "Mád",
+      "Megyaszó",
+      "Mezőzombor",
+      "Monok",
+      "Olaszliszka",
+      "Prügy",
+      "Rátka",
+      "Taktaharkány",
+      "Taktakenéz",
+      "Taktaszada",
+      "Tarcal",
+      "Tállya",
+      "Tiszakarád",
+      "Tiszaladány",
+      "Tokaj",
+      "Újcsanálos"
+    ],
+    "seeds": [[696, 101]]
+  },
+  {
+    "maz": "05",
+    "evk": "12",
+    "seat": "Tiszaújváros",
+    "settlements": [
+      "Tiszaújváros",
+      "Ároktő",
+      "Bőcs",
+      "Girincs",
+      "Hejőbába",
+      "Hejőkeresztúr",
+      "Kesznyéten",
+      "Mezőcsát",
+      "Ónod",
+      "Sajóhídvég",
+      "Sajólád",
+      "Sajószöged",
+      "Tiszadorogma",
+      "Tiszakeszi",
+      "Tiszalúc",
+      "Tiszapalkonya",
+      "Tiszatarján"
+    ],
+    "seeds": [[660, 141]]
+  },
+  {
+    "maz": "05",
+    "evk": "13",
+    "seat": "Mezőkövesd",
+    "settlements": [
+      "Mezőkövesd",
+      "Bogács",
+      "Borsodivánka",
+      "Bükkaranyos",
+      "Bükkábrány",
+      "Bükkzsérc",
+      "Cserépfalu",
+      "Egerlövő",
+      "Emőd",
+      "Harsány",
+      "Kisgyőr",
+      "Mezőkeresztes",
+      "Mezőnyárád",
+      "Sály",
+      "Szentistván",
+      "Szomolya",
+      "Tard",
+      "Tibolddaróc",
+      "Tiszabábolna",
+      "Vatta"
+    ],
+    "seeds": [[617, 146]]
+  },
+  {
+    "maz": "06",
+    "evk": "01",
+    "seat": "Szeged",
+    "settlements": ["Szeged", "Deszk", "Kübekháza", "Tiszasziget"],
+    "seeds": [[572, 470]]
+  },
+  {
+    "maz": "06",
+    "evk": "02",
+    "seat": "Szeged",
+    "settlements": [
+      "Szeged",
+      "Mórahalom",
+      "Ásotthalom",
+      "Domaszék",
+      "Öttömös",
+      "Pusztamérges",
+      "Röszke",
+      "Ruzsa",
+      "Zákányszék"
+    ],
+    "seeds": [[514, 463]]
+  },
+  {
+    "maz": "06",
+    "evk": "03",
+    "seat": "Szeged",
+    "settlements": ["Szeged", "Bordány", "Üllés", "Zsombó"],
+    "seeds": [[567, 450]]
+  },
+  {
+    "maz": "06",
+    "evk": "04",
+    "seat": "Csongrád",
+    "settlements": [
+      "Csongrád",
+      "Kistelek",
+      "Baks",
+      "Balástya",
+      "Csánytelek",
+      "Csengele",
+      "Felgyő",
+      "Forráskút",
+      "Ópusztaszer",
+      "Pusztaszer",
+      "Sándorfalva",
+      "Szatymaz",
+      "Tömörkény"
+    ],
+    "seeds": [[543, 425]]
+  },
+  {
+    "maz": "06",
+    "evk": "05",
+    "seat": "Szentes",
+    "settlements": [
+      "Szentes",
+      "Derekegyház",
+      "Eperjes",
+      "Fábiánsebestyén",
+      "Nagymágocs",
+      "Nagytőke",
+      "Szegvár"
+    ],
+    "seeds": [[588, 386]]
+  },
+  {
+    "maz": "06",
+    "evk": "06",
+    "seat": "Hódmezővásárhely",
+    "settlements": ["Hódmezővásárhely", "Mártély", "Mindszent", "Székkutas"],
+    "seeds": [[586, 429]]
+  },
+  {
+    "maz": "06",
+    "evk": "07",
+    "seat": "Makó",
+    "settlements": [
+      "Makó",
+      "Apátfalva",
+      "Csanádpalota",
+      "Földeák",
+      "Királyhegyes",
+      "Kiszombor",
+      "Magyarcsanád",
+      "Maroslele",
+      "Nagylak",
+      "Pitvaros"
+    ],
+    "seeds": [[620, 457]]
+  },
+  {
+    "maz": "07",
+    "evk": "01",
+    "seat": "Székesfehérvár",
+    "settlements": ["Székesfehérvár"],
+    "seeds": [[326, 286]]
+  },
+  {
+    "maz": "07",
+    "evk": "02",
+    "seat": "Székesfehérvár",
+    "settlements": ["Székesfehérvár", "Polgárdi", "Seregélyes", "Soponya"],
+    "seeds": [[322, 316]]
+  },
+  {
+    "maz": "07",
+    "evk": "03",
+    "seat": "Dunaújváros",
+    "settlements": ["Dunaújváros"],
+    "seeds": [[392, 330]]
+  },
+  {
+    "maz": "07",
+    "evk": "04",
+    "seat": "Gárdony",
+    "settlements": [
+      "Gárdony",
+      "Adony",
+      "Baracs",
+      "Beloiannisz",
+      "Besnyő",
+      "Előszállás",
+      "Iváncsa",
+      "Kisapostag",
+      "Mezőfalva",
+      "Nagykarácsony",
+      "Nagyvenyim",
+      "Pákozd",
+      "Perkáta",
+      "Pusztaszabolcs",
+      "Rácalmás",
+      "Szabadegyháza",
+      "Velence"
+    ],
+    "seeds": [[372, 306]]
+  },
+  {
+    "maz": "07",
+    "evk": "05",
+    "seat": "Mór",
+    "settlements": [
+      "Mór",
+      "Bakonycsernye",
+      "Bodajk",
+      "Csákberény",
+      "Csákvár",
+      "Csókakő",
+      "Csór",
+      "Fehérvárcsurgó",
+      "Gánt",
+      "Iszkaszentgyörgy",
+      "Isztimér",
+      "Kincsesbánya",
+      "Magyaralmás",
+      "Nagyveleg",
+      "Nádasdladány",
+      "Pusztavám",
+      "Sárkeresztes",
+      "Sárszentmihály",
+      "Szabadbattyán",
+      "Zámoly"
+    ],
+    "seeds": [[308, 266]]
+  },
+  {
+    "maz": "07",
+    "evk": "06",
+    "seat": "Sárbogárd",
+    "settlements": [
+      "Sárbogárd",
+      "Aba",
+      "Alap",
+      "Cece",
+      "Dég",
+      "Enying",
+      "Kálóz",
+      "Kisláng",
+      "Lajoskomárom",
+      "Lepsény",
+      "Mezőszilas",
+      "Nagylók",
+      "Sárkeresztúr",
+      "Sárosd",
+      "Sárszentágota"
+    ],
+    "seeds": [[343, 343]]
+  },
+  {
+    "maz": "07",
+    "evk": "07",
+    "seat": "Bicske",
+    "settlements": [
+      "Bicske",
+      "Alcsútdoboz",
+      "Baracska",
+      "Ercsi",
+      "Etyek",
+      "Felcsút",
+      "Gyúró",
+      "Kajászó",
+      "Lovasberény",
+      "Martonvásár",
+      "Mány",
+      "Pátka",
+      "Pázmánd",
+      "Ráckeresztúr",
+      "Szár",
+      "Tabajd",
+      "Tordas",
+      "Vál",
+      "Vereb",
+      "Vértesacsa"
+    ],
+    "seeds": [[357, 246]]
+  },
+  {
+    "maz": "08",
+    "evk": "01",
+    "seat": "Győr",
+    "settlements": [
+      "Abda",
+      "Bakonygyirót",
+      "Bakonypéterd",
+      "Bakonyszentlászló",
+      "Bőny",
+      "Csikvánd",
+      "Dunaszeg",
+      "Fenyőfő",
+      "Gönyű",
+      "Gyarmat",
+      "Győrasszonyfa",
+      "Győrság",
+      "Győrújbarát",
+      "Győrújfalu",
+      "Győrszemere",
+      "Győrzámoly",
+      "Ikrény",
+      "Kajárpéc",
+      "Kisbajcs",
+      "Koroncó",
+      "Lázi",
+      "Mezőörs",
+      "Nagyszentjános",
+      "Nyúl",
+      "Öttevény",
+      "Pannonhalma",
+      "Pázmándfalu",
+      "Pér",
+      "Románd",
+      "Sikátor",
+      "Szerecseny",
+      "Táp",
+      "Tápszentmiklós",
+      "Tét",
+      "Tényő",
+      "Töltéstava",
+      "Veszprémvarsány"
+    ],
+    "seeds": [[238, 219]]
+  },
+  {
+    "maz": "08",
+    "evk": "02",
+    "seat": "Győr",
+    "settlements": ["Győr"],
+    "seeds": [[221, 202]]
+  },
+  {
+    "maz": "08",
+    "evk": "03",
+    "seat": "Győr",
+    "settlements": ["Győr"],
+    "seeds": [[232, 195]]
+  },
+  {
+    "maz": "08",
+    "evk": "04",
+    "seat": "Mosonmagyaróvár",
+    "settlements": [
+      "Mosonmagyaróvár",
+      "Ásványráró",
+      "Bezenye",
+      "Darnózseli",
+      "Dunakiliti",
+      "Dunasziget",
+      "Halászi",
+      "Hegyeshalom",
+      "Hédervár",
+      "Kimle",
+      "Levél",
+      "Máriakálnok",
+      "Mosonszolnok",
+      "Püski",
+      "Rajka"
+    ],
+    "seeds": [[173, 154]]
+  },
+  {
+    "maz": "08",
+    "evk": "05",
+    "seat": "Csorna",
+    "settlements": [
+      "Csorna",
+      "Bágyogszovát",
+      "Bogyoszló",
+      "Bősárkány",
+      "Egyed",
+      "Enese",
+      "Győrsövényház",
+      "Jánossomorja",
+      "Kóny",
+      "Lébény",
+      "Mórichida",
+      "Mosonszentmiklós",
+      "Páli",
+      "Rábacsanak",
+      "Rábacsécsény",
+      "Rábapatona",
+      "Rábapordány",
+      "Rábatamási",
+      "Szany",
+      "Szil",
+      "Szilsárkány"
+    ],
+    "seeds": [[181, 203]]
+  },
+  {
+    "maz": "08",
+    "evk": "06",
+    "seat": "Kapuvár",
+    "settlements": [
+      "Kapuvár",
+      "Babót",
+      "Beled",
+      "Fertőd",
+      "Fertőszentmiklós",
+      "Fertőszéplak",
+      "Hegykő",
+      "Hövej",
+      "Iván",
+      "Lövő",
+      "Mihályi",
+      "Nagycenk",
+      "Osli",
+      "Sopronhorpács",
+      "Szakony",
+      "Szárföld",
+      "Újkér",
+      "Veszkény",
+      "Vitnyéd"
+    ],
+    "seeds": [[126, 219]]
+  },
+  {
+    "maz": "08",
+    "evk": "07",
+    "seat": "Sopron",
+    "settlements": ["Sopron", "Ágfalva", "Fertőrákos", "Kópháza", "Harka"],
+    "seeds": [[88, 194]]
+  },
+  {
+    "maz": "09",
+    "evk": "01",
+    "seat": "Debrecen",
+    "settlements": ["Debrecen"],
+    "seeds": [[761, 227]]
+  },
+  {
+    "maz": "09",
+    "evk": "02",
+    "seat": "Debrecen",
+    "settlements": ["Debrecen"],
+    "seeds": [[739, 213]]
+  },
+  {
+    "maz": "09",
+    "evk": "03",
+    "seat": "Debrecen",
+    "settlements": ["Debrecen"],
+    "seeds": [[772, 213]]
+  },
+  {
+    "maz": "09",
+    "evk": "04",
+    "seat": "Hajdúhadház",
+    "settlements": [
+      "Hajdúhadház",
+      "Bagamér",
+      "Fülöp",
+      "Téglás",
+      "Hajdúsámson",
+      "Nyíracsád",
+      "Nyíradony",
+      "Nyírábrány",
+      "Nyírmártonfalva",
+      "Vámospércs"
+    ],
+    "seeds": [[784, 197]]
+  },
+  {
+    "maz": "09",
+    "evk": "05",
+    "seat": "Berettyóújfalu",
+    "settlements": [
+      "Berettyóújfalu",
+      "Bakonszeg",
+      "Bedő",
+      "Biharkeresztes",
+      "Csökmő",
+      "Hencida",
+      "Komádi",
+      "Konyár",
+      "Körösszakál",
+      "Körösszegapáti",
+      "Mezősas",
+      "Pocsaj",
+      "Szentpéterszeg",
+      "Váncsod",
+      "Zsáka"
+    ],
+    "seeds": [[743, 286]]
+  },
+  {
+    "maz": "09",
+    "evk": "06",
+    "seat": "Püspökladány",
+    "settlements": [
+      "Püspökladány",
+      "Báránd",
+      "Biharnagybajom",
+      "Bihartorda",
+      "Földes",
+      "Kaba",
+      "Nádudvar",
+      "Nagyrábé",
+      "Sáp",
+      "Sárrétudvari"
+    ],
+    "seeds": [[696, 263]]
+  },
+  {
+    "maz": "09",
+    "evk": "07",
+    "seat": "Hajdúszoboszló",
+    "settlements": [
+      "Hajdúszoboszló",
+      "Ebes",
+      "Derecske",
+      "Hajdúbagos",
+      "Hajdúszovát",
+      "Hosszúpályi",
+      "Létavértes",
+      "Mikepércs",
+      "Sáránd"
+    ],
+    "seeds": [[725, 236]]
+  },
+  {
+    "maz": "09",
+    "evk": "08",
+    "seat": "Balmazújváros",
+    "settlements": [
+      "Balmazújváros",
+      "Egyek",
+      "Görbeháza",
+      "Hortobágy",
+      "Nagyhegyes",
+      "Polgár",
+      "Tiszacsege"
+    ],
+    "seeds": [[678, 198]]
+  },
+  {
+    "maz": "09",
+    "evk": "09",
+    "seat": "Hajdúböszörmény",
+    "settlements": ["Hajdúböszörmény", "Hajdúdorog", "Hajdúnánás"],
+    "seeds": [[715, 164]]
+  },
+  {
+    "maz": "10",
+    "evk": "01",
+    "seat": "Eger",
+    "settlements": ["Eger", "Felsőtárkány", "Noszvaj"],
+    "seeds": [[582, 145]]
+  },
+  {
+    "maz": "10",
+    "evk": "02",
+    "seat": "Pétervására",
+    "settlements": [
+      "Pétervására",
+      "Bátor",
+      "Bekölce",
+      "Bélapátfalva",
+      "Bodony",
+      "Bükkszék",
+      "Egerbakta",
+      "Egercsehi",
+      "Egerszalók",
+      "Egerszólát",
+      "Istenmezeje",
+      "Mátraballa",
+      "Mátraderecske",
+      "Nagyvisnyó",
+      "Parád",
+      "Recsk",
+      "Sirok",
+      "Szilvásvárad",
+      "Tarnalelesz",
+      "Terpes",
+      "Verpelét"
+    ],
+    "seeds": [[551, 140]]
+  },
+  {
+    "maz": "10",
+    "evk": "03",
+    "seat": "Gyöngyös",
+    "settlements": [
+      "Gyöngyös",
+      "Abasár",
+      "Atkár",
+      "Domoszló",
+      "Gyöngyöshalász",
+      "Gyöngyösoroszi",
+      "Gyöngyöspata",
+      "Gyöngyössolymos",
+      "Gyöngyöstarján",
+      "Kisnána",
+      "Markaz",
+      "Mátraszentimre",
+      "Nagyréde",
+      "Vécs",
+      "Visonta"
+    ],
+    "seeds": [[519, 171]]
+  },
+  {
+    "maz": "10",
+    "evk": "04",
+    "seat": "Hatvan",
+    "settlements": [
+      "Hatvan",
+      "Apc",
+      "Boldog",
+      "Csány",
+      "Ecséd",
+      "Heréd",
+      "Hort",
+      "Lőrinci",
+      "Petőfibánya",
+      "Rózsaszentmárton",
+      "Szücsi"
+    ],
+    "seeds": [[495, 193]]
+  },
+  {
+    "maz": "10",
+    "evk": "05",
+    "seat": "Heves",
+    "settlements": [
+      "Heves",
+      "Adács",
+      "Átány",
+      "Boconád",
+      "Detk",
+      "Erdőtelek",
+      "Erk",
+      "Hevesvezekény",
+      "Kisköre",
+      "Kömlő",
+      "Karácsond",
+      "Nagyfüged",
+      "Pély",
+      "Tarnabod",
+      "Tarnaméra",
+      "Tarnaörs",
+      "Tarnaszentmiklós",
+      "Tarnazsadány",
+      "Tenk",
+      "Tiszanána",
+      "Vámosgyörk",
+      "Visznek"
+    ],
+    "seeds": [[587, 217]]
+  },
+  {
+    "maz": "10",
+    "evk": "06",
+    "seat": "Füzesabony",
+    "settlements": [
+      "Füzesabony",
+      "Aldebrő",
+      "Andornaktálya",
+      "Besenyőtelek",
+      "Feldebrő",
+      "Kál",
+      "Kerecsend",
+      "Maklár",
+      "Mezőszemere",
+      "Mezőtárkány",
+      "Nagyút",
+      "Novaj",
+      "Ostoros",
+      "Poroszló",
+      "Sarud",
+      "Szihalom"
+    ],
+    "seeds": [[586, 175]]
+  },
+  {
+    "maz": "11",
+    "evk": "01",
+    "seat": "Jászberény",
+    "settlements": [
+      "Jászberény",
+      "Jászárokszállás",
+      "Jászfelsőszentgyörgy",
+      "Jászfényszaru"
+    ],
+    "seeds": [[516, 228]]
+  },
+  {
+    "maz": "11",
+    "evk": "02",
+    "seat": "Jászapáti",
+    "settlements": [
+      "Jászapáti",
+      "Alattyán",
+      "Jánoshida",
+      "Jászalsószentgyörgy",
+      "Jászboldogháza",
+      "Jászdózsa",
+      "Jászjákóhalma",
+      "Jászladány",
+      "Jászkisér",
+      "Jászszentandrás",
+      "Jásztelek"
+    ],
+    "seeds": [[553, 237]]
+  },
+  {
+    "maz": "11",
+    "evk": "03",
+    "seat": "Szolnok",
+    "settlements": [
+      "Szolnok",
+      "Besenyszög",
+      "Kőtelek",
+      "Nagykörű",
+      "Szászberek",
+      "Tiszasüly",
+      "Újszász",
+      "Zagyvarékas"
+    ],
+    "seeds": [[556, 275]]
+  },
+  {
+    "maz": "11",
+    "evk": "04",
+    "seat": "Szolnok",
+    "settlements": [
+      "Szolnok",
+      "Rákóczifalva",
+      "Rákócziújfalu",
+      "Szajol",
+      "Tiszajenő",
+      "Tószeg",
+      "Vezseny"
+    ],
+    "seeds": [[558, 303]]
+  },
+  {
+    "maz": "11",
+    "evk": "05",
+    "seat": "Kunszentmárton",
+    "settlements": [
+      "Kunszentmárton",
+      "Cibakháza",
+      "Cserkeszőlő",
+      "Csépa",
+      "Martfű",
+      "Öcsöd",
+      "Tiszaföldvár",
+      "Tiszakürt",
+      "Tiszasas"
+    ],
+    "seeds": [[573, 341]]
+  },
+  {
+    "maz": "11",
+    "evk": "06",
+    "seat": "Mezőtúr",
+    "settlements": [
+      "Mezőtúr",
+      "Kétpó",
+      "Kisújszállás",
+      "Mesterszállás",
+      "Túrkeve"
+    ],
+    "seeds": [[630, 295]]
+  },
+  {
+    "maz": "11",
+    "evk": "07",
+    "seat": "Kunhegyes",
+    "settlements": [
+      "Kunhegyes",
+      "Fegyvernek",
+      "Kenderes",
+      "Kengyel",
+      "Kuncsorba",
+      "Örményes",
+      "Tiszabő",
+      "Tiszagyenda",
+      "Tiszapüspöki",
+      "Tiszaroff",
+      "Tiszatenyő",
+      "Törökszentmiklós"
+    ],
+    "seeds": [[614, 262]]
+  },
+  {
+    "maz": "11",
+    "evk": "08",
+    "seat": "Karcag",
+    "settlements": [
+      "Karcag",
+      "Abádszalók",
+      "Kunmadaras",
+      "Tiszabura",
+      "Tiszaderzs",
+      "Tiszafüred",
+      "Tiszaörs",
+      "Tiszaszentimre",
+      "Tomajmonostora"
+    ],
+    "seeds": [[636, 228]]
+  },
+  {
+    "maz": "12",
+    "evk": "01",
+    "seat": "Tatabánya",
+    "settlements": ["Tatabánya"],
+    "seeds": [[326, 221]]
+  },
+  {
+    "maz": "12",
+    "evk": "02",
+    "seat": "Tata",
+    "settlements": [
+      "Tata",
+      "Baj",
+      "Bajna",
+      "Epöl",
+      "Gyermely",
+      "Kocs",
+      "Környe",
+      "Mocsa",
+      "Nagysáp",
+      "Naszály",
+      "Szárliget",
+      "Szomor",
+      "Szomód",
+      "Tardos",
+      "Tarján",
+      "Várgesztes",
+      "Vértessomló",
+      "Vértesszőlős"
+    ],
+    "seeds": [[302, 205]]
+  },
+  {
+    "maz": "12",
+    "evk": "03",
+    "seat": "Kisbér",
+    "settlements": [
+      "Kisbér",
+      "Ácsteszér",
+      "Bakonysárkány",
+      "Bakonyszombathely",
+      "Bábolna",
+      "Bársonyos",
+      "Bokod",
+      "Császár",
+      "Dad",
+      "Ete",
+      "Kecskéd",
+      "Kömlőd",
+      "Nagyigmánd",
+      "Oroszlány",
+      "Réde",
+      "Súr",
+      "Szákszend"
+    ],
+    "seeds": [[278, 227]]
+  },
+  {
+    "maz": "12",
+    "evk": "04",
+    "seat": "Komárom",
+    "settlements": [
+      "Komárom",
+      "Almásfüzitő",
+      "Neszmély",
+      "Ács",
+      "Bajót",
+      "Lábatlan",
+      "Nyergesújfalu",
+      "Süttő",
+      "Tát",
+      "Tokod"
+    ],
+    "seeds": [[268, 193]]
+  },
+  {
+    "maz": "12",
+    "evk": "05",
+    "seat": "Esztergom",
+    "settlements": [
+      "Esztergom",
+      "Csolnok",
+      "Dág",
+      "Dorog",
+      "Dömös",
+      "Kesztölc",
+      "Leányvár",
+      "Máriahalom",
+      "Pilismarót",
+      "Piliscsév",
+      "Sárisáp"
+    ],
+    "seeds": [[372, 187]]
+  },
+  {
+    "maz": "13",
+    "evk": "01",
+    "seat": "Salgótarján",
+    "settlements": [
+      "Salgótarján",
+      "Bárna",
+      "Cered",
+      "Kazár",
+      "Nagybárkány",
+      "Vizslás"
+    ],
+    "seeds": [[510, 122]]
+  },
+  {
+    "maz": "13",
+    "evk": "02",
+    "seat": "Pásztó",
+    "settlements": [
+      "Pásztó",
+      "Bátonyterenye",
+      "Buják",
+      "Ecseg",
+      "Jobbágyi",
+      "Kálló",
+      "Mátramindszent",
+      "Mátraterenye",
+      "Mátraverebély",
+      "Nemti",
+      "Palotás",
+      "Szirák",
+      "Szurdokpüspöki",
+      "Tar",
+      "Vanyarc"
+    ],
+    "seeds": [[474, 169]]
+  },
+  {
+    "maz": "13",
+    "evk": "03",
+    "seat": "Szécsény",
+    "settlements": [
+      "Szécsény",
+      "Alsótold",
+      "Bercel",
+      "Cserhátsurány",
+      "Endrefalva",
+      "Etes",
+      "Karancskeszi",
+      "Karancslapujtő",
+      "Karancsság",
+      "Kishartyán",
+      "Litke",
+      "Ludányhalászi",
+      "Magyarnándor",
+      "Mihálygerge",
+      "Nagylóc",
+      "Nógrádkövesd",
+      "Nógrádmegyer",
+      "Őrhalom",
+      "Rimóc",
+      "Szanda",
+      "Varsány"
+    ],
+    "seeds": [[471, 134]]
+  },
+  {
+    "maz": "13",
+    "evk": "04",
+    "seat": "Balassagyarmat",
+    "settlements": [
+      "Balassagyarmat",
+      "Dejtár",
+      "Diósjenő",
+      "Drégelypalánk",
+      "Érsekvadkert",
+      "Mohora",
+      "Nagyoroszi",
+      "Nézsa",
+      "Nógrád",
+      "Nőtincs",
+      "Rétság",
+      "Romhány",
+      "Szügy",
+      "Tereske"
+    ],
+    "seeds": [[420, 146]]
+  },
+  {
+    "maz": "14",
+    "evk": "01",
+    "seat": "Szob",
+    "settlements": [
+      "Szob",
+      "Acsa",
+      "Erdőkertes",
+      "Kemence",
+      "Kismaros",
+      "Kóspallag",
+      "Kosd",
+      "Letkés",
+      "Nagybörzsöny",
+      "Nagymaros",
+      "Penc",
+      "Rád",
+      "Szokolya",
+      "Sződ",
+      "Váchartyán",
+      "Vámosmikola",
+      "Veresegyház",
+      "Verőce",
+      "Zebegény"
+    ],
+    "seeds": [[384, 154]]
+  },
+  {
+    "maz": "14",
+    "evk": "02",
+    "seat": "Vác",
+    "settlements": ["Vác", "Göd", "Sződliget"],
+    "seeds": [[422, 182]]
+  },
+  {
+    "maz": "14",
+    "evk": "03",
+    "seat": "Dunakeszi",
+    "settlements": ["Dunakeszi", "Fót", "Mogyoród", "Őrbottyán", "Szada"],
+    "seeds": [[428, 211]]
+  },
+  {
+    "maz": "14",
+    "evk": "04",
+    "seat": "Gödöllő",
+    "settlements": [
+      "Gödöllő",
+      "Csömör",
+      "Isaszeg",
+      "Kerepes",
+      "Kistarcsa",
+      "Nagytarcsa",
+      "Pécel"
+    ],
+    "seeds": [[449, 221]]
+  },
+  {
+    "maz": "14",
+    "evk": "05",
+    "seat": "Aszód",
+    "settlements": [
+      "Aszód",
+      "Bag",
+      "Dány",
+      "Galgahévíz",
+      "Galgamácsa",
+      "Hévízgyörk",
+      "Kartal",
+      "Kóka",
+      "Tura",
+      "Valkó",
+      "Verseg",
+      "Zsámbok"
+    ],
+    "seeds": [[473, 213]]
+  },
+  {
+    "maz": "14",
+    "evk": "06",
+    "seat": "Nagykáta",
+    "settlements": [
+      "Nagykáta",
+      "Farmos",
+      "Gomba",
+      "Mende",
+      "Pánd",
+      "Sülysáp",
+      "Szentlőrinckáta",
+      "Szentmártonkáta",
+      "Tápióbicske",
+      "Tápiógyörgye",
+      "Tápiószele",
+      "Tápiószecső",
+      "Tápiószentmárton",
+      "Tápióság",
+      "Tóalmás",
+      "Úri"
+    ],
+    "seeds": [[494, 250]]
+  },
+  {
+    "maz": "14",
+    "evk": "07",
+    "seat": "Monor",
+    "settlements": ["Monor", "Ecser", "Gyömrő", "Maglód", "Üllő", "Vecsés"],
+    "seeds": [[447, 249]]
+  },
+  {
+    "maz": "14",
+    "evk": "08",
+    "seat": "Érd",
+    "settlements": ["Érd", "Diósd", "Százhalombatta"],
+    "seeds": [[388, 261]]
+  },
+  {
+    "maz": "14",
+    "evk": "09",
+    "seat": "Budaörs",
+    "settlements": [
+      "Budaörs",
+      "Biatorbágy",
+      "Sóskút",
+      "Tárnok",
+      "Törökbálint",
+      "Zsámbék"
+    ],
+    "seeds": [[380, 239]]
+  },
+  {
+    "maz": "14",
+    "evk": "10",
+    "seat": "Pilisvörösvár",
+    "settlements": [
+      "Pilisvörösvár",
+      "Budajenő",
+      "Budakeszi",
+      "Nagykovácsi",
+      "Páty",
+      "Perbál",
+      "Pilisborosjenő",
+      "Piliscsaba",
+      "Pilisszántó",
+      "Pilisszentiván",
+      "Solymár",
+      "Üröm"
+    ],
+    "seeds": [[383, 214]]
+  },
+  {
+    "maz": "14",
+    "evk": "11",
+    "seat": "Szentendre",
+    "settlements": [
+      "Szentendre",
+      "Budakalász",
+      "Csobánka",
+      "Dunabogdány",
+      "Kisoroszi",
+      "Leányfalu",
+      "Pilisszentkereszt",
+      "Pilisszentlászló",
+      "Pomáz",
+      "Pócsmegyer",
+      "Szigetmonostor",
+      "Tahitótfalu",
+      "Visegrád"
+    ],
+    "seeds": [[405, 186]]
+  },
+  {
+    "maz": "14",
+    "evk": "12",
+    "seat": "Szigetszentmiklós",
+    "settlements": [
+      "Szigetszentmiklós",
+      "Dunaharaszti",
+      "Halásztelek",
+      "Szigethalom",
+      "Taksony",
+      "Tököl"
+    ],
+    "seeds": [[410, 259]]
+  },
+  {
+    "maz": "14",
+    "evk": "13",
+    "seat": "Ráckeve",
+    "settlements": [
+      "Ráckeve",
+      "Alsónémedi",
+      "Bugyi",
+      "Dömsöd",
+      "Dunavarsány",
+      "Gyál",
+      "Kiskunlacháza"
+    ],
+    "seeds": [[407, 293]]
+  },
+  {
+    "maz": "14",
+    "evk": "14",
+    "seat": "Dabas",
+    "settlements": [
+      "Dabas",
+      "Csévharaszt",
+      "Hernád",
+      "Inárcs",
+      "Kakucs",
+      "Ócsa",
+      "Örkény",
+      "Pilis",
+      "Táborfalva",
+      "Tatárszentgyörgy",
+      "Újhartyán",
+      "Vasad"
+    ],
+    "seeds": [[450, 284]]
+  },
+  {
+    "maz": "14",
+    "evk": "15",
+    "seat": "Cegléd",
+    "settlements": [
+      "Cegléd",
+      "Albertirsa",
+      "Ceglédbercel",
+      "Csemő",
+      "Dánszentmiklós",
+      "Mikebuda",
+      "Tápiószőlős",
+      "Újszilvás"
+    ],
+    "seeds": [[496, 288]]
+  },
+  {
+    "maz": "14",
+    "evk": "16",
+    "seat": "Nagykőrös",
+    "settlements": [
+      "Nagykőrös",
+      "Abony",
+      "Jászkarajenő",
+      "Kocsér",
+      "Nyársapát",
+      "Törtel"
+    ],
+    "seeds": [[529, 310]]
+  },
+  {
+    "maz": "15",
+    "evk": "01",
+    "seat": "Kaposvár",
+    "settlements": ["Kaposvár"],
+    "seeds": [[245, 440]]
+  },
+  {
+    "maz": "15",
+    "evk": "02",
+    "seat": "Kaposvár",
+    "settlements": [
+      "Kaposvár",
+      "Csököly",
+      "Gölle",
+      "Hetes",
+      "Kadarkút",
+      "Kaposfő",
+      "Kaposmérő",
+      "Mernye",
+      "Nagyberki",
+      "Simonfa",
+      "Somogyaszaló",
+      "Somogyjád",
+      "Somogysárd",
+      "Szenna",
+      "Szentbalázs",
+      "Taszár",
+      "Zimány"
+    ],
+    "seeds": [[221, 461]]
+  },
+  {
+    "maz": "15",
+    "evk": "03",
+    "seat": "Siófok",
+    "settlements": [
+      "Siófok",
+      "Andocs",
+      "Ádánd",
+      "Balatonszabadi",
+      "Igal",
+      "Karád",
+      "Kisbárapáti",
+      "Nagyberény",
+      "Nágocs",
+      "Ságvár",
+      "Tab",
+      "Törökkoppány",
+      "Zamárdi"
+    ],
+    "seeds": [[266, 388]]
+  },
+  {
+    "maz": "15",
+    "evk": "04",
+    "seat": "Balatonboglár",
+    "settlements": [
+      "Balatonboglár",
+      "Balatonberény",
+      "Balatonkeresztúr",
+      "Balatonföldvár",
+      "Balatonszárszó",
+      "Balatonszemes",
+      "Balatonszentgyörgy",
+      "Balatonlelle",
+      "Buzsák",
+      "Fonyód",
+      "Gamás",
+      "Látrány",
+      "Lengyeltóti",
+      "Öreglak",
+      "Somogyvár"
+    ],
+    "seeds": [[226, 383]]
+  },
+  {
+    "maz": "15",
+    "evk": "05",
+    "seat": "Marcali",
+    "settlements": [
+      "Marcali",
+      "Berzence",
+      "Böhönye",
+      "Csurgó",
+      "Iharosberény",
+      "Kéthely",
+      "Mesztegnyő",
+      "Nagybajom",
+      "Nemesvid",
+      "Nikla",
+      "Pusztakovácsi",
+      "Sávoly",
+      "Somogysámson",
+      "Somogyudvarhely",
+      "Tapsony",
+      "Vése",
+      "Zákány"
+    ],
+    "seeds": [[192, 410]]
+  },
+  {
+    "maz": "15",
+    "evk": "06",
+    "seat": "Nagyatád",
+    "settlements": [
+      "Nagyatád",
+      "Babócsa",
+      "Barcs",
+      "Csokonyavisonta",
+      "Darány",
+      "Görgeteg",
+      "Háromfa",
+      "Homokszentgyörgy",
+      "Kutas",
+      "Lakócsa",
+      "Lábod",
+      "Segesd",
+      "Somogyszob",
+      "Vízvár"
+    ],
+    "seeds": [[192, 486]]
+  },
+  {
+    "maz": "16",
+    "evk": "01",
+    "seat": "Nyíregyháza",
+    "settlements": ["Nyíregyháza", "Nyírpazony", "Nyírtelek"],
+    "seeds": [[747, 131]]
+  },
+  {
+    "maz": "16",
+    "evk": "02",
+    "seat": "Nyíregyháza",
+    "settlements": ["Nyíregyháza", "Kálmánháza"],
+    "seeds": [[745, 148]]
+  },
+  {
+    "maz": "16",
+    "evk": "03",
+    "seat": "Tiszavasvári",
+    "settlements": [
+      "Tiszavasvári",
+      "Buj",
+      "Ibrány",
+      "Gávavencsellő",
+      "Nagycserkesz",
+      "Rakamaz",
+      "Timár",
+      "Tiszabercel",
+      "Tiszadada",
+      "Tiszadob",
+      "Tiszaeszlár",
+      "Tiszanagyfalu",
+      "Tiszalök"
+    ],
+    "seeds": [[730, 107]]
+  },
+  {
+    "maz": "16",
+    "evk": "04",
+    "seat": "Nagykálló",
+    "settlements": [
+      "Nagykálló",
+      "Apagy",
+      "Balkány",
+      "Biri",
+      "Bököny",
+      "Érpatak",
+      "Geszteréd",
+      "Kállósemjén",
+      "Levelek",
+      "Napkor",
+      "Nyírtura",
+      "Szakoly",
+      "Újfehértó"
+    ],
+    "seeds": [[770, 171]]
+  },
+  {
+    "maz": "16",
+    "evk": "05",
+    "seat": "Baktalórántháza",
+    "settlements": [
+      "Baktalórántháza",
+      "Demecser",
+      "Gyulaháza",
+      "Kemecse",
+      "Kótaj",
+      "Nagyhalász",
+      "Nyírbogdány",
+      "Nyíribrony",
+      "Nyírkarász",
+      "Nyírtass",
+      "Petneháza",
+      "Ramocsaháza",
+      "Ófehértó",
+      "Vaja",
+      "Vasmegyer"
+    ],
+    "seeds": [[771, 108]]
+  },
+  {
+    "maz": "16",
+    "evk": "06",
+    "seat": "Nyírbátor",
+    "settlements": [
+      "Nyírbátor",
+      "Bátorliget",
+      "Encsencs",
+      "Hodász",
+      "Máriapócs",
+      "Mérk",
+      "Nyírbéltek",
+      "Nyírbogát",
+      "Nyírcsászári",
+      "Nyírderzs",
+      "Nyírgyulaj",
+      "Nyírkáta",
+      "Nyírlugos",
+      "Nyírmihálydi",
+      "Nyírvasvári",
+      "Penészlek",
+      "Piricse"
+    ],
+    "seeds": [[813, 161]]
+  },
+  {
+    "maz": "16",
+    "evk": "07",
+    "seat": "Kisvárda",
+    "settlements": [
+      "Kisvárda",
+      "Ajak",
+      "Anarcs",
+      "Dombrád",
+      "Döge",
+      "Fényeslitke",
+      "Gégény",
+      "Kékcse",
+      "Komoró",
+      "Pátroha",
+      "Szabolcsbáka",
+      "Szabolcsveresmart",
+      "Tiszabezdéd",
+      "Tuzsér",
+      "Záhony"
+    ],
+    "seeds": [[793, 87]]
+  },
+  {
+    "maz": "16",
+    "evk": "08",
+    "seat": "Vásárosnamény",
+    "settlements": [
+      "Vásárosnamény",
+      "Aranyosapáti",
+      "Barabás",
+      "Beregdaróc",
+      "Beregsurány",
+      "Csaroda",
+      "Gemzse",
+      "Ilk",
+      "Jánd",
+      "Lónya",
+      "Mándok",
+      "Mezőladány",
+      "Nyírmada",
+      "Olcsva",
+      "Pap",
+      "Tarpa",
+      "Tiszaadony",
+      "Tiszaszalka",
+      "Tornyospálca",
+      "Varsánygyüre"
+    ],
+    "seeds": [[829, 94]]
+  },
+  {
+    "maz": "16",
+    "evk": "09",
+    "seat": "Mátészalka",
+    "settlements": [
+      "Mátészalka",
+      "Jármi",
+      "Kocsord",
+      "Nagydobos",
+      "Nagyecsed",
+      "Nyírcsaholy",
+      "Nyírmeggyes",
+      "Ópályi",
+      "Ököritófülpös",
+      "Porcsalma",
+      "Szamosszeg",
+      "Tyukod"
+    ],
+    "seeds": [[835, 136]]
+  },
+  {
+    "maz": "16",
+    "evk": "10",
+    "seat": "Fehérgyarmat",
+    "settlements": [
+      "Fehérgyarmat",
+      "Cégénydányád",
+      "Csaholc",
+      "Csenger",
+      "Gacsály",
+      "Jánkmajtis",
+      "Kisar",
+      "Kölcse",
+      "Nagyszekeres",
+      "Nábrád",
+      "Panyola",
+      "Penyige",
+      "Rozsály",
+      "Szatmárcseke",
+      "Tiszabecs",
+      "Tiszakóród",
+      "Tunyogmatolcs"
+    ],
+    "seeds": [[882, 123]]
+  },
+  {
+    "maz": "17",
+    "evk": "01",
+    "seat": "Szekszárd",
+    "settlements": [
+      "Szekszárd",
+      "Báta",
+      "Bogyiszló",
+      "Decs",
+      "Medina",
+      "Őcsény",
+      "Sióagárd",
+      "Szedres",
+      "Tolna"
+    ],
+    "seeds": [[370, 441]]
+  },
+  {
+    "maz": "17",
+    "evk": "02",
+    "seat": "Paks",
+    "settlements": [
+      "Paks",
+      "Bölcske",
+      "Dunaföldvár",
+      "Dunaszentgyörgy",
+      "Fadd",
+      "Gerjen",
+      "Györköny",
+      "Kajdacs",
+      "Kölesd",
+      "Madocsa",
+      "Nagydorog",
+      "Németkér",
+      "Pálfa",
+      "Sárszentlőrinc",
+      "Tengelic"
+    ],
+    "seeds": [[366, 397]]
+  },
+  {
+    "maz": "17",
+    "evk": "03",
+    "seat": "Bonyhád",
+    "settlements": [
+      "Bonyhád",
+      "Alsónána",
+      "Aparhant",
+      "Bátaszék",
+      "Cikó",
+      "Izmény",
+      "Kakasd",
+      "Kéty",
+      "Kisdorog",
+      "Kisvejke",
+      "Mőcsény",
+      "Nagymányok",
+      "Szálka",
+      "Tevel",
+      "Váralja",
+      "Zomba"
+    ],
+    "seeds": [[339, 438]]
+  },
+  {
+    "maz": "17",
+    "evk": "04",
+    "seat": "Dombóvár",
+    "settlements": [
+      "Dombóvár",
+      "Attala",
+      "Dalmand",
+      "Döbrököz",
+      "Gyulaj",
+      "Kaposszekcső",
+      "Kocsola",
+      "Kurd",
+      "Nak",
+      "Szakcs"
+    ],
+    "seeds": [[293, 421]]
+  },
+  {
+    "maz": "17",
+    "evk": "05",
+    "seat": "Tamási",
+    "settlements": [
+      "Tamási",
+      "Felsőnyék",
+      "Fürged",
+      "Gyönk",
+      "Hőgyész",
+      "Iregszemcse",
+      "Magyarkeszi",
+      "Nagykónyi",
+      "Nagyszokoly",
+      "Ozora",
+      "Pincehely",
+      "Regöly",
+      "Simontornya",
+      "Szakály",
+      "Tolnanémedi"
+    ],
+    "seeds": [[319, 387]]
+  },
+  {
+    "maz": "18",
+    "evk": "01",
+    "seat": "Szombathely",
+    "settlements": ["Szombathely"],
+    "seeds": [[91, 282]]
+  },
+  {
+    "maz": "18",
+    "evk": "02",
+    "seat": "Szombathely",
+    "settlements": [
+      "Szombathely",
+      "Egyházasrádóc",
+      "Ják",
+      "Kisunyom",
+      "Nárai",
+      "Pecöl",
+      "Rábahídvég",
+      "Rum",
+      "Sorkifalud",
+      "Szentpéterfa",
+      "Táplánszentkereszt",
+      "Vasszécseny"
+    ],
+    "seeds": [[105, 298]]
+  },
+  {
+    "maz": "18",
+    "evk": "03",
+    "seat": "Kőszeg",
+    "settlements": [
+      "Kőszeg",
+      "Acsád",
+      "Bük",
+      "Bő",
+      "Csepreg",
+      "Felsőcsatár",
+      "Gencsapáti",
+      "Hegyfalu",
+      "Horvátzsidány",
+      "Kőszegszerdahely",
+      "Lukácsháza",
+      "Nemesbőd",
+      "Répcelak",
+      "Simaság",
+      "Söpte",
+      "Szeleste",
+      "Torony",
+      "Vép"
+    ],
+    "seeds": [[93, 258]]
+  },
+  {
+    "maz": "18",
+    "evk": "04",
+    "seat": "Sárvár",
+    "settlements": [
+      "Sárvár",
+      "Boba",
+      "Celldömölk",
+      "Csénye",
+      "Egyházashetye",
+      "Gérce",
+      "Hosszúpereszteg",
+      "Ikervár",
+      "Jánosháza",
+      "Káld",
+      "Kemenesmagasi",
+      "Kenyeri",
+      "Mesteri",
+      "Nagysimonyi",
+      "Nyőgér",
+      "Ostffyasszonyfa",
+      "Ölbő",
+      "Rábapaty",
+      "Sömjénmihályfa",
+      "Vönöck"
+    ],
+    "seeds": [[144, 280]]
+  },
+  {
+    "maz": "18",
+    "evk": "05",
+    "seat": "Körmend",
+    "settlements": [
+      "Körmend",
+      "Alsószölnök",
+      "Apátistvánfalva",
+      "Bajánsenye",
+      "Bérbaltavár",
+      "Csákánydoroszló",
+      "Csehimindszent",
+      "Csörötnek",
+      "Gersekarát",
+      "Győrvár",
+      "Hegyhátszentjakab",
+      "Kám",
+      "Molnaszecsőd",
+      "Nádasd",
+      "Oszkó",
+      "Őriszentpéter",
+      "Pankasz",
+      "Rátót",
+      "Szarvaskend",
+      "Szentgotthárd",
+      "Vasalja",
+      "Vasvár"
+    ],
+    "seeds": [[64, 339]]
+  },
+  {
+    "maz": "19",
+    "evk": "01",
+    "seat": "Ajka",
+    "settlements": [
+      "Ajka",
+      "Csögle",
+      "Devecser",
+      "Halimba",
+      "Kerta",
+      "Kislőd",
+      "Magyarpolány",
+      "Nagyalásony",
+      "Noszlop",
+      "Somlószőlős",
+      "Somlóvásárhely",
+      "Úrkút",
+      "Városlőd"
+    ],
+    "seeds": [[204, 301]]
+  },
+  {
+    "maz": "19",
+    "evk": "02",
+    "seat": "Balatonfüred",
+    "settlements": [
+      "Balatonfüred",
+      "Alsóörs",
+      "Balatonalmádi",
+      "Balatonfőkajár",
+      "Balatonfűzfő",
+      "Balatonkenese",
+      "Balatonudvari",
+      "Balatonvilágos",
+      "Csopak",
+      "Pécsely",
+      "Tihany",
+      "Zánka"
+    ],
+    "seeds": [[289, 321]]
+  },
+  {
+    "maz": "19",
+    "evk": "03",
+    "seat": "Pápa",
+    "settlements": [
+      "Pápa",
+      "Bakonyjákó",
+      "Csót",
+      "Lovászpatona",
+      "Magyargencs",
+      "Marcaltő",
+      "Mezőlak",
+      "Nemesszalók",
+      "Nyárád",
+      "Pápakovácsi",
+      "Pápateszér",
+      "Ugod",
+      "Vaszar"
+    ],
+    "seeds": [[205, 264]]
+  },
+  {
+    "maz": "19",
+    "evk": "04",
+    "seat": "Tapolca",
+    "settlements": [
+      "Tapolca",
+      "Badacsonytomaj",
+      "Balatonederics",
+      "Bazsi",
+      "Csabrendek",
+      "Gógánfa",
+      "Káptalanfa",
+      "Kővágóörs",
+      "Monostorapáti",
+      "Nemesgulács",
+      "Nyirád",
+      "Révfülöp",
+      "Sümeg",
+      "Szigliget",
+      "Zalahaláp"
+    ],
+    "seeds": [[200, 338]]
+  },
+  {
+    "maz": "19",
+    "evk": "05",
+    "seat": "Várpalota",
+    "settlements": [
+      "Várpalota",
+      "Bakonybél",
+      "Bakonyszentkirály",
+      "Berhida",
+      "Borzavár",
+      "Csetény",
+      "Dudar",
+      "Gic",
+      "Ősi",
+      "Öskü",
+      "Tés",
+      "Zirc"
+    ],
+    "seeds": [[250, 268]]
+  },
+  {
+    "maz": "19",
+    "evk": "06",
+    "seat": "Veszprém",
+    "settlements": [
+      "Veszprém",
+      "Herend",
+      "Nagyvázsony",
+      "Nemesvámos",
+      "Szentgál"
+    ],
+    "seeds": [[242, 311]]
+  },
+  {
+    "maz": "19",
+    "evk": "07",
+    "seat": "Veszprém",
+    "settlements": ["Veszprém", "Hajmáskér", "Papkeszi", "Szentkirályszabadja"],
+    "seeds": [[266, 297]]
+  },
+  {
+    "maz": "20",
+    "evk": "01",
+    "seat": "Zalaegerszeg",
+    "settlements": ["Zalaegerszeg"],
+    "seeds": [[117, 348]]
+  },
+  {
+    "maz": "20",
+    "evk": "02",
+    "seat": "Nagykanizsa",
+    "settlements": [
+      "Nagykanizsa",
+      "Murakeresztúr",
+      "Nagyrécse",
+      "Surd",
+      "Belezna"
+    ],
+    "seeds": [[134, 440]]
+  },
+  {
+    "maz": "20",
+    "evk": "03",
+    "seat": "Keszthely",
+    "settlements": [
+      "Keszthely",
+      "Hévíz",
+      "Vonyarcvashegy",
+      "Zalakaros",
+      "Alsópáhok",
+      "Dióskál",
+      "Garabonc",
+      "Karmacs",
+      "Miháld",
+      "Sármellék",
+      "Várvölgy",
+      "Zalaapáti",
+      "Zalakomár",
+      "Zalaszántó",
+      "Balatongyörök",
+      "Cserszegtomaj",
+      "Rezi",
+      "Zalaszabar"
+    ],
+    "seeds": [[170, 359]]
+  },
+  {
+    "maz": "20",
+    "evk": "04",
+    "seat": "Lenti",
+    "settlements": [
+      "Lenti",
+      "Letenye",
+      "Bánokszentgyörgy",
+      "Bázakerettye",
+      "Becsehely",
+      "Csesztreg",
+      "Csömödér",
+      "Felsőrajk",
+      "Fűzvölgy",
+      "Gelse",
+      "Gutorfölde",
+      "Lovászi",
+      "Nova",
+      "Páka",
+      "Pusztamagyaród",
+      "Rédics",
+      "Szemenyecsörnye",
+      "Szepetnek",
+      "Tótszerdahely",
+      "Zalabaksa",
+      "Zalaszentbalázs",
+      "Hahót"
+    ],
+    "seeds": [[111, 412]]
+  },
+  {
+    "maz": "20",
+    "evk": "05",
+    "seat": "Zalaszentgrót",
+    "settlements": [
+      "Zalaszentgrót",
+      "Pacsa",
+      "Zalalövő",
+      "Bagod",
+      "Bak",
+      "Becsvölgye",
+      "Bocfölde",
+      "Bucsuszentlászló",
+      "Csonkahegyhát",
+      "Egervár",
+      "Gellénháza",
+      "Kehidakustány",
+      "Kisgörbő",
+      "Nagykapornak",
+      "Nagykutas",
+      "Óhíd",
+      "Pókaszepetk",
+      "Söjtör",
+      "Teskánd",
+      "Tófej",
+      "Vaspör",
+      "Zalabér",
+      "Zalacsány",
+      "Zalacséb",
+      "Zalaszentiván",
+      "Zalaszentlászló",
+      "Zalatárnok",
+      "Sümegcsehi",
+      "Türje"
+    ],
+    "seeds": [[141, 344]]
+  }
+]
