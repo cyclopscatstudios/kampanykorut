@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "version": "0.1.0"
+  },
+  "listing": {
+    "id": "0005_test_1990_map",
+    "label": "0005: 1990-es térkép teszt (mock)",
+    "description": "Vegyes tesztkampány az 1990-es, 176 egyéni körzetes térképen: 176 + 210 mandátum, a mai egyfordulós motorral.",
+    "year": 0,
+    "tags": ["test"],
+    "campaignBanner": "default-banner.webp",
+    "thinCampaignBanner": "default-banner-thin.webp",
+    "status": "draft"
+  },
+  "files": {
+    "electionConfig": "election_config.json",
+    "voterEnvironmentConfig": "voter_environment_config.json",
+    "candidateListData": "oevk_constituency_results.json",
+    "playableSides": {
+      "green_party": {
+        "emma_wilson": {
+          "questions": "shared/questions.json",
+          "answerEffect": "shared/answer_effects.json"
+        }
+      }
+    }
+  }
+}
