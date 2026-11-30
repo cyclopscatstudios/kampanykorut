@@ -18,6 +18,7 @@ export * from "./PoliticalFocus";
 export * from "./PoliticalRelations";
 export * from "./PollsterEngine";
 export * from "./ProportionalSeatCalculator";
+export * from "./TwoRoundMixedCalculator";
 export * from "./QuestionEligibility";
 export * from "./ResultModifier";
 export * from "./ResultModifier.utils";

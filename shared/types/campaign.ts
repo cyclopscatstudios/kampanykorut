@@ -115,6 +115,7 @@ export interface CalculateResults {
   };
   percentages: PartyResults;
   regions?: RegionSeatResult[];
+  twoRound?: TwoRoundResult;
 }
 
 export interface RegionSeatResult {
@@ -123,6 +124,23 @@ export interface RegionSeatResult {
   seats: number;
   votes: PartyVotes;
   allocation: Record<string, number>;
+  unfilled?: number;
+}
+
+export interface TwoRoundDistrictResult {
+  megyekod: number;
+  oevk: number;
+  firstRound: { votes: PartyVotes; turnout: number; valid: boolean };
+  finalists: string[];
+  secondRound?: { votes: PartyVotes; turnout: number; valid: boolean };
+  winner: string | null;
+}
+
+export interface TwoRoundResult {
+  districts: TwoRoundDistrictResult[];
+  vacantSeats: number;
+  nationalSeats: number;
+  thresholdParties: string[];
 }
 
 export interface PartyResults {

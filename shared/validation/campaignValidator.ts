@@ -1,6 +1,7 @@
 import { evaluateCondition } from "@shared/domain/ConditionEvaluator";
 import { defaultGroups } from "@shared/domain/DefaultGroups";
 import { getQuestionCondition } from "@shared/domain/QuestionEligibility";
+import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/TwoRoundMixedCalculator";
 import {
   CandidateStatus,
   Condition,
@@ -52,7 +53,12 @@ const EFFECT_TYPES = [
 
 const DISTRICT_MAPS = ["2011", "2024", "budapest-districts", "1945", "1990"];
 
-const ELECTION_TYPES = ["parliamentary", "mayoral", "proportional"];
+const ELECTION_TYPES = [
+  "parliamentary",
+  "mayoral",
+  "proportional",
+  "two-round-mixed",
+];
 
 const RESULT_RULES = ["plurality"];
 
@@ -75,6 +81,7 @@ interface Context {
   electionType?: string;
   regionMegyekods?: Set<number>;
   regionIds?: Set<string>;
+  expectedDistricts?: number;
   issueIds: Set<string>;
   playableCandidates: Set<string>;
   eventIds: Set<string>;
@@ -1374,7 +1381,7 @@ function checkProportionalRegions(
       "election-config-invalid",
       "manifest.json",
       "/files/regions",
-      "a proportional election needs a regions file",
+      `a ${String(election.type)} election needs a regions file`,
     );
     return;
   }
@@ -1439,6 +1446,12 @@ function checkProportionalRegions(
   });
   ctx.regionMegyekods = counties;
   ctx.regionIds = ids;
+  if (election.type === "two-round-mixed") {
+    if (isFiniteNumber(data.listSeats) && isFiniteNumber(data.allSeats)) {
+      ctx.expectedDistricts = data.allSeats - regionSeats - data.listSeats;
+    }
+    return;
+  }
   if (
     isFiniteNumber(data.listSeats) &&
     isFiniteNumber(data.allSeats) &&
@@ -1478,6 +1491,65 @@ function checkRegionCoverage(ctx: Context, file: string, data: unknown) {
       `megyekod ${[...missing].sort((a, b) => a - b).join(", ")} is not in any region, so its votes would be lost`,
     );
   }
+  if (
+    ctx.expectedDistricts !== undefined &&
+    data.length !== ctx.expectedDistricts
+  ) {
+    report(
+      ctx,
+      "error",
+      "election-config-invalid",
+      file,
+      "",
+      `${data.length} districts, but allSeats minus the region seats and listSeats leaves ${ctx.expectedDistricts}`,
+    );
+  }
+}
+
+function checkTwoRoundRules(ctx: Context, file: string, election: Json) {
+  const error = (path: string, message: string) =>
+    report(ctx, "error", "election-config-invalid", file, path, message);
+  if (election.rules !== undefined) {
+    if (!isObject(election.rules)) {
+      error("/election/rules", "rules must be an object");
+    } else {
+      for (const [key, value] of Object.entries(election.rules)) {
+        if (!(key in DEFAULT_TWO_ROUND_RULES)) {
+          error(`/election/rules/${key}`, `unknown rule "${key}"`);
+        } else if (!isFiniteNumber(value) || value < 0) {
+          error(
+            `/election/rules/${key}`,
+            `${key} must be a non-negative number`,
+          );
+        }
+      }
+    }
+  }
+  if (election.transfers === undefined) {
+    return;
+  }
+  if (!isObject(election.transfers)) {
+    error("/election/transfers", "transfers must be an object");
+    return;
+  }
+  for (const [party, row] of Object.entries(election.transfers)) {
+    const path = `/election/transfers/${party}`;
+    if (!isObject(row)) {
+      error(path, "a transfer row must be an object of percents");
+      continue;
+    }
+    let total = 0;
+    for (const [target, pct] of Object.entries(row)) {
+      if (!isFiniteNumber(pct) || pct < 0) {
+        error(`${path}/${target}`, "a transfer must be a non-negative percent");
+      } else if (target !== "_abstain") {
+        total += pct;
+      }
+    }
+    if (total > 100) {
+      error(path, `transfers add up to ${total}%, more than 100%`);
+    }
+  }
 }
 
 function checkElectionConfig(
@@ -1500,7 +1572,9 @@ function checkElectionConfig(
   const electionType = checkElectionDefinition(ctx, file, data.election);
   ctx.electionType = electionType;
   const seatKeys =
-    electionType === "parliamentary" || electionType === "proportional"
+    electionType === "parliamentary" ||
+    electionType === "proportional" ||
+    electionType === "two-round-mixed"
       ? ["listSeats", "allSeats", "thresholdPercent"]
       : [];
   for (const key of seatKeys) {
@@ -1520,8 +1594,11 @@ function checkElectionConfig(
       );
     }
   }
-  if (electionType === "proportional") {
+  if (electionType === "proportional" || electionType === "two-round-mixed") {
     checkProportionalRegions(ctx, file, data, regionsFile);
+  }
+  if (electionType === "two-round-mixed") {
+    checkTwoRoundRules(ctx, file, data.election as Json);
   }
   if (!DISTRICT_MAPS.includes(String(data.districtMap))) {
     report(

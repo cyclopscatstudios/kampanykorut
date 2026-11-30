@@ -1,7 +1,20 @@
 {
   "title": "1990-es térkép teszt",
   "year": "2026",
-  "listSeats": 210,
+  "election": {
+    "type": "two-round-mixed",
+    "transfers": {
+      "yellow_party": {
+        "green_party": 45,
+        "red_party": 25
+      },
+      "_other": {
+        "green_party": 20,
+        "red_party": 20
+      }
+    }
+  },
+  "listSeats": 58,
   "allSeats": 386,
   "thresholdPercent": 4,
   "districtMap": "1990",

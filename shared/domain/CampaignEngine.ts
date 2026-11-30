@@ -57,6 +57,10 @@ import {
   isProportionalElection,
 } from "./ProportionalSeatCalculator";
 import {
+  calculateTwoRoundMixedResults,
+  isTwoRoundMixedElection,
+} from "./TwoRoundMixedCalculator";
+import {
   countEligibleQuestions,
   findNextQuestionIndex,
   pickQuestionVariants,
@@ -971,6 +975,19 @@ export class CampaignEngine {
       }
       return {
         results: calculateProportionalResults(candidateListData, parliamentary),
+      };
+    }
+    if (isTwoRoundMixedElection(parliamentary)) {
+      if (!candidateListData) {
+        log.error("Missing candidate data for two-round calculation");
+        return {};
+      }
+      return {
+        results: calculateTwoRoundMixedResults(
+          candidateListData,
+          partyListData,
+          parliamentary,
+        ),
       };
     }
     if (!electionConfig || !isMayoralElection(electionConfig)) {
