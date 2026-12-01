@@ -1,0 +1,194 @@
+[
+  {
+    "id": "mdf",
+    "name": "MDF",
+    "fullName": "Magyar Demokrata Fórum",
+    "color": "#2e7d32"
+  },
+  {
+    "id": "szdsz",
+    "name": "SZDSZ",
+    "fullName": "Szabad Demokraták Szövetsége",
+    "color": "#1565c0"
+  },
+  {
+    "id": "fkgp",
+    "name": "FKgP",
+    "fullName": "Független Kisgazdapárt",
+    "color": "#9e9d24"
+  },
+  {
+    "id": "mszp",
+    "name": "MSZP",
+    "fullName": "Magyar Szocialista Párt",
+    "color": "#d32f2f"
+  },
+  {
+    "id": "fidesz",
+    "name": "Fidesz",
+    "fullName": "Fiatal Demokraták Szövetsége",
+    "color": "#ef6c00"
+  },
+  {
+    "id": "kdnp",
+    "name": "KDNP",
+    "fullName": "Kereszténydemokrata Néppárt",
+    "color": "#f9a825"
+  },
+  {
+    "id": "mszmp",
+    "name": "MSZMP",
+    "fullName": "Magyar Szocialista Munkáspárt",
+    "color": "#7f0000"
+  },
+  {
+    "id": "mszdp",
+    "name": "MSZDP",
+    "fullName": "Magyarországi Szociáldemokrata Párt",
+    "color": "#e57373"
+  },
+  {
+    "id": "agrar",
+    "name": "ASZ",
+    "fullName": "Agrárszövetség",
+    "color": "#6d4c41"
+  },
+  {
+    "id": "hvk",
+    "name": "HVK",
+    "fullName": "Hazafias Választási Koalíció",
+    "color": "#8d6e63"
+  },
+  {
+    "id": "vp",
+    "name": "VP",
+    "fullName": "Vállalkozók Pártja",
+    "color": "#00838f"
+  },
+  {
+    "id": "mnp",
+    "name": "MNP",
+    "fullName": "Magyar Néppárt",
+    "color": "#558b2f"
+  },
+  {
+    "id": "zold",
+    "name": "MZP",
+    "fullName": "Magyarországi Zöld Párt",
+    "color": "#43a047"
+  },
+  {
+    "id": "nkgp",
+    "name": "NKgP",
+    "fullName": "Nemzeti Kisgazda és Polgári Párt",
+    "color": "#827717"
+  },
+  {
+    "id": "szabadsagpart",
+    "name": "Szabadságpárt",
+    "fullName": "Szabadságpárt",
+    "color": "#5c6bc0"
+  },
+  {
+    "id": "skk",
+    "name": "SKK",
+    "fullName": "Somogyi Keresztény Koalíció",
+    "color": "#ffb300"
+  },
+  {
+    "id": "mszap",
+    "name": "MSZAP",
+    "fullName": "Magyarországi Szövetkezeti Agrárpárt",
+    "color": "#a1887f"
+  },
+  {
+    "id": "mfp",
+    "name": "MFP",
+    "fullName": "Magyar Függetlenségi Párt",
+    "color": "#78909c"
+  },
+  {
+    "id": "fmdp",
+    "name": "FMDP",
+    "fullName": "Független Magyar Demokrata Párt",
+    "color": "#90a4ae"
+  },
+  {
+    "id": "fidesz_szdsz",
+    "name": "Fidesz–SZDSZ",
+    "color": "#9e9e9e",
+    "jointOf": {
+      "fidesz": 50,
+      "szdsz": 50
+    }
+  },
+  {
+    "id": "fidesz_kdnp_szdsz",
+    "name": "Fidesz–KDNP–SZDSZ",
+    "color": "#9e9e9e",
+    "jointOf": {
+      "fidesz": 33,
+      "kdnp": 33,
+      "szdsz": 33
+    }
+  },
+  {
+    "id": "agrar_hvk",
+    "name": "Agrárszövetség–HVK",
+    "color": "#9e9e9e",
+    "jointOf": {
+      "agrar": 50,
+      "hvk": 50
+    }
+  },
+  {
+    "id": "hvk_mszp",
+    "name": "HVK–MSZP",
+    "color": "#9e9e9e",
+    "jointOf": {
+      "hvk": 50,
+      "mszp": 50
+    }
+  },
+  {
+    "id": "agrar_mszp",
+    "name": "Agrárszövetség–MSZP",
+    "color": "#9e9e9e",
+    "jointOf": {
+      "agrar": 50,
+      "mszp": 50
+    }
+  },
+  {
+    "id": "agrar_szfv",
+    "name": "Agrárszövetség–SZFV",
+    "color": "#9e9e9e",
+    "jointOf": {
+      "agrar": 50
+    }
+  },
+  {
+    "id": "fuggetlen_1",
+    "name": "Független",
+    "color": "#bdbdbd",
+    "independent": true
+  },
+  {
+    "id": "fuggetlen_2",
+    "name": "Független",
+    "color": "#bdbdbd",
+    "independent": true
+  },
+  {
+    "id": "fuggetlen_3",
+    "name": "Független",
+    "color": "#bdbdbd",
+    "independent": true
+  },
+  {
+    "id": "fuggetlen_4",
+    "name": "Független",
+    "color": "#bdbdbd",
+    "independent": true
+  }
+]

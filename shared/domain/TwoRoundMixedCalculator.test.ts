@@ -331,6 +331,19 @@ describe("calculateTwoRoundMixedResults", () => {
     expect(result).toMatchSnapshot();
   });
 
+  it("takes the given second-round votes instead of projecting them", () => {
+    const result = calculateTwoRoundMixedResults(
+      [district(1, { a: 400, b: 350, c: 250 })],
+      undefined,
+      config({ transfers: { c: { a: 100 } } }),
+      { secondRoundResults: [district(1, { b: 330, a: 300 })] },
+    );
+    const [row] = result.twoRound!.districts;
+    expect(row.finalists).toEqual(["b", "a"]);
+    expect(row.secondRound?.votes).toEqual({ b: 330, a: 300 });
+    expect(row.winner).toBe("b");
+  });
+
   it("uses the territorial list votes when they are given", () => {
     const result = calculateTwoRoundMixedResults(
       [

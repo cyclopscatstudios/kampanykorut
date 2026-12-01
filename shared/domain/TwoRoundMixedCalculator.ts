@@ -35,6 +35,7 @@ export interface TwoRoundOptions {
   // Votes after the first round closed: the second round is projected from
   // these, while the first-round votes still decide fragments and finalists.
   secondRoundBasis?: CandidateListData[];
+  secondRoundResults?: CandidateListData[];
 }
 
 export function isTwoRoundMixedElection(
@@ -277,6 +278,12 @@ export function calculateTwoRoundMixedResults(
       cleanVotes(row.partok),
     ]),
   );
+  const actualSecondRounds = new Map(
+    (options.secondRoundResults ?? []).map((row) => [
+      key(row),
+      cleanVotes(row.partok),
+    ]),
+  );
   const districtSeats: Record<string, number> = {};
   const districtFragments: PartyVotes = {};
   const districts: TwoRoundDistrictResult[] = [];
@@ -291,18 +298,23 @@ export function calculateTwoRoundMixedResults(
     let fragmentVotes: PartyVotes | undefined = first.valid ? votes : undefined;
 
     if (!winner) {
-      finalists = qualifyForSecondRound(
-        votes,
-        first.valid,
-        rules,
-        withdrawals.get(key(row)),
-      );
-      const second = projectSecondRound(
-        basis.get(key(row)) ?? votes,
-        finalists,
-        transfers,
-        rules.secondRoundTurnoutFactor,
-      );
+      const actual = actualSecondRounds.get(key(row));
+      finalists = actual
+        ? ranked(actual).map(([party]) => party)
+        : qualifyForSecondRound(
+            votes,
+            first.valid,
+            rules,
+            withdrawals.get(key(row)),
+          );
+      const second =
+        actual ??
+        projectSecondRound(
+          basis.get(key(row)) ?? votes,
+          finalists,
+          transfers,
+          rules.secondRoundTurnoutFactor,
+        );
       const turnout =
         row.valasztopolgar > 0 ? (sum(second) / row.valasztopolgar) * 100 : 0;
       const valid = turnout > rules.secondRoundTurnoutPercent;
