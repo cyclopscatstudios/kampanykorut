@@ -8,9 +8,9 @@ import {
 import type {
   CandidateListData,
   DistrictPoligon,
+  ParliamentaryElectionConfig,
   PartyListData,
   ProportionalRegion,
-  RawParty,
 } from "@shared/types";
 import { describe, expect, it } from "vitest";
 
@@ -22,26 +22,32 @@ const publicDir = resolve(
 const read = <T>(path: string): T =>
   JSON.parse(readFileSync(join(publicDir, path), "utf8"));
 
+const campaign = "campaigns/1990_rendszervaltas";
 const firstRound = read<CandidateListData[]>(
-  "campaigns/1990/oevk_1990_round1.json",
+  `${campaign}/oevk_constituency_results.json`,
 );
-const secondRound = read<CandidateListData[]>(
-  "campaigns/1990/oevk_1990_round2.json",
+const lists = read<PartyListData[]>(`${campaign}/oevk_list_results.json`);
+const regions = read<ProportionalRegion[]>(`${campaign}/regions.json`);
+const electionConfig = read<ParliamentaryElectionConfig>(
+  `${campaign}/election_config.json`,
 );
-const lists = read<PartyListData[]>("campaigns/1990/list_1990.json");
-const regions = read<ProportionalRegion[]>("campaigns/1990/regions_1990.json");
-const parties = read<RawParty[]>("campaigns/1990/parties_1990.json");
+const secondRound: CandidateListData[] = JSON.parse(
+  readFileSync(
+    join(
+      dirname(fileURLToPath(import.meta.url)),
+      "fixtures/1990_second_round.json",
+    ),
+    "utf8",
+  ),
+);
 const map = read<DistrictPoligon[]>(
   "assets/jsons/shared/valasztokerulet_1990.json",
 );
 
 const config = {
-  thresholdPercent: 4,
-  listSeats: 58,
-  allSeats: 386,
-  parties,
-  election: { type: "two-round-mixed", regions },
-} as unknown as TwoRoundMixedConfig;
+  ...electionConfig,
+  election: { ...electionConfig.election, regions },
+} as TwoRoundMixedConfig;
 
 const key = (megyekod: number | string, oevk: number | string) =>
   `${Number(megyekod)}-${Number(oevk)}`;

@@ -9,7 +9,10 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "public" / "campaigns" / "1990"
+CAMPAIGN = ROOT / "public" / "campaigns" / "1990_rendszervaltas"
+SECOND_ROUND = ROOT.parents[1] / "shared" / "validation" / "fixtures" / "1990_second_round.json"
+SEATS = json.loads((ROOT / "scripts" / "valasztokerulet-1990" / "districts.json").read_text(encoding="utf-8"))
+SEAT = {(int(d["maz"]), int(d["evk"])): d["seat"] for d in SEATS}
 
 # The 1990 files number Jász-Nagykun-Szolnok 16, the map orders the counties by name.
 MAP_COUNTY = {11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 11}
@@ -37,44 +40,32 @@ COUNTY_NAMES = {
     20: "Zala",
 }
 
-PARTIES = [
-    ("mdf", "MDF", "Magyar Demokrata Fórum", "#2e7d32", ["MAGYAR DEMOKRATA FÓRUM"]),
-    ("szdsz", "SZDSZ", "Szabad Demokraták Szövetsége", "#1565c0", ["SZABAD DEMOKRATÁK SZÖVETSÉGE"]),
-    ("fkgp", "FKgP", "Független Kisgazdapárt", "#9e9d24", ["FÜGG. KISGAZDA FÖLDM. POLG. P.", "FÜGG.KISGAZDA FÖLDM. POLG. P."]),
-    ("mszp", "MSZP", "Magyar Szocialista Párt", "#d32f2f", ["MAGYAR SZOCIALISTA PÁRT"]),
-    ("fidesz", "Fidesz", "Fiatal Demokraták Szövetsége", "#ef6c00", ["FIATAL DEMOKRATÁK SZÖVETSÉGE"]),
-    ("kdnp", "KDNP", "Kereszténydemokrata Néppárt", "#f9a825", ["KERESZTÉNYDEMOKRATA NÉPPÁRT"]),
-    ("mszmp", "MSZMP", "Magyar Szocialista Munkáspárt", "#7f0000", ["MAGYAR SZOCIALISTA MUNKÁSPÁRT"]),
-    ("mszdp", "MSZDP", "Magyarországi Szociáldemokrata Párt", "#e57373", ["MO.-I SZOCIÁLDEMOKRATA PÁRT"]),
-    ("agrar", "ASZ", "Agrárszövetség", "#6d4c41", ["AGRÁRSZÖVETSÉG"]),
-    ("hvk", "HVK", "Hazafias Választási Koalíció", "#8d6e63", ["HAZAFIAS VÁLASZTÁSI KOALÍCIÓ"]),
-    ("vp", "VP", "Vállalkozók Pártja", "#00838f", ["VÁLLALKOZÓK PÁRTJA"]),
-    ("mnp", "MNP", "Magyar Néppárt", "#558b2f", ["MAGYAR NÉPPÁRT"]),
-    ("zold", "MZP", "Magyarországi Zöld Párt", "#43a047", ["MAGYARORSZÁGI ZÖLD PÁRT"]),
-    ("nkgp", "NKgP", "Nemzeti Kisgazda és Polgári Párt", "#827717", ["NEMZETI KISGAZDA ÉS POLG. PÁRT"]),
-    ("szabadsagpart", "Szabadságpárt", "Szabadságpárt", "#5c6bc0", ["SZABADSÁGPÁRT"]),
-    ("skk", "SKK", "Somogyi Keresztény Koalíció", "#ffb300", ["SOMOGYI KERESZTÉNY KOALÍCIÓ", "SOMOGYI KERESZTÉNY KOALICIÓ"]),
-    ("mszap", "MSZAP", "Magyarországi Szövetkezeti Agrárpárt", "#a1887f", ["MO.-I SZÖVETKEZETI AGRÁRPÁRT"]),
-    ("mfp", "MFP", "Magyar Függetlenségi Párt", "#78909c", ["MAGYAR FÜGGETLENSÉGI PÁRT"]),
-    ("fmdp", "FMDP", "Független Magyar Demokrata Párt", "#90a4ae", ["FÜGGETL. MAGYAR DEMOKRATA PÁRT"]),
-]
-
-JOINT = [
-    ("fidesz_szdsz", "Fidesz–SZDSZ", {"fidesz": 50, "szdsz": 50}, ["FIDESZ-SZDSZ"]),
-    ("fidesz_kdnp_szdsz", "Fidesz–KDNP–SZDSZ", {"fidesz": 33, "kdnp": 33, "szdsz": 33}, ["FIDESZ-KDNP-SZDSZ"]),
-    ("agrar_hvk", "Agrárszövetség–HVK", {"agrar": 50, "hvk": 50}, ["AGRÁRSZÖV.-HAZAFIAS VÁL.KOAL."]),
-    ("hvk_mszp", "HVK–MSZP", {"hvk": 50, "mszp": 50}, ["HAZAFIAS VÁL.KOAL.-MSZP"]),
-    ("agrar_mszp", "Agrárszövetség–MSZP", {"agrar": 50, "mszp": 50}, ["AGRÁRSZÖVETSÉG-MSZP"]),
-    ("agrar_szfv", "Agrárszövetség–SZFV", {"agrar": 50}, ["AGRÁRSZÖVETSÉG-SZÖV.FALU.VIDÉK"]),
-]
+PARTY_IDS = {
+    "MAGYAR DEMOKRATA FÓRUM": "mdf",
+    "SZABAD DEMOKRATÁK SZÖVETSÉGE": "szdsz",
+    "FÜGG. KISGAZDA FÖLDM. POLG. P.": "fkgp",
+    "FÜGG.KISGAZDA FÖLDM. POLG. P.": "fkgp",
+    "MAGYAR SZOCIALISTA PÁRT": "mszp",
+    "FIATAL DEMOKRATÁK SZÖVETSÉGE": "fidesz",
+    "KERESZTÉNYDEMOKRATA NÉPPÁRT": "kdnp",
+    "MAGYAR SZOCIALISTA MUNKÁSPÁRT": "mszmp",
+    "MO.-I SZOCIÁLDEMOKRATA PÁRT": "mszdp",
+    "AGRÁRSZÖVETSÉG": "agrar",
+    "HAZAFIAS VÁLASZTÁSI KOALÍCIÓ": "hvk",
+    "VÁLLALKOZÓK PÁRTJA": "vp",
+    "FIDESZ-SZDSZ": "fidesz_szdsz",
+    "FIDESZ-KDNP-SZDSZ": "fidesz_kdnp_szdsz",
+    "AGRÁRSZÖV.-HAZAFIAS VÁL.KOAL.": "agrar_hvk",
+    "HAZAFIAS VÁL.KOAL.-MSZP": "hvk_mszp",
+    "AGRÁRSZÖVETSÉG-MSZP": "agrar_mszp",
+    "AGRÁRSZÖVETSÉG-SZÖV.FALU.VIDÉK": "agrar_szfv",
+}
 
 INDEPENDENT = "FÜGGETLEN JELÖLT"
 # The official seat table counts this MSZP-backed winner as independent.
 RUN_AS_INDEPENDENT = {"Németh Miklós"}
 OTHER = "_other"
 
-BY_NAME = {name: pid for pid, _, _, _, names in PARTIES for name in names}
-BY_NAME.update({name: pid for pid, _, _, names in JOINT for name in names})
 
 
 def read(folder, name):
@@ -127,7 +118,7 @@ def district_rounds(folder):
                 if support == INDEPENDENT:
                     pid = independent_ids[((maz, oevk), name)]
                 else:
-                    pid = BY_NAME.get(support, OTHER)
+                    pid = PARTY_IDS.get(support, OTHER)
                 votes[pid] = votes.get(pid, 0) + v
                 if pid != OTHER:
                     names[pid] = [name]
@@ -136,7 +127,7 @@ def district_rounds(folder):
                     "megyekod": maz,
                     "megye": COUNTY_NAMES[maz],
                     "oevk": oevk,
-                    "telepules": f"{COUNTY_NAMES[maz]} {oevk}.",
+                    "telepules": SEAT[(maz, oevk)],
                     "valasztopolgar": heads[(rnd, maz, oevk)],
                     "partok": votes,
                     "jeloltek": names,
@@ -149,42 +140,26 @@ def district_rounds(folder):
 def lists(folder):
     rows = defaultdict(dict)
     for _, maz, _, name, votes in read(folder, "tertet.txt"):
-        pid = BY_NAME[name]
-        rows[county(maz)][pid] = int(votes)
+        pid = PARTY_IDS.get(name, OTHER)
+        rows[county(maz)][pid] = rows[county(maz)].get(pid, 0) + int(votes)
     return [
         {"megyekod": maz, "megye": COUNTY_NAMES[maz], "oevk": 0, "partok": votes}
         for maz, votes in sorted(rows.items())
     ]
 
 
-def parties(independents):
-    out = [
-        {"id": pid, "name": short, "fullName": full, "color": color}
-        for pid, short, full, color, _ in PARTIES
-    ]
-    out += [
-        {"id": pid, "name": name, "color": "#9e9e9e", "jointOf": members}
-        for pid, name, members, _ in JOINT
-    ]
-    out += [
-        {"id": f"fuggetlen_{n}", "name": "Független", "color": "#bdbdbd", "independent": True}
-        for n in range(1, independents + 1)
-    ]
-    return out
-
-
-def write(name, data):
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
     folder = Path(sys.argv[1])
     rounds, independents = district_rounds(folder)
-    write("oevk_1990_round1.json", rounds["1"])
-    write("oevk_1990_round2.json", rounds["2"])
-    write("list_1990.json", lists(folder))
-    write("parties_1990.json", parties(independents))
+    write(CAMPAIGN / "oevk_constituency_results.json", rounds["1"])
+    write(CAMPAIGN / "oevk_list_results.json", lists(folder))
+    write(SECOND_ROUND, rounds["2"])
+    print("independents per district:", independents)
 
 
 if __name__ == "__main__":
