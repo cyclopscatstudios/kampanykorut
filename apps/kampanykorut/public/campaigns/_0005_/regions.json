@@ -14,7 +14,7 @@
   {
     "id": "t03",
     "name": "Bács-Kiskun",
-    "seats": 9,
+    "seats": 8,
     "megyekods": [3]
   },
   {
@@ -62,13 +62,13 @@
   {
     "id": "t11",
     "name": "Jász-Nagykun-Szolnok",
-    "seats": 7,
+    "seats": 6,
     "megyekods": [11]
   },
   {
     "id": "t12",
     "name": "Komárom-Esztergom",
-    "seats": 4,
+    "seats": 5,
     "megyekods": [12]
   },
   {
@@ -116,7 +116,7 @@
   {
     "id": "t20",
     "name": "Zala",
-    "seats": 4,
+    "seats": 5,
     "megyekods": [20]
   }
 ]
