@@ -588,8 +588,7 @@
     "campaigns": {
       "heading": "Elérhető kampányok"
     },
-    "footer": "Kampánykörút — ingyenes, böngészőben futó választási szimuláció.",
-    "footerPrivacy": "Adatkezelési tájékoztató"
+    "footer": "Kampánykörút — ingyenes, böngészőben futó választási szimuláció."
   },
   "news": {
     "heading": "Újdonságok",
@@ -804,5 +803,16 @@
       "results": "Választási összefoglaló a parlament mandátumeloszlásával",
       "mayoral": "Főpolgármester-választási eredmény a 2024-es budapesti kampányban"
     }
+  },
+  "contact": {
+    "label": "Kapcsolat",
+    "email": "E-mail",
+    "emailHint": "Írj nekünk: {{email}}",
+    "github": "GitHub",
+    "githubHint": "A játék nyílt forráskódú: nézd meg a GitHubon",
+    "bug": "Hibajelentés",
+    "bugHint": "Hibát találtál? Jelentsd be a GitHubon",
+    "privacy": "Adatvédelem",
+    "privacyHint": "Adatkezelési tájékoztató"
   }
 }
