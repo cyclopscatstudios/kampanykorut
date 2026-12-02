@@ -23,6 +23,8 @@
     "lint:fix": "eslint . --fix",
     "format:check": "prettier --check .",
     "test": "vitest --config apps/kampanykorut/vite.config.ts",
+    "perf:http": "k6 run performance/http.js",
+    "perf:browser": "k6 run performance/browser.js",
     "validate:campaigns": "vitest run --config apps/kampanykorut/vite.config.ts shared/validation/shippedCampaigns.test.ts",
     "ladle": "npx ladle serve",
     "test-ct": "playwright test --config=apps/kampanykorut/playwright-ct.config.ts",
