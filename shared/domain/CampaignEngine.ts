@@ -27,7 +27,7 @@ import {
   RawQuestion,
   Relation,
   RelationEffect,
-  SecondRoundDealMode,
+  SecondRoundDeal,
   SplitPartyEffect,
   Strategy,
   StrategyReward,
@@ -72,9 +72,7 @@ import {
   splitPartyListVotes,
 } from "./ResultTransformer/PartySplit";
 import {
-  buildDealOffer,
   collectSecondRoundWithdrawals,
-  dealCounts,
   getAffinity,
   getDealChance,
   getInitialTwoRoundState,
@@ -382,9 +380,8 @@ export class CampaignEngine {
   proposeDeal(
     state: CampaignState,
     partner: string,
-    mode: SecondRoundDealMode,
+    offer: Pick<SecondRoundDeal, "theirs" | "ours">,
     electionConfig: ElectionConfig,
-    extra = 0,
     random: () => number = Math.random,
   ): CampaignState {
     const twoRound = state.twoRound;
@@ -398,24 +395,31 @@ export class CampaignEngine {
     ) {
       return state;
     }
-    const offer = buildDealOffer(
-      state.results,
-      player,
-      partner,
-      transfers,
-      mode === "mutual" ? extra : 0,
+    const shared = new Set(
+      (state.results?.twoRound?.districts ?? [])
+        .filter(
+          (d) =>
+            d.secondRound &&
+            d.finalists.includes(player) &&
+            d.finalists.includes(partner),
+        )
+        .map((d) => `${d.megyekod}-${d.oevk}`),
     );
-    if (!offer.theirs.length) return state;
-    const chance = getDealChance(
-      getAffinity(player, partner, transfers),
-      dealCounts(offer),
-      mode,
-    );
-    const deal = {
+    const valid = (w: DistrictWithdrawal, party: string) =>
+      w.party === party && shared.has(`${w.megyekod}-${w.oevk}`);
+    const theirs = offer.theirs.filter((w) => valid(w, partner));
+    const ours = offer.ours.filter((w) => valid(w, player));
+    if (!theirs.length) return state;
+    const chance = getDealChance(getAffinity(player, partner, transfers), {
+      theirs: theirs.length,
+      ours: ours.length,
+    });
+    const deal: SecondRoundDeal = {
       party: partner,
-      mode,
+      mode: ours.length ? "mutual" : "oneSided",
       accepted: random() * 100 < chance,
-      ...offer,
+      theirs,
+      ours,
     };
     return {
       ...state,

@@ -9,6 +9,7 @@ import { track, trackOnce } from "@logic/infra/posthog/track";
 import {
   buildNewspaperEditions,
   getPendingAnnouncement,
+  hasCapitalInset,
   hasUnreadEdition,
   isAwaitingSecondRound,
   isCityDistrictMap,
@@ -253,6 +254,12 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
         <RoundBreakScreen
           plan={secondRoundPlan}
           parties={config.electionConfig.parties}
+          districts={config.districts}
+          capitalCity={
+            hasCapitalInset(config.electionConfig)
+              ? config.districts.filter((d) => d.maz.startsWith("01"))
+              : []
+          }
           onContinue={continueToSecondRound}
         />
       ) : (
