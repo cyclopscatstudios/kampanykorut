@@ -70,6 +70,9 @@ function plan(overrides: Partial<SecondRoundPlan> = {}): SecondRoundPlan {
     askLess: vi.fn(),
     giveMore: vi.fn(),
     giveLess: vi.fn(),
+    choose: vi.fn(),
+    askOptions: vi.fn(() => [{ ...row, oevk: 3, name: "Baranya 3." }]),
+    giveOptions: vi.fn(() => []),
     reset: vi.fn(),
     propose: vi.fn(),
     ...overrides,
@@ -113,6 +116,19 @@ describe("RoundBreakScreen", () => {
     expect(screen.getByTestId("dealGiveMore").hasAttribute("disabled")).toBe(
       true,
     );
+    fireEvent.click(screen.getByTestId("dealSit"));
+    expect(screen.getByTestId("negotiationTable")).toBeTruthy();
+    expect(screen.getByTestId("tableTheirs").textContent).toContain(
+      "Baranya 2.",
+    );
+    fireEvent.click(screen.getByText("Baranya 2."));
+    expect(p.choose).toHaveBeenCalledWith(row, "stay");
+    fireEvent.click(screen.getByText(/Baranya 3\./));
+    expect(p.choose).toHaveBeenCalledWith(
+      expect.objectContaining({ oevk: 3 }),
+      "ask:b",
+    );
+    expect(screen.queryByTestId("handGive")).toBeNull();
     fireEvent.click(screen.getByTestId("dealOffer"));
     expect(p.propose).toHaveBeenCalledWith("b");
 
