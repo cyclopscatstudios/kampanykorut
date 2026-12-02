@@ -78,6 +78,7 @@ export function MapSidePanel({
     <div
       style={{ width, height }}
       data-surface="card"
+      data-tour="estimate"
       className="flex flex-col overflow-hidden rounded-md border border-blue-50/10 bg-blue-400/10"
     >
       {hasCapital && (

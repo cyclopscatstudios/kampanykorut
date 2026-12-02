@@ -22,7 +22,7 @@ export function PoliticalStatusButton({
 
   return (
     <Tooltip content={label} position="bottom">
-      <div className="relative flex">
+      <div className="relative flex" data-tour="political-status">
         <Button
           variant="tertiary"
           iconOnly

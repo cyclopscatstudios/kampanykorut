@@ -75,7 +75,7 @@ export function BottomBar({
                   </div>
                 </>
               )}
-              <div className="px-5">
+              <div data-tour="visit" className="px-5">
                 <Button
                   onClick={onClick}
                   disabled={visitBlocked}

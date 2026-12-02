@@ -50,3 +50,9 @@ export function hasCapitalInset(
     config?.districtMap === "1990"
   );
 }
+
+export function getConstituencySeats(
+  config: Pick<ParliamentaryElectionConfig, "allSeats" | "listSeats">,
+): number {
+  return config.allSeats - config.listSeats;
+}

@@ -328,7 +328,8 @@
     "kampanykorut": {
       "campaignSelector": "Campaign selector",
       "restart": "Restart"
-    }
+    },
+    "tutorial": "Guide"
   },
   "aboutMenu": {
     "openPdf": "Open description (PDF)",
@@ -808,6 +809,155 @@
       "coalition": "A coalition offer after the election in the 1957 campaign",
       "results": "Election summary with the seat distribution in parliament",
       "mayoral": "Mayoral election result in the 2024 Budapest campaign"
+    }
+  },
+  "tutorial": {
+    "entry": "Guide",
+    "welcome": {
+      "title": "Welcome to campaign HQ!",
+      "subtitle": "You're running the campaign. You have three jobs:",
+      "strategicTag": "Strategic mode · {{year}}",
+      "strategicTitle": "You're running the campaign",
+      "strategicTitleLeader": "You lead {{leader}}'s party",
+      "strategicSubtitle": "Good answers aren't enough here: you have to give the party a direction and win allies.",
+      "items": {
+        "district": "Pick a district",
+        "answer": "Answer the questions",
+        "win": "Win the election",
+        "focus": "Choose a direction",
+        "regions": "Campaign in the regions",
+        "majority": "Win a majority"
+      },
+      "majorityHint": "{{majority}} of {{seats}} seats needed",
+      "hintDesktop": "You can restart it any time with the ? button.",
+      "hintMobile": "You can restart it any time from the menu."
+    },
+    "buttons": {
+      "start": "Show me",
+      "skip": "Skip",
+      "next": "Next",
+      "back": "Back",
+      "done": "Let's go!",
+      "open": "Open it",
+      "details": "Details"
+    },
+    "progress": "{{current}} / {{total}}",
+    "steps": {
+      "district": {
+        "title": "Pick a district",
+        "text": "Click a district on the map or in the list, then we'll move on.",
+        "detail": "Each area is a constituency. Its colour shows who is ahead there right now."
+      },
+      "estimate": {
+        "title": "Check your chances",
+        "text": "The estimate shows who leads nationally and in each district.",
+        "detail": "In a toss-up one good answer can flip it. Safe districts are less worth your time."
+      },
+      "visit": {
+        "title": "Go campaign",
+        "text": "This button takes you to the district you picked. Each visit is one question.",
+        "detail": "Opinion moves further in high-swing districts, for you or against you."
+      },
+      "turns": {
+        "title": "Time is short",
+        "text": "Every visit is one round. When they run out, the election comes.",
+        "detail": "You can't reach every district, so choose: go where you can win the most."
+      },
+      "pollsters": {
+        "title": "Pollsters and views",
+        "text": "Switch pollster or map view.",
+        "detail": "Pollsters measure differently. The average is the most reliable, but a single pollster may spot a shift earlier."
+      },
+      "menu": {
+        "title": "Everything else is here",
+        "text": "Save, load, settings, and you can restart this guide from here.",
+        "detail": "Saves stay in this browser for 30 days."
+      },
+      "help": {
+        "title": "Any time again",
+        "text": "This button restarts the guide.",
+        "detail": "A short question guide also comes with your first question."
+      },
+      "question": {
+        "title": "What's going on?",
+        "text": "Read what people in this district are asking you.",
+        "detail": "The question depends on the place you visited and on where the campaign stands."
+      },
+      "answers": {
+        "title": "Make the call",
+        "text": "Pick an answer. Each one appeals to different groups of voters.",
+        "detail": "There's no right or wrong answer. You'll see the effect on the estimate and the map."
+      },
+      "questionNext": {
+        "title": "Lock it in",
+        "text": "Next confirms your decision.",
+        "detail": "If enabled, your advisor briefly comments on your answer."
+      },
+      "questionMap": {
+        "title": "Take a peek",
+        "text": "You can look back at the map; the question will wait.",
+        "detail": "Use “Back to the question” in the header to return."
+      },
+      "focusRequired": {
+        "title": "Set a direction first",
+        "text": "Until you decide where to take the party, you can't start campaigning.",
+        "detail": "Your focus decides who votes for you and who your allies will be."
+      },
+      "politicalStatus": {
+        "title": "Political situation",
+        "text": "This button opens the party's dashboard. Let's take a look!",
+        "detail": "A yellow dot means a decision is waiting or something new happened."
+      },
+      "focusBranch": {
+        "title": "Choose a direction",
+        "text": "You have several paths. Each brings different voters and different allies.",
+        "detail": "You can change your mind until the next round; then it's final. More forks open later."
+      },
+      "focusSelect": {
+        "title": "Your call",
+        "text": "Pick a direction with “Follow this”, then we'll move on.",
+        "detail": "A focus gives no votes by itself: it matters in questions and events."
+      },
+      "relations": {
+        "title": "Who's on your side?",
+        "text": "Parties, social groups and foreign powers: their colour shows how close they are to you.",
+        "detail": "Your decisions improve or sour these relations. A good relation can bring a coalition partner after the election."
+      },
+      "chronicle": {
+        "title": "Chronicle",
+        "text": "The campaign's key events in order, so you can look back any time.",
+        "detail": "Events also pop up on the map; you can read them here later."
+      },
+      "dashboardBack": {
+        "title": "Back to the map",
+        "text": "This takes you back to the campaign.",
+        "detail": "You can reopen the Political situation page from the header any time."
+      },
+      "regions": {
+        "title": "Regions, not districts",
+        "text": "People vote for lists: each region shares out its seats by vote share. Click a region.",
+        "detail": "There are {{regionalSeats}} regional and {{listSeats}} national list seats. A majority takes {{majority}}; short of that you need a coalition."
+      },
+      "issues": {
+        "title": "What does the region care about?",
+        "text": "The strength of each issue shows what can win votes here.",
+        "detail": "Your answers shape the party's stance on the issues. Where an issue is strong, votes move further."
+      },
+      "visitStrategic": {
+        "title": "Go campaign",
+        "text": "This button takes you to the region. You have {{turns}} rounds; every visit is one question.",
+        "detail": "Questions marked as strategic decisions also shape later questions and events."
+      },
+      "strategicBadge": {
+        "title": "Strategic decision",
+        "text": "This mark means your answer also shapes later questions.",
+        "detail": "Such a decision can set off an event or change how a group feels about your party."
+      },
+      "answersStrategic": {
+        "title": "Several paths",
+        "text": "Each answer appeals to different groups. You won't see the effect in advance.",
+        "detail": "Read the question for who the decision affects. You'll see the result on the estimate and the Relations tab."
+      }
     }
   }
 }

@@ -327,7 +327,8 @@
     "kampanykorut": {
       "campaignSelector": "Kampányválasztó",
       "restart": "Újraindítás"
-    }
+    },
+    "tutorial": "Útmutató"
   },
   "aboutMenu": {
     "openPdf": "Leírás megnyitása (PDF)",
@@ -803,6 +804,155 @@
       "coalition": "Koalíciós ajánlat a választás után az 1957-es kampányban",
       "results": "Választási összefoglaló a parlament mandátumeloszlásával",
       "mayoral": "Főpolgármester-választási eredmény a 2024-es budapesti kampányban"
+    }
+  },
+  "tutorial": {
+    "entry": "Útmutató",
+    "welcome": {
+      "title": "Üdv a kampánystábban!",
+      "subtitle": "Te vezeted a kampányt. Három dolgod van:",
+      "strategicTag": "Stratégiai mód · {{year}}",
+      "strategicTitle": "Te vezeted a kampányt",
+      "strategicTitleLeader": "Te vezeted {{leader}} pártját",
+      "strategicSubtitle": "Itt nem elég jól válaszolni: irányt kell adnod a pártnak, és szövetségeseket kell szerezned.",
+      "items": {
+        "district": "Válassz körzetet",
+        "answer": "Válaszolj a kérdésekre",
+        "win": "Nyerd meg a választást",
+        "focus": "Válassz irányt",
+        "regions": "Kampányolj a régiókban",
+        "majority": "Szerezz többséget"
+      },
+      "majorityHint": "{{majority}} mandátum kell a {{seats}} közül",
+      "hintDesktop": "Később a ? gombbal bármikor újraindíthatod.",
+      "hintMobile": "Később a menüből bármikor újraindíthatod."
+    },
+    "buttons": {
+      "start": "Mutasd meg",
+      "skip": "Kihagyom",
+      "next": "Tovább",
+      "back": "Vissza",
+      "done": "Kezdjük!",
+      "open": "Megnyitom",
+      "details": "Részletek"
+    },
+    "progress": "{{current}} / {{total}}",
+    "steps": {
+      "district": {
+        "title": "Válassz körzetet",
+        "text": "Kattints egy körzetre a térképen vagy a listában, utána mehetünk tovább.",
+        "detail": "Minden folt egy választókerület. A színe azt mutatja, ki vezet ott most."
+      },
+      "estimate": {
+        "title": "Nézd meg az esélyeidet",
+        "text": "A becslés megmutatja, ki vezet országosan és az egyes körzetekben.",
+        "detail": "Billegő körzetben egy jó válasz is fordíthat. A biztos körzetekre kevésbé érdemes időt szánni."
+      },
+      "visit": {
+        "title": "Indulj kampányolni",
+        "text": "Ezzel a gombbal látogatsz el a kiválasztott körzetbe. Egy látogatás egy kérdés.",
+        "detail": "A magas ingadozású körzetekben nagyobbat mozdul a hangulat, akár a te javadra, akár ellened."
+      },
+      "turns": {
+        "title": "Fogy az idő",
+        "text": "Minden látogatás egy forduló. Ha elfogynak, jön a választás.",
+        "detail": "Nem jutsz el minden körzetbe, ezért válogass: oda menj, ahol a legtöbbet nyerhetsz."
+      },
+      "pollsters": {
+        "title": "Kutatók és nézetek",
+        "text": "Válts közvélemény-kutatót vagy térképnézetet.",
+        "detail": "A kutatók eltérően mérnek. Az átlag a legmegbízhatóbb, de egy-egy kutató korábban jelezheti a fordulatot."
+      },
+      "menu": {
+        "title": "Minden más itt van",
+        "text": "Mentés, betöltés, beállítások, és innen indíthatod újra ezt az útmutatót.",
+        "detail": "A mentések ebben a böngészőben maradnak, 30 napig."
+      },
+      "help": {
+        "title": "Bármikor újra",
+        "text": "Ezzel a gombbal újraindíthatod ezt az útmutatót.",
+        "detail": "Az első kérdésnél egy rövid kérdés-útmutató is jön."
+      },
+      "question": {
+        "title": "Mi a helyzet?",
+        "text": "Olvasd el, mivel fordulnak hozzád ebben a körzetben.",
+        "detail": "A kérdés a meglátogatott helyhez és a kampány aktuális állásához kötődik."
+      },
+      "answers": {
+        "title": "Döntsd el",
+        "text": "Válassz egy választ. Mindegyik más választói csoportoknak tetszik.",
+        "detail": "Nincs jó vagy rossz válasz. A hatást a becslésen és a térképen látod majd."
+      },
+      "questionNext": {
+        "title": "Véglegesítsd",
+        "text": "A Következő gombbal lezárod a döntést.",
+        "detail": "Ha be van kapcsolva, a tanácsadód röviden értékeli a válaszodat."
+      },
+      "questionMap": {
+        "title": "Kukkants ki",
+        "text": "Visszanézhetsz a térképre, a kérdés megvár.",
+        "detail": "A fejlécben a „Vissza a kérdéshez” gombbal térsz vissza."
+      },
+      "focusRequired": {
+        "title": "Előbb irányt kell adnod",
+        "text": "Amíg nem döntöd el, merre viszed a pártot, nem indulhatsz kampányolni.",
+        "detail": "A fókusz határozza meg, kik szavaznak rád, és kik lesznek a szövetségeseid."
+      },
+      "politicalStatus": {
+        "title": "Politikai helyzet",
+        "text": "Ez a gomb nyitja a párt irányítópultját. Nézzük meg!",
+        "detail": "A sárga pötty jelzi, ha döntés vár rád, vagy új esemény történt."
+      },
+      "focusBranch": {
+        "title": "Válassz irányt",
+        "text": "Több út közül választhatsz. Mindegyik más szavazókat és más szövetségeseket hoz.",
+        "detail": "A döntést a következő fordulóig még megváltoztathatod, utána végleges. Később újabb elágazások nyílnak."
+      },
+      "focusSelect": {
+        "title": "Most te döntesz",
+        "text": "Válassz egy irányt az „Ezt követem” gombbal, utána mehetünk tovább.",
+        "detail": "A fókusz nem ad azonnal szavazatot: a kérdéseknél és az eseményeknél számít, merre indultál."
+      },
+      "relations": {
+        "title": "Kire számíthatsz?",
+        "text": "Pártok, társadalmi csoportok és külföld: a színük mutatja, mennyire állnak melletted.",
+        "detail": "A döntéseid javítják vagy rontják ezeket a viszonyokat. A jó viszony a választás után koalíciós partnert hozhat."
+      },
+      "chronicle": {
+        "title": "Krónika",
+        "text": "A kampány fontos eseményei sorban, hogy bármikor visszanézhesd őket.",
+        "detail": "Az eseményeket felugró ablak is jelzi a térképen, itt később is elolvashatod őket."
+      },
+      "dashboardBack": {
+        "title": "Vissza a térképre",
+        "text": "Innen térsz vissza a kampányhoz.",
+        "detail": "A Politikai helyzet oldalt bármikor újra megnyithatod a fejlécből."
+      },
+      "regions": {
+        "title": "Régiók, nem körzetek",
+        "text": "Listákra szavaznak, a régiók szavazatarány szerint osztják a mandátumokat. Kattints egy régióra.",
+        "detail": "{{regionalSeats}} területi és {{listSeats}} országos listás mandátum van. A többséghez {{majority}} kell, különben koalíciót kell kötnöd."
+      },
+      "issues": {
+        "title": "Mi érdekli a régiót?",
+        "text": "Az ügyek ereje megmutatja, mivel lehet itt szavazatot nyerni.",
+        "detail": "A válaszaid alakítják a párt álláspontját az ügyekben. Ahol egy ügy erős, ott nagyobbat mozdul a szavazat."
+      },
+      "visitStrategic": {
+        "title": "Indulj kampányolni",
+        "text": "Ezzel a gombbal látogatsz el a régióba. {{turns}} forduló van, minden látogatás egy kérdés.",
+        "detail": "A stratégiai döntéssel jelölt kérdések a későbbi kérdéseket és eseményeket is befolyásolják."
+      },
+      "strategicBadge": {
+        "title": "Stratégiai döntés",
+        "text": "Ez a jel azt mutatja, hogy a válaszod a későbbi kérdéseket is alakítja.",
+        "detail": "Egy ilyen döntés eseményt indíthat el, vagy megváltoztathatja egy csoport viszonyát a pártodhoz."
+      },
+      "answersStrategic": {
+        "title": "Több út",
+        "text": "Minden válasz más csoportoknak tetszik. A hatást előre nem látod.",
+        "detail": "A kérdés szövegéből érdemes kiolvasni, kit érint a döntés. Az eredményt a becslésen és a Viszonyok fülön látod."
+      }
     }
   }
 }

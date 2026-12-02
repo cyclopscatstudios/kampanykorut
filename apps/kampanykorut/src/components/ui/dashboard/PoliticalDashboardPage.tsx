@@ -3,6 +3,7 @@ import {
   createCampaignEngine,
   StateEngine,
 } from "@logic/application";
+import { getActiveStep, useTutorialRun } from "@logic/application/tutorial";
 import {
   autoSelectCompletedFocus,
   buildDashboardOverview,
@@ -66,6 +67,12 @@ export function PoliticalDashboardPage() {
       : null,
   );
   const [tab, setTab] = useState<DashboardTab>("overview");
+  const tutorialTab = getActiveStep(
+    useTutorialRun(stateEngine.getSessionId()),
+  )?.dashboardTab;
+  const [syncedTutorialTab, setSyncedTutorialTab] = useState<
+    DashboardTab | undefined
+  >();
   const hasFocuses = getFocuses(config).length > 0;
   const relationGroups = useMemo(
     () => (stored ? buildRelationGroups(stored, config) : []),
@@ -77,6 +84,11 @@ export function PoliticalDashboardPage() {
     ...(relationGroups.length > 0 ? (["relations"] as const) : []),
     "chronicle",
   ];
+  // The guide opens the tab its current step points into.
+  if (tutorialTab !== syncedTutorialTab) {
+    setSyncedTutorialTab(tutorialTab);
+    if (tutorialTab && tabs.includes(tutorialTab)) setTab(tutorialTab);
+  }
 
   const overview = useMemo(
     () => (state ? buildDashboardOverview(state, config) : undefined),
@@ -140,6 +152,7 @@ export function PoliticalDashboardPage() {
 
   return (
     <GameChrome
+      tutorialPage="dashboard"
       state={state}
       config={config}
       pollsterData={state.pollingOpnions ?? null}
@@ -162,6 +175,7 @@ export function PoliticalDashboardPage() {
                 goToCampaign(campaignId, stateEngine.getSessionId())
               }
               testId="politicalDashboardBack"
+              data-tour="dashboard-back"
             >
               <Button.Icon name="arrow-left" />
               <Button.Text>{t("politicalDashboard.back")}</Button.Text>
@@ -178,6 +192,7 @@ export function PoliticalDashboardPage() {
                 selected={tab === id}
                 onClick={() => setTab(id)}
                 testId={`dashboardTab-${id}`}
+                data-tour={`dashboard-tab-${id}`}
               >
                 <Button.Text>{t(`politicalDashboard.tabs.${id}`)}</Button.Text>
               </Button>

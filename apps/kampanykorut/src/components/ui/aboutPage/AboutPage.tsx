@@ -160,9 +160,13 @@ export function AboutPage() {
   const navigate = useNavigate();
   const { settings } = useSettings();
   const allCampaigns = useGetCampaigns();
-  const campaigns = sortCampaigns(
-    allCampaigns.filter((campaign) => isCampaignListed(campaign)),
-    "year",
+  const campaigns = useMemo(
+    () =>
+      sortCampaigns(
+        allCampaigns.filter((campaign) => isCampaignListed(campaign)),
+        "year",
+      ),
+    [allCampaigns],
   );
   const quickStart = useQuickStart(campaigns);
   const [isStartingRandom, setIsStartingRandom] = useState(false);

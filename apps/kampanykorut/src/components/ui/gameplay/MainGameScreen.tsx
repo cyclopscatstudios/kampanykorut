@@ -1,5 +1,6 @@
 import { StateEngine, useElectionState } from "@logic/application";
 import { useSettings } from "@logic/application/hooks/useSettings";
+import { useTutorialRun } from "@logic/application/tutorial";
 import {
   getLoadDurationBucket,
   getRunProperties,
@@ -117,6 +118,8 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     () => buildNewspaperEditions(state, config),
     [state, config],
   );
+  const tutorialRun = useTutorialRun(sessionId);
+
   const hasUnreadPaper = hasUnreadEdition(state);
   const autoOpenPaper = settings.newspaperAutoOpen !== false;
   const isArrivalOpen =
@@ -128,6 +131,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !flow.pendingAdvisor &&
     !pendingAnnouncement &&
     !isIntroOpen &&
+    !tutorialRun &&
     flow.currentView === "MapView";
 
   const openArchive = () => {
@@ -197,6 +201,8 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
 
   return (
     <GameChrome
+      tutorialPage={flow.currentView === "QuestionView" ? "question" : "map"}
+      hasSelectedDistrict={Boolean(flow.selectedDistrict)}
       state={state}
       config={config}
       pollsterData={state.pollingOpnions ?? null}

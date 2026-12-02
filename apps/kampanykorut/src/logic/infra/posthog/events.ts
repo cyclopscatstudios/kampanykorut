@@ -1,4 +1,4 @@
-import type { MayoralOutcome } from "@shared/types";
+import type { MayoralOutcome, TutorialId } from "@shared/types";
 import { v4 as uuidv4 } from "uuid";
 
 export const ANALYTICS_SCHEMA_VERSION = 1;
@@ -62,6 +62,13 @@ export interface AnalyticsEvents {
   result_shared: RunProperties & {
     outcome: CampaignOutcome;
     channel: "native" | "download";
+  };
+  tutorial_started: { tour: TutorialId; replay: boolean; campaign_id?: string };
+  tutorial_closed: {
+    tour: TutorialId;
+    outcome: "completed" | "skipped";
+    step: string;
+    campaign_id?: string;
   };
 }
 

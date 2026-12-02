@@ -27,6 +27,7 @@ export function MapWrapper({
   electionConfig,
   overlay,
   changes,
+  tourId,
 }: {
   districts: DistrictPoligon[];
   handleDistrict?: (r: District) => void;
@@ -41,6 +42,7 @@ export function MapWrapper({
   electionConfig?: ElectionConfig;
   overlay?: ReactNode;
   changes?: Record<string, MapChange>;
+  tourId?: string;
 }) {
   const initialView = view ?? { x: 0, y: 0, w: width, h: height };
   const [viewBox, setViewBox] = useState<ViewBox>(initialView);
@@ -60,6 +62,7 @@ export function MapWrapper({
     <div
       style={{ width, height }}
       data-surface="card"
+      data-tour={tourId}
       className={classNames(
         "relative overflow-hidden rounded-md bg-blue-400/10 border border-blue-50/10",
         className,

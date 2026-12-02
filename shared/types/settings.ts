@@ -2,6 +2,12 @@ import { supportedLanguages } from "./languages";
 
 export type LanguageId = (typeof supportedLanguages)[number]["id"];
 
+export type TutorialId =
+  | "classic"
+  | "classicQuestion"
+  | "strategic"
+  | "strategicQuestion";
+
 export interface GameSettings {
   showAdvisorFeedback: boolean;
   language: LanguageId;
