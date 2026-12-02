@@ -27,6 +27,7 @@ import {
   RawQuestion,
   Relation,
   RelationEffect,
+  SecondRoundDeal,
   SplitPartyEffect,
   Strategy,
   StrategyReward,
@@ -71,9 +72,12 @@ import {
   splitPartyListVotes,
 } from "./ResultTransformer/PartySplit";
 import {
+  collectSecondRoundWithdrawals,
+  getAffinity,
+  getDealChance,
   getInitialTwoRoundState,
-  recommendRivalWithdrawals,
-  recommendWithdrawals,
+  getSecondRoundTransfers,
+  isDealPartner,
 } from "./TwoRound";
 import {
   calculateTwoRoundMixedResults,
@@ -335,6 +339,94 @@ export class CampaignEngine {
     };
   }
 
+  private planSecondRound(
+    state: CampaignState,
+    playerWithdrawals: DistrictWithdrawal[] | undefined,
+    electionConfig: ElectionConfig,
+  ): TwoRoundState {
+    const withdrawals = collectSecondRoundWithdrawals(
+      state.results,
+      state.playerSide?.partyId,
+      playerWithdrawals,
+      getSecondRoundTransfers(electionConfig),
+      state.twoRound?.deals,
+    );
+    return {
+      round: 2,
+      firstRound: state.twoRound?.firstRound,
+      withdrawals,
+      ...(state.twoRound?.deals && { deals: state.twoRound.deals }),
+    };
+  }
+
+  previewSecondRound(
+    state: CampaignState,
+    playerWithdrawals: DistrictWithdrawal[],
+    electionConfig: ElectionConfig,
+  ): CalculateResults["twoRound"] {
+    if (!state.twoRound?.awaitingSecondRound) {
+      return state.results?.twoRound;
+    }
+    return this.calculateResults(
+      state.candidateListData,
+      state.partyListData,
+      electionConfig,
+      state.partyListVotes,
+      getInactiveCandidateIds(state),
+      this.planSecondRound(state, playerWithdrawals, electionConfig),
+    ).results?.twoRound;
+  }
+
+  proposeDeal(
+    state: CampaignState,
+    partner: string,
+    offer: Pick<SecondRoundDeal, "theirs" | "ours">,
+    electionConfig: ElectionConfig,
+    random: () => number = Math.random,
+  ): CampaignState {
+    const twoRound = state.twoRound;
+    const player = state.playerSide?.partyId;
+    const transfers = getSecondRoundTransfers(electionConfig);
+    if (
+      !twoRound?.awaitingSecondRound ||
+      !player ||
+      !isDealPartner(player, partner, transfers) ||
+      twoRound.deals?.some((deal) => deal.party === partner)
+    ) {
+      return state;
+    }
+    const shared = new Set(
+      (state.results?.twoRound?.districts ?? [])
+        .filter(
+          (d) =>
+            d.secondRound &&
+            d.finalists.includes(player) &&
+            d.finalists.includes(partner),
+        )
+        .map((d) => `${d.megyekod}-${d.oevk}`),
+    );
+    const valid = (w: DistrictWithdrawal, party: string) =>
+      w.party === party && shared.has(`${w.megyekod}-${w.oevk}`);
+    const theirs = offer.theirs.filter((w) => valid(w, partner));
+    const ours = offer.ours.filter((w) => valid(w, player));
+    if (!theirs.length) return state;
+    const chance = getDealChance(getAffinity(player, partner, transfers), {
+      theirs: theirs.length,
+      ours: ours.length,
+    });
+    const deal: SecondRoundDeal = {
+      party: partner,
+      mode: ours.length ? "mutual" : "oneSided",
+      accepted: random() * 100 < chance,
+      theirs,
+      ours,
+    };
+    return {
+      ...state,
+      twoRound: { ...twoRound, deals: [...(twoRound.deals ?? []), deal] },
+    };
+  }
+
   startSecondRound(
     state: CampaignState,
     playerWithdrawals: DistrictWithdrawal[] | undefined,
@@ -346,23 +438,11 @@ export class CampaignEngine {
     if (!twoRound?.awaitingSecondRound) {
       return state;
     }
-    const parliamentary = getParliamentaryConfig(electionConfig);
-    const transfers = isTwoRoundMixedElection(parliamentary)
-      ? parliamentary.election.transfers
-      : undefined;
-    const player = state.playerSide?.partyId;
-    const withdrawals = [
-      ...(
-        playerWithdrawals ??
-        recommendWithdrawals(state.results, player ?? "", transfers)
-      ).filter((w) => w.party === player),
-      ...recommendRivalWithdrawals(state.results, player, transfers),
-    ];
-    const nextTwoRound = {
-      round: 2 as const,
-      firstRound: twoRound.firstRound,
-      withdrawals,
-    };
+    const nextTwoRound = this.planSecondRound(
+      state,
+      playerWithdrawals,
+      electionConfig,
+    );
     const started = {
       ...state,
       twoRound: nextTwoRound,

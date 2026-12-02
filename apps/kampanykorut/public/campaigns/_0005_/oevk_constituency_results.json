@@ -1800,10 +1800,10 @@
     "telepules": "Kaposvár",
     "valasztopolgar": 43978,
     "partok": {
-      "green_party": 13830,
-      "red_party": 10009,
-      "yellow_party": 2559,
-      "_other": 535
+      "green_party": 9764,
+      "red_party": 6705,
+      "yellow_party": 8090,
+      "_other": 2374
     }
   },
   {
@@ -1813,10 +1813,10 @@
     "telepules": "Kaposvár",
     "valasztopolgar": 43010,
     "partok": {
-      "green_party": 11048,
-      "red_party": 9504,
-      "yellow_party": 3387,
-      "_other": 5458
+      "green_party": 10709,
+      "red_party": 7283,
+      "yellow_party": 8842,
+      "_other": 2562
     }
   },
   {
@@ -1826,10 +1826,10 @@
     "telepules": "Siófok",
     "valasztopolgar": 50299,
     "partok": {
-      "green_party": 15283,
-      "red_party": 7590,
-      "yellow_party": 2409,
-      "_other": 4651
+      "green_party": 11336,
+      "red_party": 7947,
+      "yellow_party": 8983,
+      "_other": 1667
     }
   },
   {
@@ -1839,10 +1839,10 @@
     "telepules": "Balatonboglár",
     "valasztopolgar": 47257,
     "partok": {
-      "green_party": 15008,
-      "red_party": 9298,
-      "yellow_party": 3779,
-      "_other": 571
+      "green_party": 10960,
+      "red_party": 7585,
+      "yellow_party": 9000,
+      "_other": 1111
     }
   },
   {
@@ -1852,10 +1852,10 @@
     "telepules": "Marcali",
     "valasztopolgar": 44835,
     "partok": {
-      "green_party": 10797,
-      "red_party": 7578,
-      "yellow_party": 2860,
-      "_other": 8427
+      "green_party": 11283,
+      "red_party": 7604,
+      "yellow_party": 9065,
+      "_other": 1711
     }
   },
   {
@@ -1865,10 +1865,10 @@
     "telepules": "Nagyatád",
     "valasztopolgar": 51585,
     "partok": {
-      "green_party": 13041,
-      "red_party": 11315,
-      "yellow_party": 2206,
-      "_other": 2794
+      "green_party": 11336,
+      "red_party": 7804,
+      "yellow_party": 9058,
+      "_other": 1158
     }
   },
   {
@@ -2008,10 +2008,10 @@
     "telepules": "Szekszárd",
     "valasztopolgar": 48152,
     "partok": {
-      "green_party": 14879,
-      "red_party": 11065,
-      "yellow_party": 3666,
-      "_other": 3199
+      "green_party": 12516,
+      "red_party": 8168,
+      "yellow_party": 9167,
+      "_other": 2957
     }
   },
   {
@@ -2021,10 +2021,10 @@
     "telepules": "Paks",
     "valasztopolgar": 38652,
     "partok": {
-      "green_party": 8921,
-      "red_party": 9153,
-      "yellow_party": 2267,
-      "_other": 2843
+      "green_party": 9234,
+      "red_party": 5990,
+      "yellow_party": 6932,
+      "_other": 1027
     }
   },
   {
@@ -2034,10 +2034,10 @@
     "telepules": "Bonyhád",
     "valasztopolgar": 39681,
     "partok": {
-      "green_party": 10888,
-      "red_party": 7379,
-      "yellow_party": 2000,
-      "_other": 2719
+      "green_party": 9243,
+      "red_party": 6207,
+      "yellow_party": 6616,
+      "_other": 920
     }
   },
   {
@@ -2047,10 +2047,10 @@
     "telepules": "Dombóvár",
     "valasztopolgar": 42854,
     "partok": {
-      "green_party": 11904,
-      "red_party": 7083,
-      "yellow_party": 3220,
-      "_other": 2251
+      "green_party": 9574,
+      "red_party": 6570,
+      "yellow_party": 7231,
+      "_other": 1084
     }
   },
   {
@@ -2060,10 +2060,10 @@
     "telepules": "Tamási",
     "valasztopolgar": 43578,
     "partok": {
-      "green_party": 10961,
-      "red_party": 6122,
-      "yellow_party": 2606,
-      "_other": 5120
+      "green_party": 9636,
+      "red_party": 6096,
+      "yellow_party": 7231,
+      "_other": 1847
     }
   },
   {
@@ -2073,10 +2073,10 @@
     "telepules": "Szombathely",
     "valasztopolgar": 50241,
     "partok": {
-      "green_party": 15714,
-      "red_party": 11166,
-      "yellow_party": 3737,
-      "_other": 587
+      "green_party": 12499,
+      "red_party": 7800,
+      "yellow_party": 8774,
+      "_other": 2131
     }
   },
   {
@@ -2086,10 +2086,10 @@
     "telepules": "Szombathely",
     "valasztopolgar": 49376,
     "partok": {
-      "green_party": 15349,
-      "red_party": 7538,
-      "yellow_party": 3056,
-      "_other": 4413
+      "green_party": 12078,
+      "red_party": 8100,
+      "yellow_party": 9099,
+      "_other": 1079
     }
   },
   {
@@ -2099,10 +2099,10 @@
     "telepules": "Kőszeg",
     "valasztopolgar": 42839,
     "partok": {
-      "green_party": 12081,
-      "red_party": 8484,
-      "yellow_party": 2524,
-      "_other": 1549
+      "green_party": 9462,
+      "red_party": 6224,
+      "yellow_party": 7390,
+      "_other": 1563
     }
   },
   {
@@ -2112,10 +2112,10 @@
     "telepules": "Sárvár",
     "valasztopolgar": 44212,
     "partok": {
-      "green_party": 11803,
-      "red_party": 7861,
-      "yellow_party": 1976,
-      "_other": 6529
+      "green_party": 11307,
+      "red_party": 7519,
+      "yellow_party": 7764,
+      "_other": 1578
     }
   },
   {
@@ -2125,10 +2125,10 @@
     "telepules": "Körmend",
     "valasztopolgar": 39628,
     "partok": {
-      "green_party": 10892,
-      "red_party": 8333,
-      "yellow_party": 2350,
-      "_other": 5947
+      "green_party": 10837,
+      "red_party": 6795,
+      "yellow_party": 7582,
+      "_other": 2307
     }
   },
   {
@@ -2229,10 +2229,10 @@
     "telepules": "Zalaegerszeg",
     "valasztopolgar": 42027,
     "partok": {
-      "green_party": 13087,
-      "red_party": 8213,
-      "yellow_party": 3651,
-      "_other": 4026
+      "green_party": 11687,
+      "red_party": 7684,
+      "yellow_party": 8453,
+      "_other": 1152
     }
   },
   {
@@ -2242,10 +2242,10 @@
     "telepules": "Nagykanizsa",
     "valasztopolgar": 47231,
     "partok": {
-      "green_party": 9712,
-      "red_party": 6512,
-      "yellow_party": 2936,
-      "_other": 7755
+      "green_party": 10373,
+      "red_party": 6767,
+      "yellow_party": 7695,
+      "_other": 2080
     }
   },
   {
@@ -2255,10 +2255,10 @@
     "telepules": "Keszthely",
     "valasztopolgar": 42413,
     "partok": {
-      "green_party": 14239,
-      "red_party": 9462,
-      "yellow_party": 2720,
-      "_other": 1949
+      "green_party": 11261,
+      "red_party": 7211,
+      "yellow_party": 8386,
+      "_other": 1512
     }
   },
   {
@@ -2268,10 +2268,10 @@
     "telepules": "Lenti",
     "valasztopolgar": 49110,
     "partok": {
-      "green_party": 14863,
-      "red_party": 8606,
-      "yellow_party": 3242,
-      "_other": 1364
+      "green_party": 11192,
+      "red_party": 7184,
+      "yellow_party": 7752,
+      "_other": 1947
     }
   },
   {
@@ -2281,10 +2281,10 @@
     "telepules": "Zalaszentgrót",
     "valasztopolgar": 39203,
     "partok": {
-      "green_party": 10389,
-      "red_party": 9731,
-      "yellow_party": 3302,
-      "_other": 3725
+      "green_party": 10668,
+      "red_party": 7369,
+      "yellow_party": 7805,
+      "_other": 1306
     }
   }
 ]

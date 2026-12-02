@@ -122,6 +122,7 @@
         "partyListResults": "Pártlistás eredmény",
         "regionalSeats": "Területi mandátumok",
         "nationalSeats": "Kompenzációs mandátumok",
+        "nationalListSeats": "Országos listás mandátumok",
         "totalSeats": "Összesen {{seats}}/{{all}} mandátum",
         "rankingTabs": {
           "victories": "Győzelmek",
@@ -145,7 +146,10 @@
     "electionMap": {
       "winner": "Győztes",
       "seats": "{{count}} mandátum",
-      "regionSeats": "A régió {{count}} mandátuma"
+      "regionSeats": "A régió {{count}} mandátuma",
+      "round": "{{round}}. forduló",
+      "vacant": "A mandátum betöltetlen maradt",
+      "withdrawn": "visszalépett"
     },
     "achievements": {
       "completed": "Megszerezve",
@@ -382,7 +386,9 @@
     "high": "Magas",
     "medium": "Közepes",
     "low": "Alacsony",
-    "selectPrompt": "Kattints egy körzetre a térképen, és látogass el oda kampányolni."
+    "selectPrompt": "Kattints egy körzetre a térképen, és látogass el oda kampányolni.",
+    "decided": "Az 1. fordulóban eldőlt",
+    "decidedHint": "Ez a körzet már az 1. fordulóban gazdát talált, itt nincs mit kampányolni."
   },
   "estimatePanel": {
     "tabs": {
@@ -634,13 +640,80 @@
   },
   "roundBreak": {
     "label": "Két forduló között",
-    "title": "Lezárult az első forduló",
-    "decided": "Eldőlt körzet",
-    "won": "Saját győzelem",
-    "runoffs": "Saját továbbjutás",
-    "withdrawals": "Ajánlott visszalépés",
-    "withdrawalsHint": "Ahol harmadik vagy, és egy szövetséges előtted áll, a jelölted visszalép.",
-    "continue": "Tovább a 2. fordulóra"
+    "continue": "Tovább a 2. fordulóra",
+    "toBargain": "Tovább az alkuhoz",
+    "bargainHint": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet. A visszalépő jelölt 1. fordulós szavazata töredékként az országos listára megy.",
+    "noRunoffs": "Egyik körzetben sem jutottál 2. fordulóba.",
+    "projected": "Várható egyéni győzelem",
+    "projectedHint": "Becslés a mostani beállításokkal. A fordulók közti kérdések még mozdítanak rajta.",
+    "reset": "Ajánlott beállítás",
+    "finish": "Alku lezárása",
+    "offer": "Ajánlat",
+    "accepted": "Megállapodtatok",
+    "rejected": "Elutasította",
+    "noPartners": "Egyik 2. fordulós ellenfeled sem közeli párt.",
+    "firstRound": "1. forduló",
+    "bargainSubtitle": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet.",
+    "turnout": "részvétel",
+    "turnoutHint": "{{percent}}% felett érvényes a forduló. Ahol ennél kevesebben szavaztak, a 2. fordulóban minden jelölt újra indul.",
+    "decidedLabel": "körzet már eldőlt, {{won}} a tiéd",
+    "decidedHint": "Az 1. fordulóban az nyer, aki a szavazatok több mint felét kapja.",
+    "inRunoff": "2. fordulóban ott vagy",
+    "inRunoffHint": "A 2. fordulóba az jut, aki legalább {{percent}}%-ot kapott. Ha így háromnál kevesebben vannak, az első három.",
+    "territorialList": "Területi lista",
+    "final": "már végleges",
+    "unfilled": "{{count}} területi hely nem kelt el, az országos listára kerül",
+    "unfilledHint": "A helyet az a lista kapja, amelynek maradéka több mint a kvóta kétharmada. Ami így sem kel el, az országos listához adódik.",
+    "next": "Most jön",
+    "nextBargain": "Alku",
+    "nextBargainText": "Visszaléptetések, megállapodás a szövetségesekkel",
+    "nextQuestions": "Kérdések",
+    "nextQuestionsText": "Kampány a 2. fordulóig",
+    "nextRound": "2. forduló",
+    "nextRoundText": "Egyéni győztesek, utána az országos lista",
+    "view": {
+      "map": "Térkép",
+      "list": "Körzetlista"
+    },
+    "filter": {
+      "close": "Szoros körzetek",
+      "all": "Mind"
+    },
+    "choice": {
+      "stay": "Indulsz",
+      "withdraw": "Visszalépsz",
+      "ask": "{{party}} visszalép neked"
+    },
+    "cycleHint": "Kattints a váltáshoz: indulsz → visszalépsz → a partner lép vissza neked.",
+    "lockedHint": "Elfogadott alku része, már nem változtatható.",
+    "capital": "Budapest",
+    "mapHint": "Kattints egy körzetre a váltáshoz: indulsz → visszalépsz → a partner lép vissza neked.",
+    "legend": {
+      "lead": "Vezetsz",
+      "behind": "Hátrébb vagy",
+      "withdraw": "Visszalépsz",
+      "ask": "Partner lép vissza",
+      "won": "Már a tiéd",
+      "out": "Nem vagy benne"
+    },
+    "recommendation": "Ajánlás: {{withdraw}} visszalépés, {{ask}} kérés",
+    "current": "Most: {{withdraw}} visszalépés, {{ask}} kérés",
+    "recommendationHint": "Ahol egy szövetséges mögött harmadik vagy, visszalépsz. Ahol egy partner áll mögötted, kéred, hogy lépjen vissza neked.",
+    "ask": "Kérsz tőlük",
+    "give": "Adsz nekik",
+    "askHint": "Körzetek, ahol ők lépnek vissza neked. Minél többet kérsz, annál nehezebben mondanak igent.",
+    "giveHint": "Körzetek, ahol te lépsz vissza nekik. Minden odaadott körzet javítja az esélyt.",
+    "less": "{{label}}: eggyel kevesebb",
+    "more": "{{label}}: eggyel több",
+    "mood": {
+      "eager": "Lelkes",
+      "leaning": "Hajlik rá",
+      "hesitant": "Tétovázik",
+      "refuses": "Elzárkózik"
+    },
+    "moodHint": "Ekkora eséllyel fogadják el: {{percent}}%.",
+    "gainHint": "Ha elfogadják, várhatóan ennyi körzettel többet nyersz.",
+    "offerHint": "Pártonként egy ajánlatot tehetsz. Ha elutasítják, a kért körzetekben ők is indulnak."
   },
   "newspaper": {
     "entry": {

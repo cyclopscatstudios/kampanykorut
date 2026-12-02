@@ -123,6 +123,7 @@
         "partyListResults": "Party list results",
         "regionalSeats": "Regional seats",
         "nationalSeats": "Compensation seats",
+        "nationalListSeats": "National list seats",
         "totalSeats": "Total: {{seats}}/{{all}} seats",
         "rankingTabs": {
           "victories": "Victories",
@@ -146,7 +147,10 @@
     "electionMap": {
       "winner": "Winner",
       "seats": "{{count}} seats",
-      "regionSeats": "{{count}} seats in the region"
+      "regionSeats": "{{count}} seats in the region",
+      "round": "Round {{round}}",
+      "vacant": "The seat stays vacant",
+      "withdrawn": "withdrew"
     },
     "achievements": {
       "completed": "Earned",
@@ -387,7 +391,9 @@
     "high": "High",
     "medium": "Medium",
     "low": "Low",
-    "selectPrompt": "Click a district on the map, then visit it to campaign there."
+    "selectPrompt": "Click a district on the map, then visit it to campaign there.",
+    "decided": "Decided in the first round",
+    "decidedHint": "This district was won in the first round, there is nothing left to campaign for."
   },
   "estimatePanel": {
     "tabs": {
@@ -639,13 +645,80 @@
   },
   "roundBreak": {
     "label": "Between the rounds",
-    "title": "The first round is over",
-    "decided": "Districts decided",
-    "won": "Your wins",
-    "runoffs": "Your run-offs",
-    "withdrawals": "Suggested withdrawals",
-    "withdrawalsHint": "Where you are third and an ally is ahead of you, your candidate withdraws.",
-    "continue": "On to the second round"
+    "continue": "On to the second round",
+    "toBargain": "On to the bargaining",
+    "bargainHint": "Candidates can withdraw before the second round, and nobody takes their place. A withdrawn candidate's first-round votes still count for the national list.",
+    "noRunoffs": "You are not in any second-round race.",
+    "projected": "Expected district wins",
+    "projectedHint": "An estimate with the current settings. The questions between the rounds can still move it.",
+    "reset": "Suggested setup",
+    "finish": "Close the bargaining",
+    "offer": "Offer",
+    "accepted": "Deal agreed",
+    "rejected": "Turned down",
+    "noPartners": "None of your second-round rivals is a close party.",
+    "firstRound": "First round",
+    "bargainSubtitle": "Candidates can withdraw before the second round; nobody can take their place.",
+    "turnout": "turnout",
+    "turnoutHint": "The round is valid above {{percent}}%. Where fewer voted, every candidate runs again in the second round.",
+    "decidedLabel": "districts already decided, {{won}} yours",
+    "decidedHint": "In the first round a candidate needs more than half of the votes to win.",
+    "inRunoff": "run-offs you are in",
+    "inRunoffHint": "Candidates with at least {{percent}}% go through. If that leaves fewer than three, the top three do.",
+    "territorialList": "Territorial lists",
+    "final": "already final",
+    "unfilled": "{{count}} territorial seats left unfilled, they move to the national list",
+    "unfilledHint": "A seat goes to a list whose remainder is over two thirds of the quota. Seats still left go to the national list.",
+    "next": "Coming up",
+    "nextBargain": "Bargaining",
+    "nextBargainText": "Withdrawals and deals with allies",
+    "nextQuestions": "Questions",
+    "nextQuestionsText": "Campaigning until the second round",
+    "nextRound": "Second round",
+    "nextRoundText": "District winners, then the national list",
+    "view": {
+      "map": "Map",
+      "list": "District list"
+    },
+    "filter": {
+      "close": "Close races",
+      "all": "All"
+    },
+    "choice": {
+      "stay": "You run",
+      "withdraw": "You withdraw",
+      "ask": "{{party}} withdraws for you"
+    },
+    "cycleHint": "Click to switch: you run → you withdraw → the partner withdraws for you.",
+    "lockedHint": "Part of an accepted deal, can't be changed.",
+    "capital": "Budapest",
+    "mapHint": "Click a district to switch: you run → you withdraw → the partner withdraws for you.",
+    "legend": {
+      "lead": "You lead",
+      "behind": "You trail",
+      "withdraw": "You withdraw",
+      "ask": "Partner withdraws",
+      "won": "Already yours",
+      "out": "Not in the race"
+    },
+    "recommendation": "Suggested: {{withdraw}} withdrawals, {{ask}} asks",
+    "current": "Now: {{withdraw}} withdrawals, {{ask}} asks",
+    "recommendationHint": "Where you are third behind an ally, you withdraw. Where a partner trails you, you ask them to withdraw for you.",
+    "ask": "You ask",
+    "give": "You give",
+    "askHint": "Districts where they withdraw for you. The more you ask, the harder they say yes.",
+    "giveHint": "Districts where you withdraw for them. Every district you give raises the chance.",
+    "less": "{{label}}: one less",
+    "more": "{{label}}: one more",
+    "mood": {
+      "eager": "Eager",
+      "leaning": "Leaning yes",
+      "hesitant": "Hesitant",
+      "refuses": "Refusing"
+    },
+    "moodHint": "Chance they accept: {{percent}}%.",
+    "gainHint": "If they accept, you are expected to win this many more districts.",
+    "offerHint": "One offer per party. If they refuse, they also run in the districts you asked for."
   },
   "newspaper": {
     "entry": {

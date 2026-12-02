@@ -4,6 +4,7 @@ import { Icon } from "@shared/ui/Icon";
 import { Text } from "@shared/ui/Text";
 import { t } from "i18next";
 import { CommonWrapper } from "../CommonWrapper";
+import { DecidedDistrictNote } from "./DecidedDistrictNote";
 import { getSwingColor } from "./districtInsight.utils";
 import { FocusRequiredNote } from "./FocusRequiredNote";
 import type { SwingFactor } from "./swingFactor.utils";
@@ -13,6 +14,7 @@ interface BottomBarProps {
   onClick: () => void;
   swingFactor?: SwingFactor;
   visitBlocked?: boolean;
+  decided?: boolean;
   isReturning?: boolean;
 }
 
@@ -21,6 +23,7 @@ export function BottomBar({
   onClick,
   swingFactor,
   visitBlocked,
+  decided,
   isReturning,
 }: BottomBarProps) {
   const population = Math.round((data?.valasztopolgar ?? 0) / 1000);
@@ -47,6 +50,8 @@ export function BottomBar({
             <div className="flex items-center">
               {visitBlocked ? (
                 <FocusRequiredNote />
+              ) : decided ? (
+                <DecidedDistrictNote />
               ) : (
                 <>
                   <div>
@@ -78,7 +83,7 @@ export function BottomBar({
               <div className="px-5">
                 <Button
                   onClick={onClick}
-                  disabled={visitBlocked}
+                  disabled={visitBlocked || decided}
                   testId="visitDistrict"
                 >
                   <Button.Text>

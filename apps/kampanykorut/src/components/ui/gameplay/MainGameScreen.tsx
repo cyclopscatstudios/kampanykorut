@@ -9,6 +9,7 @@ import { track, trackOnce } from "@logic/infra/posthog/track";
 import {
   buildNewspaperEditions,
   getPendingAnnouncement,
+  hasCapitalInset,
   hasUnreadEdition,
   isAwaitingSecondRound,
   isCityDistrictMap,
@@ -35,7 +36,7 @@ import { GameView } from "./GameView";
 import { useGameFlow } from "./hooks/useGameFlow";
 import { useVisitChange } from "./hooks/useVisitChange";
 import { getMapView } from "./mapView";
-import { RoundBreakDialog } from "./RoundBreakDialog";
+import { RoundBreakScreen } from "./RoundBreakScreen";
 import { resolvePlayerKey } from "./visitChange.utils";
 
 const log = createLogger("MainGameScreen");
@@ -49,7 +50,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     processAnswer,
     commitTurn,
     finishCampaign,
-    roundBreakSummary,
+    secondRoundPlan,
     startSecondRound,
     acknowledgeAnnouncement,
     markNewspaperRead,
@@ -240,11 +241,6 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
           acknowledgeAnnouncement(pendingAnnouncement.eventId)
         }
       />
-      <RoundBreakDialog
-        open={isRoundBreakOpen}
-        summary={roundBreakSummary}
-        onContinue={continueToSecondRound}
-      />
       <NewspaperDialog
         open={isArrivalOpen || isArchiveOpen}
         mode={isArchiveOpen ? "archive" : "arrival"}
@@ -254,55 +250,71 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
         onOptOut={optOutOfPaper}
         onClose={() => setIsArchiveOpen(false)}
       />
-      <GameView
-        mapOverlay={
-          editions.length > 0 ? (
-            <NewspaperButton
-              hasUnread={hasUnreadPaper}
-              ribbon={
-                (!autoOpenPaper || !shouldOpenEdition(state)) && hasUnreadPaper
-                  ? editions[editions.length - 1].item.headline
-                  : undefined
-              }
-              onOpen={openArchive}
-            />
-          ) : undefined
-        }
-        currentView={flow.currentView}
-        state={state}
-        pollsData={state.pollingOpnions ?? null}
-        config={config}
-        answer={flow.answer}
-        selectedDistrict={flow.selectedDistrict}
-        isReturning={
-          flow.questionPaused &&
-          flow.selectedDistrict?.megyekod === flow.visitingDistrict?.megyekod &&
-          flow.selectedDistrict?.oevk === flow.visitingDistrict?.oevk
-        }
-        onAnswer={handleAnswer}
-        onSetAnswer={(answer) => dispatch({ type: "SET_ANSWER", answer })}
-        onSetView={handleView}
-        onSetDistrict={(district) =>
-          dispatch({ type: "SELECT_DISTRICT", district })
-        }
-        onVoteCountingComplete={finishCampaign}
-        visitChange={
-          visitChange.change && getMapView(settings) === "detailed"
-            ? {
-                change: visitChange.change,
-                visited: flow.visitingDistrict,
-                partyId: resolvePlayerKey(
-                  visitChange.change,
-                  partyId,
-                  candidateId,
-                ),
-                isCityMap: isCityDistrictMap(config.electionConfig),
-                isSummaryOpen: visitChange.isSummaryOpen,
-                onCloseSummary: visitChange.closeSummary,
-              }
-            : undefined
-        }
-      />
+      {isRoundBreakOpen ? (
+        <RoundBreakScreen
+          plan={secondRoundPlan}
+          parties={config.electionConfig.parties}
+          districts={config.districts}
+          capitalCity={
+            hasCapitalInset(config.electionConfig)
+              ? config.districts.filter((d) => d.maz.startsWith("01"))
+              : []
+          }
+          onContinue={continueToSecondRound}
+        />
+      ) : (
+        <GameView
+          mapOverlay={
+            editions.length > 0 ? (
+              <NewspaperButton
+                hasUnread={hasUnreadPaper}
+                ribbon={
+                  (!autoOpenPaper || !shouldOpenEdition(state)) &&
+                  hasUnreadPaper
+                    ? editions[editions.length - 1].item.headline
+                    : undefined
+                }
+                onOpen={openArchive}
+              />
+            ) : undefined
+          }
+          currentView={flow.currentView}
+          state={state}
+          pollsData={state.pollingOpnions ?? null}
+          config={config}
+          answer={flow.answer}
+          selectedDistrict={flow.selectedDistrict}
+          isReturning={
+            flow.questionPaused &&
+            flow.selectedDistrict?.megyekod ===
+              flow.visitingDistrict?.megyekod &&
+            flow.selectedDistrict?.oevk === flow.visitingDistrict?.oevk
+          }
+          onAnswer={handleAnswer}
+          onSetAnswer={(answer) => dispatch({ type: "SET_ANSWER", answer })}
+          onSetView={handleView}
+          onSetDistrict={(district) =>
+            dispatch({ type: "SELECT_DISTRICT", district })
+          }
+          onVoteCountingComplete={finishCampaign}
+          visitChange={
+            visitChange.change && getMapView(settings) === "detailed"
+              ? {
+                  change: visitChange.change,
+                  visited: flow.visitingDistrict,
+                  partyId: resolvePlayerKey(
+                    visitChange.change,
+                    partyId,
+                    candidateId,
+                  ),
+                  isCityMap: isCityDistrictMap(config.electionConfig),
+                  isSummaryOpen: visitChange.isSummaryOpen,
+                  onCloseSummary: visitChange.closeSummary,
+                }
+              : undefined
+          }
+        />
+      )}
     </GameChrome>
   );
 }

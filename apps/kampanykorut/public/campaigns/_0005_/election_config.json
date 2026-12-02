@@ -11,6 +11,10 @@
       "_other": {
         "green_party": 20,
         "red_party": 20
+      },
+      "green_party": {
+        "yellow_party": 40,
+        "red_party": 15
       }
     }
   },
@@ -21,9 +25,9 @@
   "districtBoost": true,
   "baseResults": {
     "green_party": {
-      "green_party": -6,
-      "red_party": 2,
-      "yellow_party": 4
+      "green_party": -6.5,
+      "red_party": 4,
+      "yellow_party": 2.5
     }
   },
   "parties": [

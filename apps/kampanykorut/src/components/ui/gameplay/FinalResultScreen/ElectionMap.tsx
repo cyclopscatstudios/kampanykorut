@@ -13,6 +13,7 @@ import {
   getDistrictRegion,
   getPartyRows,
   getResultTitle,
+  getTwoRoundPanel,
 } from "./electionMap.utils";
 import { MayoralDistrictPanel } from "./MayoralDistricts";
 
@@ -39,7 +40,15 @@ export function ElectionMap({
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const closeDistrict = () => setDistrict(null);
   const votes = calculateVotePercentages(district?.partok);
-  const region = getDistrictRegion(district, config, state?.results);
+  const twoRound = getTwoRoundPanel(
+    district,
+    state?.results,
+    state?.twoRound?.withdrawals,
+    config,
+  );
+  const region = twoRound
+    ? undefined
+    : getDistrictRegion(district, config, state?.results);
   const candidates = district?.jeloltek
     ? getCandidates(district.jeloltek, votes)
     : getPartyRows(votes, config, region);
@@ -55,6 +64,7 @@ export function ElectionMap({
       config={config}
       district={district}
       regionSeats={region?.seats}
+      twoRound={twoRound}
     />
   );
 

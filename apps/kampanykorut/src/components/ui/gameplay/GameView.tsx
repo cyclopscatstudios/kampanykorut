@@ -4,6 +4,7 @@ import {
   getParliamentaryConfig,
   hasCapitalInset,
   isCityDistrictMap,
+  isDecidedInFirstRound,
   isFocusRequired,
   isProportionalElection,
 } from "@shared/domain";
@@ -141,6 +142,7 @@ export function GameView({
   }
 
   const visitBlocked = isFocusRequired(state, config);
+  const decided = isDecidedInFirstRound(state, selectedDistrict);
   const isCityMap = isCityDistrictMap(config.electionConfig);
   const capitalCity = hasCapitalInset(config.electionConfig)
     ? getCapitalCity(config.districts)
@@ -163,6 +165,7 @@ export function GameView({
       setSelectedDistrict={onSetDistrict}
       electionConfig={config.electionConfig}
       visitBlocked={visitBlocked}
+      decided={decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
@@ -179,6 +182,7 @@ export function GameView({
       onSetDistrict={onSetDistrict}
       onSetView={onSetView}
       visitBlocked={visitBlocked}
+      decided={decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
