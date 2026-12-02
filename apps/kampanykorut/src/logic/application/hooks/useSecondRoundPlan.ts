@@ -1,25 +1,34 @@
 import {
+  type BargainingRow,
   type CampaignEngine,
-  getBargainingCounties,
+  type DistrictPlan,
+  getAskCandidates,
   getBargainingRows,
-  getChosenWithdrawals,
   getDealPartners,
   getFirstRoundOverview,
-  getInitialChoice,
+  getGiveCandidates,
+  getPlanOffer,
+  getPlanWithdrawals,
+  getRecommendedPlan,
   getSecondRoundTransfers,
+  nextPlanChoice,
+  type PlanChoice,
 } from "@shared/domain";
 import type {
   CampaignState,
   ElectionConfig,
-  SecondRoundDealMode,
+  SecondRoundDeal,
   TwoRoundState,
 } from "@shared/types";
 import { useMemo, useState } from "react";
 
-interface Plan {
+interface Overrides {
   source: TwoRoundState["firstRound"];
-  chosen: Set<string> | null;
+  plan: DistrictPlan;
 }
+
+const keyOf = (row: { megyekod: number; oevk: number }) =>
+  `${row.megyekod}-${row.oevk}`;
 
 export function useSecondRoundPlan({
   state,
@@ -36,15 +45,31 @@ export function useSecondRoundPlan({
   const awaiting = Boolean(state.twoRound?.awaitingSecondRound);
   const source = state.twoRound?.firstRound;
   const transfers = getSecondRoundTransfers(electionConfig);
-  const deals = state.twoRound?.deals;
-  const [plan, setPlan] = useState<Plan>({ source: undefined, chosen: null });
+  const deals = useMemo(() => state.twoRound?.deals ?? [], [state.twoRound]);
+  const [overrides, setOverrides] = useState<Overrides>({
+    source: undefined,
+    plan: {},
+  });
 
   const recommended = useMemo(
-    () => getInitialChoice(state.results, player, transfers),
-    [state.results, player, transfers],
+    () => getRecommendedPlan(state.results, player, transfers, deals),
+    [state.results, player, transfers, deals],
   );
-  const chosen =
-    plan.source === source && plan.chosen ? plan.chosen : recommended;
+  const plan = useMemo(
+    () => ({
+      ...recommended,
+      ...(overrides.source === source ? overrides.plan : {}),
+    }),
+    [recommended, overrides, source],
+  );
+  const setPlan = (changes: DistrictPlan) =>
+    setOverrides({
+      source,
+      plan: {
+        ...(overrides.source === source ? overrides.plan : {}),
+        ...changes,
+      },
+    });
 
   const rows = useMemo(
     () =>
@@ -54,7 +79,7 @@ export function useSecondRoundPlan({
             state.candidateListData ?? [],
             player,
             transfers,
-            chosen,
+            plan,
             deals,
           )
         : [],
@@ -64,36 +89,75 @@ export function useSecondRoundPlan({
       state.candidateListData,
       player,
       transfers,
-      chosen,
+      plan,
       deals,
     ],
   );
+  const effective = useMemo(
+    () => Object.fromEntries(rows.map((row) => [keyOf(row), row.choice])),
+    [rows],
+  );
   const partners = useMemo(
     () =>
-      awaiting ? getDealPartners(state.results, player, transfers, deals) : [],
-    [awaiting, state.results, player, transfers, deals],
+      awaiting
+        ? getDealPartners(state.results, player, transfers, effective, deals)
+        : [],
+    [awaiting, state.results, player, transfers, effective, deals],
   );
   const withdrawals = useMemo(
-    () =>
-      getChosenWithdrawals(
-        new Set(
-          rows
-            .filter((row) => row.withdrawn && !row.lockedBy)
-            .map((row) => `${row.megyekod}-${row.oevk}`),
-        ),
-        player,
-      ),
+    () => getPlanWithdrawals(rows, player),
     [rows, player],
   );
-  const projectedWins = useMemo(() => {
-    if (!awaiting) return 0;
+
+  const winsWith = (extra: SecondRoundDeal[]) => {
     const preview = engine.previewSecondRound(
-      state,
+      extra.length && state.twoRound
+        ? {
+            ...state,
+            twoRound: { ...state.twoRound, deals: [...deals, ...extra] },
+          }
+        : state,
       withdrawals,
       electionConfig,
     );
     return (preview?.districts ?? []).filter((d) => d.winner === player).length;
-  }, [awaiting, engine, state, withdrawals, electionConfig, player]);
+  };
+  const projectedWins = useMemo(
+    () => (awaiting ? winsWith([]) : 0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [awaiting, engine, state, withdrawals, electionConfig, player],
+  );
+  const gains = useMemo(
+    () =>
+      Object.fromEntries(
+        partners
+          .filter((p) => !p.deal && p.offer.theirs.length)
+          .map((p) => [
+            p.party,
+            winsWith([
+              {
+                party: p.party,
+                mode: p.offer.ours.length ? "mutual" : "oneSided",
+                accepted: true,
+                theirs: p.offer.theirs,
+                ours: p.offer.ours,
+              },
+            ]) - projectedWins,
+          ]),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [partners, projectedWins],
+  );
+
+  const wonKeys = useMemo(
+    () =>
+      new Set(
+        (state.results?.twoRound?.districts ?? [])
+          .filter((d) => d.winner === player && !d.secondRound)
+          .map(keyOf),
+      ),
+    [state.results, player],
+  );
 
   const overview = useMemo(
     () =>
@@ -105,45 +169,88 @@ export function useSecondRoundPlan({
       ),
     [state.results, state.candidateListData, player, electionConfig],
   );
-  const counties = useMemo(
-    () =>
-      awaiting
-        ? getBargainingCounties(
-            state.results,
-            state.candidateListData ?? [],
-            player,
-            rows,
-          )
-        : [],
-    [awaiting, state.results, state.candidateListData, player, rows],
-  );
 
-  const toggle = (row: { megyekod: number; oevk: number }) => {
-    const key = `${row.megyekod}-${row.oevk}`;
-    const next = new Set(chosen);
-    if (next.has(key)) next.delete(key);
-    else next.add(key);
-    setPlan({ source, chosen: next });
+  const count = (choice: (c: PlanChoice) => boolean, of: DistrictPlan) =>
+    Object.values(of).filter(choice).length;
+  const isWithdraw = (c: PlanChoice) => c === "withdraw";
+  const isAsk = (c: PlanChoice) => c.startsWith("ask:");
+
+  const step = (keys: string[], choice: PlanChoice) => {
+    const [key] = keys;
+    if (key) setPlan({ [key]: choice });
   };
 
   return {
     player,
     overview,
-    counties,
     rows,
     partners,
+    gains,
     withdrawals,
+    wonKeys,
+    mapResults: state.candidateListData ?? [],
     projectedWins,
     districtCount: state.results?.twoRound?.districts.length ?? 0,
-    withdrawCount: rows.filter((row) => row.withdrawn).length,
-    stayCount: rows.filter((row) => !row.withdrawn).length,
+    withdrawCount: count(isWithdraw, effective),
+    askCount: count(isAsk, effective),
+    recommendedWithdrawCount: count(isWithdraw, recommended),
+    recommendedAskCount: count(isAsk, recommended),
     isRecommended: rows.every(
-      (row) => row.lockedBy || row.withdrawn === row.recommended,
+      (row) => row.lockedBy || row.choice === row.recommended,
     ),
-    toggle,
-    reset: () => setPlan({ source, chosen: null }),
-    propose: (party: string, mode: SecondRoundDealMode, extra = 0) =>
-      commit(engine.proposeDeal(state, party, mode, electionConfig, extra)),
+    cycle: (row: BargainingRow) => {
+      if (row.lockedBy) return;
+      setPlan({ [keyOf(row)]: nextPlanChoice(row.choice, row.askable) });
+    },
+    askMore: (party: string) =>
+      step(
+        getAskCandidates(
+          state.results,
+          effective,
+          player,
+          party,
+          transfers,
+          deals,
+        ),
+        `ask:${party}`,
+      ),
+    askLess: (party: string) =>
+      step(
+        rows
+          .filter((row) => !row.lockedBy && row.choice === `ask:${party}`)
+          .sort((a, b) => Math.abs(b.lead) - Math.abs(a.lead))
+          .map(keyOf),
+        "stay",
+      ),
+    giveMore: (party: string) =>
+      step(
+        getGiveCandidates(state.results, effective, player, party).filter(
+          (key) => !rows.find((row) => keyOf(row) === key)?.lockedBy,
+        ),
+        "withdraw",
+      ),
+    giveLess: (party: string) =>
+      step(
+        rows
+          .filter(
+            (row) =>
+              !row.lockedBy &&
+              row.choice === "withdraw" &&
+              getPlanOffer(state.results, effective, player, party).ours.some(
+                (w) => keyOf(w) === keyOf(row),
+              ),
+          )
+          .sort((a, b) => a.rank - b.rank)
+          .map(keyOf),
+        "stay",
+      ),
+    reset: () => setOverrides({ source, plan: {} }),
+    propose: (party: string) => {
+      const partner = partners.find((p) => p.party === party);
+      if (partner) {
+        commit(engine.proposeDeal(state, party, partner.offer, electionConfig));
+      }
+    },
   };
 }
 

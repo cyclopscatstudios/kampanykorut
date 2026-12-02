@@ -1,7 +1,6 @@
 import { StateEngine, useStateEngine } from "@logic/application";
 import { useGetCampaigns } from "@logic/application/hooks/useGetCampaigns";
 import { useSeason } from "@logic/application/hooks/useSeason";
-import { Navigation } from "@logic/application/navigation/Navigation";
 import { NavigationBinder } from "@logic/application/navigation/NavigationBinder";
 import { getDataPath } from "@logic/application/PathResolver";
 import { usePlayTimeTracking } from "@logic/application/playTime/usePlayTimeTracking";
@@ -38,7 +37,6 @@ export function RootLayout() {
     season,
   );
   const stateEngine = container.resolve(StateEngine);
-  const navigation = container.resolve(Navigation);
   const { campaignId } = useParams();
   const campaignLabel = useGetCampaigns().find(
     (c) => c.id === campaignId,
@@ -57,10 +55,8 @@ export function RootLayout() {
   }, [campaignLabel]);
 
   useEffect(() => {
-    if (!navigation.isUrlParamMatch("/game")) {
-      // stateEngine.cleanupUnsavedStates();
-    }
-  }, [navigation, stateEngine]);
+    stateEngine.cleanupUnsavedStates();
+  }, [stateEngine]);
 
   return (
     <div className="relative flex flex-col w-screen h-dvh bg-[#0f172a]">

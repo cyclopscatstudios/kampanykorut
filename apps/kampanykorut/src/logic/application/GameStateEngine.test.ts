@@ -574,6 +574,56 @@ describe("StateEngine", () => {
   });
 
   describe("cleanupUnsavedStates", () => {
+    it("prunes a legacy registry and compacts retained history without losing district results", () => {
+      const { engine } = makeEngine();
+      const ids = ["old", "s1", "s2", "s3", "s4", FIXED_SESSION_ID];
+      mem._map.set(
+        "kampanykorut_autoSaveRegistry",
+        JSON.stringify(
+          ids.map((sessionId) => ({ sessionId, campaignId: "c-test" })),
+        ),
+      );
+      mem._map.set("kampanykorut_turnHistory-old", "[]");
+      mem._map.set("kampanykorut_autoSaveTimestamp-old", "2000-01-01");
+      mem._map.set("kampanykorut_turnHistory-recent-tab", "[]");
+      mem._map.set("kampanykorut_autoSaveTimestamp-recent-tab", RECENT_SAVE);
+
+      const history = [1000, 1000, 1050].map((turnout, turn) => ({
+        turn,
+        results: {
+          twoRound: {
+            vacantSeats: 0,
+            districts: [
+              {
+                megyekod: 1,
+                oevk: 1,
+                firstRound: { votes: { party: turnout }, turnout, valid: true },
+                finalists: ["party"],
+                winner: "party",
+              },
+            ],
+          },
+        },
+      }));
+      const key = `kampanykorut_turnHistory-${FIXED_SESSION_ID}`;
+      const legacy = JSON.stringify(history);
+      mem._map.set(key, legacy);
+
+      engine.cleanupUnsavedStates();
+
+      expect(mem._map.has("kampanykorut_turnHistory-old")).toBe(false);
+      expect(mem._map.has("kampanykorut_autoSaveTimestamp-old")).toBe(false);
+      expect(mem._map.has("kampanykorut_turnHistory-recent-tab")).toBe(true);
+      expect(
+        JSON.parse(mem._map.get("kampanykorut_autoSaveRegistry")!),
+      ).toHaveLength(5);
+      expect(mem._map.get(key)!.length).toBeLessThan(legacy.length);
+      expect(engine.getHistory()).toEqual(history);
+
+      engine.saveState("turnHistory", history[2]);
+      expect(engine.getHistory()).toEqual([...history, history[2]]);
+    });
+
     it("does not delete the live session's storage even without a manual save", () => {
       const { engine } = makeEngine();
       engine.updateCampaignState({

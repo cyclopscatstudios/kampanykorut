@@ -1,5 +1,5 @@
 import type { FirstRoundOverview } from "@shared/domain";
-import type { RawParty } from "@shared/types";
+import type { DistrictPoligon, RawParty } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { Tooltip } from "@shared/ui/Tooltip";
 import classNames from "classnames";
@@ -13,10 +13,14 @@ const CARD = "rounded-md border border-white/10 bg-blue-400/10";
 export function RoundBreakScreen({
   plan,
   parties,
+  districts,
+  capitalCity,
   onContinue,
 }: {
   plan: SecondRoundPlan;
   parties: RawParty[];
+  districts: DistrictPoligon[];
+  capitalCity: DistrictPoligon[];
   onContinue: () => void;
 }) {
   const [step, setStep] = useState<"summary" | "bargain">("summary");
@@ -47,7 +51,13 @@ export function RoundBreakScreen({
           )}
         </div>
         {bargaining ? (
-          <BargainingStep plan={plan} parties={parties} onFinish={onContinue} />
+          <BargainingStep
+            plan={plan}
+            parties={parties}
+            districts={districts}
+            capitalCity={capitalCity}
+            onFinish={onContinue}
+          />
         ) : (
           <FirstRoundStep
             overview={plan.overview}

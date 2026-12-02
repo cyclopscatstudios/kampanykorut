@@ -27,6 +27,9 @@ export function MapWrapper({
   electionConfig,
   overlay,
   changes,
+  fills,
+  defs,
+  controls = true,
 }: {
   districts: DistrictPoligon[];
   handleDistrict?: (r: District) => void;
@@ -41,6 +44,9 @@ export function MapWrapper({
   electionConfig?: ElectionConfig;
   overlay?: ReactNode;
   changes?: Record<string, MapChange>;
+  fills?: Record<string, string>;
+  defs?: ReactNode;
+  controls?: boolean;
 }) {
   const initialView = view ?? { x: 0, y: 0, w: width, h: height };
   const [viewBox, setViewBox] = useState<ViewBox>(initialView);
@@ -80,6 +86,8 @@ export function MapWrapper({
         isGameEnded={isGameEnded}
         changes={changes}
         electionConfig={electionConfig}
+        fills={fills}
+        defs={defs}
       />
       {overlay && <div className="absolute left-2 top-2 z-10">{overlay}</div>}
       {isCityDistrictMap(electionConfig) && (
@@ -92,32 +100,34 @@ export function MapWrapper({
           © OpenStreetMap
         </a>
       )}
-      <div className="absolute bottom-2 right-2 flex gap-1">
-        <Button
-          variant="tertiary"
-          aria-label={t("mapControls.zoomIn")}
-          onClick={() => wheel.zoomIn()}
-          className="border border-blue-50/10"
-        >
-          <Button.Icon name="plus" />
-        </Button>
-        <Button
-          variant="tertiary"
-          aria-label={t("mapControls.reset")}
-          onClick={() => wheel.resetViewBox(initialView)}
-          className="border border-blue-50/10"
-        >
-          <Button.Icon name="fullscreen" />
-        </Button>
-        <Button
-          variant="tertiary"
-          aria-label={t("mapControls.zoomOut")}
-          onClick={() => wheel.zoomOut()}
-          className="border border-blue-50/10"
-        >
-          <Button.Icon name="dash" />
-        </Button>
-      </div>
+      {controls && (
+        <div className="absolute bottom-2 right-2 flex gap-1">
+          <Button
+            variant="tertiary"
+            aria-label={t("mapControls.zoomIn")}
+            onClick={() => wheel.zoomIn()}
+            className="border border-blue-50/10"
+          >
+            <Button.Icon name="plus" />
+          </Button>
+          <Button
+            variant="tertiary"
+            aria-label={t("mapControls.reset")}
+            onClick={() => wheel.resetViewBox(initialView)}
+            className="border border-blue-50/10"
+          >
+            <Button.Icon name="fullscreen" />
+          </Button>
+          <Button
+            variant="tertiary"
+            aria-label={t("mapControls.zoomOut")}
+            onClick={() => wheel.zoomOut()}
+            className="border border-blue-50/10"
+          >
+            <Button.Icon name="dash" />
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

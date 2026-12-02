@@ -1,3 +1,4 @@
+import type { BargainingRow } from "@shared/domain";
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { SecondRoundPlan } from "../../../logic/application/hooks/useSecondRoundPlan";
 import { RoundBreakScreen } from "./RoundBreakScreen";
@@ -7,13 +8,16 @@ const parties = [
   { id: "b", name: "B", color: "#00a" },
 ];
 
-const row = {
+const row: BargainingRow = {
   megyekod: 1,
   oevk: 2,
   name: "Baranya 2.",
+  seat: "Pécs",
   rank: 3,
-  recommended: true,
-  withdrawn: true,
+  lead: -12,
+  choice: "ask:b",
+  recommended: "withdraw",
+  askable: ["b"],
   shares: [{ party: "b", percent: 40 }],
 };
 
@@ -36,38 +40,36 @@ function plan(overrides: Partial<SecondRoundPlan> = {}): SecondRoundPlan {
       ],
       unfilled: 2,
     },
-    counties: [
-      {
-        megyekod: 1,
-        name: "Baranya",
-        tiles: [
-          { megyekod: 1, oevk: 1, status: "won" },
-          { megyekod: 1, oevk: 2, status: "withdraw", row },
-        ],
-      },
-    ],
     rows: [row],
     partners: [
       {
         party: "b",
         affinity: 60,
-        partner: true,
         offer: {
-          theirs: [{ megyekod: 1, oevk: 3, party: "b" }],
-          ours: [{ megyekod: 1, oevk: 2, party: "a" }],
+          theirs: [{ megyekod: 1, oevk: 2, party: "b" }],
+          ours: [],
         },
-        automatic: 0,
-        sweeteners: 2,
-        chance: { mutual: 95, oneSided: 45 },
+        chance: 64,
+        canAskMore: true,
+        canGiveMore: false,
       },
     ],
+    gains: { b: 2 },
     withdrawals: [],
+    wonKeys: new Set(["1-1"]),
+    mapResults: [],
     projectedWins: 12,
     districtCount: 20,
-    withdrawCount: 1,
-    stayCount: 0,
-    isRecommended: true,
-    toggle: vi.fn(),
+    withdrawCount: 0,
+    askCount: 1,
+    recommendedWithdrawCount: 1,
+    recommendedAskCount: 0,
+    isRecommended: false,
+    cycle: vi.fn(),
+    askMore: vi.fn(),
+    askLess: vi.fn(),
+    giveMore: vi.fn(),
+    giveLess: vi.fn(),
     reset: vi.fn(),
     propose: vi.fn(),
     ...overrides,
@@ -79,28 +81,40 @@ describe("RoundBreakScreen", () => {
     const p = plan();
     const onContinue = vi.fn();
     render(
-      <RoundBreakScreen plan={p} parties={parties} onContinue={onContinue} />,
+      <RoundBreakScreen
+        plan={p}
+        parties={parties}
+        districts={[]}
+        capitalCity={[]}
+        onContinue={onContinue}
+      />,
     );
     expect(screen.getByTestId("statDecided").textContent).toContain("3 / 20");
 
     fireEvent.click(screen.getByTestId("roundBreakToBargain"));
-    expect(screen.getAllByTestId("bargainRow")).toHaveLength(1);
+    expect(screen.getByTestId("bargainMap")).toBeTruthy();
     expect(screen.getByTestId("projectedWins").textContent).toContain("12");
+    expect(screen.getByTestId("planNow").textContent).toContain("1");
 
-    fireEvent.click(screen.getByTestId("bargainToggle"));
-    expect(p.toggle).toHaveBeenCalledWith(row);
+    fireEvent.click(screen.getByTestId("bargainView-list"));
+    expect(screen.getAllByTestId("bargainRow")).toHaveLength(1);
+    const cycle = screen.getByTestId("bargainCycle");
+    expect(cycle.textContent).toContain("B");
+    fireEvent.click(cycle);
+    expect(p.cycle).toHaveBeenCalledWith(row);
 
-    const tiles = screen.getAllByTestId("bargainTile");
-    expect(tiles.map((tile) => tile.dataset.status)).toEqual([
-      "won",
-      "withdraw",
-    ]);
-    fireEvent.click(tiles[1]);
-    expect(p.toggle).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByTestId("roundBreakReset"));
+    expect(p.reset).toHaveBeenCalled();
 
-    fireEvent.click(screen.getByTestId("bargainTab-deal"));
+    expect(screen.getByTestId("dealGain").textContent).toBe("+2");
+    expect(screen.getByTestId("dealAskValue").textContent).toBe("1");
+    fireEvent.click(screen.getByTestId("dealAskMore"));
+    expect(p.askMore).toHaveBeenCalledWith("b");
+    expect(screen.getByTestId("dealGiveMore").hasAttribute("disabled")).toBe(
+      true,
+    );
     fireEvent.click(screen.getByTestId("dealOffer"));
-    expect(p.propose).toHaveBeenCalledWith("b", "mutual", 0);
+    expect(p.propose).toHaveBeenCalledWith("b");
 
     fireEvent.click(screen.getByTestId("roundBreakContinue"));
     expect(onContinue).toHaveBeenCalled();
@@ -112,6 +126,8 @@ describe("RoundBreakScreen", () => {
       <RoundBreakScreen
         plan={plan({ rows: [], partners: [] })}
         parties={parties}
+        districts={[]}
+        capitalCity={[]}
         onContinue={onContinue}
       />,
     );

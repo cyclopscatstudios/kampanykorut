@@ -10,6 +10,7 @@ import about_file_en from "../../../assets/kampanykorut_about_en.pdf";
 import about_file_hu from "../../../assets/kampanykorut_about_hu.pdf";
 import { Heading } from "../Heading";
 import { PdfViewer } from "../PdfViewer";
+import { ContactLinks } from "./ContactLinks";
 
 export function AboutMenu() {
   const navigate = useNavigate();
@@ -46,6 +47,7 @@ export function AboutMenu() {
           </Button>
         </div>
       )}
+      <ContactLinks />
       <Button
         variant="tertiary"
         size="large"

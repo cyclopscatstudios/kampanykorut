@@ -77,6 +77,10 @@ yarn playwright:headed # Playwright e2e tests, UI mode + headed
 yarn playwright:ct    # Playwright component tests, UI mode
 ```
 
+### Performance testing
+
+Run `yarn perf:http` and `yarn perf:browser` with Grafana k6. See the [performance testing guide](performance/README.md) for setup, target selection and thresholds.
+
 ### Code Quality
 
 ```bash
