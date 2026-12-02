@@ -159,7 +159,7 @@ function Projected({ plan }: { plan: SecondRoundPlan }) {
   return (
     <Tooltip content={t("roundBreak.projectedHint")}>
       <div
-        className="flex h-9 items-center gap-2 rounded-full bg-slate-900/50 px-3"
+        className="flex h-9 items-center gap-2 rounded-full bg-slate-900/50 px-3 whitespace-nowrap"
         data-testid="projectedWins"
       >
         <ChartIcon />
@@ -268,7 +268,7 @@ function BargainingMap({
                 height={
                   wide
                     ? CAPITAL_WIDTH
-                    : Math.round(Math.min(260, mapWidth * 0.8))
+                    : Math.round(Math.min(220, mapWidth * 0.6))
                 }
               />
             </div>
@@ -333,7 +333,7 @@ function DistrictRows({
           </Button>
         ))}
       </div>
-      <div className="mt-2.5 flex flex-col gap-1.5 md:max-h-[420px] md:overflow-y-auto">
+      <div className="mt-2.5 flex max-h-[60vh] flex-col gap-1.5 overflow-y-auto md:max-h-[420px]">
         {rows.length ? (
           rows.map((row) => (
             <DistrictRow
