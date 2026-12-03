@@ -1,6 +1,6 @@
-import { MenuLayout, MenuList } from "@shared/ui";
-import { MenuItemId } from "@shared/types";
 import { useTranslateLang } from "@shared/logic/hooks";
+import { MenuItemId } from "@shared/types";
+import { MenuLayout, MenuList } from "@shared/ui";
 
 export function MainMenu() {
   const newCampaignLabel = useTranslateLang("mainMenu.newCampaign");

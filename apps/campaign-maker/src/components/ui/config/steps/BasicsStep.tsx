@@ -1,15 +1,15 @@
+import { useTranslate } from "@shared/logic/hooks";
+import { Icon } from "@shared/ui";
 import classNames from "classnames";
 import { useLocation } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
-import { Icon } from "@shared/ui";
-import { useTranslate } from "@shared/logic/hooks";
 import { FormField } from "../../form/FormField";
 import { NumberInput } from "../../form/NumberInput";
 import { TextInput } from "../../form/TextInput";
 import { Toggle } from "../../form/Toggle";
-import { useCampaignDraft } from "../CampaignDraftContext";
-import { getStepIndexFromPath } from "../wizardSteps";
+import { useCampaignDraft } from "../campaignDraft";
 import { WizardStepEyebrow } from "../WizardStepEyebrow";
+import { getStepIndexFromPath } from "../wizardSteps";
 
 export function BasicsStep() {
   const { draft, updateDraft } = useCampaignDraft();

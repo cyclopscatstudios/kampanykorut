@@ -25,7 +25,7 @@ describe("MandateCalculator", () => {
         },
       ];
 
-      const result = (calculator as any).calculateSeats(data);
+      const result = calculator["calculateSeats"](data);
 
       expect(result).toEqual({ party_a: 1, party_b: 1 });
     });
@@ -41,7 +41,7 @@ describe("MandateCalculator", () => {
         },
       ];
 
-      const result = (calculator as any).calculateSeats(data);
+      const result = calculator["calculateSeats"](data);
       expect(result).toEqual({});
     });
   });
@@ -58,7 +58,7 @@ describe("MandateCalculator", () => {
         },
       ];
 
-      const result = (calculator as any).calculateCompensation(data);
+      const result = calculator["calculateCompensation"](data);
 
       expect(result.losingVotes).toEqual({ party_b: 10000, party_c: 1000 });
       expect(result.winnerCompensation).toEqual({ party_a: 1999 });
@@ -79,7 +79,7 @@ describe("MandateCalculator", () => {
       };
       const compensation = { party_a: 50_000, party_b: 20_000 };
 
-      const seats = (calculator as any).allocateListSeats(
+      const seats = calculator["allocateListSeats"](
         listVotes,
         compensation,
         mockElectionConfig,
@@ -97,7 +97,7 @@ describe("MandateCalculator", () => {
       const listVotes = { party_a: 800, party_b: 150, party_c: 20 };
       const compensation = {};
 
-      const seats = (calculator as any).allocateListSeats(
+      const seats = calculator["allocateListSeats"](
         listVotes,
         compensation,
         mockElectionConfig,
@@ -110,7 +110,7 @@ describe("MandateCalculator", () => {
       const listVotes = { party_a: 1000, party_b: 10 };
       const compensation = {};
 
-      const seats = (calculator as any).allocateListSeats(
+      const seats = calculator["allocateListSeats"](
         listVotes,
         compensation,
         mockElectionConfig,
@@ -123,7 +123,7 @@ describe("MandateCalculator", () => {
       const listVotes = { party_a: 600, party_b: 300, _other: 100 };
       const compensation = { _other: 50 };
 
-      const seats = (calculator as any).allocateListSeats(
+      const seats = calculator["allocateListSeats"](
         listVotes,
         compensation,
         mockElectionConfig,
@@ -136,7 +136,7 @@ describe("MandateCalculator", () => {
     it("should count aggregate keys toward the threshold denominator", () => {
       const listVotes = { party_a: 900, party_b: 40, _other: 60 };
 
-      const seats = (calculator as any).allocateListSeats(
+      const seats = calculator["allocateListSeats"](
         listVotes,
         {},
         mockElectionConfig,
@@ -149,7 +149,7 @@ describe("MandateCalculator", () => {
     it("should ignore non-numeric vote entries", () => {
       const listVotes = { party_a: 600, party_b: 400, undefined: NaN };
 
-      const seats = (calculator as any).allocateListSeats(
+      const seats = calculator["allocateListSeats"](
         listVotes,
         {},
         mockElectionConfig,

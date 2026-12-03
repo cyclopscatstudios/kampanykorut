@@ -304,7 +304,7 @@ Import the domain through the `@shared/domain` barrel. Inside the domain, relati
 
 **tsyringe** dependency injection, container assembled in `apps/kampanykorut/src/di/container.ts`. `reflect-metadata` must be imported before any DI-annotated class is instantiated.
 
-- `main.tsx` and `apps/kampanykorut/src/test/setup.ts` handle this
+- `main.tsx` and `apps/kampanykorut/src/testing/setup.ts` handle this
 - `@singleton()` classes exist as a single instance for the entire application lifecycle
 - In tests: `container.resolve(SomeEngine)` returns the same instance the hooks use
 
@@ -317,7 +317,7 @@ Import the domain through the `@shared/domain` barrel. Inside the domain, relati
 - Test files: `**/*.test.ts` (never `.tsx`)
 - Vitest `globals: true` — `describe`, `it`, `expect`, `beforeEach`, `afterEach`, `beforeAll`, `afterAll` are globals; no import needed
 - `vi` must be imported explicitly: `import { vi } from "vitest"`
-- `apps/kampanykorut/src/test/setup.ts` imports `reflect-metadata` — do not import it manually in test files
+- `apps/kampanykorut/src/testing/setup.ts` imports `reflect-metadata` — do not import it manually in test files
 - Root `yarn test` runs Vitest with `apps/kampanykorut/vite.config.ts`; `apps/campaign-maker` currently has no test suite of its own
 
 ### Domain Tests (`shared/domain/`)

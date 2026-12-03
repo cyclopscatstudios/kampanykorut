@@ -1,7 +1,5 @@
-import { container } from "tsyringe";
+import { container, type InjectionToken } from "tsyringe";
 
-type Constructor<T = any> = new (...args: any[]) => T;
-
-export function useEngine<T>(cls: Constructor<T>): T {
+export function useEngine<T>(cls: InjectionToken<T>): T {
   return container.resolve(cls);
 }

@@ -14,8 +14,6 @@ export default defineConfig([
     "**/coverage",
     "**/playwright-report",
     "**/test-results",
-    "playwright",
-    "apps/campaign-maker",
     "test-results/**",
     "playwright-report/**",
     "blob-report/**",
@@ -45,17 +43,21 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
-    ignores: ["apps/kampanykorut/src/dev/*"],
     rules: {
-      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-explicit-any": "error",
       "import/no-restricted-paths": [
         "error",
         {
           zones: [
             {
-              target: "./apps/kampanykorut/src/logic/domain",
-              from: "./apps/kampanykorut/src/logic/application",
-              message: "Application layer cannot import from domain directly",
+              target: [
+                "./shared/domain",
+                "./shared/logic",
+                "./shared/types",
+                "./shared/ui",
+              ],
+              from: "./apps",
+              message: "shared code cannot import from the apps",
             },
           ],
         },
@@ -67,6 +69,15 @@ export default defineConfig([
       "simple-import-sort/exports": "error",
       "import/first": "error",
       "import/no-duplicates": "error",
+    },
+  },
+  {
+    files: ["playwright/**/*.ts"],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+    rules: {
+      "react-hooks/rules-of-hooks": "off",
     },
   },
   {

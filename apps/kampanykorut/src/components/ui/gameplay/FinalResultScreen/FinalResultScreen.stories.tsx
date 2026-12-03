@@ -4,7 +4,7 @@ import { campaignState } from "@shared/testing/mocks/mockCampaignState";
 import { CampaignConfig, FinalResults } from "@shared/types";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { container } from "tsyringe";
-import FullscreenBackground from "../../../../ui/Background";
+import FullscreenBackground from "../../../seasonal/Background";
 import { FinalResultScreen } from "./EndResultScreen";
 
 const mockResults = {

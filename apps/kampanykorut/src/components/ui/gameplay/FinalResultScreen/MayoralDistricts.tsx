@@ -7,7 +7,7 @@ import {
 import { Icon } from "@shared/ui/Icon";
 import { Text } from "@shared/ui/Text";
 import classNames from "classnames";
-import { t } from "i18next";
+import { type ParseKeys, t } from "i18next";
 import { useState } from "react";
 import { CommonWrapper } from "../../CommonWrapper";
 import {
@@ -26,7 +26,7 @@ interface SortState {
 
 const columns: {
   key: MayoralDistrictSortKey;
-  label: string;
+  label: ParseKeys;
   numeric: boolean;
 }[] = [
   {
@@ -106,7 +106,7 @@ export function MayoralDistrictTable({
                       },
                     )}
                   >
-                    {t(column.label as any)}
+                    {t(column.label)}
                     <Icon
                       name={
                         isActive

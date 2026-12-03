@@ -16,7 +16,7 @@ import {
   DistrictPoligon,
   PollingOpinions,
 } from "@shared/types";
-import { type ReactNode, useEffect, useMemo } from "react";
+import { type ReactNode, useEffect, useEffectEvent, useMemo } from "react";
 import { container } from "tsyringe";
 import { useMediaQuery } from "usehooks-ts";
 import { useFollowedLine } from "../../../debug/cheat/winningLines";
@@ -79,9 +79,10 @@ export function GameView({
   // generic counting animation it is shown on mobile too.
   const skipVoteCounting =
     currentView === "VoteCountingView" && !isDesktop && !seatCountView;
+  const completeVoteCounting = useEffectEvent(onVoteCountingComplete);
   useEffect(() => {
     if (skipVoteCounting) {
-      onVoteCountingComplete();
+      completeVoteCounting();
     }
   }, [skipVoteCounting]);
 

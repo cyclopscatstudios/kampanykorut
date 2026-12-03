@@ -1,5 +1,5 @@
 import { Text } from "@shared/ui/Text";
-import { forwardRef, useId } from "react";
+import { type ChangeEvent, forwardRef, useId } from "react";
 
 export interface CheckboxProps {
   label?: string;
@@ -9,7 +9,7 @@ export interface CheckboxProps {
   className?: string;
   id?: string;
   defaultChecked?: boolean;
-  onChange: (e: any) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(

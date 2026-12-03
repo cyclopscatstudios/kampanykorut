@@ -18,10 +18,7 @@ export const test = base.extend<{
 }>({
   page: async ({ page }, use) => {
     await page.addInitScript(() => {
-      (globalThis as any).localStorage.setItem(
-        "kampanykorut_debugMode",
-        "true",
-      );
+      globalThis.localStorage.setItem("kampanykorut_debugMode", "true");
     });
 
     await page.goto("/menu");
