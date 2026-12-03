@@ -9,11 +9,11 @@ import { createLogger } from "@shared/logger/logger";
 import { useEffect } from "react";
 import { Outlet, ScrollRestoration, useLoaderData } from "react-router-dom";
 import { container } from "tsyringe";
+import FullscreenBackground from "./components/seasonal/Background";
 import { GAME_HEADER_SLOT_ID } from "./components/ui/gameplay/gameHeaderSlot";
 import { MainGameScreen } from "./components/ui/gameplay/MainGameScreen";
 import { WarningScreen } from "./components/ui/warning/WarningScreen";
 import { useParams } from "./hooks/useParamsHook";
-import FullscreenBackground from "./ui/Background";
 
 const log = createLogger("AppLayout");
 

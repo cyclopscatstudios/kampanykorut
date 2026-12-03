@@ -1,8 +1,25 @@
 import type { Page } from "@playwright/test";
-import type { PlayerSide } from "@shared/types";
+import type { CampaignState, PlayerSide } from "@shared/types";
 
 /** questionId -> answerId. Questions not listed fall back to their first possible answer. */
 type AnswerPlan = Record<string, string>;
+
+type SeedResult = { sessionId: string; state: CampaignState | null };
+
+interface CampaignBridge {
+  seedCampaign(
+    campaignId: string,
+    playerSide?: PlayerSide,
+  ): Promise<SeedResult | undefined>;
+  playCampaign(
+    campaignId: string,
+    playerSide?: PlayerSide,
+    answerPlan?: AnswerPlan,
+  ): Promise<SeedResult | undefined>;
+  getCampaignState(): Promise<CampaignState | undefined>;
+}
+
+type BridgeGlobal = { kampanykorut?: CampaignBridge };
 
 export class TestBridge {
   private page: Page;
@@ -14,7 +31,10 @@ export class TestBridge {
   async seedCampaign(campaignId: string, playerSide?: PlayerSide) {
     return this.page.evaluate(
       ({ campaignId, playerSide }) =>
-        (globalThis as any).kampanykorut?.seedCampaign(campaignId, playerSide),
+        (globalThis as unknown as BridgeGlobal).kampanykorut?.seedCampaign(
+          campaignId,
+          playerSide,
+        ),
       { campaignId, playerSide },
     );
   }
@@ -26,7 +46,7 @@ export class TestBridge {
   ) {
     return this.page.evaluate(
       ({ campaignId, playerSide, answerPlan }) =>
-        (globalThis as any).kampanykorut?.playCampaign(
+        (globalThis as unknown as BridgeGlobal).kampanykorut?.playCampaign(
           campaignId,
           playerSide,
           answerPlan,
@@ -37,7 +57,7 @@ export class TestBridge {
 
   getCampaignState() {
     return this.page.evaluate(() =>
-      (globalThis as any).kampanykorut?.getCampaignState(),
+      (globalThis as unknown as BridgeGlobal).kampanykorut?.getCampaignState(),
     );
   }
 }

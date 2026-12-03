@@ -49,7 +49,7 @@ export default defineConfig({
     campaignCatalogPlugin(path.resolve(__dirname, "public")),
   ],
   test: {
-    setupFiles: ["./src/test/setup.ts"],
+    setupFiles: ["./src/testing/setup.ts"],
     globals: true,
     environment: "jsdom",
     include: ["**/*.test.ts", "**/*.test.tsx", "../../shared/**/*.test.ts"],

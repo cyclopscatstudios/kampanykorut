@@ -29,7 +29,7 @@ import {
   ElectionConfig,
   PendingTurn,
 } from "@shared/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { container } from "tsyringe";
 import { useNavigation } from "../../../hooks/navigationHook";
 import { ConfigEngine } from "../ConfigEngine";
@@ -94,8 +94,11 @@ export function useElectionState(campaignId: string) {
   const { settings } = useSettings();
   const { goToFinalResults } = useNavigation();
 
+  const saveInitialState = useEffectEvent(() =>
+    saveSession("campaignState", gameState),
+  );
   useEffect(() => {
-    saveSession("campaignState", gameState);
+    saveInitialState();
   }, [campaignEngine.createInitialState]);
 
   const processAnswer = (

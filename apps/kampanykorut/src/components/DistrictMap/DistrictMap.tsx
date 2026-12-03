@@ -147,6 +147,7 @@ export function DistrictMap({
       resultIndex,
       isGameEnded,
       fills,
+      electionConfig?.parties,
     ],
   );
 
