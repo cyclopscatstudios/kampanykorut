@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.8.0...kampanykorut-v0.9.0) (2026-12-03)
+
+
+### Features
+
+* contact links in landing footer and menu ([0049ae0](https://github.com/cyclopscatstudios/kampanykorut/commit/0049ae07c9cb94e95e9bfea6c584c49afcd9ce01))
+* kapcsolati linkek a landing láblécben és a menüben ([3d77930](https://github.com/cyclopscatstudios/kampanykorut/commit/3d77930fd13061a7c66e1254cad5ac1c123003ad))
+
 ## [0.8.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.7.0...kampanykorut-v0.8.0) (2026-11-30)
 
 
