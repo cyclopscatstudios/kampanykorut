@@ -14,7 +14,7 @@ import {
   CurrentView,
   District,
   DistrictPoligon,
-  PollingOpnions,
+  PollingOpinions,
 } from "@shared/types";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { container } from "tsyringe";
@@ -30,7 +30,7 @@ import { VoteCountingScreen } from "./VoteCountingScreen/VoteCountingScreen";
 interface GameViewProps {
   currentView: CurrentView;
   state: CampaignState;
-  pollsData: PollingOpnions | null;
+  pollsData: PollingOpinions | null;
   config: CampaignConfig;
   answer: string | undefined;
   selectedDistrict: District | null;

@@ -15,7 +15,7 @@ import { container } from "tsyringe";
 import { useMediaQuery } from "usehooks-ts";
 import { Heading } from "../../Heading";
 import { ImageWrapper } from "../ImageWrapper";
-import { ParliamentHemicycle, type Party } from "../ParliamentHemicyle";
+import { ParliamentHemicycle, type Party } from "../ParliamentHemicycle";
 import { EpilogueCard, GovernmentOutcomeBadge } from "./GovernmentSummary";
 
 export function SummaryPage({ results }: { results: FinalResults }) {
@@ -91,7 +91,6 @@ export function SummaryPage({ results }: { results: FinalResults }) {
                 story === "playerSideVictory" ? "" : "grayscale"
               }`}
             />
-            {/* The government card already tells whether a majority formed. */}
             {results.regions && !finalOutcome && (
               <MajorityLabels
                 results={results}

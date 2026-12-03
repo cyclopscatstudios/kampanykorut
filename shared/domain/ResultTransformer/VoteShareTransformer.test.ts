@@ -5,7 +5,7 @@ import {
   mockCandidateListData,
   mockPartyListData,
 } from "../mocks/mockListData";
-import { voternvironmentConfig } from "../mocks/mockVoterEnvironmentConfig";
+import { voterEnvironmentConfig } from "../mocks/mockVoterEnvironmentConfig";
 import { VoterEnvironment } from "../VoterEnvironment";
 import { VoteShareTransformer } from "./VoteShareTransformer";
 
@@ -13,9 +13,9 @@ let pipelineTransform: VoteShareTransformer;
 
 describe("PipelineTransform", () => {
   beforeEach(() => {
-    const voterEnviorment = container.resolve(VoterEnvironment);
-    voterEnviorment.configure(voternvironmentConfig);
-    pipelineTransform = new VoteShareTransformer(voterEnviorment);
+    const voterEnvironment = container.resolve(VoterEnvironment);
+    voterEnvironment.configure(voterEnvironmentConfig);
+    pipelineTransform = new VoteShareTransformer(voterEnvironment);
   });
 
   describe("distributeVotesByPartyShare", () => {

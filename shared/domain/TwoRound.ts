@@ -95,19 +95,6 @@ export function recommendRivalWithdrawals(
     );
 }
 
-export function isWithdrawn(
-  withdrawals: DistrictWithdrawal[] | undefined,
-  district: Pick<DistrictWithdrawal, "megyekod" | "oevk">,
-  party: string,
-) {
-  return (withdrawals ?? []).some(
-    (w) =>
-      w.megyekod === district.megyekod &&
-      w.oevk === district.oevk &&
-      w.party === party,
-  );
-}
-
 export const VACANT_DISTRICT = "_vacant";
 
 export function getDecidingRoundRows(

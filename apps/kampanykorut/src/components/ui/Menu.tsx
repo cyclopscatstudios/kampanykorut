@@ -160,7 +160,3 @@ export function MenuItem({
     </button>
   );
 }
-
-export function MenuDivider() {
-  return <div className="h-px bg-gray-200" />;
-}

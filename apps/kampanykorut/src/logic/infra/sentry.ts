@@ -12,7 +12,7 @@ if (dsn && !import.meta.env.PLAYWRIGHT) {
     enabled: import.meta.env.PROD,
     integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: import.meta.env.PROD ? 0.2 : 1.0,
-    tracePropagationTargets: ["localhost", import.meta.env.VITE_SUPABASE_URL],
+    tracePropagationTargets: ["localhost"],
     enableLogs: true,
     sendDefaultPii: false,
     beforeBreadcrumb: (breadcrumb) => scrubSentryData(breadcrumb),

@@ -796,7 +796,7 @@ exports[`createCampaignEngine > should create a new campaign engine instance 1`]
         },
       },
       "voterShareTransformer": VoteShareTransformer {
-        "voterEnviroment": VoterEnvironment {
+        "voterEnvironment": VoterEnvironment {
           "maxAvailableVoters": 6983008,
           "maxTurnout": 85,
           "voterBases": [
