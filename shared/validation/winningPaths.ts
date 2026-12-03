@@ -2,31 +2,31 @@ import "reflect-metadata";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CampaignEngine } from "@shared/domain/CampaignEngine";
-import { CampaignEventEngine } from "@shared/domain/CampaignEventEngine";
+import { CampaignEngine } from "@shared/domain/engine/CampaignEngine";
+import { CampaignEventEngine } from "@shared/domain/engine/CampaignEventEngine";
+import { DistrictGroupEngine } from "@shared/domain/engine/DistrictGroupEngine";
+import { EffectApplier } from "@shared/domain/engine/EffectApplier";
+import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
+import { VoterEnvironment } from "@shared/domain/engine/VoterEnvironment";
 import {
   buildCoalitionResult,
   buildCoalitionView,
   getGovernmentOutcome,
   needsCoalitionOffer,
   submitCoalitionOffer,
-} from "@shared/domain/Coalition";
-import { DistrictGroupEngine } from "@shared/domain/DistrictGroupEngine";
-import { EffectApplier } from "@shared/domain/EffectApplier";
-import { getPlayerVoteKey } from "@shared/domain/ElectionType";
-import { getMajorityThresholds } from "@shared/domain/Majority";
-import { MandateCalculator } from "@shared/domain/MandateCalculator";
-import { MayoralResultCalculator } from "@shared/domain/MayoralResultCalculator";
+} from "@shared/domain/political/Coalition";
 import {
   autoSelectCompletedFocus,
   buildFocusOverview,
   canSelectFocus,
   selectFocus,
-} from "@shared/domain/PoliticalFocus";
-import { PollsterEngine } from "@shared/domain/PollsterEngine";
-import { ResultModifier } from "@shared/domain/ResultModifier";
-import { CandidateWithdrawalTransformer } from "@shared/domain/ResultTransformer/CandidateWithdrawalTransformer";
-import { VoterEnvironment } from "@shared/domain/VoterEnvironment";
+} from "@shared/domain/political/PoliticalFocus";
+import { getPlayerVoteKey } from "@shared/domain/results/ElectionType";
+import { getMajorityThresholds } from "@shared/domain/results/Majority";
+import { MandateCalculator } from "@shared/domain/results/MandateCalculator";
+import { MayoralResultCalculator } from "@shared/domain/results/MayoralResultCalculator";
+import { ResultModifier } from "@shared/domain/results/ResultModifier";
+import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTransformer/CandidateWithdrawalTransformer";
 import type {
   CampaignState,
   Decision,
@@ -200,6 +200,15 @@ export function loadSide(campaign: string, side: string) {
         playerKey,
       );
       history.push({ questionId: question.id, answerId } as HistoryItem);
+      if (state.twoRound?.awaitingSecondRound) {
+        state = engine.startSecondRound(
+          state,
+          undefined,
+          history,
+          electionConfig,
+          strategies,
+        );
+      }
       state = autoSelectCompletedFocus(state, config, history);
       pickFocuses();
     }

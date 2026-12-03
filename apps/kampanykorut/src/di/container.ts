@@ -19,7 +19,7 @@ import {
   VoterEnvironment,
   VoteShareTransformer,
 } from "@shared/domain";
-import { PollsterEngine } from "@shared/domain/PollsterEngine";
+import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import { container } from "tsyringe";
 
@@ -61,7 +61,7 @@ const campaignStateEngine = new StateEngine(
 );
 container.registerInstance(StateEngine, campaignStateEngine);
 
-const unionSwingTransformer = new UnionSwingTransformer();
+const unionSwingTransformer = new UnionSwingTransformer(voterEnvironment);
 container.registerInstance(UnionSwingTransformer, unionSwingTransformer);
 
 const voterShareTransformer = new VoteShareTransformer(voterEnvironment);

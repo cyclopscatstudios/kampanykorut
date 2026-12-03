@@ -4,9 +4,10 @@ import {
   DistrictPoligon,
   ElectionConfig,
 } from "@shared/types";
-import { useCallback, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { useWheelZoom, type ViewBox } from "../../hooks/useWheelZoom";
 import {
+  adjustLightness,
   getPartyActiveColor,
   getPartyColor,
   getPartyHoverColor,
@@ -38,12 +39,16 @@ interface DistrictMapProps {
   viewBox: ViewBox;
   isGameEnded?: boolean;
   electionConfig?: ElectionConfig;
+  fills?: Record<string, string>;
+  defs?: ReactNode;
 }
 
 function getDistrictId(e: { target: EventTarget | null }) {
   const target = e.target as Element | null;
   return target?.closest<SVGPathElement>("path[data-id]")?.dataset.id ?? null;
 }
+
+const NO_WINNER_COLOR = "#64748b";
 
 export function DistrictMap({
   districts,
@@ -61,6 +66,8 @@ export function DistrictMap({
   isGameEnded,
   electionConfig,
   changes,
+  fills,
+  defs,
 }: DistrictMapProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [pressed, setPressed] = useState<string | null>(null);
@@ -111,8 +118,10 @@ export function DistrictMap({
         const { winner, diffPercentage } = winnerResult;
         const partyColor =
           electionConfig?.parties.find((party) => party.id === winner)?.color ??
-          "";
+          NO_WINNER_COLOR;
 
+        const fill = fills?.[`${Number(d.maz)}-${Number(d.evk)}`];
+        const plain = fill && fill.startsWith("#");
         return {
           id,
           megyekod: Number(d.maz),
@@ -120,9 +129,13 @@ export function DistrictMap({
           pathD,
           center,
           winnerResult,
-          base: getPartyColor(partyColor, diffPercentage, isGameEnded),
-          hover: getPartyHoverColor(partyColor, diffPercentage),
-          active: getPartyActiveColor(partyColor, diffPercentage),
+          base: fill ?? getPartyColor(partyColor, diffPercentage, isGameEnded),
+          hover: fill
+            ? plain
+              ? adjustLightness(fill, 0.2)
+              : fill
+            : getPartyHoverColor(partyColor, diffPercentage),
+          active: fill ?? getPartyActiveColor(partyColor, diffPercentage),
         };
       }),
     [
@@ -133,6 +146,8 @@ export function DistrictMap({
       offset,
       resultIndex,
       isGameEnded,
+      fills,
+      electionConfig?.parties,
     ],
   );
 
@@ -219,6 +234,7 @@ export function DistrictMap({
       onClick={handleClick}
       onDoubleClick={handleDoubleClick}
     >
+      {defs && <defs>{defs}</defs>}
       {renderData.map((item) => {
         const isSelected =
           selectedDistrict &&

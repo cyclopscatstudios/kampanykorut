@@ -1,4 +1,3 @@
-// fixtures.ts
 import { expect, test as base } from "@playwright/test";
 import type { CampaignState } from "@shared/types";
 import { TestBridge } from "./testBridge";
@@ -19,10 +18,7 @@ export const test = base.extend<{
 }>({
   page: async ({ page }, use) => {
     await page.addInitScript(() => {
-      (globalThis as any).localStorage.setItem(
-        "kampanykorut_debugMode",
-        "true",
-      );
+      globalThis.localStorage.setItem("kampanykorut_debugMode", "true");
     });
 
     await page.goto("/menu");

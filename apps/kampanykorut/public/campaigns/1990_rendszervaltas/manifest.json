@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "version": "0.1.0"
+  },
+  "listing": {
+    "id": "1990_rendszervaltas",
+    "label": "1990: Rendszerváltás (vázlat)",
+    "description": "Az első szabad országgyűlési választás a valós 1990-es eredményekkel: 176 egyéni körzet két fordulóval, 152 területi és 58 országos listás hely. Vázlat, a kampánytartalom még hiányzik.",
+    "year": 1990,
+    "tags": ["test"],
+    "campaignBanner": "default-banner.webp",
+    "thinCampaignBanner": "default-banner-thin.webp",
+    "status": "draft"
+  },
+  "files": {
+    "electionConfig": "election_config.json",
+    "regions": "regions.json",
+    "voterEnvironmentConfig": "voter_environment_config.json",
+    "candidateListData": "oevk_constituency_results.json",
+    "partyListData": "oevk_list_results.json",
+    "playableSides": {
+      "mdf": {
+        "antall_jozsef": {
+          "questions": "mdf/antall_jozsef/questions.json",
+          "answerEffect": "mdf/antall_jozsef/answer_effects.json"
+        }
+      }
+    },
+    "politicalConfig": "political_config.json"
+  }
+}

@@ -10,6 +10,7 @@ import type { IdGenerator } from "./IdGenerator";
 import type { Navigation } from "./navigation/Navigation";
 import type { SessionKey } from "./SessionKey";
 import { DEFAULT_CAMPAIGN_ID, type StateHandler } from "./StateHandler";
+import { readTurnHistory, writeTurnHistory } from "./turnHistoryStorage";
 
 export type SavedCampaignSessionInfo = {
   id: string;
@@ -92,7 +93,7 @@ export class StateEngine extends Emitter<CampaignState> {
       sessionId,
     );
     return history
-      ? this.trimToCommittedTurns(JSON.parse(history), sessionId)
+      ? this.trimToCommittedTurns(readTurnHistory(history), sessionId)
       : null;
   }
 
@@ -443,36 +444,67 @@ export class StateEngine extends Emitter<CampaignState> {
   cleanupUnsavedStates() {
     const states = this.getSessionKeyWithPrefix("kampanykorut_campaignState-");
     const histories = this.getSessionKeyWithPrefix("kampanykorut_turnHistory-");
+    const timestamps = this.getSessionKeyWithPrefix(
+      "kampanykorut_autoSaveTimestamp-",
+    );
     const savedStates = this.getSavedGameSessions();
-    const autoSaveStates = this.getAutoSaveSessions();
+    const registry = this.getAutoSaveRegistry();
+    const retained = registry.slice(-MAX_AUTO_SAVES);
+    if (
+      retained.length !== registry.length &&
+      !this.setAutoSaveRegistry(retained)
+    ) {
+      return;
+    }
 
     const savedSessionIds = new Set([
       ...savedStates.map((s) => s.sessionId),
-      ...autoSaveStates.map((s) => s.sessionId),
+      ...retained.map((s) => s.sessionId),
+      this.getSessionId(),
     ]);
-    savedSessionIds.add(this.getSessionId());
 
-    const orphanedStates = states.filter((stateKey) => {
-      const state = stateKey.replace("kampanykorut_campaignState-", "");
+    const sessionIds = new Set(
+      [...states, ...histories, ...timestamps].map((key) =>
+        key.slice(key.indexOf("-") + 1),
+      ),
+    );
+    for (const sessionId of sessionIds) {
+      if (
+        !savedSessionIds.has(sessionId) &&
+        !this.isRecentlyActive(sessionId)
+      ) {
+        this.clearSessionStorage(sessionId);
+      }
+    }
 
-      return !savedSessionIds.has(state);
-    });
-
-    const orphanedTurnHistories = histories.filter((key) => {
-      const history = key.replace("kampanykorut_turnHistory-", "");
-
-      return !savedSessionIds.has(history);
-    });
-
-    orphanedStates.forEach((key) => {
-      localStorage.removeItem(key);
-      log.debug("Cleared orphaned state with key:", key);
-    });
-
-    orphanedTurnHistories.forEach((key) => {
-      localStorage.removeItem(key);
-      log.debug("Cleared orphaned history with key:", key);
-    });
+    for (const sessionId of savedSessionIds) {
+      const history = this.storage.getItem(
+        "turnHistory",
+        "localStorage",
+        sessionId,
+      );
+      if (history?.startsWith("[")) {
+        try {
+          const compact = writeTurnHistory(readTurnHistory(history));
+          if (
+            compact.length < history.length &&
+            this.storage.getItem("turnHistory", "localStorage", sessionId) ===
+              history
+          ) {
+            this.storage.setItem(
+              `turnHistory-${sessionId}`,
+              compact,
+              "localStorage",
+            );
+          }
+        } catch (error) {
+          log.warn("Failed to compact legacy turn history", {
+            sessionId,
+            error,
+          });
+        }
+      }
+    }
   }
 
   clearGameState(type: ClearTypes) {
@@ -580,11 +612,10 @@ export class StateEngine extends Emitter<CampaignState> {
     );
     let newHistory: HistoryItem[] = [];
     if (currentHistory) {
-      const parsed = JSON.parse(currentHistory) as HistoryItem[];
-      newHistory = [...parsed];
+      newHistory = readTurnHistory(currentHistory);
     }
     newHistory.push(historyItem);
-    const value = JSON.stringify(newHistory);
+    const value = writeTurnHistory(newHistory);
     this.storage.setItem(`turnHistory-${sessionId}`, value, "localStorage");
     this.touchAutoSaveTimestamp(sessionId);
     log.debug("Question history saved for sessionId:", sessionId);
@@ -609,14 +640,15 @@ export class StateEngine extends Emitter<CampaignState> {
       return [];
     }
     try {
-      return JSON.parse(raw) as AutoSaveRegistryEntry[];
+      const registry = JSON.parse(raw);
+      return Array.isArray(registry) ? registry : [];
     } catch {
       return [];
     }
   }
 
   private setAutoSaveRegistry(registry: AutoSaveRegistryEntry[]) {
-    this.storage.setItem(
+    return this.storage.setItem(
       "autoSaveRegistry",
       JSON.stringify(registry),
       "localStorage",
@@ -637,12 +669,23 @@ export class StateEngine extends Emitter<CampaignState> {
       0,
       Math.max(0, registry.length - MAX_AUTO_SAVES),
     );
+    if (!this.setAutoSaveRegistry(registry)) {
+      return;
+    }
+    if (pruned.length === 0) {
+      return;
+    }
+    const manualIds = new Set(
+      this.getSavedGameSessions().map((entry) => entry.sessionId),
+    );
     pruned.forEach((entry) => {
-      if (!this.isRecentlyActive(entry.sessionId)) {
+      if (
+        !manualIds.has(entry.sessionId) &&
+        !this.isRecentlyActive(entry.sessionId)
+      ) {
         this.clearSessionStorage(entry.sessionId);
       }
     });
-    this.setAutoSaveRegistry(registry);
   }
 
   // A session saved recently may still be open in another tab, so its data

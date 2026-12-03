@@ -536,6 +536,90 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    const toTwoRound =
+      (election: Record<string, unknown> = {}, southSeats = 4) =>
+      (f: Files) => {
+        toProportional([
+          { id: "north", name: "Észak", seats: 100, megyekods: [1] },
+          { id: "south", name: "Dél", seats: southSeats, megyekods: [2] },
+        ])(f);
+        electionConfig(f).election = { type: "two-round-mixed", ...election };
+      };
+
+    it("accepts a two-round election whose districts, regions and list add up", () => {
+      expect(
+        validate(
+          toTwoRound({
+            rules: { qualifyPercent: 15 },
+            transfers: { party_b: { party_a: 60, _abstain: 40 } },
+          }),
+        ),
+      ).toEqual([]);
+    });
+
+    it("reports a two-round seat count that leaves no room for the districts", () => {
+      const result = validate(toTwoRound({}, 6));
+      expect(result.map((d) => [d.code, d.file])).toEqual([
+        ["election-config-invalid", "candidates.json"],
+      ]);
+    });
+
+    it("reports unknown two-round rules and transfers over 100%", () => {
+      const result = validate(
+        toTwoRound({
+          rules: { qualifyPercent: -1, runoff: 2 },
+          transfers: { party_b: { party_a: 110 } },
+        }),
+      );
+      expect(result.map((d) => d.path)).toEqual([
+        "/election/rules/qualifyPercent",
+        "/election/rules/runoff",
+        "/election/transfers/party_b",
+      ]);
+    });
+
+    it("wants second-round questions last and only in a two-round election", () => {
+      const result = validate((f) => {
+        toTwoRound()(f);
+        file(f, "side/questions.json")[0].round = 2;
+      });
+      expect(result.map((d) => [d.code, d.path])).toEqual([
+        ["question-invalid", "/1/round"],
+      ]);
+      const proportional = validate((f) => {
+        file(f, "side/questions.json").at(-1).round = 2;
+      });
+      expect(proportional.map((d) => d.message)).toEqual([
+        "second-round questions need a two-round-mixed election",
+      ]);
+    });
+
+    it("reports two-round rules and shares that would create votes", () => {
+      const result = validate((f) => {
+        toTwoRound({
+          rules: {
+            secondRoundTurnoutFactor: 2,
+            firstRoundTurnoutPercent: 101,
+            minFinalists: 2.5,
+          },
+          transfers: { party_b: { party_x: 20 } },
+        })(f);
+        electionConfig(f).parties.push({
+          id: "joint",
+          name: "Joint",
+          color: "#000",
+          jointOf: { party_a: 75, party_b: 75 },
+        });
+      });
+      expect(result.map((d) => d.path)).toEqual([
+        "/election/rules/secondRoundTurnoutFactor",
+        "/election/rules/firstRoundTurnoutPercent",
+        "/election/rules/minFinalists",
+        expect.stringMatching(/^\/parties\/\d+\/jointOf$/),
+        "/election/transfers/party_b/party_x",
+      ]);
+    });
+
     it("accepts a mayoral election without parliamentary seat fields", () => {
       expect(validate(toMayoral)).toEqual([]);
     });

@@ -35,9 +35,39 @@ export interface CampaignState {
   decisionCount?: number;
   isEnded: boolean;
   advisorFeedback?: AnswerFeedback;
-  pollingOpnions?: PollingOpnions;
+  pollingOpnions?: PollingOpinions;
   campaignView?: CampaignView;
   isBaseResultsAlreadyApplied: boolean;
+  twoRound?: TwoRoundState;
+}
+
+export interface DistrictWithdrawal {
+  megyekod: number;
+  oevk: number;
+  party: string;
+}
+
+// Between the rounds the first-round votes are frozen: they decide the
+// finalists and the fragment votes, while later answers move the second round.
+export interface TwoRoundState {
+  round: 1 | 2;
+  awaitingSecondRound?: boolean;
+  firstRound?: Pick<
+    CampaignState,
+    "candidateListData" | "partyListData" | "partyListVotes"
+  >;
+  withdrawals: DistrictWithdrawal[];
+  deals?: SecondRoundDeal[];
+}
+
+export type SecondRoundDealMode = "mutual" | "oneSided";
+
+export interface SecondRoundDeal {
+  party: string;
+  mode: SecondRoundDealMode;
+  accepted: boolean;
+  theirs: DistrictWithdrawal[];
+  ours: DistrictWithdrawal[];
 }
 
 // "dormant": a party that only enters the race through a split-party event.
@@ -71,7 +101,7 @@ export interface CampaignView {
   district?: Pick<CandidateListData, "megyekod" | "oevk">;
 }
 
-export interface PollingOpnions {
+export interface PollingOpinions {
   candidateListData?: CandidateListData[];
   partyListData?: PartyListData[];
   percentages?: PartyResults;
@@ -115,6 +145,7 @@ export interface CalculateResults {
   };
   percentages: PartyResults;
   regions?: RegionSeatResult[];
+  twoRound?: TwoRoundResult;
 }
 
 export interface RegionSeatResult {
@@ -123,6 +154,23 @@ export interface RegionSeatResult {
   seats: number;
   votes: PartyVotes;
   allocation: Record<string, number>;
+  unfilled?: number;
+}
+
+export interface TwoRoundDistrictResult {
+  megyekod: number;
+  oevk: number;
+  firstRound: { votes: PartyVotes; turnout: number; valid: boolean };
+  finalists: string[];
+  secondRound?: { votes: PartyVotes; turnout: number; valid: boolean };
+  winner: string | null;
+}
+
+export interface TwoRoundResult {
+  districts: TwoRoundDistrictResult[];
+  vacantSeats: number;
+  nationalSeats: number;
+  thresholdParties: string[];
 }
 
 export interface PartyResults {
@@ -136,13 +184,6 @@ export interface Decision {
   effects: RawEffect[];
   conditionalEffects?: ConditionalRawEffect[];
   selectedDistrict?: District | null;
-}
-
-export interface TurnResult {
-  turn: number;
-  candidateListData?: CandidateListData[];
-  partyListData?: PartyListData[];
-  mandates?: CalculateResults;
 }
 
 export interface PendingTurn {

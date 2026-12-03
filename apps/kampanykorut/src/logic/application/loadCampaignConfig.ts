@@ -179,7 +179,8 @@ async function fetchCampaignConfig(
 
   if (
     files.regions &&
-    commonData.electionConfig.election?.type === "proportional"
+    (commonData.electionConfig.election?.type === "proportional" ||
+      commonData.electionConfig.election?.type === "two-round-mixed")
   ) {
     commonData.electionConfig.election.regions = await fetchCampaignFile<
       ProportionalRegion[]

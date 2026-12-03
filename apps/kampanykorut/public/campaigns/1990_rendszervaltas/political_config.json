@@ -1,0 +1,17 @@
+{
+  "gameMode": "classic",
+  "coalition": {
+    "partners": [
+      {
+        "partyId": "fkgp",
+        "acceptReason": "Teszt: a kisgazdák a polgári kormányban látják a helyüket.",
+        "rejectReason": "Teszt: a kisgazdák többet kérnek, mint amit adni tudsz."
+      },
+      {
+        "partyId": "kdnp",
+        "acceptReason": "Teszt: a kereszténydemokraták beszállnak a polgári koalícióba.",
+        "rejectReason": "Teszt: a kereszténydemokraták kimaradnak."
+      }
+    ]
+  }
+}

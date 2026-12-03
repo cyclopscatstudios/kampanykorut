@@ -1,0 +1,2290 @@
+[
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 1,
+    "telepules": "Budapest I. kerület",
+    "valasztopolgar": 36210,
+    "partok": {
+      "green_party": 11137,
+      "red_party": 5443,
+      "yellow_party": 2805,
+      "_other": 2623
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 2,
+    "telepules": "Budapest II. kerület",
+    "valasztopolgar": 44676,
+    "partok": {
+      "green_party": 9111,
+      "red_party": 8584,
+      "yellow_party": 2897,
+      "_other": 4674
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 3,
+    "telepules": "Budapest III. kerület",
+    "valasztopolgar": 43683,
+    "partok": {
+      "green_party": 10496,
+      "red_party": 8820,
+      "yellow_party": 2818,
+      "_other": 6059
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 4,
+    "telepules": "Budapest III. kerület",
+    "valasztopolgar": 51764,
+    "partok": {
+      "green_party": 13081,
+      "red_party": 12067,
+      "yellow_party": 3674,
+      "_other": 2978
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 5,
+    "telepules": "Budapest IV. kerület",
+    "valasztopolgar": 36811,
+    "partok": {
+      "green_party": 11382,
+      "red_party": 5813,
+      "yellow_party": 2943,
+      "_other": 3798
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 6,
+    "telepules": "Budapest IV. kerület",
+    "valasztopolgar": 46294,
+    "partok": {
+      "green_party": 14278,
+      "red_party": 9710,
+      "yellow_party": 3672,
+      "_other": 1313
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 7,
+    "telepules": "Budapest V. kerület",
+    "valasztopolgar": 42245,
+    "partok": {
+      "green_party": 12947,
+      "red_party": 7088,
+      "yellow_party": 2525,
+      "_other": 2832
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 8,
+    "telepules": "Budapest VI. kerület",
+    "valasztopolgar": 36071,
+    "partok": {
+      "green_party": 9659,
+      "red_party": 5987,
+      "yellow_party": 1463,
+      "_other": 2873
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 9,
+    "telepules": "Budapest VII. kerület",
+    "valasztopolgar": 45771,
+    "partok": {
+      "green_party": 12607,
+      "red_party": 10870,
+      "yellow_party": 2202,
+      "_other": 4017
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 10,
+    "telepules": "Budapest VIII. kerület",
+    "valasztopolgar": 41024,
+    "partok": {
+      "green_party": 11887,
+      "red_party": 6572,
+      "yellow_party": 2882,
+      "_other": 2993
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 11,
+    "telepules": "Budapest VIII. kerület",
+    "valasztopolgar": 43518,
+    "partok": {
+      "green_party": 11700,
+      "red_party": 7121,
+      "yellow_party": 3915,
+      "_other": 5383
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 12,
+    "telepules": "Budapest IX. kerület",
+    "valasztopolgar": 39937,
+    "partok": {
+      "green_party": 10412,
+      "red_party": 8619,
+      "yellow_party": 2047,
+      "_other": 5457
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 13,
+    "telepules": "Budapest XX. kerület",
+    "valasztopolgar": 45256,
+    "partok": {
+      "green_party": 13255,
+      "red_party": 8232,
+      "yellow_party": 3714,
+      "_other": 3451
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 14,
+    "telepules": "Budapest X. kerület",
+    "valasztopolgar": 51757,
+    "partok": {
+      "green_party": 13858,
+      "red_party": 10551,
+      "yellow_party": 4132,
+      "_other": 3114
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 15,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 42322,
+    "partok": {
+      "green_party": 9590,
+      "red_party": 7140,
+      "yellow_party": 3082,
+      "_other": 5621
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 16,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 48163,
+    "partok": {
+      "green_party": 17088,
+      "red_party": 8936,
+      "yellow_party": 2356,
+      "_other": 4733
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 17,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 48246,
+    "partok": {
+      "green_party": 13585,
+      "red_party": 10226,
+      "yellow_party": 3191,
+      "_other": 523
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 18,
+    "telepules": "Budapest XII. kerület",
+    "valasztopolgar": 37070,
+    "partok": {
+      "green_party": 12059,
+      "red_party": 5996,
+      "yellow_party": 3154,
+      "_other": 2828
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 19,
+    "telepules": "Budapest XIII. kerület",
+    "valasztopolgar": 49821,
+    "partok": {
+      "green_party": 15259,
+      "red_party": 10403,
+      "yellow_party": 2591,
+      "_other": 4777
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 20,
+    "telepules": "Budapest XIII. kerület",
+    "valasztopolgar": 49744,
+    "partok": {
+      "green_party": 12904,
+      "red_party": 10565,
+      "yellow_party": 1938,
+      "_other": 6350
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 21,
+    "telepules": "Budapest XIV. kerület",
+    "valasztopolgar": 50178,
+    "partok": {
+      "green_party": 10627,
+      "red_party": 8869,
+      "yellow_party": 2875,
+      "_other": 6766
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 22,
+    "telepules": "Budapest XIV. kerület",
+    "valasztopolgar": 42364,
+    "partok": {
+      "green_party": 14846,
+      "red_party": 8719,
+      "yellow_party": 2517,
+      "_other": 2690
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 23,
+    "telepules": "Budapest XV. kerület",
+    "valasztopolgar": 38448,
+    "partok": {
+      "green_party": 11622,
+      "red_party": 6165,
+      "yellow_party": 2193,
+      "_other": 3852
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 24,
+    "telepules": "Budapest XVI. kerület",
+    "valasztopolgar": 39101,
+    "partok": {
+      "green_party": 10777,
+      "red_party": 10180,
+      "yellow_party": 2936,
+      "_other": 2236
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 25,
+    "telepules": "Budapest XVII. kerület",
+    "valasztopolgar": 43313,
+    "partok": {
+      "green_party": 13742,
+      "red_party": 9959,
+      "yellow_party": 1779,
+      "_other": 846
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 26,
+    "telepules": "Budapest XVIII. kerület",
+    "valasztopolgar": 41443,
+    "partok": {
+      "green_party": 9923,
+      "red_party": 9720,
+      "yellow_party": 3285,
+      "_other": 4486
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 27,
+    "telepules": "Budapest XVIII. kerület",
+    "valasztopolgar": 42307,
+    "partok": {
+      "green_party": 12899,
+      "red_party": 10419,
+      "yellow_party": 2672,
+      "_other": 4260
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 28,
+    "telepules": "Budapest XIX. kerület",
+    "valasztopolgar": 48379,
+    "partok": {
+      "green_party": 16184,
+      "red_party": 7777,
+      "yellow_party": 2644,
+      "_other": 3897
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 29,
+    "telepules": "Budapest XX. kerület",
+    "valasztopolgar": 51141,
+    "partok": {
+      "green_party": 14617,
+      "red_party": 10157,
+      "yellow_party": 4704,
+      "_other": 6991
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 30,
+    "telepules": "Budapest XXI. kerület",
+    "valasztopolgar": 46364,
+    "partok": {
+      "green_party": 12785,
+      "red_party": 8371,
+      "yellow_party": 4365,
+      "_other": 5946
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 31,
+    "telepules": "Budapest XXI. kerület",
+    "valasztopolgar": 43922,
+    "partok": {
+      "green_party": 13059,
+      "red_party": 6610,
+      "yellow_party": 2350,
+      "_other": 3245
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 32,
+    "telepules": "Budapest XXII. kerület",
+    "valasztopolgar": 48813,
+    "partok": {
+      "green_party": 11663,
+      "red_party": 8151,
+      "yellow_party": 2171,
+      "_other": 6944
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 1,
+    "telepules": "Pécs",
+    "valasztopolgar": 49855,
+    "partok": {
+      "green_party": 16331,
+      "red_party": 9718,
+      "yellow_party": 2992,
+      "_other": 1369
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 2,
+    "telepules": "Pécs",
+    "valasztopolgar": 41361,
+    "partok": {
+      "green_party": 12031,
+      "red_party": 7706,
+      "yellow_party": 3056,
+      "_other": 455
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 3,
+    "telepules": "Pécs",
+    "valasztopolgar": 41186,
+    "partok": {
+      "green_party": 11036,
+      "red_party": 6226,
+      "yellow_party": 2923,
+      "_other": 5737
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 4,
+    "telepules": "Komló",
+    "valasztopolgar": 40784,
+    "partok": {
+      "green_party": 12469,
+      "red_party": 9606,
+      "yellow_party": 2948,
+      "_other": 2626
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 5,
+    "telepules": "Mohács",
+    "valasztopolgar": 51682,
+    "partok": {
+      "green_party": 16851,
+      "red_party": 12633,
+      "yellow_party": 2665,
+      "_other": 654
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 6,
+    "telepules": "Siklós",
+    "valasztopolgar": 47957,
+    "partok": {
+      "green_party": 13355,
+      "red_party": 12083,
+      "yellow_party": 3989,
+      "_other": 2536
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 7,
+    "telepules": "Szigetvár",
+    "valasztopolgar": 49273,
+    "partok": {
+      "green_party": 15808,
+      "red_party": 9017,
+      "yellow_party": 3647,
+      "_other": 6989
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 1,
+    "telepules": "Kecskemét",
+    "valasztopolgar": 51467,
+    "partok": {
+      "green_party": 10380,
+      "red_party": 14935,
+      "yellow_party": 4197,
+      "_other": 1215
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 2,
+    "telepules": "Kecskemét",
+    "valasztopolgar": 43871,
+    "partok": {
+      "green_party": 7425,
+      "red_party": 9125,
+      "yellow_party": 2231,
+      "_other": 7799
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 3,
+    "telepules": "Tiszakécske",
+    "valasztopolgar": 42444,
+    "partok": {
+      "green_party": 8090,
+      "red_party": 11309,
+      "yellow_party": 3928,
+      "_other": 5637
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 4,
+    "telepules": "Kunszentmiklós",
+    "valasztopolgar": 49368,
+    "partok": {
+      "green_party": 11391,
+      "red_party": 13778,
+      "yellow_party": 2486,
+      "_other": 1703
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 5,
+    "telepules": "Kiskunfélegyháza",
+    "valasztopolgar": 50066,
+    "partok": {
+      "green_party": 10947,
+      "red_party": 15054,
+      "yellow_party": 2394,
+      "_other": 3040
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 6,
+    "telepules": "Kiskőrös",
+    "valasztopolgar": 40087,
+    "partok": {
+      "green_party": 10375,
+      "red_party": 8147,
+      "yellow_party": 1490,
+      "_other": 3617
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 7,
+    "telepules": "Kalocsa",
+    "valasztopolgar": 42453,
+    "partok": {
+      "green_party": 7918,
+      "red_party": 13177,
+      "yellow_party": 3394,
+      "_other": 2515
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 8,
+    "telepules": "Kiskunhalas",
+    "valasztopolgar": 41221,
+    "partok": {
+      "green_party": 8678,
+      "red_party": 10939,
+      "yellow_party": 2500,
+      "_other": 5380
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 9,
+    "telepules": "Baja",
+    "valasztopolgar": 46363,
+    "partok": {
+      "green_party": 8243,
+      "red_party": 13027,
+      "yellow_party": 3366,
+      "_other": 5925
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 10,
+    "telepules": "Bácsalmás",
+    "valasztopolgar": 43836,
+    "partok": {
+      "green_party": 8437,
+      "red_party": 14909,
+      "yellow_party": 3252,
+      "_other": 4453
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 1,
+    "telepules": "Békéscsaba",
+    "valasztopolgar": 38221,
+    "partok": {
+      "green_party": 9486,
+      "red_party": 9792,
+      "yellow_party": 2173,
+      "_other": 5191
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 2,
+    "telepules": "Gyula",
+    "valasztopolgar": 39423,
+    "partok": {
+      "green_party": 7670,
+      "red_party": 8861,
+      "yellow_party": 1518,
+      "_other": 4411
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 3,
+    "telepules": "Békés",
+    "valasztopolgar": 47787,
+    "partok": {
+      "green_party": 10103,
+      "red_party": 13727,
+      "yellow_party": 3903,
+      "_other": 2215
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 4,
+    "telepules": "Szeghalom",
+    "valasztopolgar": 39075,
+    "partok": {
+      "green_party": 11828,
+      "red_party": 11683,
+      "yellow_party": 2549,
+      "_other": 861
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 5,
+    "telepules": "Szarvas",
+    "valasztopolgar": 41842,
+    "partok": {
+      "green_party": 9754,
+      "red_party": 11208,
+      "yellow_party": 3164,
+      "_other": 483
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 6,
+    "telepules": "Orosháza",
+    "valasztopolgar": 49954,
+    "partok": {
+      "green_party": 10418,
+      "red_party": 15842,
+      "yellow_party": 2207,
+      "_other": 7260
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 7,
+    "telepules": "Mezőkovácsháza",
+    "valasztopolgar": 36851,
+    "partok": {
+      "green_party": 8076,
+      "red_party": 9321,
+      "yellow_party": 1886,
+      "_other": 4018
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 1,
+    "telepules": "Miskolc",
+    "valasztopolgar": 44741,
+    "partok": {
+      "green_party": 8602,
+      "red_party": 10639,
+      "yellow_party": 2160,
+      "_other": 5711
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 2,
+    "telepules": "Miskolc",
+    "valasztopolgar": 51335,
+    "partok": {
+      "green_party": 8138,
+      "red_party": 13333,
+      "yellow_party": 3854,
+      "_other": 4969
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 3,
+    "telepules": "Miskolc",
+    "valasztopolgar": 39452,
+    "partok": {
+      "green_party": 8962,
+      "red_party": 9482,
+      "yellow_party": 1837,
+      "_other": 5529
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 4,
+    "telepules": "Miskolc",
+    "valasztopolgar": 49369,
+    "partok": {
+      "green_party": 9360,
+      "red_party": 12872,
+      "yellow_party": 1934,
+      "_other": 3075
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 5,
+    "telepules": "Ózd",
+    "valasztopolgar": 49555,
+    "partok": {
+      "green_party": 12706,
+      "red_party": 11171,
+      "yellow_party": 2758,
+      "_other": 2246
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 6,
+    "telepules": "Sajószentpéter",
+    "valasztopolgar": 38177,
+    "partok": {
+      "green_party": 6162,
+      "red_party": 8370,
+      "yellow_party": 2025,
+      "_other": 5385
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 7,
+    "telepules": "Kazincbarcika",
+    "valasztopolgar": 49393,
+    "partok": {
+      "green_party": 12253,
+      "red_party": 10195,
+      "yellow_party": 3158,
+      "_other": 3458
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 8,
+    "telepules": "Edelény",
+    "valasztopolgar": 39586,
+    "partok": {
+      "green_party": 7132,
+      "red_party": 9443,
+      "yellow_party": 2089,
+      "_other": 6097
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 9,
+    "telepules": "Encs",
+    "valasztopolgar": 40133,
+    "partok": {
+      "green_party": 9677,
+      "red_party": 10478,
+      "yellow_party": 1984,
+      "_other": 6320
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 10,
+    "telepules": "Sátoraljaújhely",
+    "valasztopolgar": 40471,
+    "partok": {
+      "green_party": 6724,
+      "red_party": 10334,
+      "yellow_party": 1640,
+      "_other": 6641
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 11,
+    "telepules": "Szerencs",
+    "valasztopolgar": 37112,
+    "partok": {
+      "green_party": 8892,
+      "red_party": 11787,
+      "yellow_party": 1971,
+      "_other": 1489
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 12,
+    "telepules": "Tiszaújváros",
+    "valasztopolgar": 43708,
+    "partok": {
+      "green_party": 9268,
+      "red_party": 13303,
+      "yellow_party": 3485,
+      "_other": 4119
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 13,
+    "telepules": "Mezőkövesd",
+    "valasztopolgar": 44259,
+    "partok": {
+      "green_party": 9585,
+      "red_party": 13153,
+      "yellow_party": 2973,
+      "_other": 1080
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 1,
+    "telepules": "Szeged",
+    "valasztopolgar": 46481,
+    "partok": {
+      "green_party": 7232,
+      "red_party": 11789,
+      "yellow_party": 1696,
+      "_other": 4870
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 2,
+    "telepules": "Szeged",
+    "valasztopolgar": 40673,
+    "partok": {
+      "green_party": 7402,
+      "red_party": 11774,
+      "yellow_party": 2610,
+      "_other": 4014
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 3,
+    "telepules": "Szeged",
+    "valasztopolgar": 48717,
+    "partok": {
+      "green_party": 12114,
+      "red_party": 10702,
+      "yellow_party": 2035,
+      "_other": 3651
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 4,
+    "telepules": "Csongrád",
+    "valasztopolgar": 43569,
+    "partok": {
+      "green_party": 8824,
+      "red_party": 9911,
+      "yellow_party": 2113,
+      "_other": 6194
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 5,
+    "telepules": "Szentes",
+    "valasztopolgar": 51398,
+    "partok": {
+      "green_party": 9786,
+      "red_party": 10432,
+      "yellow_party": 2876,
+      "_other": 6372
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 6,
+    "telepules": "Hódmezővásárhely",
+    "valasztopolgar": 37683,
+    "partok": {
+      "green_party": 9680,
+      "red_party": 10958,
+      "yellow_party": 3246,
+      "_other": 2335
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 7,
+    "telepules": "Makó",
+    "valasztopolgar": 36274,
+    "partok": {
+      "green_party": 7224,
+      "red_party": 8608,
+      "yellow_party": 2475,
+      "_other": 6132
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 1,
+    "telepules": "Székesfehérvár",
+    "valasztopolgar": 46261,
+    "partok": {
+      "green_party": 13300,
+      "red_party": 7425,
+      "yellow_party": 2386,
+      "_other": 4235
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 2,
+    "telepules": "Székesfehérvár",
+    "valasztopolgar": 50748,
+    "partok": {
+      "green_party": 12019,
+      "red_party": 11794,
+      "yellow_party": 2169,
+      "_other": 3652
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 3,
+    "telepules": "Dunaújváros",
+    "valasztopolgar": 38696,
+    "partok": {
+      "green_party": 10794,
+      "red_party": 6064,
+      "yellow_party": 1697,
+      "_other": 3631
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 4,
+    "telepules": "Gárdony",
+    "valasztopolgar": 44617,
+    "partok": {
+      "green_party": 14999,
+      "red_party": 10245,
+      "yellow_party": 2732,
+      "_other": 2949
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 5,
+    "telepules": "Mór",
+    "valasztopolgar": 49891,
+    "partok": {
+      "green_party": 17375,
+      "red_party": 11730,
+      "yellow_party": 3364,
+      "_other": 651
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 6,
+    "telepules": "Sárbogárd",
+    "valasztopolgar": 39566,
+    "partok": {
+      "green_party": 14498,
+      "red_party": 8141,
+      "yellow_party": 2055,
+      "_other": 3533
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 7,
+    "telepules": "Bicske",
+    "valasztopolgar": 45466,
+    "partok": {
+      "green_party": 13637,
+      "red_party": 7971,
+      "yellow_party": 2099,
+      "_other": 3033
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 1,
+    "telepules": "Győr",
+    "valasztopolgar": 51389,
+    "partok": {
+      "green_party": 14013,
+      "red_party": 10099,
+      "yellow_party": 4285,
+      "_other": 3661
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 2,
+    "telepules": "Győr",
+    "valasztopolgar": 42156,
+    "partok": {
+      "green_party": 10163,
+      "red_party": 6204,
+      "yellow_party": 3234,
+      "_other": 4212
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 3,
+    "telepules": "Győr",
+    "valasztopolgar": 38035,
+    "partok": {
+      "green_party": 12465,
+      "red_party": 6585,
+      "yellow_party": 3245,
+      "_other": 2309
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 4,
+    "telepules": "Mosonmagyaróvár",
+    "valasztopolgar": 42593,
+    "partok": {
+      "green_party": 12101,
+      "red_party": 7927,
+      "yellow_party": 3566,
+      "_other": 4282
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 5,
+    "telepules": "Csorna",
+    "valasztopolgar": 47985,
+    "partok": {
+      "green_party": 13118,
+      "red_party": 7876,
+      "yellow_party": 2486,
+      "_other": 5475
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 6,
+    "telepules": "Kapuvár",
+    "valasztopolgar": 44580,
+    "partok": {
+      "green_party": 12426,
+      "red_party": 9878,
+      "yellow_party": 2738,
+      "_other": 683
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 7,
+    "telepules": "Sopron",
+    "valasztopolgar": 45799,
+    "partok": {
+      "green_party": 14421,
+      "red_party": 9110,
+      "yellow_party": 2065,
+      "_other": 4912
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 1,
+    "telepules": "Debrecen",
+    "valasztopolgar": 39042,
+    "partok": {
+      "green_party": 6171,
+      "red_party": 8620,
+      "yellow_party": 2809,
+      "_other": 4139
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 2,
+    "telepules": "Debrecen",
+    "valasztopolgar": 43091,
+    "partok": {
+      "green_party": 9309,
+      "red_party": 10279,
+      "yellow_party": 3008,
+      "_other": 2589
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 3,
+    "telepules": "Debrecen",
+    "valasztopolgar": 38979,
+    "partok": {
+      "green_party": 9208,
+      "red_party": 11411,
+      "yellow_party": 2844,
+      "_other": 2304
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 4,
+    "telepules": "Hajdúhadház",
+    "valasztopolgar": 50791,
+    "partok": {
+      "green_party": 14037,
+      "red_party": 17195,
+      "yellow_party": 3265,
+      "_other": 700
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 5,
+    "telepules": "Berettyóújfalu",
+    "valasztopolgar": 48019,
+    "partok": {
+      "green_party": 11145,
+      "red_party": 9775,
+      "yellow_party": 2100,
+      "_other": 4033
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 6,
+    "telepules": "Püspökladány",
+    "valasztopolgar": 38935,
+    "partok": {
+      "green_party": 10793,
+      "red_party": 10700,
+      "yellow_party": 2881,
+      "_other": 3327
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 7,
+    "telepules": "Hajdúszoboszló",
+    "valasztopolgar": 36339,
+    "partok": {
+      "green_party": 6290,
+      "red_party": 10188,
+      "yellow_party": 1368,
+      "_other": 4075
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 8,
+    "telepules": "Balmazújváros",
+    "valasztopolgar": 47990,
+    "partok": {
+      "green_party": 11010,
+      "red_party": 15885,
+      "yellow_party": 2902,
+      "_other": 4638
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 9,
+    "telepules": "Hajdúböszörmény",
+    "valasztopolgar": 48876,
+    "partok": {
+      "green_party": 9111,
+      "red_party": 11488,
+      "yellow_party": 3393,
+      "_other": 8122
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 1,
+    "telepules": "Eger",
+    "valasztopolgar": 50716,
+    "partok": {
+      "green_party": 8270,
+      "red_party": 15025,
+      "yellow_party": 3520,
+      "_other": 4065
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 2,
+    "telepules": "Pétervására",
+    "valasztopolgar": 50382,
+    "partok": {
+      "green_party": 10478,
+      "red_party": 12208,
+      "yellow_party": 2442,
+      "_other": 10021
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 3,
+    "telepules": "Gyöngyös",
+    "valasztopolgar": 44994,
+    "partok": {
+      "green_party": 8364,
+      "red_party": 14069,
+      "yellow_party": 2826,
+      "_other": 4123
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 4,
+    "telepules": "Hatvan",
+    "valasztopolgar": 43711,
+    "partok": {
+      "green_party": 8486,
+      "red_party": 10794,
+      "yellow_party": 2521,
+      "_other": 2925
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 5,
+    "telepules": "Heves",
+    "valasztopolgar": 41308,
+    "partok": {
+      "green_party": 12111,
+      "red_party": 14072,
+      "yellow_party": 2443,
+      "_other": 798
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 6,
+    "telepules": "Füzesabony",
+    "valasztopolgar": 48622,
+    "partok": {
+      "green_party": 7827,
+      "red_party": 10903,
+      "yellow_party": 3755,
+      "_other": 5268
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 1,
+    "telepules": "Jászberény",
+    "valasztopolgar": 45938,
+    "partok": {
+      "green_party": 11618,
+      "red_party": 9605,
+      "yellow_party": 1677,
+      "_other": 4277
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 2,
+    "telepules": "Jászapáti",
+    "valasztopolgar": 47683,
+    "partok": {
+      "green_party": 8275,
+      "red_party": 12089,
+      "yellow_party": 2588,
+      "_other": 5587
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 3,
+    "telepules": "Szolnok",
+    "valasztopolgar": 40621,
+    "partok": {
+      "green_party": 7241,
+      "red_party": 11151,
+      "yellow_party": 2636,
+      "_other": 2234
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 4,
+    "telepules": "Szolnok",
+    "valasztopolgar": 49426,
+    "partok": {
+      "green_party": 12401,
+      "red_party": 14898,
+      "yellow_party": 4640,
+      "_other": 2797
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 5,
+    "telepules": "Kunszentmárton",
+    "valasztopolgar": 45095,
+    "partok": {
+      "green_party": 8767,
+      "red_party": 13268,
+      "yellow_party": 2561,
+      "_other": 5187
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 6,
+    "telepules": "Mezőtúr",
+    "valasztopolgar": 37173,
+    "partok": {
+      "green_party": 8922,
+      "red_party": 11465,
+      "yellow_party": 1649,
+      "_other": 1712
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 7,
+    "telepules": "Kunhegyes",
+    "valasztopolgar": 44391,
+    "partok": {
+      "green_party": 10977,
+      "red_party": 12276,
+      "yellow_party": 1738,
+      "_other": 506
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 8,
+    "telepules": "Karcag",
+    "valasztopolgar": 37170,
+    "partok": {
+      "green_party": 9459,
+      "red_party": 11110,
+      "yellow_party": 2085,
+      "_other": 1693
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 1,
+    "telepules": "Tatabánya",
+    "valasztopolgar": 47445,
+    "partok": {
+      "green_party": 11861,
+      "red_party": 7884,
+      "yellow_party": 2821,
+      "_other": 4707
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 2,
+    "telepules": "Tata",
+    "valasztopolgar": 46747,
+    "partok": {
+      "green_party": 12830,
+      "red_party": 12335,
+      "yellow_party": 4302,
+      "_other": 1979
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 3,
+    "telepules": "Kisbér",
+    "valasztopolgar": 50696,
+    "partok": {
+      "green_party": 15697,
+      "red_party": 13563,
+      "yellow_party": 4539,
+      "_other": 2408
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 4,
+    "telepules": "Komárom",
+    "valasztopolgar": 46937,
+    "partok": {
+      "green_party": 11828,
+      "red_party": 7006,
+      "yellow_party": 1678,
+      "_other": 6348
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 5,
+    "telepules": "Esztergom",
+    "valasztopolgar": 43947,
+    "partok": {
+      "green_party": 13735,
+      "red_party": 9280,
+      "yellow_party": 3225,
+      "_other": 518
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 1,
+    "telepules": "Salgótarján",
+    "valasztopolgar": 46283,
+    "partok": {
+      "green_party": 10837,
+      "red_party": 11580,
+      "yellow_party": 2283,
+      "_other": 5166
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 2,
+    "telepules": "Pásztó",
+    "valasztopolgar": 36852,
+    "partok": {
+      "green_party": 6921,
+      "red_party": 7808,
+      "yellow_party": 2079,
+      "_other": 5368
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 3,
+    "telepules": "Szécsény",
+    "valasztopolgar": 43779,
+    "partok": {
+      "green_party": 10439,
+      "red_party": 14083,
+      "yellow_party": 1974,
+      "_other": 2397
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 4,
+    "telepules": "Balassagyarmat",
+    "valasztopolgar": 50381,
+    "partok": {
+      "green_party": 13119,
+      "red_party": 14444,
+      "yellow_party": 3676,
+      "_other": 625
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 1,
+    "telepules": "Szob",
+    "valasztopolgar": 39858,
+    "partok": {
+      "green_party": 7004,
+      "red_party": 10985,
+      "yellow_party": 1929,
+      "_other": 6458
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 2,
+    "telepules": "Vác",
+    "valasztopolgar": 50049,
+    "partok": {
+      "green_party": 15727,
+      "red_party": 14111,
+      "yellow_party": 3660,
+      "_other": 2301
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 3,
+    "telepules": "Dunakeszi",
+    "valasztopolgar": 44788,
+    "partok": {
+      "green_party": 10249,
+      "red_party": 12594,
+      "yellow_party": 1993,
+      "_other": 3526
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 4,
+    "telepules": "Gödöllő",
+    "valasztopolgar": 40880,
+    "partok": {
+      "green_party": 8257,
+      "red_party": 10627,
+      "yellow_party": 3243,
+      "_other": 4588
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 5,
+    "telepules": "Aszód",
+    "valasztopolgar": 40190,
+    "partok": {
+      "green_party": 8052,
+      "red_party": 10394,
+      "yellow_party": 3037,
+      "_other": 2626
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 6,
+    "telepules": "Nagykáta",
+    "valasztopolgar": 50565,
+    "partok": {
+      "green_party": 15207,
+      "red_party": 15415,
+      "yellow_party": 4118,
+      "_other": 1503
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 7,
+    "telepules": "Monor",
+    "valasztopolgar": 49774,
+    "partok": {
+      "green_party": 10962,
+      "red_party": 12185,
+      "yellow_party": 2433,
+      "_other": 3065
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 8,
+    "telepules": "Érd",
+    "valasztopolgar": 41848,
+    "partok": {
+      "green_party": 11292,
+      "red_party": 13062,
+      "yellow_party": 3871,
+      "_other": 554
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 9,
+    "telepules": "Budaörs",
+    "valasztopolgar": 45376,
+    "partok": {
+      "green_party": 9225,
+      "red_party": 11081,
+      "yellow_party": 1942,
+      "_other": 10042
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 10,
+    "telepules": "Pilisvörösvár",
+    "valasztopolgar": 45851,
+    "partok": {
+      "green_party": 12983,
+      "red_party": 10765,
+      "yellow_party": 4080,
+      "_other": 1806
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 11,
+    "telepules": "Szentendre",
+    "valasztopolgar": 48018,
+    "partok": {
+      "green_party": 12286,
+      "red_party": 13436,
+      "yellow_party": 3391,
+      "_other": 1151
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 12,
+    "telepules": "Szigetszentmiklós",
+    "valasztopolgar": 36562,
+    "partok": {
+      "green_party": 7990,
+      "red_party": 9444,
+      "yellow_party": 1557,
+      "_other": 2410
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 13,
+    "telepules": "Ráckeve",
+    "valasztopolgar": 46928,
+    "partok": {
+      "green_party": 11122,
+      "red_party": 12471,
+      "yellow_party": 2004,
+      "_other": 3078
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 14,
+    "telepules": "Dabas",
+    "valasztopolgar": 48889,
+    "partok": {
+      "green_party": 13054,
+      "red_party": 15978,
+      "yellow_party": 2515,
+      "_other": 1686
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 15,
+    "telepules": "Cegléd",
+    "valasztopolgar": 46197,
+    "partok": {
+      "green_party": 9848,
+      "red_party": 13399,
+      "yellow_party": 3963,
+      "_other": 5971
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 16,
+    "telepules": "Nagykőrös",
+    "valasztopolgar": 43145,
+    "partok": {
+      "green_party": 8842,
+      "red_party": 10238,
+      "yellow_party": 1557,
+      "_other": 4267
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 1,
+    "telepules": "Kaposvár",
+    "valasztopolgar": 43978,
+    "partok": {
+      "green_party": 9764,
+      "red_party": 6705,
+      "yellow_party": 8090,
+      "_other": 2374
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 2,
+    "telepules": "Kaposvár",
+    "valasztopolgar": 43010,
+    "partok": {
+      "green_party": 10709,
+      "red_party": 7283,
+      "yellow_party": 8842,
+      "_other": 2562
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 3,
+    "telepules": "Siófok",
+    "valasztopolgar": 50299,
+    "partok": {
+      "green_party": 11336,
+      "red_party": 7947,
+      "yellow_party": 8983,
+      "_other": 1667
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 4,
+    "telepules": "Balatonboglár",
+    "valasztopolgar": 47257,
+    "partok": {
+      "green_party": 10960,
+      "red_party": 7585,
+      "yellow_party": 9000,
+      "_other": 1111
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 5,
+    "telepules": "Marcali",
+    "valasztopolgar": 44835,
+    "partok": {
+      "green_party": 11283,
+      "red_party": 7604,
+      "yellow_party": 9065,
+      "_other": 1711
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 6,
+    "telepules": "Nagyatád",
+    "valasztopolgar": 51585,
+    "partok": {
+      "green_party": 11336,
+      "red_party": 7804,
+      "yellow_party": 9058,
+      "_other": 1158
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 1,
+    "telepules": "Nyíregyháza",
+    "valasztopolgar": 37470,
+    "partok": {
+      "green_party": 6926,
+      "red_party": 8793,
+      "yellow_party": 2710,
+      "_other": 3348
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 2,
+    "telepules": "Nyíregyháza",
+    "valasztopolgar": 39267,
+    "partok": {
+      "green_party": 8933,
+      "red_party": 12151,
+      "yellow_party": 2967,
+      "_other": 3818
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 3,
+    "telepules": "Tiszavasvári",
+    "valasztopolgar": 39268,
+    "partok": {
+      "green_party": 6579,
+      "red_party": 7675,
+      "yellow_party": 2488,
+      "_other": 5012
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 4,
+    "telepules": "Nagykálló",
+    "valasztopolgar": 46697,
+    "partok": {
+      "green_party": 11246,
+      "red_party": 11654,
+      "yellow_party": 4138,
+      "_other": 5999
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 5,
+    "telepules": "Baktalórántháza",
+    "valasztopolgar": 50268,
+    "partok": {
+      "green_party": 14240,
+      "red_party": 14211,
+      "yellow_party": 2496,
+      "_other": 3691
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 6,
+    "telepules": "Nyírbátor",
+    "valasztopolgar": 50100,
+    "partok": {
+      "green_party": 10978,
+      "red_party": 16073,
+      "yellow_party": 3816,
+      "_other": 1522
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 7,
+    "telepules": "Kisvárda",
+    "valasztopolgar": 50354,
+    "partok": {
+      "green_party": 9344,
+      "red_party": 11558,
+      "yellow_party": 2244,
+      "_other": 6386
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 8,
+    "telepules": "Vásárosnamény",
+    "valasztopolgar": 38990,
+    "partok": {
+      "green_party": 7634,
+      "red_party": 12429,
+      "yellow_party": 2645,
+      "_other": 3142
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 9,
+    "telepules": "Mátészalka",
+    "valasztopolgar": 46141,
+    "partok": {
+      "green_party": 11561,
+      "red_party": 14544,
+      "yellow_party": 3350,
+      "_other": 3281
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 10,
+    "telepules": "Fehérgyarmat",
+    "valasztopolgar": 51150,
+    "partok": {
+      "green_party": 8542,
+      "red_party": 14458,
+      "yellow_party": 3524,
+      "_other": 3826
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 1,
+    "telepules": "Szekszárd",
+    "valasztopolgar": 48152,
+    "partok": {
+      "green_party": 12516,
+      "red_party": 8168,
+      "yellow_party": 9167,
+      "_other": 2957
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 2,
+    "telepules": "Paks",
+    "valasztopolgar": 38652,
+    "partok": {
+      "green_party": 9234,
+      "red_party": 5990,
+      "yellow_party": 6932,
+      "_other": 1027
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 3,
+    "telepules": "Bonyhád",
+    "valasztopolgar": 39681,
+    "partok": {
+      "green_party": 9243,
+      "red_party": 6207,
+      "yellow_party": 6616,
+      "_other": 920
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 4,
+    "telepules": "Dombóvár",
+    "valasztopolgar": 42854,
+    "partok": {
+      "green_party": 9574,
+      "red_party": 6570,
+      "yellow_party": 7231,
+      "_other": 1084
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 5,
+    "telepules": "Tamási",
+    "valasztopolgar": 43578,
+    "partok": {
+      "green_party": 9636,
+      "red_party": 6096,
+      "yellow_party": 7231,
+      "_other": 1847
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 1,
+    "telepules": "Szombathely",
+    "valasztopolgar": 50241,
+    "partok": {
+      "green_party": 12499,
+      "red_party": 7800,
+      "yellow_party": 8774,
+      "_other": 2131
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 2,
+    "telepules": "Szombathely",
+    "valasztopolgar": 49376,
+    "partok": {
+      "green_party": 12078,
+      "red_party": 8100,
+      "yellow_party": 9099,
+      "_other": 1079
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 3,
+    "telepules": "Kőszeg",
+    "valasztopolgar": 42839,
+    "partok": {
+      "green_party": 9462,
+      "red_party": 6224,
+      "yellow_party": 7390,
+      "_other": 1563
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 4,
+    "telepules": "Sárvár",
+    "valasztopolgar": 44212,
+    "partok": {
+      "green_party": 11307,
+      "red_party": 7519,
+      "yellow_party": 7764,
+      "_other": 1578
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 5,
+    "telepules": "Körmend",
+    "valasztopolgar": 39628,
+    "partok": {
+      "green_party": 10837,
+      "red_party": 6795,
+      "yellow_party": 7582,
+      "_other": 2307
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 1,
+    "telepules": "Ajka",
+    "valasztopolgar": 45959,
+    "partok": {
+      "green_party": 13001,
+      "red_party": 10422,
+      "yellow_party": 1980,
+      "_other": 3327
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 2,
+    "telepules": "Balatonfüred",
+    "valasztopolgar": 42399,
+    "partok": {
+      "green_party": 13037,
+      "red_party": 6209,
+      "yellow_party": 1836,
+      "_other": 4475
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 3,
+    "telepules": "Pápa",
+    "valasztopolgar": 41468,
+    "partok": {
+      "green_party": 9456,
+      "red_party": 6755,
+      "yellow_party": 2139,
+      "_other": 6786
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 4,
+    "telepules": "Tapolca",
+    "valasztopolgar": 40817,
+    "partok": {
+      "green_party": 10575,
+      "red_party": 8931,
+      "yellow_party": 3121,
+      "_other": 1897
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 5,
+    "telepules": "Várpalota",
+    "valasztopolgar": 47069,
+    "partok": {
+      "green_party": 11540,
+      "red_party": 9074,
+      "yellow_party": 4143,
+      "_other": 7012
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 6,
+    "telepules": "Veszprém",
+    "valasztopolgar": 37789,
+    "partok": {
+      "green_party": 13879,
+      "red_party": 7218,
+      "yellow_party": 2567,
+      "_other": 3036
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 7,
+    "telepules": "Veszprém",
+    "valasztopolgar": 45193,
+    "partok": {
+      "green_party": 10450,
+      "red_party": 7091,
+      "yellow_party": 2300,
+      "_other": 6540
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 1,
+    "telepules": "Zalaegerszeg",
+    "valasztopolgar": 42027,
+    "partok": {
+      "green_party": 11687,
+      "red_party": 7684,
+      "yellow_party": 8453,
+      "_other": 1152
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 2,
+    "telepules": "Nagykanizsa",
+    "valasztopolgar": 47231,
+    "partok": {
+      "green_party": 10373,
+      "red_party": 6767,
+      "yellow_party": 7695,
+      "_other": 2080
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 3,
+    "telepules": "Keszthely",
+    "valasztopolgar": 42413,
+    "partok": {
+      "green_party": 11261,
+      "red_party": 7211,
+      "yellow_party": 8386,
+      "_other": 1512
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 4,
+    "telepules": "Lenti",
+    "valasztopolgar": 49110,
+    "partok": {
+      "green_party": 11192,
+      "red_party": 7184,
+      "yellow_party": 7752,
+      "_other": 1947
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 5,
+    "telepules": "Zalaszentgrót",
+    "valasztopolgar": 39203,
+    "partok": {
+      "green_party": 10668,
+      "red_party": 7369,
+      "yellow_party": 7805,
+      "_other": 1306
+    }
+  }
+]

@@ -10,6 +10,7 @@ import { buildInfo } from "../../../buildInfo";
 import { BugReporterButton } from "../gameplay/BugReporter/BugReporterButton";
 import { BugReporterModal } from "../gameplay/BugReporter/BugReporterModal";
 import { NewsBell } from "../news/NewsBell";
+import { ContactLinks } from "./ContactLinks";
 
 export function MainMenu() {
   const [openBugReporter, setOpenBugReporter] = useState(false);
@@ -94,7 +95,8 @@ export function MainMenu() {
         />
       </div>
       <div className="px-4 pb-3">
-        <div className="border-t border-gray-200/20 pt-2 flex justify-center">
+        <div className="border-t border-gray-200/20 pt-1 flex flex-wrap items-center justify-center gap-x-3">
+          <ContactLinks iconOnly />
           <Text color="gray" size="xs">
             {buildInfo.isDev
               ? "dev"

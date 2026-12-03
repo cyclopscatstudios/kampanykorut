@@ -99,7 +99,7 @@ export function useGameFlow(
       });
       return;
     }
-    if (result.turn % 2 === 0) {
+    if (result.turn % 2 === 0 || result.twoRound?.awaitingSecondRound) {
       dispatch({ type: "CHANGE_VIEW", view: "MapView" });
     }
   };

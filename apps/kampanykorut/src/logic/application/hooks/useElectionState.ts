@@ -4,6 +4,11 @@ import {
   getRunProperties,
 } from "@logic/infra/posthog/events";
 import { track, trackOnce } from "@logic/infra/posthog/track";
+import { markIntroSeen } from "@logic/view/CampaignIntro";
+import {
+  markNewspaperRead,
+  publishNewspaperEdition,
+} from "@logic/view/Newspaper";
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
@@ -12,10 +17,7 @@ import {
   getParliamentaryConfig,
   getPlayerVoteKey,
   getVisibleParties,
-  markIntroSeen,
-  markNewspaperRead,
   needsCoalitionOffer,
-  publishNewspaperEdition,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
@@ -27,11 +29,12 @@ import {
   ElectionConfig,
   PendingTurn,
 } from "@shared/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { container } from "tsyringe";
 import { useNavigation } from "../../../hooks/navigationHook";
 import { ConfigEngine } from "../ConfigEngine";
 import { createCampaignEngine } from "../createCampaignEngine";
+import { useSecondRoundPlan } from "./useSecondRoundPlan";
 import { useSettings } from "./useSettings";
 import { useStateEngine } from "./useStateEngine";
 
@@ -91,8 +94,11 @@ export function useElectionState(campaignId: string) {
   const { settings } = useSettings();
   const { goToFinalResults } = useNavigation();
 
+  const saveInitialState = useEffectEvent(() =>
+    saveSession("campaignState", gameState),
+  );
   useEffect(() => {
-    saveSession("campaignState", gameState);
+    saveInitialState();
   }, [campaignEngine.createInitialState]);
 
   const processAnswer = (
@@ -211,6 +217,35 @@ export function useElectionState(campaignId: string) {
     goToFinalResults(campaignId, sessionId);
   };
 
+  const commitState = (next: CampaignState) => {
+    if (next === gameState) return;
+    setGameState(next);
+    saveSession("campaignState", next);
+  };
+
+  const secondRoundPlan = useSecondRoundPlan({
+    state: gameState,
+    electionConfig: config.electionConfig,
+    engine: campaignEngine,
+    commit: commitState,
+  });
+
+  const startSecondRound = (): CampaignState => {
+    const next = campaignEngine.startSecondRound(
+      gameState,
+      secondRoundPlan.withdrawals,
+      currentHistory ?? [],
+      config.electionConfig,
+      playerSideId && playerCandidateId
+        ? config.playableSides?.[playerSideId]?.[playerCandidateId]
+            ?.campaignStrategies
+        : undefined,
+    );
+    setGameState(next);
+    saveSession("campaignState", next);
+    return next;
+  };
+
   const acknowledgeAnnouncement = (eventId: string) => {
     const next = acknowledge(gameState, eventId);
     if (next === gameState) {
@@ -321,6 +356,8 @@ export function useElectionState(campaignId: string) {
     processAnswer,
     commitTurn,
     finishCampaign,
+    secondRoundPlan,
+    startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
     markNewspaperRead: markNewspaperAsRead,

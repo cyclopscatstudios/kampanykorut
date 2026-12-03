@@ -54,7 +54,6 @@ test("proportional test campaign: the seat count reveals every region", async ({
   await page.getByTestId("selectFocus-coalition_ready").click();
   await page.getByTestId("politicalDashboardBack").click();
 
-  // New newspaper editions open by themselves between turns.
   let editionsRead = 0;
   await page.addLocatorHandler(
     page.getByTestId("newspaperRead"),
@@ -89,7 +88,6 @@ test("proportional test campaign: the seat count reveals every region", async ({
   await expect(page.getByText("16 / 16 körzet")).toBeVisible();
   await expect(page.getByText("201 · többségi határ")).toBeVisible();
   await page.getByTestId("seatCountContinue").click();
-  // Nobody has a majority of their own, so the coalition offer comes first.
   await expect(page).toHaveURL(/coalition/);
 });
 
@@ -118,7 +116,6 @@ test("proportional test campaign: a focus must be chosen before the first visit"
   await expect(statusButton).toHaveAttribute("aria-current", "page");
   await page.getByRole("tab", { name: "Fókuszok" }).click();
   await page.getByTestId("selectFocus-coalition_ready").click();
-  // Until the next turn the choice can still be changed.
   await expect(page.getByTestId("selectFocus-coalition_ready")).toHaveCount(0);
   await expect(page.getByTestId("selectFocus-own_majority")).toBeVisible();
 
@@ -218,7 +215,6 @@ test("proportional test campaign: a second partner makes the government weak", a
     "green_party",
     "emma_wilson",
   );
-  // The red party only joins a player who followed the coalition focus.
   await page.evaluate(() =>
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).kampanykorut.updateCampaignState({

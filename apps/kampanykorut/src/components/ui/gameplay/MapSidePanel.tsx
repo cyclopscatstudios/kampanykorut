@@ -1,4 +1,5 @@
-import { getAreaIssues } from "@shared/domain/Issues";
+import { isMayoralElection } from "@shared/domain";
+import { getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
   District,
@@ -119,6 +120,7 @@ export function MapSidePanel({
             parties={electionConfig.parties}
             nationalPercentages={nationalPercentages}
             isCityMap={isCityMap}
+            isMayoral={isMayoralElection(electionConfig)}
             visitChange={visitChange}
             issues={
               district ? getAreaIssues(electionConfig, district.megyekod) : []

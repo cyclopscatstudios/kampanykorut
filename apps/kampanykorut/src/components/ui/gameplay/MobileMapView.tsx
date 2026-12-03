@@ -1,4 +1,5 @@
-import { AreaIssueView, getAreaIssues } from "@shared/domain/Issues";
+import { isMayoralElection } from "@shared/domain";
+import { AreaIssueView, getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
   CurrentView,
@@ -14,6 +15,7 @@ import { useResizeObserver } from "usehooks-ts";
 import { BottomSheet } from "../BottomSheet";
 import { getWinnerResultByCandidateList } from "../map.utils";
 import { AreaIssues } from "./AreaIssues";
+import { DecidedDistrictNote } from "./DecidedDistrictNote";
 import {
   formatVoters,
   getDistrictInsight,
@@ -53,6 +55,7 @@ interface MobileMapViewProps {
   onSetDistrict: (district: District | null) => void;
   onSetView: (view: CurrentView) => void;
   visitBlocked?: boolean;
+  decided?: boolean;
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
@@ -69,6 +72,7 @@ export function MobileMapView({
   onSetDistrict,
   onSetView,
   visitBlocked,
+  decided,
   isReturning,
   mapOverlay,
   visitChange,
@@ -199,6 +203,7 @@ export function MobileMapView({
             <DistrictSheetFooter
               onVisit={() => onSetView("QuestionView")}
               visitBlocked={visitBlocked}
+              decided={decided}
               isReturning={isReturning}
             />
           )
@@ -212,6 +217,7 @@ export function MobileMapView({
             parties={electionConfig.parties}
             nationalPercentages={nationalPercentages}
             isCityMap={isCityMap}
+            isMayoral={isMayoralElection(electionConfig)}
             visitChange={visitChange?.change}
             onClose={() => setIsSheetOpen(false)}
           />
@@ -456,10 +462,12 @@ function DistrictSheetContent({
 function DistrictSheetFooter({
   onVisit,
   visitBlocked,
+  decided,
   isReturning,
 }: {
   onVisit: () => void;
   visitBlocked?: boolean;
+  decided?: boolean;
   isReturning?: boolean;
 }) {
   return (
@@ -467,11 +475,14 @@ function DistrictSheetFooter({
       {visitBlocked && (
         <FocusRequiredNote className="flex-wrap justify-center" />
       )}
+      {decided && !visitBlocked && (
+        <DecidedDistrictNote className="justify-center" />
+      )}
       <Button
         size="large"
         block
         onClick={onVisit}
-        disabled={visitBlocked}
+        disabled={visitBlocked || decided}
         testId="visitDistrict"
       >
         <Button.Text>

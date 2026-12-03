@@ -1,4 +1,5 @@
 import { StateEngine } from "@logic/application";
+import { getDecidingRoundRows, getWinnerMapRows } from "@shared/domain";
 import { CampaignConfig, District, MayoralResult } from "@shared/types";
 import { useState } from "react";
 import { container } from "tsyringe";
@@ -12,6 +13,7 @@ import {
   getDistrictRegion,
   getPartyRows,
   getResultTitle,
+  getTwoRoundPanel,
 } from "./electionMap.utils";
 import { MayoralDistrictPanel } from "./MayoralDistricts";
 
@@ -25,10 +27,28 @@ export function ElectionMap({
   const stateEngine = container.resolve(StateEngine);
   const state = stateEngine.getCampaignState();
   const [district, setDistrict] = useState<District | null>(null);
+  const rows = state?.candidateListData;
+  const results = state?.results;
+  const mapRows = getWinnerMapRows(rows ?? [], results);
+  const decidingRows = getDecidingRoundRows(rows ?? [], results);
+  const selectDistrict = (picked: District) => {
+    const row = decidingRows.find(
+      (r) => r.megyekod === picked.megyekod && r.oevk === picked.oevk,
+    );
+    setDistrict(row ? { ...picked, partok: row.partok } : picked);
+  };
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const closeDistrict = () => setDistrict(null);
   const votes = calculateVotePercentages(district?.partok);
-  const region = getDistrictRegion(district, config, state?.results);
+  const twoRound = getTwoRoundPanel(
+    district,
+    state?.results,
+    state?.twoRound?.withdrawals,
+    config,
+  );
+  const region = twoRound
+    ? undefined
+    : getDistrictRegion(district, config, state?.results);
   const candidates = district?.jeloltek
     ? getCandidates(district.jeloltek, votes)
     : getPartyRows(votes, config, region);
@@ -44,6 +64,7 @@ export function ElectionMap({
       config={config}
       district={district}
       regionSeats={region?.seats}
+      twoRound={twoRound}
     />
   );
 
@@ -52,9 +73,9 @@ export function ElectionMap({
       <div className="w-full min-w-0 md:contents [&>div]:!w-full md:[&>div]:!w-[750px] [&_svg]:max-w-full [&_svg]:h-full">
         <MapWrapper
           districts={config.districts}
-          results={state?.candidateListData ?? []}
+          results={mapRows}
           isGameEnded
-          handleDistrict={(e) => setDistrict(e)}
+          handleDistrict={selectDistrict}
           width={750}
           height={444}
           selectedDistrict={district}
