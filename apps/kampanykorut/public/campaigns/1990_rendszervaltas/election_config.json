@@ -70,7 +70,7 @@
       "name": "Magyar Demokrata Fórum",
       "shortName": "MDF",
       "leader": "Antall József",
-      "leaderImageUri": "/images/1990_rendszervaltas/antall_jozsef.png",
+      "leaderImageUri": "/images/1990_rendszervaltas/antall_jozsef.webp",
       "color": "#2e7d32"
     },
     {
@@ -85,7 +85,7 @@
       "name": "Független Kisgazdapárt",
       "shortName": "FKgP",
       "leader": "Vörös Vince",
-      "leaderImageUri": "/images/1990_rendszervaltas/voros_vincze.png",
+      "leaderImageUri": "/images/1990_rendszervaltas/voros_vincze.webp",
       "color": "#9e9d24"
     },
     {
@@ -107,7 +107,7 @@
       "name": "Kereszténydemokrata Néppárt",
       "shortName": "KDNP",
       "leader": "Keresztes Sándor",
-      "leaderImageUri": "/images/1990_rendszervaltas/keresztes_sandor.png",
+      "leaderImageUri": "/images/1990_rendszervaltas/keresztes_sandor.webp",
       "color": "#f9a825"
     },
     {
@@ -254,11 +254,11 @@
       "candidateAssets": [
         {
           "id": "antall_jozsef",
-          "portrait": "/images/1990_rendszervaltas/antall_jozsef.png",
-          "slogan": "/images/1990_rendszervaltas/mdf_szlogen.png"
+          "portrait": "/images/1990_rendszervaltas/antall_jozsef.webp",
+          "slogan": "/images/1990_rendszervaltas/mdf_szlogen.webp"
         }
       ],
-      "party_logo": "/images/1990_rendszervaltas/mdf.png"
+      "party_logo": "/images/1990_rendszervaltas/mdf.webp"
     }
   ]
 }
