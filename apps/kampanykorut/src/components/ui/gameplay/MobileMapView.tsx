@@ -1,6 +1,5 @@
-import { AreaIssueView, getAreaIssues } from "@shared/domain/political/Issues";
 import { isMayoralElection } from "@shared/domain";
-import { AreaIssueView, getAreaIssues } from "@shared/domain/Issues";
+import { AreaIssueView, getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
   CurrentView,
