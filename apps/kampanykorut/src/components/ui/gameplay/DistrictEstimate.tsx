@@ -198,7 +198,7 @@ export function CandidateRow({
   deltaDigits?: number;
 }) {
   const toPosition = (value: number) => `${(value / scale) * 100}%`;
-  console.log({row})
+  console.log({ row });
 
   return (
     <div className="grid grid-cols-[12px_1fr_auto] items-start gap-x-2.5 gap-y-1.5 mx-2.5">
