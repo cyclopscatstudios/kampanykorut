@@ -1,6 +1,6 @@
 import { VoterEnvironmentConfig } from "@shared/types";
 
-export const voternvironmentConfig: VoterEnvironmentConfig = {
+export const voterEnvironmentConfig: VoterEnvironmentConfig = {
   eligibleVoters: 200,
   listData: [
     {

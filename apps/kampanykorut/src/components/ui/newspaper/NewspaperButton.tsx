@@ -6,9 +6,6 @@ import { useEffect, useState } from "react";
 
 const RIBBON_MS = 3500;
 
-// The map's corner entry to the newspaper. A dot marks an unread edition;
-// `ribbon` slides out a short "extra edition" strip with the headline, for
-// players who no longer get editions opened for them.
 export function NewspaperButton({
   hasUnread,
   ribbon,

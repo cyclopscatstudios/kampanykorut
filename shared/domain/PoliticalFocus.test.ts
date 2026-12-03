@@ -69,7 +69,6 @@ const stateWith = (overrides: Partial<CampaignState> = {}): CampaignState =>
 const pick = (state: CampaignState, ...ids: string[]) =>
   ids.reduce((s, id) => selectFocus(s, config, id), state);
 
-// Picks one focus per turn, as the player would.
 const play = (state: CampaignState, ...ids: string[]) =>
   ids.reduce(
     (s, id) => ({ ...selectFocus(s, config, id), turn: s.turn + 1 }),

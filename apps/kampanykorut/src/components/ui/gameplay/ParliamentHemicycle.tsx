@@ -250,28 +250,3 @@ export function ParliamentHemicycle({
     </div>
   );
 }
-
-export function ExampleHungary2018Like() {
-  const parties: Party[] = [
-    { id: "fidesz", name: "Fidesz–KDNP", seats: 133, color: "#F28E2B" },
-    { id: "jobbik", name: "Jobbik", seats: 25, color: "#59A14F" },
-    { id: "mszp", name: "MSZP–Párbeszéd", seats: 20, color: "#E15759" },
-    { id: "dk", name: "DK", seats: 9, color: "#4E79A7" },
-    { id: "lmp", name: "LMP", seats: 8, color: "#76B7B2" },
-    { id: "fuggetlen", name: "Független", seats: 3, color: "#9C755F" },
-    { id: "nemet", name: "Német nemzetiségi", seats: 1, color: "#BAB0AC" },
-  ];
-
-  return (
-    <ParliamentHemicycle
-      parties={parties}
-      width={760}
-      height={420}
-      rows={9}
-      order="as-given"
-      ariaLabel="Parlamenti patkó – pártok szerint"
-      showLegend
-      seatGap={2}
-    />
-  );
-}

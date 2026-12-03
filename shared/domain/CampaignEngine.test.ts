@@ -392,7 +392,6 @@ describe("CampaignEngine.createInitialState – mergeUnknownPartiesToOther", () 
     const otherWithoutC =
       (withoutC.candidateListData![0].partok as Record<string, number>)
         ._other ?? 0;
-    // party_c was undefined in candidateListData row 0, so _other should not grow
     expect(otherWithoutC).toBe(otherWithAll);
   });
 });

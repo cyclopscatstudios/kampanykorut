@@ -25,11 +25,6 @@ interface MobileEstimateProps {
   visitChange?: VisitChange;
 }
 
-/**
- * The district sheet's estimate: collapsed by default to a one-line summary
- * (status + proportional bar), opening to the district / national switch and
- * the full candidate rows.
- */
 export function CollapsibleEstimate({
   district,
   swingFactor,
@@ -103,7 +98,6 @@ export function CollapsibleEstimate({
   );
 }
 
-/** Sheet opened from the map's Estimate button: national first when no district is picked. */
 export function EstimateSheetContent({
   district,
   swingFactor,

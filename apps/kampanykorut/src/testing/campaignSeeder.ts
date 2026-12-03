@@ -100,10 +100,6 @@ export class CampaignApi {
     };
   }
 
-  /**
-   * Replays the real campaign engine many times without changing the active
-   * game session or writing turn history to localStorage.
-   */
   async simulateCampaign(
     campaignId: string,
     playerSide?: PlayerSide,

@@ -1,4 +1,3 @@
-// <reference types="vitest/config" />
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -26,7 +25,6 @@ if (gitCommit === "unknown") {
   }
 }
 
-// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   root: __dirname,
   envDir: path.resolve(__dirname, "../.."),

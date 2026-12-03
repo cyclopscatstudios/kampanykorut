@@ -11,7 +11,7 @@ import { VoterEnvironment } from "../VoterEnvironment";
 @singleton()
 export class VoteShareTransformer {
   constructor(
-    @inject(VoterEnvironment) private voterEnviroment: VoterEnvironment,
+    @inject(VoterEnvironment) private voterEnvironment: VoterEnvironment,
   ) {}
 
   distributeVotesByPartyShare(
@@ -22,9 +22,8 @@ export class VoteShareTransformer {
     distributeOnPartyList = true,
     partyListVotes?: PartyListVotes,
   ) {
-    const remainingCapacity = this.voterEnviroment.getRemainingVotesInDistricts(
-      districtCandidateData,
-    );
+    const remainingCapacity =
+      this.voterEnvironment.getRemainingVotesInDistricts(districtCandidateData);
 
     if (totalVoters > remainingCapacity) {
       return null;

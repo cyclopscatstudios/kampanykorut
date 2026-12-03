@@ -175,9 +175,7 @@ describe("PollsterEngine.getPollsByPollsterId", () => {
 
     const result = engine.getPollsByPollsterId("biased", mockState)!;
 
-    // party_a gets +10pp bias → poll overestimates it → positive difference
     expect(result.differences.party_a).toBeGreaterThan(0);
-    // party_b gets no bias but party_a absorbs more share → party_b underestimated
     expect(result.differences.party_b).toBeLessThan(0);
   });
 

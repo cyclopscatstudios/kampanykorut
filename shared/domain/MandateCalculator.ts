@@ -251,7 +251,6 @@ export class MandateCalculator {
     };
   }
 
-  // D'Hondt list seats
   private allocateListSeats(
     listVotes: PartyVotes,
     compensation: PartyVotes,

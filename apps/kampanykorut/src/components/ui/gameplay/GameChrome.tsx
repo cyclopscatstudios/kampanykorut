@@ -1,4 +1,4 @@
-import { CampaignConfig, CampaignState, PollingOpnions } from "@shared/types";
+import { CampaignConfig, CampaignState, PollingOpinions } from "@shared/types";
 import type { ReactNode } from "react";
 import { CheatPanel } from "../../../debug/cheat/CheatPanel";
 import { useNavigation } from "../../../hooks/navigationHook";
@@ -10,7 +10,7 @@ interface GameChromeProps {
   children: ReactNode;
   state?: CampaignState;
   config?: CampaignConfig;
-  pollsterData?: PollingOpnions | null;
+  pollsterData?: PollingOpinions | null;
   handlePollsterChange?: (
     id: string,
     state?: CampaignState,

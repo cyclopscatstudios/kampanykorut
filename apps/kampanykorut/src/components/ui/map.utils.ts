@@ -1,5 +1,4 @@
 import { CandidateListData, District, DistrictPoligon } from "@shared/types";
-import { PartyName } from "@shared/types/color";
 
 export function resultsKey(megyekod: number, oevk: number) {
   return `${megyekod}-${oevk}`;
@@ -49,7 +48,7 @@ export function getWinnerResultByCandidateList(data?: CandidateListData) {
   const diffPercentage = firstVotes > 0 ? (voteDiff / firstVotes) * 100 : 0;
 
   return {
-    winner: winner as PartyName,
+    winner,
     totalVotes,
     maxVotes,
     voteDiff,
@@ -89,7 +88,7 @@ export function getWinnerResultByDistrict(district?: District | null) {
   const diffPercentage = firstVotes > 0 ? (voteDiff / firstVotes) * 100 : 0;
 
   return {
-    winner: winner as PartyName,
+    winner,
     totalVotes,
     maxVotes,
     voteDiff,

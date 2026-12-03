@@ -8,7 +8,7 @@ import {
   isStrategicMode,
   PollsterEngine,
 } from "@shared/domain";
-import { CampaignConfig, CampaignState, PollingOpnions } from "@shared/types";
+import { CampaignConfig, CampaignState, PollingOpinions } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import { Text } from "@shared/ui/Text";
@@ -34,7 +34,7 @@ export interface GameHeaderProps {
   onOpen: (id: Exclude<DialogId, null>) => void;
   state?: CampaignState;
   config?: CampaignConfig;
-  pollsterData?: PollingOpnions | null;
+  pollsterData?: PollingOpinions | null;
   handlePollsterChange?: (
     id: string,
     state?: CampaignState,
@@ -167,7 +167,7 @@ interface HeaderContentProps {
   onOpen: (id: Exclude<DialogId, null>) => void;
   state?: CampaignState;
   config?: CampaignConfig;
-  pollsterData?: PollingOpnions | null;
+  pollsterData?: PollingOpinions | null;
   handlePollsterChange?: (
     id: string,
     state?: CampaignState,
