@@ -1,6 +1,6 @@
 import type { Story } from "@ladle/react";
 import { StorageEngine } from "@logic/application";
-import { campaignState } from "@shared/domain/mocks/mockCampaignState";
+import { campaignState } from "@shared/testing/mocks/mockCampaignState";
 import { CampaignConfig, FinalResults } from "@shared/types";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { container } from "tsyringe";

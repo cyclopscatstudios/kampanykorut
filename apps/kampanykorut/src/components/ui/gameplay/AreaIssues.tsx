@@ -1,4 +1,4 @@
-import { AreaIssueView } from "@shared/domain/Issues";
+import { AreaIssueView } from "@shared/domain/political/Issues";
 import { Icon } from "@shared/ui/Icon";
 import classNames from "classnames";
 import { t } from "i18next";

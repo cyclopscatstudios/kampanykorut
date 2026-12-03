@@ -1,6 +1,6 @@
-import { evaluateCondition } from "@shared/domain/ConditionEvaluator";
-import { MayoralResultCalculator } from "@shared/domain/MayoralResultCalculator";
-import { CandidateWithdrawalTransformer } from "@shared/domain/ResultTransformer/CandidateWithdrawalTransformer";
+import { evaluateCondition } from "@shared/domain/conditions/ConditionEvaluator";
+import { MayoralResultCalculator } from "@shared/domain/results/MayoralResultCalculator";
+import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTransformer/CandidateWithdrawalTransformer";
 import {
   CampaignEvent,
   CandidateListData,

@@ -1,9 +1,9 @@
 import { ConfigEngine, StateEngine } from "@logic/application";
+import { getMajorityStatus } from "@logic/view/SeatCountView";
 import {
   buildFinalOutcome,
   forPlayerSide,
   getEndResultStory,
-  getMajorityStatus,
   getMajorityType,
   getParliamentaryConfig,
 } from "@shared/domain";

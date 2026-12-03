@@ -1,10 +1,10 @@
 import { StateEngine } from "@logic/application";
 import { useSettings } from "@logic/application/hooks/useSettings";
 import { Navigation } from "@logic/application/navigation/Navigation";
+import { hasDashboardNews } from "@logic/view/PoliticalDashboard";
 import {
   AGGREGATE_POLLSTER_ID,
   getTotalTurns,
-  hasDashboardNews,
   isStrategicMode,
   PollsterEngine,
 } from "@shared/domain";

@@ -4,6 +4,11 @@ import {
   getRunProperties,
 } from "@logic/infra/posthog/events";
 import { track, trackOnce } from "@logic/infra/posthog/track";
+import { markIntroSeen } from "@logic/view/CampaignIntro";
+import {
+  markNewspaperRead,
+  publishNewspaperEdition,
+} from "@logic/view/Newspaper";
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
@@ -12,10 +17,7 @@ import {
   getParliamentaryConfig,
   getPlayerVoteKey,
   getVisibleParties,
-  markIntroSeen,
-  markNewspaperRead,
   needsCoalitionOffer,
-  publishNewspaperEdition,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
