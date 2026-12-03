@@ -6,7 +6,7 @@ import { GameSettings } from "@shared/types";
 import { supportedLanguages } from "@shared/types/languages";
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
-import { useState } from "react";
+import { type Dispatch, type SetStateAction, useState } from "react";
 import { Checkbox } from "../Checkbox";
 import { Dialog, DialogBody, DialogHeader } from "../Dialog";
 import { Dropdown } from "../Dropdown";
@@ -79,7 +79,7 @@ export function SettingsBody({
   setSettingsForm,
 }: {
   settingsForm: GameSettings;
-  setSettingsForm: (s: any) => void;
+  setSettingsForm: Dispatch<SetStateAction<GameSettings>>;
 }) {
   return (
     <div className="flex flex-col gap-5 h-full">
@@ -88,7 +88,7 @@ export function SettingsBody({
         label={t("settingsMenu.advisorFeedback.label")}
         defaultChecked={settingsForm.showAdvisorFeedback}
         onChange={(e) =>
-          setSettingsForm((prev: GameSettings) => ({
+          setSettingsForm((prev) => ({
             ...prev,
             showAdvisorFeedback: e.target.checked,
           }))
@@ -99,7 +99,7 @@ export function SettingsBody({
         label={t("settingsMenu.newspaperAutoOpen.label")}
         defaultChecked={settingsForm.newspaperAutoOpen !== false}
         onChange={(e) =>
-          setSettingsForm((prev: GameSettings) => ({
+          setSettingsForm((prev) => ({
             ...prev,
             newspaperAutoOpen: e.target.checked,
           }))
@@ -111,7 +111,7 @@ export function SettingsBody({
           label={t("settingsMenu.analytics.label")}
           defaultChecked={settingsForm.analyticsEnabled !== false}
           onChange={(e) =>
-            setSettingsForm((prev: GameSettings) => ({
+            setSettingsForm((prev) => ({
               ...prev,
               analyticsEnabled: e.target.checked,
             }))
@@ -132,7 +132,7 @@ export function SettingsBody({
           label={t("settingsMenu.seasonalTheme.label")}
           defaultChecked={settingsForm.seasonalTheme !== false}
           onChange={(e) =>
-            setSettingsForm((prev: GameSettings) => ({
+            setSettingsForm((prev) => ({
               ...prev,
               seasonalTheme: e.target.checked,
             }))
@@ -148,7 +148,7 @@ export function SettingsBody({
         }))}
         value={settingsForm.language}
         onChange={(value) =>
-          setSettingsForm((prev: GameSettings) => ({
+          setSettingsForm((prev) => ({
             ...prev,
             language: value,
           }))

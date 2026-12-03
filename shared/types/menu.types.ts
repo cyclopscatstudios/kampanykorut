@@ -1,7 +1,6 @@
 import { IconSource } from "./icon";
 
 export enum MenuItemId {
-  // kampanykorut
   NewGame = "newGame",
   ModMaker = "modMaker",
   Settings = "settings",
@@ -9,9 +8,7 @@ export enum MenuItemId {
   ClassicMode = "classicMode",
   LoadSavedGame = "laodSavedGame",
   SideSelector = "sideSelector",
-  // campaign-maker
   NewCampaign = "newCampaign",
-  // shared
   Back = "back",
 }
 

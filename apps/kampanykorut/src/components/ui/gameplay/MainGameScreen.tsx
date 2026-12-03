@@ -6,16 +6,18 @@ import {
 } from "@logic/infra/posthog/events";
 import { takeCampaignLoadDuration } from "@logic/infra/posthog/loadTiming";
 import { track, trackOnce } from "@logic/infra/posthog/track";
+import { isIntroPending } from "@logic/view/CampaignIntro";
 import {
   buildNewspaperEditions,
+  hasUnreadEdition,
+  shouldOpenEdition,
+} from "@logic/view/Newspaper";
+import {
   getPendingAnnouncement,
   hasCapitalInset,
-  hasUnreadEdition,
   isAwaitingSecondRound,
   isCityDistrictMap,
-  isIntroPending,
   PollsterEngine,
-  shouldOpenEdition,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import {

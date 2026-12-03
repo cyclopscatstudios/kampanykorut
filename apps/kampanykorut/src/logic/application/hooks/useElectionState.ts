@@ -4,6 +4,11 @@ import {
   getRunProperties,
 } from "@logic/infra/posthog/events";
 import { track, trackOnce } from "@logic/infra/posthog/track";
+import { markIntroSeen } from "@logic/view/CampaignIntro";
+import {
+  markNewspaperRead,
+  publishNewspaperEdition,
+} from "@logic/view/Newspaper";
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
@@ -12,10 +17,7 @@ import {
   getParliamentaryConfig,
   getPlayerVoteKey,
   getVisibleParties,
-  markIntroSeen,
-  markNewspaperRead,
   needsCoalitionOffer,
-  publishNewspaperEdition,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
@@ -27,7 +29,7 @@ import {
   ElectionConfig,
   PendingTurn,
 } from "@shared/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { container } from "tsyringe";
 import { useNavigation } from "../../../hooks/navigationHook";
 import { ConfigEngine } from "../ConfigEngine";
@@ -92,8 +94,11 @@ export function useElectionState(campaignId: string) {
   const { settings } = useSettings();
   const { goToFinalResults } = useNavigation();
 
+  const saveInitialState = useEffectEvent(() =>
+    saveSession("campaignState", gameState),
+  );
   useEffect(() => {
-    saveSession("campaignState", gameState);
+    saveInitialState();
   }, [campaignEngine.createInitialState]);
 
   const processAnswer = (
