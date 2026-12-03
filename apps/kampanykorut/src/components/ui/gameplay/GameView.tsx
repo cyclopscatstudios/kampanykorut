@@ -1,6 +1,6 @@
 import { StateEngine } from "@logic/application";
+import { buildSeatCountView } from "@logic/view/SeatCountView";
 import {
-  buildSeatCountView,
   getParliamentaryConfig,
   hasCapitalInset,
   isCityDistrictMap,

@@ -1,4 +1,4 @@
-import { getAreaIssues } from "@shared/domain/Issues";
+import { getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
   District,

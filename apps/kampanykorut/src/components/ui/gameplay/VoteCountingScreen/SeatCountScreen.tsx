@@ -1,4 +1,7 @@
-import { type SeatCountView, tallyRevealedSeats } from "@shared/domain";
+import {
+  type SeatCountView,
+  tallyRevealedSeats,
+} from "@logic/view/SeatCountView";
 import type { RawParty } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import classNames from "classnames";

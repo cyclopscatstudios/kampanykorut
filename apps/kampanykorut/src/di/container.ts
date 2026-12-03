@@ -19,7 +19,7 @@ import {
   VoterEnvironment,
   VoteShareTransformer,
 } from "@shared/domain";
-import { PollsterEngine } from "@shared/domain/PollsterEngine";
+import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import { container } from "tsyringe";
 

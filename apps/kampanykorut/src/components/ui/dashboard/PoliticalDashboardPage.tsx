@@ -4,15 +4,17 @@ import {
   StateEngine,
 } from "@logic/application";
 import {
-  autoSelectCompletedFocus,
   buildDashboardOverview,
+  getPublicEvents,
+  markPublicEventsSeen,
+} from "@logic/view/PoliticalDashboard";
+import {
+  autoSelectCompletedFocus,
   buildFocusOverview,
   buildRelationGroups,
   forPlayerSide,
   getFocuses,
-  getPublicEvents,
   markFocusSeen,
-  markPublicEventsSeen,
   markRelationsSeen,
   PollsterEngine,
   selectFocus,

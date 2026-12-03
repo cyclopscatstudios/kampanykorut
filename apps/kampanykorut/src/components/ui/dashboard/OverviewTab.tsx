@@ -1,8 +1,8 @@
 import type {
   DashboardOverview,
-  FocusOverview,
   PublicEvent,
-} from "@shared/domain";
+} from "@logic/view/PoliticalDashboard";
+import type { FocusOverview } from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import { t } from "i18next";

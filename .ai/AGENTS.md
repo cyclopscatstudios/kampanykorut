@@ -65,10 +65,12 @@ yarn vitest run --config apps/kampanykorut/vite.config.ts apps/kampanykorut/src/
 ```
 shared/domain/                     → Pure, deterministic business logic. Zero React imports.
 shared/types/                      → TypeScript type definitions. No logic, no React.
+shared/testing/mocks/              → Mock data for domain tests.
 shared/logger/                     → Logger utility.
 shared/ui/                         → Shared presentational primitives (Button, Icon, Text, menu/).
 shared/logic/hooks/                → Shared React hooks used by both apps.
 apps/kampanykorut/src/logic/application/ → Domain orchestration: hooks, state machine, persistence, DI.
+apps/kampanykorut/src/logic/view/  → View models and UI state derived from the campaign state (intro, seat count, dashboard, newspaper).
 apps/kampanykorut/src/components/  → React UI only. No calculation logic.
 apps/kampanykorut/src/di/          → tsyringe container setup (container.ts).
 apps/kampanykorut/src/debug/       → Runtime debug-mode toggle (window.debugMode), wired up in main.tsx.
@@ -238,21 +240,17 @@ apps/kampanykorut/public/campaigns/{route}/
 
 ## Domain Layer (`shared/domain/`)
 
-| Module                    | Responsibility                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| `CampaignEngine`          | Orchestrates game turns: applies decisions, triggers recalculation                   |
-| `MandateCalculator`       | Vote share → parliamentary seats (proportional + OEVK + compensation)                |
-| `EffectApplier`           | Translates `RawEffect` objects into mutations on electoral data                      |
-| `ResultModifier`          | Composes the transformer pipeline (transformers live in `ResultTransformer/`)        |
-| `ResultTransformer/`      | `VoteShareTransformer`, `UnionSwingTransformer`, `DistrictVoteTransformer`, etc.     |
-| `VoterEnvironment`        | Turnout model (eligible voters → actual votes cast)                                  |
-| `DistrictGroupEngine`     | District grouping and filtering                                                      |
-| `PollsterEngine`          | Manages `Pollster` configs (bias/error margin), produces aggregate polling opinions  |
-| `DefaultGroups.ts`        | Built-in district groups (e.g. `nyugati_megyek`, `keleti_megyek`)                    |
-| `DefaultPollsters.ts`     | Built-in pollster definitions (e.g. "Medián")                                        |
-| `ResultModifier.utils.ts` | Shared helpers (e.g. `calcPercentages`) used by `MandateCalculator`/`ResultModifier` |
+| Folder        | Responsibility                                                                                                                                                       |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `engine/`     | `CampaignEngine` (turn orchestration), `CampaignEventEngine`, `EffectApplier`, `VoterEnvironment`, `PollsterEngine`, `DistrictGroupEngine`, state access, `GameMode` |
+| `results/`    | Election systems and seat math: `MandateCalculator`, proportional, mayoral, two-round (`TwoRound`, `SecondRoundPlan`), `ResultModifier` and `ResultTransformer/`     |
+| `conditions/` | Condition evaluation and question eligibility                                                                                                                        |
+| `political/`  | Strategic mode rules: focuses, relations, issues, coalition                                                                                                          |
+| `defaults/`   | Built-in district groups and pollsters                                                                                                                               |
 
-`shared/domain/mocks/` — mock data for tests; do not modify outside of test context.
+Import the domain through the `@shared/domain` barrel. Inside the domain, relative imports stay within one folder; other folders are imported as `@shared/domain/<folder>/<Module>`.
+
+`shared/testing/mocks/` — mock data for tests; do not modify outside of test context.
 
 ---
 
