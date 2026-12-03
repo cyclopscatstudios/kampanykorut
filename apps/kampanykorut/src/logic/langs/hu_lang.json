@@ -648,7 +648,6 @@
     "projectedHint": "Becslés a mostani beállításokkal. A fordulók közti kérdések még mozdítanak rajta.",
     "reset": "Ajánlott beállítás",
     "finish": "Alku lezárása",
-    "offer": "Ajánlat",
     "accepted": "Megállapodtatok",
     "rejected": "Elutasította",
     "noPartners": "Egyik 2. fordulós ellenfeled sem közeli párt.",
@@ -673,7 +672,8 @@
     "nextRoundText": "Egyéni győztesek, utána az országos lista",
     "view": {
       "map": "Térkép",
-      "list": "Körzetlista"
+      "list": "Körzetlista",
+      "table": "Tárgyalás: {{party}}"
     },
     "filter": {
       "close": "Szoros körzetek",
@@ -713,7 +713,28 @@
     },
     "moodHint": "Ekkora eséllyel fogadják el: {{percent}}%.",
     "gainHint": "Ha elfogadják, várhatóan ennyi körzettel többet nyersz.",
-    "offerHint": "Pártonként egy ajánlatot tehetsz. Ha elutasítják, a kért körzetekben ők is indulnak."
+    "offerHint": "Pártonként egy ajánlatot tehetsz. Ha elutasítják, a kért körzetekben ők is indulnak.",
+    "table": {
+      "sit": "Asztalhoz ülök",
+      "handshake": "Kézfogás",
+      "theirs": "{{party}} visszalép neked · {{count}}",
+      "ours": "Te lépsz vissza nekik · {{count}}",
+      "takeBack": "Kattints, és leveszed az asztalról.",
+      "canAsk": "Kérhetsz még",
+      "canGive": "Adhatsz cserébe",
+      "stampAccepted": "Megállapodtunk",
+      "stampRejected": "Elutasítva",
+      "line": {
+        "empty": "Miben segíthetünk? Tegyétek az asztalra, amit kértek.",
+        "eager": "Ez korrekt ajánlat. Kezet rá?",
+        "leaning": "Megfontolandó… de mit kapunk mi cserébe?",
+        "leaningGive": "Megfontolandó. A választmány talán rábólint.",
+        "hesitant": "Ez így sok. Adjatok valamit cserébe.",
+        "refuses": "Ezt nem vihetem a választmány elé.",
+        "accepted": "Megegyeztünk. Holnap közösen jelentjük be.",
+        "rejected": "Sajnálom, ezt így nem fogadhatjuk el."
+      }
+    }
   },
   "newspaper": {
     "entry": {

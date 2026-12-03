@@ -170,6 +170,13 @@ export function useSecondRoundPlan({
     [state.results, state.candidateListData, player, electionConfig],
   );
 
+  const rowsOf = (keys: string[]) => {
+    const byKey = new Map(rows.map((row) => [keyOf(row), row]));
+    return keys
+      .map((key) => byKey.get(key))
+      .filter((row): row is BargainingRow => Boolean(row && !row.lockedBy));
+  };
+
   const count = (choice: (c: PlanChoice) => boolean, of: DistrictPlan) =>
     Object.values(of).filter(choice).length;
   const isWithdraw = (c: PlanChoice) => c === "withdraw";
@@ -244,6 +251,22 @@ export function useSecondRoundPlan({
           .map(keyOf),
         "stay",
       ),
+    choose: (row: BargainingRow, choice: PlanChoice) => {
+      if (!row.lockedBy) setPlan({ [keyOf(row)]: choice });
+    },
+    askOptions: (party: string) =>
+      rowsOf(
+        getAskCandidates(
+          state.results,
+          effective,
+          player,
+          party,
+          transfers,
+          deals,
+        ),
+      ),
+    giveOptions: (party: string) =>
+      rowsOf(getGiveCandidates(state.results, effective, player, party)),
     reset: () => setOverrides({ source, plan: {} }),
     propose: (party: string) => {
       const partner = partners.find((p) => p.party === party);

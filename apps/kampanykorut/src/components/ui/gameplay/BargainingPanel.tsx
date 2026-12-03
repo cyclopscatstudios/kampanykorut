@@ -20,21 +20,20 @@ import {
 import { useResizeObserver } from "usehooks-ts";
 import type { SecondRoundPlan } from "../../../logic/application/hooks/useSecondRoundPlan";
 import { adjustLightness } from "../color.utils";
+import { HATCH_FILL, inkFor, keyOf, mood } from "./bargaining.utils";
+import { HatchPattern, MoodFace, PartyAvatar } from "./BargainingParts";
 import { MapWrapper } from "./MapWrapper";
+import { NegotiationTable } from "./NegotiationTable";
 
 type PartyLookup = (id: string) => RawParty | undefined;
 
 const CARD = "rounded-md border border-white/10 bg-blue-400/10";
-const HATCH_ID = "bargainHatch";
 const WON = "#bbf7d0";
 const OUT = "#232e44";
 const CAPITAL_WIDTH = 220;
 const CLOSE_LEAD = 10;
 const STRIPES =
   "repeating-linear-gradient(45deg,#64748b 0 4px,#334155 4px 8px)";
-
-const keyOf = (row: { megyekod: number; oevk: number }) =>
-  `${row.megyekod}-${row.oevk}`;
 
 const isClose = (row: BargainingRow) =>
   row.rank >= 2 || Math.abs(row.lead) < CLOSE_LEAD;
@@ -44,7 +43,7 @@ const behindColor = (color: string) => adjustLightness(color, -0.45);
 function choiceFill(row: BargainingRow, color: string, party: PartyLookup) {
   const asked = askedParty(row.choice);
   if (asked) return party(asked)?.color ?? "#64748b";
-  if (row.choice === "withdraw") return `url(#${HATCH_ID})`;
+  if (row.choice === "withdraw") return HATCH_FILL;
   return row.rank === 1 ? color : behindColor(color);
 }
 
@@ -79,7 +78,13 @@ export function BargainingStep({
   capitalCity: DistrictPoligon[];
   onFinish: () => void;
 }) {
-  const [view, setView] = useState<"map" | "list">("map");
+  const [view, setView] = useState<"map" | "list" | "table">("map");
+  const [table, setTable] = useState<string>();
+  const sit = (id: string) => {
+    setTable(id);
+    setView("table");
+  };
+  const seated = plan.partners.find((p) => p.party === table);
   const party = lookup(parties);
   const playerColor = party(plan.player)?.color ?? "#3f8f4f";
 
@@ -104,10 +109,40 @@ export function BargainingStep({
                 <Button.Text>{t(`roundBreak.view.${mode}`)}</Button.Text>
               </Button>
             ))}
+            {seated && (
+              <Button
+                size="sm"
+                variant="tab"
+                selected={view === "table"}
+                aria-pressed={view === "table"}
+                onClick={() => setView("table")}
+                testId="bargainView-table"
+              >
+                <span
+                  className="size-2.5 rounded-full"
+                  style={{ backgroundColor: party(seated.party)?.color }}
+                />
+                <Button.Text>
+                  {t("roundBreak.view.table", {
+                    party:
+                      party(seated.party)?.shortName ??
+                      party(seated.party)?.name,
+                  })}
+                </Button.Text>
+              </Button>
+            )}
             <div className="flex-1" />
             <Projected plan={plan} />
           </div>
-          {view === "map" ? (
+          {view === "table" && seated ? (
+            <NegotiationTable
+              plan={plan}
+              partner={seated}
+              info={party(seated.party)}
+              color={playerColor}
+              districts={districts}
+            />
+          ) : view === "map" ? (
             <BargainingMap
               plan={plan}
               parties={parties}
@@ -130,6 +165,8 @@ export function BargainingStep({
                 info={party(partner.party)}
                 gain={plan.gains[partner.party] ?? 0}
                 plan={plan}
+                seated={view === "table" && table === partner.party}
+                onSit={() => sit(partner.party)}
               />
             ))
           ) : (
@@ -227,18 +264,7 @@ function BargainingMap({
     handleDistrict: onDistrict,
     fills,
     stroke: "#0f172a",
-    defs: (
-      <pattern
-        id={HATCH_ID}
-        patternUnits="userSpaceOnUse"
-        width="5"
-        height="5"
-        patternTransform="rotate(45)"
-      >
-        <rect width="5" height="5" fill="#334155" />
-        <rect width="2" height="5" fill="#94a3b8" />
-      </pattern>
-    ),
+    defs: <HatchPattern />,
   };
 
   return (
@@ -475,23 +501,20 @@ function Recommendation({ plan }: { plan: SecondRoundPlan }) {
   );
 }
 
-function mood(chance: number) {
-  if (chance >= 75) return { id: "eager", color: "#4ade80" } as const;
-  if (chance >= 55) return { id: "leaning", color: "#a3e635" } as const;
-  if (chance >= 35) return { id: "hesitant", color: "#fbbf24" } as const;
-  return { id: "refuses", color: "#f87171" } as const;
-}
-
 function PartnerCard({
   partner,
   info,
   gain,
   plan,
+  seated,
+  onSit,
 }: {
   partner: DealPartnerView;
   info?: RawParty;
   gain: number;
   plan: SecondRoundPlan;
+  seated: boolean;
+  onSit: () => void;
 }) {
   const name = info?.name ?? partner.party;
   const asks = partner.offer.theirs.length;
@@ -501,26 +524,44 @@ function PartnerCard({
 
   return (
     <section
-      className={classNames(CARD, "flex flex-col gap-3 p-4")}
+      className={classNames(
+        CARD,
+        "flex flex-col gap-3 p-4",
+        seated && "ring-2 ring-blue-300",
+      )}
       data-testid="dealPartner"
       data-party={partner.party}
     >
       <div className="flex items-center gap-3">
-        <div
-          className="flex size-11 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
-          style={{
-            backgroundColor: info?.color ?? "#64748b",
-            color: inkFor(info?.color ?? "#64748b"),
-          }}
-        >
-          {(info?.shortName ?? shortName(name)).slice(0, 5)}
-        </div>
+        <PartyAvatar
+          info={info}
+          fallback={partner.party}
+          className="size-11 text-[11px]"
+        />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[15px] font-bold">{name}</div>
           {info?.leader && (
             <div className="truncate text-xs text-slate-400">{info.leader}</div>
           )}
         </div>
+        {open && (
+          <Tooltip
+            content={t("roundBreak.moodHint", { percent: partner.chance })}
+          >
+            <div
+              className="flex flex-col items-center gap-0.5"
+              data-testid="dealMood"
+            >
+              <MoodFace chance={partner.chance} size={32} />
+              <span
+                className="text-[10px] font-extrabold"
+                style={{ color: feeling.color }}
+              >
+                {t(`roundBreak.mood.${feeling.id}`)}
+              </span>
+            </div>
+          </Tooltip>
+        )}
         {open && gain > 0 && (
           <Tooltip content={t("roundBreak.gainHint")}>
             <span
@@ -532,31 +573,6 @@ function PartnerCard({
           </Tooltip>
         )}
       </div>
-
-      {open && (
-        <Tooltip
-          content={t("roundBreak.moodHint", { percent: partner.chance })}
-          block
-        >
-          <div className="flex items-center gap-2.5" data-testid="dealMood">
-            <div className="h-1.5 flex-1 rounded-sm bg-slate-800">
-              <div
-                className="h-1.5 rounded-sm transition-[width]"
-                style={{
-                  width: `${partner.chance}%`,
-                  backgroundColor: feeling.color,
-                }}
-              />
-            </div>
-            <span
-              className="w-20 text-right text-xs font-bold"
-              style={{ color: feeling.color }}
-            >
-              {t(`roundBreak.mood.${feeling.id}`)}
-            </span>
-          </div>
-        </Tooltip>
-      )}
 
       <div className="grid grid-cols-2 gap-2">
         <Stepper
@@ -586,20 +602,28 @@ function PartnerCard({
       </div>
 
       {partner.deal ? (
-        <DealStatus accepted={partner.deal.accepted} />
+        <button
+          type="button"
+          onClick={onSit}
+          className={classNames(
+            "flex h-9 cursor-pointer items-center justify-center rounded-full text-[13px] font-bold",
+            partner.deal.accepted
+              ? "bg-green-600/20 text-green-300"
+              : "bg-red-600/18 text-red-300",
+          )}
+          data-testid="dealStatus"
+        >
+          {t(
+            partner.deal.accepted
+              ? "roundBreak.accepted"
+              : "roundBreak.rejected",
+          )}
+        </button>
       ) : (
-        <Tooltip content={t("roundBreak.offerHint")} block>
-          <Button
-            size="sm"
-            block
-            disabled={asks === 0}
-            onClick={() => plan.propose(partner.party)}
-            testId="dealOffer"
-          >
-            <Button.Icon name="send-fill" />
-            <Button.Text>{t("roundBreak.offer")}</Button.Text>
-          </Button>
-        </Tooltip>
+        <Button size="sm" block onClick={onSit} testId="dealSit">
+          <HandshakeSmall />
+          <Button.Text>{t("roundBreak.table.sit")}</Button.Text>
+        </Button>
       )}
     </section>
   );
@@ -674,38 +698,6 @@ function Stepper({
   );
 }
 
-function inkFor(hex: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? "#0f172a" : "#ffffff";
-}
-
-function shortName(name: string) {
-  const words = name.split(/\s+/).filter(Boolean);
-  return words.length > 1
-    ? words
-        .slice(0, 3)
-        .map((w) => w[0])
-        .join("")
-        .toUpperCase()
-    : name.slice(0, 4).toUpperCase();
-}
-
-function DealStatus({ accepted }: { accepted: boolean }) {
-  return (
-    <span
-      className={classNames(
-        "flex h-9 items-center justify-center gap-1.5 rounded-full text-[13px] font-bold",
-        accepted
-          ? "bg-green-600/20 text-green-300"
-          : "bg-red-600/18 text-red-300",
-      )}
-      data-testid="dealStatus"
-    >
-      {t(accepted ? "roundBreak.accepted" : "roundBreak.rejected")}
-    </span>
-  );
-}
-
 function LockIcon() {
   return (
     <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
@@ -734,6 +726,24 @@ function ChartIcon() {
       aria-hidden="true"
     >
       <path d="M4 19V5 M4 19h16 M8 15l4-4 3 3 5-6" />
+    </svg>
+  );
+}
+
+function HandshakeSmall() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 11l3-3 3 1 4-3 4 4-6 6-2-1-2 2-4-3z M3 10l4 1 M17 6l4 4" />
     </svg>
   );
 }

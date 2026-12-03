@@ -653,7 +653,6 @@
     "projectedHint": "An estimate with the current settings. The questions between the rounds can still move it.",
     "reset": "Suggested setup",
     "finish": "Close the bargaining",
-    "offer": "Offer",
     "accepted": "Deal agreed",
     "rejected": "Turned down",
     "noPartners": "None of your second-round rivals is a close party.",
@@ -678,7 +677,8 @@
     "nextRoundText": "District winners, then the national list",
     "view": {
       "map": "Map",
-      "list": "District list"
+      "list": "District list",
+      "table": "Talks: {{party}}"
     },
     "filter": {
       "close": "Close races",
@@ -718,7 +718,28 @@
     },
     "moodHint": "Chance they accept: {{percent}}%.",
     "gainHint": "If they accept, you are expected to win this many more districts.",
-    "offerHint": "One offer per party. If they refuse, they also run in the districts you asked for."
+    "offerHint": "One offer per party. If they refuse, they also run in the districts you asked for.",
+    "table": {
+      "sit": "Sit down to talk",
+      "handshake": "Shake hands",
+      "theirs": "{{party}} withdraws for you · {{count}}",
+      "ours": "You withdraw for them · {{count}}",
+      "takeBack": "Click to take it off the table.",
+      "canAsk": "You could also ask for",
+      "canGive": "You could give in return",
+      "stampAccepted": "Deal",
+      "stampRejected": "Refused",
+      "line": {
+        "empty": "How can we help? Put what you want on the table.",
+        "eager": "That's a fair offer. Shall we shake on it?",
+        "leaning": "Worth considering… but what do we get in return?",
+        "leaningGive": "Worth considering. The board may well agree.",
+        "hesitant": "That's a lot. Give us something in return.",
+        "refuses": "I can't take this to the board.",
+        "accepted": "We have a deal. We'll announce it together tomorrow.",
+        "rejected": "I'm sorry, we can't accept this."
+      }
+    }
   },
   "newspaper": {
     "entry": {
