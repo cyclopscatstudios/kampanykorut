@@ -5,5 +5,3 @@ export const svgIcons = {
   classic: ClassicIcon,
   campaign: CampaignIcon,
 };
-
-export type SvgIconName = keyof typeof svgIcons;

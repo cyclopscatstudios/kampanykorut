@@ -1,7 +1,7 @@
-import { evaluateCondition } from "@shared/domain/ConditionEvaluator";
-import { defaultGroups } from "@shared/domain/DefaultGroups";
-import { getQuestionCondition } from "@shared/domain/QuestionEligibility";
-import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/TwoRoundMixedCalculator";
+import { evaluateCondition } from "@shared/domain/conditions/ConditionEvaluator";
+import { getQuestionCondition } from "@shared/domain/conditions/QuestionEligibility";
+import { defaultGroups } from "@shared/domain/defaults/DefaultGroups";
+import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
   CandidateStatus,
   Condition,

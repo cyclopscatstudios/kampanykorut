@@ -35,7 +35,7 @@ export interface CampaignState {
   decisionCount?: number;
   isEnded: boolean;
   advisorFeedback?: AnswerFeedback;
-  pollingOpnions?: PollingOpnions;
+  pollingOpnions?: PollingOpinions;
   campaignView?: CampaignView;
   isBaseResultsAlreadyApplied: boolean;
   twoRound?: TwoRoundState;
@@ -101,7 +101,7 @@ export interface CampaignView {
   district?: Pick<CandidateListData, "megyekod" | "oevk">;
 }
 
-export interface PollingOpnions {
+export interface PollingOpinions {
   candidateListData?: CandidateListData[];
   partyListData?: PartyListData[];
   percentages?: PartyResults;
@@ -184,13 +184,6 @@ export interface Decision {
   effects: RawEffect[];
   conditionalEffects?: ConditionalRawEffect[];
   selectedDistrict?: District | null;
-}
-
-export interface TurnResult {
-  turn: number;
-  candidateListData?: CandidateListData[];
-  partyListData?: PartyListData[];
-  mandates?: CalculateResults;
 }
 
 export interface PendingTurn {

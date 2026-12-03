@@ -2,7 +2,6 @@ export * from "./AssetService";
 export * from "./ConfigEngine";
 export * from "./createCampaignEngine";
 export * from "./Emitter";
-export * from "./EventEmitter";
 export * from "./fetchJSON";
 export * from "./getCampaignHeaderById";
 export * from "./hooks";

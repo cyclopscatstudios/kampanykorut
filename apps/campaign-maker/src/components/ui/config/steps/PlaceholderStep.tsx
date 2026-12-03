@@ -1,7 +1,7 @@
-import { useLocation } from "react-router-dom";
 import { useTranslate } from "@shared/logic/hooks";
-import { getStepIndexFromPath, WIZARD_STEPS } from "../wizardSteps";
+import { useLocation } from "react-router-dom";
 import { WizardStepEyebrow } from "../WizardStepEyebrow";
+import { getStepIndexFromPath, WIZARD_STEPS } from "../wizardSteps";
 
 export function PlaceholderStep() {
   const location = useLocation();

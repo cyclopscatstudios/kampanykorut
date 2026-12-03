@@ -1,3 +1,4 @@
+import { getAreaIssues } from "@shared/domain/political/Issues";
 import { isMayoralElection } from "@shared/domain";
 import { getAreaIssues } from "@shared/domain/Issues";
 import {

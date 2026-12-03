@@ -1,4 +1,4 @@
-import { CampaignDraft, OTHER_PARTY_ID } from "./CampaignDraftContext";
+import { CampaignDraft, OTHER_PARTY_ID } from "./campaignDraft";
 import { slugify } from "./slugify";
 
 export function downloadCampaignDraft(draft: CampaignDraft) {

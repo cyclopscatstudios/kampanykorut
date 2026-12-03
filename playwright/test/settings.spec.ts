@@ -10,7 +10,6 @@ test("change language", async ({ page }) => {
   await page.getByTestId("hu").click();
   await expect(page.getByTestId("saveButton")).toBeEnabled();
   await page.getByTestId("saveButton").click();
-  // check toaster
   await expect(
     page.getByText("Beállítások sikeresen frissültek!"),
   ).toBeVisible();

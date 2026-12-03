@@ -741,7 +741,6 @@ describe("StateEngine", () => {
       ) as SavedCampaignSessionInfo[];
       const snapshotSessionId = sessions[0].sessionId;
 
-      // simulate continuing to play after the manual save
       engine.updateCampaignState({
         activeCampaignId: "c-test",
         turn: 99,
@@ -981,7 +980,6 @@ describe("StateEngine", () => {
       expect(goSpy).toHaveBeenCalledWith(
         `/game/${validSession.campaignId}?sessionId=${FIXED_GENERATED_ID}`,
       );
-      // the original manual snapshot must still exist, unmodified
       expect(
         mem._map.get(`kampanykorut_campaignState-${validSession.sessionId}`),
       ).toBeDefined();
@@ -1037,7 +1035,6 @@ describe("StateEngine", () => {
       seedCampaignStateForSession();
 
       engine.loadState(validSession);
-      // simulate playing on after the first load, mutating only the fork
       engine.updateCampaignState({ turn: 50 });
 
       engine.loadState(validSession);

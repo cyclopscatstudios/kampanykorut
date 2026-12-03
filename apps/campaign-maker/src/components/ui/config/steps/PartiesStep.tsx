@@ -1,6 +1,6 @@
-import { useLocation } from "react-router-dom";
-import { Icon } from "@shared/ui";
 import { useTranslate } from "@shared/logic/hooks";
+import { Icon } from "@shared/ui";
+import { useLocation } from "react-router-dom";
 import { FormField } from "../../form/FormField";
 import { NumberInput } from "../../form/NumberInput";
 import { TextInput } from "../../form/TextInput";
@@ -8,10 +8,10 @@ import {
   type DraftParty,
   OTHER_PARTY_ID,
   useCampaignDraft,
-} from "../CampaignDraftContext";
+} from "../campaignDraft";
 import { slugify } from "../slugify";
-import { getStepIndexFromPath } from "../wizardSteps";
 import { WizardStepEyebrow } from "../WizardStepEyebrow";
+import { getStepIndexFromPath } from "../wizardSteps";
 
 const DEFAULT_PARTY_COLOR = "#4285F4";
 

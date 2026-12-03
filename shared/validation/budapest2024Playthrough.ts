@@ -1,16 +1,16 @@
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CampaignEngine } from "@shared/domain/CampaignEngine";
-import { CampaignEventEngine } from "@shared/domain/CampaignEventEngine";
-import { DistrictGroupEngine } from "@shared/domain/DistrictGroupEngine";
-import { EffectApplier } from "@shared/domain/EffectApplier";
-import { MandateCalculator } from "@shared/domain/MandateCalculator";
-import { MayoralResultCalculator } from "@shared/domain/MayoralResultCalculator";
-import { PollsterEngine } from "@shared/domain/PollsterEngine";
-import { ResultModifier } from "@shared/domain/ResultModifier";
-import { CandidateWithdrawalTransformer } from "@shared/domain/ResultTransformer/CandidateWithdrawalTransformer";
-import { VoterEnvironment } from "@shared/domain/VoterEnvironment";
+import { CampaignEngine } from "@shared/domain/engine/CampaignEngine";
+import { CampaignEventEngine } from "@shared/domain/engine/CampaignEventEngine";
+import { DistrictGroupEngine } from "@shared/domain/engine/DistrictGroupEngine";
+import { EffectApplier } from "@shared/domain/engine/EffectApplier";
+import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
+import { VoterEnvironment } from "@shared/domain/engine/VoterEnvironment";
+import { MandateCalculator } from "@shared/domain/results/MandateCalculator";
+import { MayoralResultCalculator } from "@shared/domain/results/MayoralResultCalculator";
+import { ResultModifier } from "@shared/domain/results/ResultModifier";
+import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTransformer/CandidateWithdrawalTransformer";
 import {
   CampaignEvent,
   CampaignState,

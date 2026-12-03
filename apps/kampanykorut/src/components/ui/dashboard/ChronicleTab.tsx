@@ -1,4 +1,4 @@
-import type { PublicEvent } from "@shared/domain";
+import type { PublicEvent } from "@logic/view/PoliticalDashboard";
 import { Icon } from "@shared/ui/Icon";
 import classNames from "classnames";
 import { t } from "i18next";
