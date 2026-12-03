@@ -26,6 +26,7 @@ interface DistrictEstimateProps {
   parties: RawParty[];
   nationalPercentages?: Record<string, number>;
   isCityMap: boolean;
+  isMayoral: boolean;
   issues?: AreaIssueView[];
   visitChange?: VisitChange;
 }
@@ -36,6 +37,7 @@ export function DistrictEstimate({
   parties,
   nationalPercentages,
   isCityMap,
+  isMayoral,
   issues = [],
   visitChange,
 }: DistrictEstimateProps) {
@@ -78,7 +80,11 @@ export function DistrictEstimate({
               </h3>
               <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>
             </div>
-            <StatusTag estimate={estimate} isNational={isNational} />
+            <StatusTag
+              estimate={estimate}
+              isNational={isNational}
+              isMayoral={isMayoral}
+            />
           </div>
           <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pb-5 [mask-image:linear-gradient(to_bottom,black_calc(100%-24px),transparent)]">
             {estimate.rows.map((row) => (
@@ -145,9 +151,11 @@ export function DistrictEstimate({
 export function StatusTag({
   estimate,
   isNational,
+  isMayoral,
 }: {
   estimate: Estimate;
   isNational: boolean;
+  isMayoral?: boolean;
 }) {
   const color =
     estimate.status === "tossup"
@@ -155,7 +163,11 @@ export function StatusTag({
       : (estimate.leader?.color ?? TOSSUP_COLOR);
   const label =
     isNational && estimate.leader
-      ? t("estimatePanel.advantage", { party: estimate.leader.shortName })
+      ? t("estimatePanel.advantage", {
+          party: isMayoral
+            ? estimate.leader.partyName
+            : estimate.leader.shortName,
+        })
       : t(`estimatePanel.status.${estimate.status satisfies EstimateStatus}`);
 
   return (

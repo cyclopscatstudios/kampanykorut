@@ -117,7 +117,7 @@ export class CampaignEngine {
     campaignId: string,
     savedState: CampaignState | null,
     electionConfig?: ElectionConfig,
-    palyerSideId?: string,
+    playerSideId?: string,
     campaignConfigVersion?: string,
     random: () => number = Math.random,
   ): CampaignState {
@@ -140,7 +140,7 @@ export class CampaignEngine {
     let candidateListData = candidateData;
     let partyListData = partyData;
     let partyListVotes = electionConfig?.partyListVotes;
-    const id = palyerSideId ?? "";
+    const id = playerSideId ?? "";
 
     const baseResults = electionConfig?.baseResults?.[id];
 

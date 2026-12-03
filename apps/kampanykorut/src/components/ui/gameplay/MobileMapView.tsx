@@ -1,3 +1,4 @@
+import { isMayoralElection } from "@shared/domain";
 import { AreaIssueView, getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
@@ -216,6 +217,7 @@ export function MobileMapView({
             parties={electionConfig.parties}
             nationalPercentages={nationalPercentages}
             isCityMap={isCityMap}
+            isMayoral={isMayoralElection(electionConfig)}
             visitChange={visitChange?.change}
             onClose={() => setIsSheetOpen(false)}
           />
