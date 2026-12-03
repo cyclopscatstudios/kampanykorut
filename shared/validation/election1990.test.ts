@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import {
   calculateTwoRoundMixedResults,
   type TwoRoundMixedConfig,
-} from "@shared/domain/TwoRoundMixedCalculator";
+} from "@shared/domain/results/TwoRoundMixedCalculator";
 import type {
   CandidateListData,
   DistrictPoligon,
