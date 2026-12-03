@@ -105,8 +105,9 @@ export function EstimateSheetContent({
   nationalPercentages,
   isCityMap,
   visitChange,
+  isMayoral,
   onClose,
-}: MobileEstimateProps & { onClose: () => void }) {
+}: MobileEstimateProps & { isMayoral: boolean; onClose: () => void }) {
   const [scope, setScope] = useState<EstimateScope>(
     district ? "district" : "national",
   );
@@ -150,7 +151,11 @@ export function EstimateSheetContent({
       </div>
       {estimate && (
         <div className="-mt-1">
-          <StatusTag estimate={estimate} isNational={isNational} />
+          <StatusTag
+            estimate={estimate}
+            isNational={isNational}
+            isMayoral={isMayoral}
+          />
         </div>
       )}
       <ScopeSwitch

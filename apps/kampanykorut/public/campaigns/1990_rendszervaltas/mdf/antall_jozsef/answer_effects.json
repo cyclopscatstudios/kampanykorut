@@ -1,0 +1,174 @@
+[
+  {
+    "id": "q1",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 1.0,
+              "szdsz": -0.5
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "fkgp": 0.4,
+              "szdsz": -0.6
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "fkgp": -0.4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q3",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.8
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": -0.6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q4",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.8,
+              "mszp": -0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "round2_q1",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "round2_q2",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "fkgp": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.8
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
