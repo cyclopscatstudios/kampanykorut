@@ -87,10 +87,13 @@ export function NegotiationTable({
 
   const toggle = (row: BargainingRow) => {
     if (!open || row.lockedBy) return;
-    if (row.askable.includes(id)) {
+    const givable = row.shares.some((s) => s.party === id);
+    if (givable && row.choice === "withdraw") {
+      plan.choose(row, "stay");
+    } else if (row.askable.includes(id)) {
       plan.choose(row, askedParty(row.choice) === id ? "stay" : `ask:${id}`);
-    } else if (row.shares.some((s) => s.party === id)) {
-      plan.choose(row, row.choice === "withdraw" ? "stay" : "withdraw");
+    } else if (givable) {
+      plan.choose(row, "withdraw");
     }
   };
   const onDistrict = (district: District) => {
@@ -270,7 +273,7 @@ function ChipRow({
       <span className="text-[11px] font-extrabold tracking-wider text-slate-200 uppercase">
         {label}
       </span>
-      <div className="flex max-h-16 flex-wrap gap-1.5 overflow-hidden">
+      <div className="pointer-events-auto flex max-h-16 max-w-full flex-wrap content-start gap-1.5 self-start overflow-y-auto pt-0.5">
         {rows.map((row) => (
           <Tooltip key={keyOf(row)} content={t("roundBreak.table.takeBack")}>
             <button
