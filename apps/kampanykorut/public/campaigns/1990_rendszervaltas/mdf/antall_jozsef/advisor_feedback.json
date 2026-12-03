@@ -1,0 +1,317 @@
+[
+  {
+    "questionId": "duna_gate",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Kiálltunk a jó ügy mellett, de a fényképeken az SZDSZ áll középen. Az ő botrányuk, az ő győzelmük lesz."
+      },
+      {
+        "answerId": "B",
+        "text": "Komoly, kormányzásra kész hang. Nem hagytuk, hogy az SZDSZ egyedül vigye el a témát, és nem is álltunk be mögéjük."
+      },
+      {
+        "answerId": "C",
+        "text": "Az egész ország erről beszél, mi pedig hallgatunk. A választók azt fogják gondolni, hogy nekünk ez nem fontos, vagy félünk tőle."
+      },
+      {
+        "answerId": "D",
+        "text": "A sajtó imádja, minden nap rólunk is szól a hír. Csak vigyázzunk, hogy ne az SZDSZ történetének mellékszereplői legyünk."
+      }
+    ]
+  },
+  {
+    "questionId": "atmenet",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Hiteles, hiszen ott ültünk az asztalnál. De a választók egy része az aláírásban alkut lát, nem érdemet."
+      },
+      {
+        "answerId": "B",
+        "text": "Ez a nyugodt erő lényege. A bizonytalan választók nem forradalmat akarnak, hanem rendet és biztonságot."
+      },
+      {
+        "answerId": "C",
+        "text": "A keményebb tábor lelkes. Csakhogy ezen a pályán az SZDSZ régebben és hangosabban játszik, mint mi."
+      },
+      {
+        "answerId": "D",
+        "text": "A program fontos, de most mindenki azt kérdezi, kész-e a rendszerváltás. Ha mi nem válaszolunk, az SZDSZ fog helyettünk."
+      }
+    ]
+  },
+  {
+    "questionId": "allambiztonsag",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Tiszta lap. Ha később kiderül valami, az egyén bukik, nem a párt. Ezt a lépést az SZDSZ sem tudja kifogásolni."
+      },
+      {
+        "answerId": "B",
+        "text": "Jogilag ez a helyes út. Politikailag viszont úgy hangzik, mintha lenne mit takargatnunk."
+      },
+      {
+        "answerId": "C",
+        "text": "Bátor ígéret, a táborunk szereti. Csak kormányon is be kell majd tartani, és az akták között meglepetések is lehetnek."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MSZP-t megsebezzük, de ebből a szavazatokból nem mi kapjuk a legtöbbet. A választók a saját válaszunkat is hallani akarják."
+      }
+    ]
+  },
+  {
+    "questionId": "partidentitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Gyűjtőpárt vagyunk, és ez az erőnk. Senki nem érzi úgy, hogy kiszorult, és a bizonytalanok is megtalálják a helyüket."
+      },
+      {
+        "answerId": "B",
+        "text": "A vallásos szavazók egy részét elhozzuk a KDNP-től. A városi középosztály viszont kicsit távolabb kerül."
+      },
+      {
+        "answerId": "C",
+        "text": "Vidéken ez otthonos hang, a kisgazdáktól is hozhat szavazókat. A nagyvárosokban viszont régiesnek hat."
+      },
+      {
+        "answerId": "D",
+        "text": "Az SZDSZ-től elhozunk néhány szavazót, de a vidéki és vallásos tábor úgy érzi, rólunk szól a program, nem róluk."
+      }
+    ]
+  },
+  {
+    "questionId": "belso_hangok",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Egyértelmű rend: a radikálisok maradnak, a választók pedig tudják, ki vezeti a pártot. Csurka nem fog örülni, de elfogadja."
+      },
+      {
+        "answerId": "B",
+        "text": "Ügyes munkamegosztás, vidéken telnek meg a termek. Csak a szavai nem maradnak vidéken, a sajtó mindent idéz."
+      },
+      {
+        "answerId": "C",
+        "text": "A keményebb tábor lelkes, de a mérsékelt szavazók megijednek. Az SZDSZ-nek nem is kell kampányolnia, mi adjuk a muníciót."
+      },
+      {
+        "answerId": "D",
+        "text": "Csend van, de a radikálisabb tagok sértődötten ülnek otthon. Egy gyűjtőpártban mindenkinek kell egy kis hely."
+      }
+    ]
+  },
+  {
+    "questionId": "gazdasag",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a középút: nem állítjuk meg a piacgazdaságot, de senkit nem hagyunk az út szélén. A kisgazdák morognak, de elfogadhatják."
+      },
+      {
+        "answerId": "B",
+        "text": "A közgazdászok tapsolnak, a gyári munkások megrémülnek. Ezt a versenyt az SZDSZ hitelesebben futja."
+      },
+      {
+        "answerId": "C",
+        "text": "Vidéken elvehetünk a kisgazdáktól, de a téeszekben dolgozók és a városiak megijednek. Ez a téma nem a miénk."
+      },
+      {
+        "answerId": "D",
+        "text": "A félelmeket jól csillapítja, az MSZP-től is elhoz szavazókat. A reformerek szerint viszont túl óvatos."
+      }
+    ]
+  },
+  {
+    "questionId": "jelszo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A választók biztonságot keresnek, és ez a plakát pontosan ezt adja. Az SZDSZ fiatalos lendületével szemben mi vagyunk a felnőttek."
+      },
+      {
+        "answerId": "B",
+        "text": "Szép és ünnepélyes, de minden párt használja a nemzeti színeket. Nem különböztet meg minket."
+      },
+      {
+        "answerId": "C",
+        "text": "Sokan nevetnek rajta, és ez mozgósít. De ez a kampány már az SZDSZ és a Fidesz terepe."
+      },
+      {
+        "answerId": "D",
+        "text": "A fiatalok rá se néznek, mert a Fidesz plakátjai frissebbek. A saját szavazóinknak pedig túl hangos."
+      }
+    ]
+  },
+  {
+    "questionId": "televizio",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Államférfit látnak, nem kampányolót. Kicsit száraz, de a középkorú nézőknek pont ez kell."
+      },
+      {
+        "answerId": "B",
+        "text": "Ez a legerősebb érvünk: nekünk van kész kormányunk. A választók arcokat látnak a program mögött."
+      },
+      {
+        "answerId": "C",
+        "text": "Modern, de nem a miénk. A fiatalok a Fideszt nézik, a saját nézőink pedig nem értik, mi történik."
+      },
+      {
+        "answerId": "D",
+        "text": "Az első szabad kampányban a nézők rossz néven veszik a támadást. Az SZDSZ-nek ingyen reklámot adtunk."
+      }
+    ]
+  },
+  {
+    "questionId": "jeloltallitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Neves emberek, a városokban jól mutatnak. Vidéken viszont sokan csak a tévéből ismerik őket."
+      },
+      {
+        "answerId": "B",
+        "text": "Vidéken ez a nyerő: akit személyesen ismernek, arra szavaznak. A nagyvárosokban ez kevésbé hat."
+      },
+      {
+        "answerId": "C",
+        "text": "Körzetenként mérlegeltünk, és ez látszik. Sok munka volt, de ez a legjobb lista, amit állíthattunk."
+      },
+      {
+        "answerId": "D",
+        "text": "A kisgazdák hálásak, de a listán is kevesebben látnak minket. Ezt a szövetséget a második fordulóban is meg lehetett volna kötni."
+      }
+    ]
+  },
+  {
+    "questionId": "helyi_szervezetek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A helyiek lelkesek és mozgósítanak. Csak néhány helyen olyat is mondanak, amit a pártközpont nem vállalna."
+      },
+      {
+        "answerId": "B",
+        "text": "Fegyelmezett kampány, egységes üzenet. De a helyiek lelkesedése lassan elfogy."
+      },
+      {
+        "answerId": "C",
+        "text": "Jó egyensúly: egy a hang, de minden körzet a saját módján mondja. Így épül országos szervezet."
+      },
+      {
+        "answerId": "D",
+        "text": "A nagyvárosokban kicsit erősödünk, de a saját vidéki körzeteinkben kiürül a terep."
+      }
+    ]
+  },
+  {
+    "questionId": "jeloltek_multja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Becsületes válasz, és a legtöbb választó is így élte az életét. A nyíltság elveszi a támadás élét."
+      },
+      {
+        "answerId": "B",
+        "text": "Tiszta, de drága lépés: néhány körzetben a legjobb jelöltünket veszítjük el, és a helyiek megsértődnek."
+      },
+      {
+        "answerId": "C",
+        "text": "A kérdés nem tűnik el attól, hogy nem válaszolunk. Az SZDSZ-sajtó szívesen ismételgeti."
+      },
+      {
+        "answerId": "D",
+        "text": "A keményebb tábor élvezi, de ez a hang visszaüthet. A mérsékelt szavazók nem szeretik a személyeskedést."
+      }
+    ]
+  },
+  {
+    "questionId": "media",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A megyei lapokat olvassák a mi szavazóink. Lassú munka, de minden héten több helyen ismerik az arcainkat."
+      },
+      {
+        "answerId": "B",
+        "text": "A saját táborunk meghallja, de csak ők. Aki még nem döntött, azt így nem érjük el."
+      },
+      {
+        "answerId": "C",
+        "text": "Lehet, hogy igazunk van, de panaszkodó pártra senki nem szavaz szívesen."
+      },
+      {
+        "answerId": "D",
+        "text": "Az utcán ott vagyunk, a vitákban nem. A bizonytalanok kérdéseire így senki nem válaszol."
+      }
+    ]
+  },
+  {
+    "questionId": "mszp_orokseg",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Világos határ, tisztességes hang. Senki nem gondolhatja, hogy összejátszunk, de a reformszavazókat sem sértjük meg."
+      },
+      {
+        "answerId": "B",
+        "text": "Erre vártak az SZDSZ-ben: most mondhatják, hogy az MDF a régi rendszerrel kötne alkut."
+      },
+      {
+        "answerId": "C",
+        "text": "A tábor lelkes, az MSZP gyengül. A reformokat támogató szavazók egy része viszont az SZDSZ felé fordul."
+      },
+      {
+        "answerId": "D",
+        "text": "Talán igazunk lesz, de addig az MSZP nyugodtan gyűjti a szavazatokat."
+      }
+    ]
+  },
+  {
+    "questionId": "nemzetpolitika",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nemzeti ügy, európai eszközökkel. Ez egyszerre szól a szívhez és mutatja, hogy kormányozni tudunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Erőt mutat, és a tábor kiáll. De egy kormányra készülő párttól a külföld óvatosabb hangot vár."
+      },
+      {
+        "answerId": "C",
+        "text": "Az SZDSZ szavazóinak is tetszik, de a saját táborunk többet várna a határon túliakról."
+      },
+      {
+        "answerId": "D",
+        "text": "Felelős, de hideg. Most mindenki Marosvásárhelyről beszél, és az MDF hallgat."
+      }
+    ]
+  },
+  {
+    "questionId": "elso_fordulo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ahol fej fej mellett állunk, ott most látják Antallt. A második fordulóra jó helyzetből indulunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Magas részvétel jó nekünk, de az SZDSZ is profitál belőle. A változást ők is hirdetik."
+      },
+      {
+        "answerId": "C",
+        "text": "A lista az, ahol az országos erő látszik. Ha a listán elsők vagyunk, a második forduló is a mi történetünk lesz."
+      },
+      {
+        "answerId": "D",
+        "text": "Szövetségeseink örülnek, de a szavazók egy része most nyugodtan rájuk szavaz az első fordulóban."
+      }
+    ]
+  }
+]

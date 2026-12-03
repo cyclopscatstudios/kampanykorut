@@ -52,6 +52,13 @@
   "thresholdPercent": 4,
   "districtMap": "1990",
   "districtBoost": true,
+  "randomAnswerOrder": true,
+  "baseResults": {
+    "mdf": {
+      "mdf": -4,
+      "szdsz": 4
+    }
+  },
   "parties": [
     {
       "id": "mdf",
@@ -64,21 +71,21 @@
       "id": "szdsz",
       "name": "Szabad Demokraták Szövetsége",
       "shortName": "SZDSZ",
-      "leader": "Kis János",
+      "leader": "Tölgyessy Péter",
       "color": "#1565c0"
     },
     {
       "id": "fkgp",
       "name": "Független Kisgazdapárt",
       "shortName": "FKgP",
-      "leader": "Nagy Ferenc József",
+      "leader": "Vörös Vince",
       "color": "#9e9d24"
     },
     {
       "id": "mszp",
       "name": "Magyar Szocialista Párt",
       "shortName": "MSZP",
-      "leader": "Nyers Rezső",
+      "leader": "Pozsgay Imre",
       "color": "#d32f2f"
     },
     {
@@ -222,12 +229,12 @@
     {
       "id": "mdf",
       "label": "MDF",
-      "description": "Teszt: a valós 1990-es adatokon futó vázlatkampány, a végleges tartalom még hiányzik.",
+      "description": "Az első szabad választás esélyese. A széles nemzeti-konzervatív gyűjtőpárt a nyugodt erőt ígéri, de a Duna-gate után az SZDSZ lendületben van.",
       "mainCandidates": [
         {
           "id": "antall_jozsef",
           "label": "Antall József",
-          "description": "Teszt: az MDF elnöke."
+          "description": "Az MDF elnöke és listavezetője, történész, a kerekasztal-tárgyalások egyik vezető ellenzéki tárgyalója."
         }
       ],
       "playableCandidates": ["antall_jozsef"]
