@@ -279,10 +279,7 @@ export function calculateTwoRoundMixedResults(
     ]),
   );
   const actualSecondRounds = new Map(
-    (options.secondRoundResults ?? []).map((row) => [
-      key(row),
-      cleanVotes(row.partok),
-    ]),
+    (options.secondRoundResults ?? []).map((row) => [key(row), row]),
   );
   const districtSeats: Record<string, number> = {};
   const districtFragments: PartyVotes = {};
@@ -298,7 +295,8 @@ export function calculateTwoRoundMixedResults(
     let fragmentVotes: PartyVotes | undefined = first.valid ? votes : undefined;
 
     if (!winner) {
-      const actual = actualSecondRounds.get(key(row));
+      const supplied = actualSecondRounds.get(key(row));
+      const actual = supplied && cleanVotes(supplied.partok);
       finalists = actual
         ? ranked(actual).map(([party]) => party)
         : qualifyForSecondRound(
@@ -315,8 +313,8 @@ export function calculateTwoRoundMixedResults(
           transfers,
           rules.secondRoundTurnoutFactor,
         );
-      const turnout =
-        row.valasztopolgar > 0 ? (sum(second) / row.valasztopolgar) * 100 : 0;
+      const electorate = supplied?.valasztopolgar || row.valasztopolgar;
+      const turnout = electorate > 0 ? (sum(second) / electorate) * 100 : 0;
       const valid = turnout > rules.secondRoundTurnoutPercent;
       secondRound = { votes: second, turnout, valid };
       winner = valid ? pluralityWinner(second) : null;
