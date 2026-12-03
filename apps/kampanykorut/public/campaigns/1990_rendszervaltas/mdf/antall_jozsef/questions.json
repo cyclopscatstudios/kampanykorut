@@ -345,33 +345,217 @@
     ]
   },
   {
-    "id": "round2_q1",
-    "title": "Két forduló között",
-    "question": "Teszt kérdés: hogyan mozgósítasz a második fordulóra?",
+    "id": "eredmeny_utan",
+    "title": "Az első forduló után",
+    "question": "Lezárult az első forduló. Csak néhány körzetben dőlt el a mandátum, a többiben április 8-án újra szavaznak. A második fordulóban a részvétel várhatóan jóval alacsonyabb lesz. Mit üzensz másnap?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Házról házra járunk"
+        "label": "Megköszönöd a bizalmat, és figyelmeztetsz: semmi sincs eldöntve, mindenki menjen el újra szavazni."
       },
       {
         "id": "B",
-        "label": "Nagygyűlést tartunk"
+        "label": "Kormányalakításról beszélsz, mintha a győzelem már meglenne."
+      },
+      {
+        "id": "C",
+        "label": "Kétpárti párharcként hirdeted meg a második fordulót: az MDF vagy az SZDSZ."
+      },
+      {
+        "id": "D",
+        "label": "Visszavonulsz a nyilvánosságtól, a pártközpontban a körzeti számokat elemzed."
       }
     ],
     "round": 2
   },
   {
-    "id": "round2_q2",
-    "title": "Hajrá",
-    "question": "Teszt kérdés: kit szólítasz meg a hajrában?",
+    "id": "eldurvulo_kampany",
+    "title": "Eldurvuló kampány",
+    "question": "A Magyar Fórum újraközölte az „Apák és fiúk” című írást, amely SZDSZ-es vezetőket és családi hátterüket támadja. Az SZDSZ szerint az írás uszító, és az MDF elnökétől várja a választ. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "A kisgazda szavazókat"
+        "label": "Nyilvánosan elhatárolódsz az írástól, és kijelented, hogy a Magyar Fórum nem a párt hivatalos lapja."
       },
       {
         "id": "B",
-        "label": "A bizonytalanokat"
+        "label": "Csurkát személyesen kéred, hogy a választásig ne közöljön hasonlót, de nyilvánosan nem nyilatkozol."
+      },
+      {
+        "id": "C",
+        "label": "Kiállsz a lap mellett, a sajtószabadságra hivatkozol, és visszautasítod a vádakat."
+      },
+      {
+        "id": "D",
+        "label": "Visszatámadsz: az SZDSZ kampányának durva hangjait gyűjted össze és teszed közzé."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "szovetsegesek",
+    "title": "Szövetségesek",
+    "question": "A kisgazdák a földek visszaadását, a KDNP az egyházi iskolák ügyét kéri a közös kormányzás feltételéül. Mindkét párt a második fordulós együttműködéshez köti a választ. Mit ígérsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Mindkét pártnak a kérése rendezését ígéred, a részleteket a koalíciós tárgyalásokra hagyod."
+      },
+      {
+        "id": "B",
+        "label": "A KDNP feltételeit elfogadod, a földek visszaadását elutasítod."
+      },
+      {
+        "id": "C",
+        "label": "Mindkét párt minden feltételét elfogadod."
+      },
+      {
+        "id": "D",
+        "label": "Egyik feltételt sem fogadod el: az MDF egyedül is nyerhet."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "visszalepesek",
+    "title": "Visszalépések",
+    "question": "Az alku lezárult: egyes körzetekben a partner jelöltje maradt versenyben, máshol a tiéd. Néhány helyi MDF-szervezet nem akar a kisgazda jelöltre buzdítani. Hogyan viszed végig a megállapodást?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Személyesen járod végig a körzeteket a partnerek jelöltjeivel, közös plakátokkal."
+      },
+      {
+        "id": "B",
+        "label": "Levélben kéred a helyi szervezeteket, hogy támogassák a megállapodást."
+      },
+      {
+        "id": "C",
+        "label": "A helyiekre bízod, kit támogatnak ott, ahol nem MDF-es maradt versenyben."
+      },
+      {
+        "id": "D",
+        "label": "Ahol a helyi MDF-es erős, a megállapodás ellenére is kampányolhat."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "egyuttmukodes_hatarai",
+    "title": "Az együttműködés határai",
+    "question": "A sajtó azt kérdezi: lesz-e nagykoalíció az MDF és az SZDSZ között, ha egyik sem szerez többséget? A kisgazdák és a KDNP is figyelik a választ. Mit mondasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kizárod: a polgári pártokkal kormányoznál, az SZDSZ helye ellenzékben van."
+      },
+      {
+        "id": "B",
+        "label": "Nyitva hagyod: a kétharmados törvényekhez úgyis meg kell egyezni."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondod, koalícióról csak a választók döntése után beszélsz."
+      },
+      {
+        "id": "D",
+        "label": "Nyilvánosan nagykoalíciót ajánlasz az SZDSZ-nek."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "tabor_egyben",
+    "title": "A tábor egyben tartása",
+    "question": "A párt keményebb hangjai szerint túl engedékeny vagy az SZDSZ-szel szemben, a mérsékeltek szerint a Magyar Fórum ügye ártott. Hogyan tartod egyben a tábort?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Pártválasztmányt hívsz össze, ahol mindkét szárny elmondhatja a véleményét, a zárszó a tiéd."
+      },
+      {
+        "id": "B",
+        "label": "A keményebb hangoknak adsz igazat: az utolsó hetet a régi rendszer elleni harc uralja."
+      },
+      {
+        "id": "C",
+        "label": "A mérsékelteknek adsz igazat: a radikálisokat kivonod a nyilvános szereplésből."
+      },
+      {
+        "id": "D",
+        "label": "Nem foglalkozol vele, a vitát a választás utánra halasztod."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "tevevita",
+    "title": "Antall–Kis vita",
+    "question": "Április 4-én Antall József és Kis János a televízióban vitázik. A nézők Európáról, az elszegényedés veszélyéről és arról kérdeznek, milyen erős legyen a kormány. Mire építed a vitát?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Nyugodt hangon a kiszámítható kormányzást és a fokozatos átmenetet hangsúlyozod."
+      },
+      {
+        "id": "B",
+        "label": "Az SZDSZ-t a gyors, fájdalmas átalakulás pártjaként mutatod be."
+      },
+      {
+        "id": "C",
+        "label": "Részletes gazdasági számokkal érvelsz a programod mellett."
+      },
+      {
+        "id": "D",
+        "label": "Az SZDSZ vezetőinek múltjáról teszel fel személyes kérdéseket Kis Jánosnak."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "reszvetel",
+    "title": "Utolsó napok, részvétel",
+    "question": "A második fordulóban sokan otthon maradhatnak, mert úgy érzik, az első már mindent eldöntött. Hogyan viszed el újra a szavazóidat?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az aktivisták házról házra járnak, a falvak és a templomba járók szavazóit külön megkeresed."
+      },
+      {
+        "id": "B",
+        "label": "Országos tévés felhívást teszel: minden szavazat számít."
+      },
+      {
+        "id": "C",
+        "label": "Nagygyűléseket tartasz a legszorosabb körzetekben."
+      },
+      {
+        "id": "D",
+        "label": "A biztos győzelem hangulatát erősíted."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "valasztas_napja",
+    "title": "A választás napja",
+    "question": "Április 8., a második forduló napja. A szavazás napján már kevés múlik rajtad, de a nyilatkozatok és az esti beszéd igen. Hogyan töltöd a napot?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Szavazás után röviden nyilatkozol: mindenkit szavazni hívsz, pártot nem említesz."
+      },
+      {
+        "id": "B",
+        "label": "A pártaktivistákat a szavazókörökbe küldöd, hogy figyeljék a számlálást."
+      },
+      {
+        "id": "C",
+        "label": "Győzelmi ünnepséget készítesz elő a pártközpontban, a sajtót is meghívod."
+      },
+      {
+        "id": "D",
+        "label": "Csendben vársz, az esti beszédet a kormányzásról és a megbékélésről írod."
       }
     ],
     "round": 2

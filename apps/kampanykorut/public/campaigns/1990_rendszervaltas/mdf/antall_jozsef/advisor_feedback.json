@@ -313,5 +313,194 @@
         "text": "Szövetségeseink örülnek, de a szavazók egy része most nyugodtan rájuk szavaz az első fordulóban."
       }
     ]
+  },
+  {
+    "questionId": "eredmeny_utan",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a helyes hang. A győztes hangulat a legnagyobb ellenségünk, két hét alatt sok minden elúszhat."
+      },
+      {
+        "answerId": "B",
+        "text": "A szavazóink hátradőlnek, minek mennének el újra? Az SZDSZ pedig az elbizakodottságunkkal kampányol."
+      },
+      {
+        "answerId": "C",
+        "text": "Mozgósít, de mindkét oldalon. A kisebb pártok szavazói közül sokan nem akarnak választani két nagy közül."
+      },
+      {
+        "answerId": "D",
+        "text": "A számok fontosak, de a kampány most kezdődik újra. Az SZDSZ vezetői közben minden tévéműsorban ott vannak."
+      }
+    ]
+  },
+  {
+    "questionId": "eldurvulo_kampany",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez volt az egyetlen út. A keményebb tábor egy része megsértődik, de a mérsékelt szavazók látják, ki vezeti a pártot."
+      },
+      {
+        "answerId": "B",
+        "text": "Belül rendet tettünk, de kívülről csak a hallgatásunkat látják. Az SZDSZ ezt beleegyezésnek fogja mondani."
+      },
+      {
+        "answerId": "C",
+        "text": "A keményebb tábor lelkesedik, de a városi szavazók elfordulnak. Ez a vita az SZDSZ-nek hozza a szavazatokat."
+      },
+      {
+        "answerId": "D",
+        "text": "Így ketten sárban dagonyázunk. A választók ebből annyit jegyeznek meg, hogy az MDF sem különb."
+      }
+    ]
+  },
+  {
+    "questionId": "szovetsegesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Mindenki kap valamit, és senki nem kap mindent. A kisgazda és a kereszténydemokrata szavazók a mi jelöltjeinkre is szavaznak."
+      },
+      {
+        "answerId": "B",
+        "text": "A KDNP-vel rendben vagyunk, de a kisgazdák ezt nem fogják szó nélkül hagyni. Vidéken sok körzet rajtuk múlik."
+      },
+      {
+        "answerId": "C",
+        "text": "A szövetségesek boldogok, a városi szavazók viszont azt látják, hogy már a választás előtt mindent odaígértünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Büszke válasz, de egyedül nem lesz többségünk. A kisgazdák és a KDNP szavazói most nem miattunk mennek el szavazni."
+      }
+    ]
+  },
+  {
+    "questionId": "visszalepesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a szövetség ereje: a szavazók látják, hogy a vezetők együtt állnak ki. Így a kisgazda szavazók is hozzánk jönnek."
+      },
+      {
+        "answerId": "B",
+        "text": "Szabályos, de egy levél nem győz meg senkit. A helyiek egy része a fiókba teszi."
+      },
+      {
+        "answerId": "C",
+        "text": "Szabadság helyett zűrzavar lesz belőle. A partnerek azt kérdezik, mit ér a szavunk."
+      },
+      {
+        "answerId": "D",
+        "text": "Néhány körzetet talán megnyerünk, de a kisgazdák ezt árulásnak tartják. A koalíciós tárgyalásokon ezt még visszakapjuk."
+      }
+    ]
+  },
+  {
+    "questionId": "egyuttmukodes_hatarai",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Világos választás, a szövetségeseink megnyugszanak. Az SZDSZ-szavazóknak most már egyértelmű, hogy kire ne szavazzanak."
+      },
+      {
+        "answerId": "B",
+        "text": "Felelős válasz, de a szövetségesek gyanakodnak. Ha mégis kell, legalább nem zártuk be az ajtót."
+      },
+      {
+        "answerId": "C",
+        "text": "Óvatos és szabályos. Senki nem sértődik meg, de lelkes sem lesz tőle senki."
+      },
+      {
+        "answerId": "D",
+        "text": "Ezzel a saját táborunkat zavarjuk össze. A kisgazdák és a KDNP úgy érzik, hogy hátba szúrtuk őket."
+      }
+    ]
+  },
+  {
+    "questionId": "tabor_egyben",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Mindenki elmondhatta, és mindenki hallotta, ki dönt. Egy gyűjtőpártot így lehet egyben tartani."
+      },
+      {
+        "answerId": "B",
+        "text": "A radikálisok elégedettek és mozgósítanak. A bizonytalanok viszont pont ettől ijednek meg."
+      },
+      {
+        "answerId": "C",
+        "text": "A kampány képe tisztább lett, de néhány lelkes aktivista otthon marad."
+      },
+      {
+        "answerId": "D",
+        "text": "A feszültség nem tűnik el, csak a felszín alá kerül. A sajtó minden nap talál egy elégedetlen MDF-est."
+      }
+    ]
+  },
+  {
+    "questionId": "tevevita",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A nézők egy kormányfőt láttak. Kis János éles volt, de te megnyugtattad azokat, akik félnek a változástól."
+      },
+      {
+        "answerId": "B",
+        "text": "Talált, sokan félnek a sokkterápiától. Kis János viszont jól védekezett, a vita döntetlenre áll."
+      },
+      {
+        "answerId": "C",
+        "text": "Pontos volt, de a nézők fele a második számnál elkapcsolt. A tévében a hangnem többet számít, mint a táblázat."
+      },
+      {
+        "answerId": "D",
+        "text": "Rosszul jött ki. A Magyar Fórum ügye után ez megerősítette azt, amit az SZDSZ rólunk mond."
+      }
+    ]
+  },
+  {
+    "questionId": "reszvetel",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a helyi szervezetek ideje. Ahol erős az MDF, ott most minden szavazót elérünk."
+      },
+      {
+        "answerId": "B",
+        "text": "Mindenkit elér, de mindenkit mozgósít, az SZDSZ szavazóit is."
+      },
+      {
+        "answerId": "C",
+        "text": "Ott voltunk, ahol számít. A gyűlésekre leginkább azok jönnek, akik amúgy is szavaznának, de a hírekbe is bekerülünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Veszélyes játék. Aki biztosnak hiszi a győzelmet, az vasárnap kirándulni megy."
+      }
+    ]
+  },
+  {
+    "questionId": "valasztas_napja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Méltó és okos. Aki még otthon ül, annak ez egy utolsó lökés."
+      },
+      {
+        "answerId": "B",
+        "text": "Biztonságosabb így, de a nap nem erről szól. A választók a végeredményt nem a számlálóknál döntik el."
+      },
+      {
+        "answerId": "C",
+        "text": "Ha a délutáni hírekben az ünnepi készülődést mutatják, a bizonytalanok otthon maradnak."
+      },
+      {
+        "answerId": "D",
+        "text": "Ha nyerünk, az ország egy higgadt kormányfőt hall. Ha nem, akkor is méltóan állunk a választók elé."
+      }
+    ]
   }
 ]
