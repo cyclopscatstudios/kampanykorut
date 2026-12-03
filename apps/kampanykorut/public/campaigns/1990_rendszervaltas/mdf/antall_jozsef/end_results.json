@@ -1,0 +1,20 @@
+{
+  "playerSideDefeat": {
+    "title": "Az ellenzék kormányoz",
+    "subtitle": "Nagy Imre pártja ellenzékbe szorul",
+    "description": "Vereséget szenvedett Nagy Imre Magyar Szocialista Munkáspártja az 1957-es országgyűlési választáson. A forradalom utáni első szabad választáson a szavazók többsége más pártra bízta az ország vezetését, amely egyedül is képes kormányt alakítani. Az MSZMP-nek ellenzékből kell megvédenie a forradalom vívmányait, és újra kell gondolnia, miért fordultak el tőle a munkások és a parasztok. Nagy Imre előtt most az a kérdés áll, hogy a megújult szocializmus eszméje túléli-e a vereséget, és képes lesz-e pártja a következő választáson visszaszerezni a bizalmat.",
+    "imageUri": "/images/1957_forradalom-oroksege/mszmp_vereseg.webp"
+  },
+  "playerSideVictory": {
+    "title": "A nyugodt erő győzelme",
+    "subtitle": "Az MDF nyeri az első szabad választást",
+    "description": "Az első szabad országgyűlési választás lezárásával a rendszerváltás új szakaszba lép. A Magyar Demokrata Fórum az Országgyűlés legnagyobb pártja lesz. A győzelem a kerekasztal-tárgyalások után demokratikus felhatalmazást ad a konzervatív-nemzeti programnak. De az új kabinet előtt súlyos feladatok állnak: meg kell szilárdítania a demokratikus intézményeket, kezelnie kell a gazdasági átmenetet, és le kell zárnia a szovjet csapatok kivonulását. A rendszerváltás politikai kerete megszületett; most a mindennapokban kell bizonyítani, hogy a szabadság működőképes országot teremt.",
+    "imageUri": "/images/1990_rendszervaltas/mdf_gyozelem.png"
+  },
+  "deadlock": {
+    "title": "Elmaradt a többség",
+    "subtitle": "Bizonytalan jövő előtt Nagy Imre",
+    "description": "Nem sikerült megszereznie a parlamenti többséget Nagy Imre Magyar Szocialista Munkáspártjának az 1957-es országgyűlési választáson. A forradalom utáni első szabad választáson a magyar társadalom megosztottnak bizonyult, és egyik politikai irányzat sem kapott egyértelmű felhatalmazást az önálló kormányzásra. Az MSZMP előtt most nehéz koalíciós tárgyalások állnak, amelyek kimenetele korántsem biztos. A szociáldemokraták, a kisgazdák és a többi parlamenti párt eltérően képzelik el az ország jövőjét, miközben a forradalom egykori szövetségeseit egyre mélyebb politikai ellentétek választják el egymástól. Nagy Imrének most kompromisszumokat kell kötnie, ha meg akarja őrizni vezető szerepét, és tovább kívánja vinni a szocializmus megújítására épülő programját.",
+    "imageUri": "/images/1957_forradalom-oroksege/mszmp_vereseg.webp"
+  }
+}
