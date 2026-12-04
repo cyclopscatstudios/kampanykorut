@@ -70,6 +70,7 @@
   "districtMap": "1990",
   "districtBoost": true,
   "randomAnswerOrder": true,
+  "allowDeadlock": false,
   "baseResults": {
     "mdf": {
       "mdf": -4,

@@ -81,11 +81,13 @@ export function CampaignSelectorMenuList({
 
   const select = (campaign: CampaignHeader) => {
     if (campaign.id === selectedId) return;
+        const defaultStrategic =
+            isDualModeCampaign(campaign) && campaign.defaultGameMode === "strategic";
     setSelectedId(campaign.id);
-    setStrategic(false);
+        setStrategic(defaultStrategic);
     saveSession("campaignState", {
       activeCampaignId: campaign.id,
-      gameMode: undefined,
+            gameMode: defaultStrategic ? "strategic" : undefined,
     });
   };
 

@@ -72,6 +72,14 @@ function parseListing(
   if (!CAMPAIGN_STATUSES.includes(listing.status as CampaignStatus)) {
     fail(`listing.status must be one of ${CAMPAIGN_STATUSES.join(", ")}`);
   }
+    if (
+        listing.defaultGameMode !== undefined &&
+        !modes.gameModes.includes(listing.defaultGameMode as GameMode)
+    ) {
+        fail(
+            `listing.defaultGameMode must be one of ${modes.gameModes.join(", ")}`,
+        );
+    }
 
   return {
     id: listing.id as string,
@@ -86,6 +94,9 @@ function parseListing(
       : {}),
     status: listing.status as CampaignStatus,
     ...(listing.addedAt ? { addedAt: listing.addedAt as string } : {}),
+        ...(listing.defaultGameMode
+            ? { defaultGameMode: listing.defaultGameMode as GameMode }
+            : {}),
     ...modes,
   };
 }
