@@ -369,6 +369,11 @@
         "countUp": "{{count}} körzetben nőtt a támogatottság",
         "countDown": "{{count}} körzetben csökkent a támogatottság"
     },
+    "mapControls": {
+        "zoomIn": "Nagyítás",
+        "reset": "Teljes térkép",
+        "zoomOut": "Kicsinyítés"
+    },
     "race": {
       "activeBadge": "{{title}} is zajlik",
       "lead": "Vezetsz",

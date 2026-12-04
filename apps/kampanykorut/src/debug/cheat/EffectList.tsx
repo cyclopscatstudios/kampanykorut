@@ -20,18 +20,18 @@ export function EffectList({ answer, parties }: EffectListProps) {
 
   if (answer.effects.length === 0 && conditional.length === 0) {
     return (
-      <span className="text-xs text-slate-500">{t("cheat.effect.none")}</span>
+            <span className="text-xs text-slate-400">{t("cheat.effect.none")}</span>
     );
   }
 
   return (
-    <div className="flex max-w-[320px] flex-col gap-1 text-xs text-slate-800">
+        <div className="flex max-w-[320px] flex-col gap-1 text-xs text-slate-200">
       {answer.effects.map((effect, index) => (
         <EffectLine key={index} effect={effect} partyName={partyName} />
       ))}
       {conditional.map((entry, index) => (
         <div key={index} className="border-l-2 border-amber-400 pl-2">
-          <div className="font-mono text-[11px] text-amber-700">
+                    <div className="font-mono text-[11px] text-amber-300">
             {t("cheat.effect.if")}{" "}
             {entry.if.map((c) => `${c.questionId}=${c.answerId}`).join(" & ")}
             {entry.mode === "replace" && ` · ${t("cheat.effect.replace")}`}

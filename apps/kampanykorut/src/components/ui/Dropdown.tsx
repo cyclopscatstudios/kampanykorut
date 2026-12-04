@@ -84,7 +84,7 @@ export function Dropdown<T>({
       {open && (
         <div
           data-dropdown-list
-          className="absolute z-10 mt-1 w-full border rounded-md bg-white shadow-lg max-h-60 overflow-auto"
+          className="absolute z-10 mt-1 w-full rounded-md border border-[#4462aa] bg-[#161e30] text-slate-100 shadow-lg max-h-60 overflow-auto"
         >
           {options.map((option, key) => {
             const isSelected = option.value === selected?.value;
@@ -96,10 +96,10 @@ export function Dropdown<T>({
                 key={key}
                 onClick={() => handleSelect(option.value)}
                 className={classNames(
-                  `px-3 py-2 cursor-pointer hover:bg-gray-100 ${
-                    isSelected ? "bg-gray-200" : ""
+                  `px-3 py-2 cursor-pointer hover:bg-white/8 ${
+                    isSelected ? "bg-blue-500/20" : ""
                   }`,
-                  { "cursor-not-allowed bg-gray-100": optionDisabled },
+                  { "cursor-not-allowed opacity-50": optionDisabled },
                 )}
               >
                 {renderItem ? renderItem(option, isSelected) : option.label}

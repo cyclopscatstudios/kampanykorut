@@ -419,7 +419,7 @@ function SelectorItem<T extends { label: string; value: string }>({
           renderItem={(option) => (
             <span className="flex items-center justify-between gap-3">
               <span>{option.label}</span>
-              {isClassicOnly(option.value) && <ClassicOnlyPill light />}
+                            {isClassicOnly(option.value) && <ClassicOnlyPill />}
             </span>
           )}
         />
@@ -593,17 +593,10 @@ function getBadgesForTarget(
   return strategies;
 }
 
-function ClassicOnlyPill({ light }: { light?: boolean }) {
+function ClassicOnlyPill() {
   return (
-    <span
-      className={classNames(
-        "inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border pr-2 pl-1.5 text-[11px] font-semibold whitespace-nowrap",
-        light
-          ? "border-slate-400 text-slate-600"
-          : "border-slate-600 text-slate-300",
-      )}
-    >
-      {!light && <ClassicIcon />}
+        <span className="inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full border border-slate-600 pr-2 pl-1.5 text-[11px] font-semibold whitespace-nowrap text-slate-300">
+            <ClassicIcon />
       {t("sideSelector.classicOnly")}
     </span>
   );

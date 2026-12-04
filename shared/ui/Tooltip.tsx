@@ -3,6 +3,16 @@ import { createPortal } from "react-dom";
 
 type TooltipPosition = "top" | "bottom" | "left" | "right";
 
+const WARM_WINDOW_MS = 300;
+let lastHiddenAt = 0;
+
+const originByPosition: Record<TooltipPosition, string> = {
+    top: "origin-bottom",
+    bottom: "origin-top",
+    left: "origin-right",
+    right: "origin-left",
+};
+
 interface TooltipProps {
   children: React.ReactElement;
   content: React.ReactNode;
@@ -19,12 +29,15 @@ export function Tooltip({
   block = false,
 }: TooltipProps) {
   const [visible, setVisible] = useState(false);
+    const [instant, setInstant] = useState(false);
   const [coords, setCoords] = useState({ top: 0, left: 0 });
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   const show = () => {
     if (timeoutRef.current) return;
+
+        const warm = Date.now() - lastHiddenAt < WARM_WINDOW_MS;
 
     timeoutRef.current = setTimeout(() => {
       const rect = ref.current?.getBoundingClientRect();
@@ -55,8 +68,9 @@ export function Tooltip({
       }
 
       setCoords({ top, left });
+            setInstant(warm);
       setVisible(true);
-    }, delay);
+        }, warm ? 0 : delay);
   };
 
   const hide = () => {
@@ -64,6 +78,7 @@ export function Tooltip({
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
+        if (visible) lastHiddenAt = Date.now();
     setVisible(false);
   };
 
@@ -103,9 +118,11 @@ export function Tooltip({
               transform: getTransform(),
               zIndex: 9999,
             }}
-            className="pointer-events-none transition-opacity duration-200 opacity-100"
+                        className="pointer-events-none"
           >
-            <div className="rounded-md px-2 py-1 text-sm bg-white border border-gray-300 shadow-lg">
+                        <div
+                            className={`rounded-md border border-[#4462aa] bg-[#161e30] px-2 py-1 text-sm text-slate-100 shadow-lg transition-[opacity,scale] ease-out-strong starting:scale-97 starting:opacity-0 ${originByPosition[position]} ${instant ? "duration-0" : "duration-125"}`}
+                        >
               {content}
             </div>
           </div>,
