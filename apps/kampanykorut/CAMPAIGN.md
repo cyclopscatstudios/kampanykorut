@@ -2,6 +2,8 @@
 
 Each playable campaign lives under `public/campaigns/{year_title}/{partyId}/` (e.g. `public/campaigns/2022_beke-vs-remeny/ellenzeki_osszefogas/`) and is driven turn by turn by a pair of files: a **questions** file and a matching **answer effects** file. This section documents both. Other files in the same folder (`{year}_campaign_strategies.json`, `advisor_feedback.json`, …) follow a similar shape and will be documented separately.
 
+Manifest file paths are relative to the campaign folder. A campaign can reuse a file of a sibling campaign with `../<campaign>/<file>` (e.g. `../1990_rendszervaltas/oevk_list_results.json`), so an alternative campaign does not duplicate the election data. No other path may leave the campaign folder.
+
 ### `{year}_questions.json`
 
 An array of question objects, shown to the player one per turn. Corresponds to the `RawQuestion` type ([shared/types/question.ts](shared/types/question.ts)).
