@@ -1,5 +1,5 @@
 {
-  "title": "Az Orbán-faktor",
+  "title": "Orbán-faktor",
   "year": "2010",
   "election": {
     "type": "two-round-mixed",
@@ -187,5 +187,17 @@
       "playableCandidates": ["kosa_lajos"]
     }
   ],
-  "electionAssets": []
+  "electionAssets": [
+    {
+      "id": "fidesz",
+      "candidateAssets": [
+        {
+          "id": "kosa_lajos",
+          "portrait": "/images/2010_az-orban-faktor/kosa_lajos.png",
+          "slogan": "/images/2010_az-orban-faktor/fidesz_kosa_szlogen.png"
+        }
+      ],
+      "party_logo": "/images/2010_az-orban-faktor/fidesz_kdnp.png"
+    }
+  ]
 }
