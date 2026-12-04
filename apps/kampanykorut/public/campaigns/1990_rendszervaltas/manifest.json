@@ -20,6 +20,7 @@
     "voterEnvironmentConfig": "voter_environment_config.json",
     "candidateListData": "oevk_constituency_results.json",
     "partyListData": "oevk_list_results.json",
+    "customPollsters": "custom_pollsters.json",
     "playableSides": {
       "mdf": {
         "antall_jozsef": {
