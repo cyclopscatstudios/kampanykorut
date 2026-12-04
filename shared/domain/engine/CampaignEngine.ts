@@ -28,6 +28,7 @@ import {
 import {
   collectSecondRoundWithdrawals,
   getAffinity,
+  getBargainingTransfers,
   getDealChance,
   getInitialTwoRoundState,
   getSecondRoundTransfers,
@@ -351,7 +352,7 @@ export class CampaignEngine {
       state.results,
       state.playerSide?.partyId,
       playerWithdrawals,
-      getSecondRoundTransfers(electionConfig),
+      this.getSecondRoundTransfers(state, electionConfig),
       state.twoRound?.deals,
     );
     return {
@@ -380,6 +381,17 @@ export class CampaignEngine {
     ).results?.twoRound;
   }
 
+  getSecondRoundTransfers(
+    state: CampaignState,
+    electionConfig: ElectionConfig,
+  ) {
+    return getBargainingTransfers(
+      getSecondRoundTransfers(electionConfig),
+      state,
+      this.politicalConfig?.relations,
+    );
+  }
+
   proposeDeal(
     state: CampaignState,
     partner: string,
@@ -389,7 +401,7 @@ export class CampaignEngine {
   ): CampaignState {
     const twoRound = state.twoRound;
     const player = state.playerSide?.partyId;
-    const transfers = getSecondRoundTransfers(electionConfig);
+    const transfers = this.getSecondRoundTransfers(state, electionConfig);
     if (
       !twoRound?.awaitingSecondRound ||
       !player ||

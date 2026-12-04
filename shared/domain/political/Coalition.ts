@@ -115,11 +115,36 @@ function getPartners(config: CoalitionConfig): CoalitionPartner[] {
   return config.politicalConfig?.coalition?.partners ?? [];
 }
 
+type ConditionHolds = ReturnType<typeof createConditionCheck>;
+
+function getPartnerWeight(
+  partner: CoalitionPartner | undefined,
+  holds?: ConditionHolds,
+): number {
+  return (
+    (holds && partner?.weightWhen?.find((w) => holds(w.when))?.weight) ??
+    partner?.weight ??
+    1
+  );
+}
+
+function createHolds(
+  state: CampaignState,
+  config: CoalitionConfig,
+  answers: Answers,
+) {
+  return createConditionCheck(
+    state,
+    answers,
+    config.electionConfig,
+    config.politicalConfig?.relations,
+  );
+}
+
 export function getCoalitionWeight(
-  config: Pick<CampaignConfig, "politicalConfig">,
+  partners: Pick<PartnerSeatParty, "partyId" | "weight">[],
   partyIds: string[],
 ): number {
-  const partners = config.politicalConfig?.coalition?.partners ?? [];
   return partyIds.reduce(
     (sum, id) => sum + (partners.find((p) => p.partyId === id)?.weight ?? 1),
     0,
@@ -129,16 +154,18 @@ export function getCoalitionWeight(
 export function buildCoalitionView(
   state: CampaignState,
   config: CoalitionConfig,
+  answers: Answers = [],
 ): CoalitionView | undefined {
   const setup = getSeatSetup(state, config);
   if (!setup) {
     return undefined;
   }
+  const holds = createHolds(state, config, answers);
   const partners = getPartners(config)
     .filter((partner) => partner.partyId !== setup.player.partyId)
     .map((partner) => ({
       ...setup.toSeatParty(partner.partyId),
-      weight: partner.weight ?? 1,
+      weight: getPartnerWeight(partner, holds),
     }))
     .filter((party) => party.seats > 0)
     .sort((a, b) => b.seats - a.seats);
@@ -172,26 +199,22 @@ export function submitCoalitionOffer(
   answers: Answers,
   partyIds: string[],
 ): CampaignState {
-  const view = buildCoalitionView(state, config);
+  const view = buildCoalitionView(state, config, answers);
   const offered = view?.partners.filter((p) => partyIds.includes(p.partyId));
   if (!needsCoalitionOffer(state, config) || !offered?.length) {
     return state;
   }
-  const holds = createConditionCheck(
-    state,
-    answers,
-    config.electionConfig,
-    config.politicalConfig?.relations,
-  );
+  const holds = createHolds(state, config, answers);
   const partners = getPartners(config);
   return {
     ...state,
     coalition: {
-      responses: offered.map(({ partyId }) => {
+      responses: offered.map(({ partyId, weight }) => {
         const partner = partners.find((p) => p.partyId === partyId);
         return {
           partyId,
           accepted: !partner?.acceptWhen || holds(partner.acceptWhen),
+          ...(partner?.weightWhen && { weight }),
         };
       }),
     },
@@ -207,6 +230,11 @@ export function buildCoalitionResult(
     return undefined;
   }
   const partners = getPartners(config);
+  const weights = state.coalition.responses.map(({ partyId, weight }) => ({
+    partyId,
+    weight:
+      weight ?? getPartnerWeight(partners.find((p) => p.partyId === partyId)),
+  }));
   const responses = state.coalition.responses.map(
     ({ partyId, accepted }): CoalitionResponseView => {
       const partner = partners.find((p) => p.partyId === partyId);
@@ -229,7 +257,7 @@ export function buildCoalitionResult(
       seats < setup.majority
         ? "failed"
         : getCoalitionWeight(
-              config,
+              weights,
               accepted.map((r) => r.partyId),
             ) > getMaxStrongCoalitionPartners(config)
           ? "weak-coalition"
@@ -265,12 +293,7 @@ export function buildFinalOutcome(
   if (!setup || !outcome) {
     return undefined;
   }
-  const holds = createConditionCheck(
-    state,
-    answers,
-    config.electionConfig,
-    config.politicalConfig?.relations,
-  );
+  const holds = createHolds(state, config, answers);
   const epilogue = config.politicalConfig?.epilogues?.find(
     (e) =>
       (!e.outcomes || e.outcomes.includes(outcome)) &&
