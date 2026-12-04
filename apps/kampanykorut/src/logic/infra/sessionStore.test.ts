@@ -167,13 +167,30 @@ describe("SessionStore legacy localStorage migration", () => {
 
   it("keeps the old keys when IndexedDB cannot store them", async () => {
     localStorage.setItem(key("campaignState-s1"), JSON.stringify(state(1)));
+    const store = newStore();
+    const transaction = db.transaction.bind(db);
+    vi.spyOn(db, "transaction").mockImplementation(((
+      mode: string,
+      ...rest: unknown[]
+    ) =>
+      mode === "r"
+        ? (transaction as (...a: unknown[]) => unknown)(mode, ...rest)
+        : Promise.reject(new Error("blocked"))) as never);
+    await store.ready();
+
+    expect(store.getState("s1")?.turn).toBe(1);
+    expect(localStorage.getItem(key("campaignState-s1"))).not.toBeNull();
+  });
+
+  it("skips migration and keeps legacy keys when hydration fails", async () => {
+    localStorage.setItem(key("campaignState-s1"), JSON.stringify(state(1)));
     vi.spyOn(db, "transaction").mockImplementation((() =>
       Promise.reject(new Error("blocked"))) as never);
 
     const store = newStore();
     await store.ready();
 
-    expect(store.getState("s1")?.turn).toBe(1);
+    expect(store.getState("s1")).toBeNull();
     expect(localStorage.getItem(key("campaignState-s1"))).not.toBeNull();
   });
 });

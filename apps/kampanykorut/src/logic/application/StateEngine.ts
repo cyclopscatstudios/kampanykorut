@@ -161,10 +161,9 @@ export class StateEngine extends Emitter<CampaignState> {
           sessionId,
           campaignId,
           name: "auto-save",
-          lastSaved:
-            updatedAt === undefined
-              ? undefined
-              : new Date(updatedAt).toISOString(),
+          lastSaved: Number.isFinite(updatedAt)
+            ? new Date(updatedAt as number).toISOString()
+            : undefined,
           type: "auto",
           turn: state.turn,
         };
@@ -252,24 +251,47 @@ export class StateEngine extends Emitter<CampaignState> {
       ? (session.sourceSessionId ?? this.generateId())
       : sessionId;
     if (isManualSave) {
-      this.store.putSession(
-        targetSessionId,
-        state,
-        this.store.getHistory(sessionId) ?? [],
-      );
-      this.store.touch(targetSessionId);
-      if ((state.turn ?? 0) > 0) {
-        this.registerAutoSaveSession(campaignId, targetSessionId);
-      }
+      // Activate the copy only once it is durably written, so a failed copy
+      // leaves the previous session untouched.
+      void this.store
+        .putSession(
+          targetSessionId,
+          state,
+          this.store.getHistory(sessionId) ?? [],
+          Date.now(),
+        )
+        .then((ok) => {
+          if (!ok) {
+            log.error("failed to copy saved session, not loading it", {
+              ...sessionContext,
+              targetSessionId,
+            });
+            return;
+          }
+          if ((state.turn ?? 0) > 0) {
+            this.registerAutoSaveSession(campaignId, targetSessionId);
+          }
+          this.activateLoadedSession(campaignId, targetSessionId, state);
+        });
+      return true;
     }
 
+    this.activateLoadedSession(campaignId, targetSessionId, state);
+    return true;
+  }
+
+  private activateLoadedSession(
+    campaignId: string,
+    targetSessionId: string,
+    state: CampaignState,
+  ) {
     this.saveSessionId(targetSessionId);
     this.stateHandler.set("campaignState", state);
 
     const route = `/game/${campaignId}?sessionId=${targetSessionId}`;
     const isGameRoute = this.navigation.isUrlParamMatch("/game/");
     log.info("Saved session loaded", {
-      ...sessionContext,
+      campaignId,
       targetSessionId,
       turn: state.turn,
       isEnded: state.isEnded,
@@ -277,11 +299,10 @@ export class StateEngine extends Emitter<CampaignState> {
     });
     if (!isGameRoute) {
       this.navigation.go(route);
-      return true;
+      return;
     }
     window.history.replaceState({}, "", route);
     void this.store.flush().then(() => window.location.reload());
-    return true;
   }
 
   saveState<T>(sessionKey: SessionKey, session: T) {
@@ -305,7 +326,9 @@ export class StateEngine extends Emitter<CampaignState> {
       sessionId,
       historyItem,
       toStoredCampaignState(updated),
+      this.getHistory() ?? [],
     );
+    this.markActive(sessionId);
     this.afterStateUpdate(updated, sessionId);
     return persisted;
   }
@@ -336,15 +359,9 @@ export class StateEngine extends Emitter<CampaignState> {
     }
     const snapshotSessionId = existingSlot?.sessionId ?? uuidv4();
 
-    this.store.putSession(
-      snapshotSessionId,
-      currentState ? toStoredCampaignState(currentState) : currentState,
-      this.store.getHistory(sessionId),
-    );
-
     const sessionDate = this.getNormalizedDateString();
     const name = sessionName ?? `save-${campaignId}-${sessionDate}`;
-    this.saveSessionInfo({
+    const info: SavedCampaignSessionInfo = {
       id: existingId ?? uuidv4(),
       sessionId: snapshotSessionId,
       sourceSessionId: sessionId,
@@ -352,6 +369,24 @@ export class StateEngine extends Emitter<CampaignState> {
       name,
       lastSaved: new Date().toISOString(),
       type: "manual",
+    };
+    const previousSaves = this.store.getSaves();
+    const written = this.store.putSession(
+      snapshotSessionId,
+      currentState ? toStoredCampaignState(currentState) : currentState,
+      this.store.getHistory(sessionId),
+    );
+    this.saveSessionInfo(info);
+    // If the snapshot did not reach IndexedDB, restore the previous slot list
+    // so no unloadable slot is left behind.
+    void written.then((ok) => {
+      if (!ok) {
+        log.error("snapshot write failed, reverting slot list", {
+          sessionId,
+          snapshotSessionId,
+        });
+        this.store.setSaves(previousSaves ?? []);
+      }
     });
     log.info("Game saved to slot", {
       sessionId,
@@ -427,7 +462,19 @@ export class StateEngine extends Emitter<CampaignState> {
     const updated = this.mergeCampaignState(state);
     this.store.setState(sessionId, toStoredCampaignState(updated));
     this.store.touch(sessionId);
+    this.markActive(sessionId);
     this.afterStateUpdate(updated, sessionId);
+  }
+
+  // The store cache is per tab, so recent activity is also published through
+  // localStorage, which every tab can read.
+  private markActive(sessionId: string) {
+    this.storage.setItem(
+      "sessionActivity",
+      String(Date.now()),
+      "localStorage",
+      sessionId,
+    );
   }
 
   private mergeCampaignState(state: Partial<CampaignState>) {
@@ -449,6 +496,7 @@ export class StateEngine extends Emitter<CampaignState> {
     const sessionId = this.getSessionId();
     this.store.appendTurn(sessionId, historyItem);
     this.store.touch(sessionId);
+    this.markActive(sessionId);
     log.debug("Question history saved for sessionId:", sessionId);
   }
 
@@ -517,10 +565,14 @@ export class StateEngine extends Emitter<CampaignState> {
   // A session saved recently may still be open in another tab, so its data
   // must survive being dropped from the auto-save registry.
   private isRecentlyActive(sessionId: string) {
-    const savedAt = this.store.getUpdatedAt(sessionId);
-    return (
-      savedAt !== undefined && Date.now() - savedAt < ACTIVE_SESSION_WINDOW_MS
+    const shared = Number(
+      this.storage.getItem("sessionActivity", "localStorage", sessionId),
     );
+    const savedAt = Math.max(
+      this.store.getUpdatedAt(sessionId) ?? 0,
+      Number.isFinite(shared) ? shared : 0,
+    );
+    return savedAt > 0 && Date.now() - savedAt < ACTIVE_SESSION_WINDOW_MS;
   }
 
   private isExpired(session: SavedCampaignSessionInfo, now: number) {

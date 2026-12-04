@@ -114,8 +114,13 @@ function makeEngine(
 }
 
 describe("StateEngine", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
+    await Promise.all([
+      db.sessions.clear(),
+      db.turns.clear(),
+      db.saves.clear(),
+    ]);
     mem = makeMemoryLocalStorage();
     global.localStorage = mem;
     storage = new StorageEngine("kampanykorut");
@@ -1000,7 +1005,7 @@ describe("StateEngine", () => {
       expect(goSpy).not.toHaveBeenCalled();
     });
 
-    it("loads a manual save made before the first answered turn", () => {
+    it("loads a manual save made before the first answered turn", async () => {
       window.history.pushState({}, "", "/load-game");
       const navigation = new Navigation();
       const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
@@ -1011,6 +1016,7 @@ describe("StateEngine", () => {
       );
 
       expect(engine.loadState(validSession)).toBe(true);
+      await store.flush();
       expect(goSpy).toHaveBeenCalledWith(
         `/game/${validSession.campaignId}?sessionId=${FIXED_GENERATED_ID}`,
       );
@@ -1019,7 +1025,7 @@ describe("StateEngine", () => {
       );
     });
 
-    it("navigates to a freshly forked session id for a manual save, leaving the snapshot untouched", () => {
+    it("navigates to a freshly forked session id for a manual save, leaving the snapshot untouched", async () => {
       window.history.pushState({}, "", "/load-game");
       const navigation = new Navigation();
       const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
@@ -1028,6 +1034,7 @@ describe("StateEngine", () => {
       seedCampaignStateForSession();
 
       engine.loadState(validSession);
+      await store.flush();
 
       expect(goSpy).toHaveBeenCalledWith(
         `/game/${validSession.campaignId}?sessionId=${FIXED_GENERATED_ID}`,
@@ -1123,7 +1130,7 @@ describe("StateEngine", () => {
         );
       }
 
-      it("loads the save back into its source session instead of forking a new one", () => {
+      it("loads the save back into its source session instead of forking a new one", async () => {
         window.history.pushState({}, "", "/load-game");
         const navigation = new Navigation();
         const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
@@ -1133,6 +1140,7 @@ describe("StateEngine", () => {
         seedSourceGame();
 
         expect(engine.loadState(sessionWithSource)).toBe(true);
+        await store.flush();
 
         expect(goSpy).toHaveBeenCalledWith(
           `/game/${validSession.campaignId}?sessionId=${sourceSessionId}`,

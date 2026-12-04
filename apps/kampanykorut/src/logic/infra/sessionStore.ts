@@ -63,17 +63,23 @@ export class SessionStore {
     );
   }
 
-  commitTurn(sessionId: string, item: HistoryItem, state: CampaignState) {
-    const history = [...(this.getHistory(sessionId) ?? []), item];
+  commitTurn(
+    sessionId: string,
+    item: HistoryItem,
+    state: CampaignState,
+    base: HistoryItem[] = this.getHistory(sessionId) ?? [],
+  ) {
+    const history = [...base, item];
     this.turns.set(sessionId, history);
     const row = this.updateSession(sessionId, {
       state,
       updatedAt: Date.now(),
     });
-    const turnRow = toTurnRow(sessionId, item, history.length - 1);
+    // Rewrite the whole history so earlier turns whose write failed, or turns
+    // abandoned beyond the committed prefix, cannot leave gaps or stale rows.
     return this.persist(`campaignState-${sessionId}`, () =>
       db.transaction("rw", db.sessions, db.turns, async () => {
-        await db.turns.put(turnRow);
+        await replaceTurns(sessionId, history);
         await db.sessions.put(row);
       }),
     );
@@ -93,8 +99,12 @@ export class SessionStore {
     sessionId: string,
     state: CampaignState | null,
     history: HistoryItem[] | null,
+    updatedAt?: number,
   ) {
-    const row = this.updateSession(sessionId, { state: state ?? undefined });
+    const row = this.updateSession(sessionId, {
+      state: state ?? undefined,
+      ...(updatedAt === undefined ? {} : { updatedAt }),
+    });
     this.setTurns(sessionId, history);
     return this.persist(`campaignState-${sessionId}`, () =>
       db.transaction("rw", db.sessions, db.turns, async () => {
@@ -174,6 +184,7 @@ export class SessionStore {
   }
 
   private async hydrate() {
+    let loaded = false;
     try {
       const [sessions, turns, saves] = await db.transaction(
         "r",
@@ -208,10 +219,17 @@ export class SessionStore {
           .sort((a, b) => a.position - b.position)
           .map((row) => row.save);
       }
+      loaded = true;
     } catch (error) {
       log.error("failed to load saved sessions from IndexedDB", { error });
     }
-    await this.migrateLegacyStorage();
+    if (loaded) {
+      await this.migrateLegacyStorage();
+    } else {
+      // Without knowing what IndexedDB holds, migrating could overwrite newer
+      // data with legacy data, so the legacy keys are kept untouched.
+      log.warn("skipping legacy migration because hydration failed");
+    }
   }
 
   private async migrateLegacyStorage() {
@@ -245,20 +263,14 @@ export class SessionStore {
         const state = read("campaignState");
         const history = read("turnHistory");
         const timestamp = read("autoSaveTimestamp");
-        const saved = [
+        const savedAt = timestamp ? new Date(timestamp).getTime() : NaN;
+        writes.push(
           this.putSession(
             sessionId,
             state ? JSON.parse(state) : null,
             history ? readTurnHistory(history) : null,
-          ),
-        ];
-        if (timestamp) {
-          saved.push(this.touch(sessionId, new Date(timestamp).getTime()));
-        }
-        writes.push(
-          Promise.all(saved).then(
-            (results) => results.every(Boolean) && migrated.push(...all),
-          ),
+            Number.isFinite(savedAt) ? savedAt : undefined,
+          ).then((ok) => ok && migrated.push(...all)),
         );
       } catch (error) {
         log.warn("dropping unreadable legacy session", { sessionId, error });
