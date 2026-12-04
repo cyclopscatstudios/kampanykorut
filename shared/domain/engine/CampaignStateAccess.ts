@@ -20,6 +20,20 @@ export function getActiveCandidateId(
   return playerSide?.activeCandidateId ?? playerSide?.candidateId;
 }
 
+export function resetActiveCandidate(
+    playerSide: PlayerSide | undefined,
+): PlayerSide | undefined {
+    if (!playerSide) {
+        return undefined;
+    }
+    return {
+        partyId: playerSide.partyId,
+        ...(playerSide.candidateId !== undefined && {
+            candidateId: playerSide.candidateId,
+        }),
+    };
+}
+
 export function getInactiveCandidateIds(
   state: Pick<CampaignState, "candidates">,
 ): string[] {
