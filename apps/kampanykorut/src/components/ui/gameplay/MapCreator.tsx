@@ -50,6 +50,7 @@ interface MapCreatorProps {
   visitBlocked?: boolean;
   decided?: boolean;
   decidedDistricts?: Set<string>;
+    secededMegyekods?: number[];
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
@@ -67,6 +68,7 @@ export function MapCreator({
   visitBlocked,
   decided,
   decidedDistricts,
+    secededMegyekods,
   isReturning,
   mapOverlay,
   visitChange,
@@ -95,8 +97,14 @@ export function MapCreator({
         candidateListData,
         decidedDistricts,
         electionConfig.parties,
+                secededMegyekods,
       ),
-    [candidateListData, decidedDistricts, electionConfig.parties],
+        [
+            candidateListData,
+            decidedDistricts,
+            electionConfig.parties,
+            secededMegyekods,
+        ],
   );
   const listChanges = visitChange
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)

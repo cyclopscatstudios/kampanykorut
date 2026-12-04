@@ -107,7 +107,7 @@ export function FinalResultScreen() {
   const campaignId = state?.activeCampaignId;
   const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
   const openShare = () => {
-    if (!state || !campaignId) return;
+        if (!state || !campaignId || state.earlyEnd) return;
     const card = buildShareCard({
       results,
       config,
@@ -205,7 +205,7 @@ export function FinalResultScreen() {
                 <Button.Icon name="arrow-counterclockwise" />
                 <Button.Text>{t("endResult.actions.replay")}</Button.Text>
               </Button>
-              {state && campaignId && (
+                            {state && !state.earlyEnd && campaignId && (
                 <Button onClick={openShare} testId="shareResult">
                   <Button.Icon name="share-fill" />
                   <Button.Text>{t("endResult.actions.share")}</Button.Text>

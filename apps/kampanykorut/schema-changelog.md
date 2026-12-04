@@ -1,5 +1,19 @@
 # Campaign Schema Changelog
 
+## 1.5.0
+
+Backwards-compatible additions for branching campaign progressions, risk meters, early endings, county secession, post-focus actions, head-to-head races, and the 1848 district map:
+
+- `election_config.json`: new `districtMap: "1848"` (24 historical regions).
+- `political_config.json`:
+    - `focusBranches[]`: optional `requiresCompleted: boolean` (opens only after `requires` completes; failed focus keeps it closed).
+    - `meters[]`: visible 0–100 gauges (`id`, `title`, `description`, optional `icon`, `min`, `max`).
+    - `actions[]`: one-off final choices triggered after `afterFocus` completes (`id`, `title`, `afterFocus`, `options[]` with optional `opponent`, `tone`, and conditional `toneWhen`).
+    - `races[]`: head-to-head votes tracked alongside parliamentary elections (`id`, `title`, `description`, optional `icon`, `activeWhen`, `decidesOutcome`, `candidates[]` with `support` party weights and optional `when`).
+- Campaign event effects: `set-meter`, `shift-meter`, `resolve-meter`, `shift-race`, `end-campaign` (`endingId`), `set-county-status` (`megyekods`, `"seceded" | "active"`).
+- Conditions: `focus-status` (`"completed" | "failed"`), `action-selected` (`actionId`, optional `optionId`), `meter` (`meterId`, optional `min`/`max`/`outcome`), `race` (`raceId`, optional `min`/`max`/`outcome`).
+- `end_results.json`: optional `earlyEndings` (keyed by `endingId`) and `raceEndings` (keyed by `raceId`, `{ won, lost }`).
+
 ## 1.4.0
 
 Backwards-compatible addition for mid-campaign slogan swaps:

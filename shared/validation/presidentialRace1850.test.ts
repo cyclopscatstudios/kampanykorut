@@ -4,7 +4,6 @@ import {
   resolveActionTones,
 } from "@shared/domain";
 import type { ActionTone, RaceState } from "@shared/types";
-import { describe, expect, it } from "vitest";
 import { loadSide } from "./winningPaths";
 
 const side = loadSide(
@@ -83,7 +82,7 @@ describe("1850 presidential race", () => {
       const lead = margin(race!);
       if (expected === "good") expect(lead).toBeGreaterThan(2);
       if (expected === "bad") expect(lead).toBeLessThan(-2);
-      if (expected === "even") expect(Math.abs(lead)).toBeLessThan(4);
+            if (expected === "even") expect(Math.abs(lead)).toBeLessThan(2);
     },
   );
 });

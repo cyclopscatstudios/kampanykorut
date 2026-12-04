@@ -143,6 +143,7 @@ export interface Race {
   description: string;
   icon?: IconName;
   activeWhen?: Condition;
+    decidesOutcome?: boolean;
   candidates: RaceCandidate[];
 }
 

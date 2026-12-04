@@ -91,10 +91,7 @@
       ],
       "actions": ["egykamaras"],
       "event": "tokeletes_diplomacia",
-      "governments": [
-        { "partners": ["kozeppart"], "outcome": "coalition" },
-        { "partners": ["bekepart"], "outcome": "coalition" }
-      ],
+      "governments": [{ "partners": ["bekepart"], "outcome": "coalition" }],
       "answers": {
         "gyozelem_ara": "D",
         "lanchid": "A",
@@ -149,12 +146,12 @@
         "urberi_karparlas": "A",
         "miniszteri_felelosseg": "A",
         "kormanyprogram": "A",
-        "ki_hozta_a_beket": "A",
+        "a_haza_bolcse": "A",
         "francia_kapcsolat_deak": "A",
         "felsohaz_jogkore": "A",
         "nemzet_valasza": "A",
         "kortesek": "A",
-        "a_haza_bolcse": "A",
+        "ki_hozta_a_beket": "A",
         "sajtoszabadsag": "A",
         "utolso_vita": "A",
         "utolso_korut": "A",
@@ -187,7 +184,7 @@
         "urberi_karparlas": "A",
         "magyar_kiraly": "A",
         "nemesseg_hangja": "A",
-        "korona_ajanlat": "A",
+        "korona_ajanlat": "C",
         "kiralyvalasztas_szabalya": "A",
         "part_vezetese": "A",
         "koronazasi_hitlevel": "A",
@@ -209,7 +206,10 @@
         "nemzeti_dinasztia"
       ],
       "actions": ["batthyany_kiraly"],
-      "governments": [{ "partners": ["bekepart"], "outcome": "coalition" }],
+      "governments": [
+        { "partners": ["bekepart"], "outcome": "coalition" },
+        { "partners": ["konzervativ"], "outcome": "coalition" }
+      ],
       "answers": {
         "gyozelem_ara": "D",
         "lanchid": "A",
@@ -421,7 +421,7 @@
         "urberi_karparlas": "A",
         "miniszteri_felelosseg": "A",
         "kormanyprogram": "A",
-        "cenki_level": "A",
+        "cenki_level_delvidek": "A",
         "francia_kapcsolat_deak": "A",
         "megyek_jogai": "A",
         "nemzet_valasza": "A",
@@ -460,12 +460,12 @@
         "urberi_karparlas": "A",
         "miniszteri_felelosseg": "A",
         "kormanyprogram": "A",
-        "ki_hozta_a_beket": "A",
+        "a_haza_bolcse": "A",
         "francia_kapcsolat_deak": "A",
         "felsohaz_jogkore": "A",
         "nemzet_valasza": "A",
         "kortesek": "A",
-        "a_haza_bolcse": "A",
+        "ki_hozta_a_beket": "A",
         "sajtoszabadsag": "A",
         "utolso_vita": "A",
         "utolso_korut": "A",
@@ -520,7 +520,10 @@
         "nemzeti_dinasztia"
       ],
       "actions": ["batthyany_kiraly"],
-      "governments": [{ "partners": ["bekepart"], "outcome": "coalition" }],
+      "governments": [
+        { "partners": ["bekepart"], "outcome": "coalition" },
+        { "partners": ["konzervativ"], "outcome": "coalition" }
+      ],
       "answers": {
         "gyozelem_ara": "B",
         "lanchid": "C",
@@ -600,11 +603,11 @@
       "answers": {
         "gyozelem_ara": "D",
         "lanchid": "A",
-        "gorgei_kerese": "A",
+        "gorgei_kerese": "D",
         "cenzus_vita": "A",
         "hivatali_nyelv": "A",
         "nemzetisegi_kuldottseg": "A",
-        "vajdasag_gorgei": "A",
+        "vajdasag": "A",
         "petofi_koztarsasag": "A",
         "uj_alkotmany": "A",
         "petofi_tiltakozik": "B",

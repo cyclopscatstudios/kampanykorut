@@ -25,6 +25,7 @@ import {
   canSelectFocus,
   selectFocus,
 } from "@shared/domain/political/PoliticalFocus";
+import { getPrimaryRaceOutcome } from "@shared/domain/political/Races";
 import { getPlayerVoteKey } from "@shared/domain/results/ElectionType";
 import { getMajorityThresholds } from "@shared/domain/results/Majority";
 import { MandateCalculator } from "@shared/domain/results/MandateCalculator";
@@ -203,8 +204,10 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
           action.options.find((o) => actions.includes(o.id)) ??
           action.options[0];
         state = chooseAction(state, config, action.id, option.id);
+        state = engine.applyActionChoice(state, history, electionConfig);
+      } else {
+        state = engine.refreshCurrentQuestion(state, history, electionConfig);
       }
-      state = engine.refreshCurrentQuestion(state, history, electionConfig);
     };
 
     pickFocuses();
@@ -250,26 +253,29 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
 
     const governments: Government[] = [];
     const mayoral = state.mayoralResult;
+    const primaryRace = getPrimaryRaceOutcome(state, config);
     const outcome = mayoral
       ? getMayoralOutcome(state)
       : (getGovernmentOutcome(state, config) ?? getClassicOutcome(state));
-    if (outcome === "single-majority") {
-      governments.push({ partners: [], outcome });
-    } else if (!mayoral && needsCoalitionOffer(state, config)) {
-      const ids = buildCoalitionView(state, config)!.partners.map(
-        (p) => p.partyId,
-      );
-      for (const partners of partnerSets(ids)) {
-        const result = buildCoalitionResult(
-          submitCoalitionOffer(state, config, history, partners),
-          config,
+    if (primaryRace !== "lost") {
+      if (outcome === "single-majority") {
+        governments.push({ partners: [], outcome });
+      } else if (!mayoral && needsCoalitionOffer(state, config)) {
+        const ids = buildCoalitionView(state, config)!.partners.map(
+          (p) => p.partyId,
         );
-        if (
-          result &&
-          result.responses.every((r) => r.accepted) &&
-          STRONG.includes(result.outcome)
-        ) {
-          governments.push({ partners, outcome: result.outcome });
+        for (const partners of partnerSets(ids)) {
+          const result = buildCoalitionResult(
+            submitCoalitionOffer(state, config, history, partners),
+            config,
+          );
+          if (
+            result &&
+            result.responses.every((r) => r.accepted) &&
+            STRONG.includes(result.outcome)
+          ) {
+            governments.push({ partners, outcome: result.outcome });
+          }
         }
       }
     }

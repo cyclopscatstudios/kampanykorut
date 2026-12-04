@@ -157,7 +157,8 @@
       "regionSeats": "{{count}} seats in the region",
       "round": "Round {{round}}",
       "vacant": "The seat stays vacant",
-      "withdrawn": "withdrew"
+      "withdrawn": "withdrew",
+      "seceded": "This county seceded and did not take part in the election."
     },
     "achievements": {
       "completed": "Earned",
@@ -273,7 +274,7 @@
       "elected": "✓ Elected",
       "margin": "Margin: {{margin}} points",
       "regions": "By region",
-      "regionsWon": "You lead in {{won}} of {{total}} regions",
+      "regionsWon": "You won {{won}} of {{total}} regions",
       "seceded": "{{region}}: seceded, did not vote",
       "regionsHint": "Each cell has the colour of the region's winner; the number is your share. Seceded regions are grey."
     }
@@ -347,7 +348,7 @@
       "tight": "Neck and neck",
       "behind": "Behind",
       "versus": "vs",
-      "trend": "since the last map",
+      "trend": "vs. 2 turns ago",
       "chip": "{{title}}, estimate: {{player}} {{playerShare}}%, {{rival}} {{rivalShare}}%. Click to open the overview."
     }
   },

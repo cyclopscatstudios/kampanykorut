@@ -7,6 +7,7 @@ import {
   getEndResultStory,
   getMajorityType,
   getParliamentaryConfig,
+  getPrimaryRaceView,
   getSeatedElectionConfig,
 } from "@shared/domain";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
@@ -69,14 +70,25 @@ export function SummaryPage({ results }: { results: FinalResults }) {
     campaignState && currentConfig
       ? buildRaceViews(campaignState, currentConfig)[0]
       : undefined;
+  const primaryRace = getPrimaryRaceView(
+    campaignState ?? undefined,
+    currentConfig,
+  );
 
   const story = getEndResultStory(
     finalOutcome?.outcome,
     winner.party === playerSideId,
     noWinner,
     currentConfig?.electionConfig.allowDeadlock,
+    primaryRace?.outcome,
   );
-  const heroAssets = sideEndResults?.[story];
+  const heroAssets =
+    (primaryRace &&
+      sideEndResults?.raceEndings?.[primaryRace.id]?.[primaryRace.outcome]) ||
+    (story === "playerSideDefeat" &&
+      !primaryRace &&
+      sideEndResults?.playerSideDefeatBy?.[winner.party]) ||
+    sideEndResults?.[story];
 
   const parties = useMemo(
     () =>

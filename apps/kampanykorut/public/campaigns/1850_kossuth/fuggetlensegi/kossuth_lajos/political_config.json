@@ -407,8 +407,8 @@
       "id": "valasztojog",
       "title": "Ki kap szavazatot?",
       "focuses": ["regi_torvenyek", "kiterjesztett_valasztojog"],
-      "availableFromTurn": 3,
-      "requiredBeforeTurn": 3
+      "availableFromTurn": 1,
+      "requiredBeforeTurn": 1
     },
     {
       "id": "nemzetisegek",
@@ -717,17 +717,10 @@
       "title": "Elnökválasztás",
       "icon": "person-badge-fill",
       "description": "A köztársaság elnökét a nép közvetlenül választja, az országgyűlési választással egy napon. Az elnökválasztás eredménye nem függ a parlamenti többségtől.",
+      "decidesOutcome": true,
       "activeWhen": {
-        "and": [
-          {
-            "type": "turn",
-            "min": 15
-          },
-          {
-            "type": "action-selected",
-            "actionId": "elnok_hatalma"
-          }
-        ]
+        "type": "action-selected",
+        "actionId": "elnok_hatalma"
       },
       "candidates": [
         {
@@ -741,7 +734,7 @@
             "radikalis": 0.9,
             "nemzetisegi": 0.3,
             "bekepart": 0.25,
-            "konzervativ": 0.15,
+            "konzervativ": 0.65,
             "kozeppart": 0.3
           }
         },
@@ -756,9 +749,9 @@
             "optionId": "eros_elnok"
           },
           "support": {
-            "honved": 1.0,
-            "konzervativ": 0.7,
-            "bekepart": 0.6,
+            "honved": 1.45,
+            "konzervativ": 0.85,
+            "bekepart": 0.65,
             "nemzetisegi": 0.5,
             "kozeppart": 0.3
           }
@@ -774,8 +767,8 @@
             "optionId": "korlatozott_elnok"
           },
           "support": {
-            "alkotmanyos": 2.0,
-            "konzervativ": 0.4,
+            "alkotmanyos": 1.65,
+            "konzervativ": 0.2,
             "bekepart": 0.6,
             "nemzetisegi": 0.5,
             "kozeppart": 0.4
@@ -1026,40 +1019,23 @@
             }
           ]
         },
-        "acceptReason": "A konzervatívok a választott király mellett állnak, és kész a közös kormányra. Igent mondanak.",
+        "acceptReason": "A konzervatívok a választott király mellett állnak, és készek a közös kormányra. Igent mondanak.",
         "rejectReason": "A konzervatívok nem lépnek kormányra a Függetlenségi Párttal.",
-        "weight": 2
+        "weight": 2,
+        "weightWhen": [
+          {
+            "when": {
+              "type": "action-selected",
+              "actionId": "nemzet_kiralya",
+              "optionId": "batthyany_kiraly"
+            },
+            "weight": 1
+          }
+        ]
       }
     ]
   },
   "epilogues": [
-    {
-      "id": "haboru_utan",
-      "title": "Elveszett mandátumok",
-      "icon": "map",
-      "body": "A Vajdaság kerületei nem szavaztak. Az új országgyűlés első feladata a délvidéki válság rendezése lesz.",
-      "outcomes": [
-        "single-majority",
-        "coalition",
-        "weak-coalition",
-        "opposition",
-        "failed"
-      ],
-      "when": {
-        "and": [
-          {
-            "type": "event-triggered",
-            "eventId": "karlocai_hatarozat"
-          },
-          {
-            "not": {
-              "type": "event-triggered",
-              "eventId": "vajdasag_visszater"
-            }
-          }
-        ]
-      }
-    },
     {
       "id": "koztarsasag_elnoke",
       "title": "A köztársaság elnöke",
@@ -1076,7 +1052,7 @@
       "id": "elnok_ellenzeki_tobbseggel",
       "title": "Elnök ellenzéki többséggel",
       "icon": "person-badge",
-      "body": "A nép téged választ elnöknek, az országgyűlés többségét azonban Deák szerzi meg. A köztársaság első évei a két hatalmi ág alkujáról szólnak, minden törvényért meg kell küzdened.",
+      "body": "A nép téged választ elnöknek, az országgyűlés többségét azonban az ellenzék szerzi meg. A köztársaság első évei a két hatalmi ág alkujáról szólnak, minden törvényért meg kell küzdened.",
       "outcomes": ["opposition", "failed"],
       "when": {
         "type": "race",
@@ -1157,6 +1133,26 @@
       }
     },
     {
+      "id": "ket_reformer",
+      "title": "A két reformer",
+      "icon": "people-fill",
+      "body": "A parlamentáris egységkormányban Széchenyi István az államfő, te pedig a kormányfő leszel. A Lánchíd pesti hídfőjénél váltott kézfogás végül a törvényhozásban teljesedik ki.",
+      "outcomes": ["coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "torvenyhozas_jovoje",
+            "optionId": "egykamaras"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "kozeppart"
+          }
+        ]
+      }
+    },
+    {
       "id": "koztarsasag_miniszterelnoke",
       "title": "A köztársaság miniszterelnöke",
       "icon": "building-fill",
@@ -1184,6 +1180,48 @@
       "body": "Az új országgyűlés felajánlja neked Szent István koronáját. Petőfi a karzatról nézi a szavazást, és nem tapsol.",
       "outcomes": ["single-majority", "coalition", "weak-coalition"],
       "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "nemzet_kiralya",
+            "optionId": "kossuth_kiraly"
+          },
+          {
+            "not": {
+              "type": "coalition-partner",
+              "partyId": "kozeppart"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tobbseg_korona_nelkul",
+      "title": "Többség, korona nélkül",
+      "icon": "building-fill",
+      "body": "A parlamenti többséghez Széchenyi pártjára volt szükséged, aki feltételül szabta, hogy lemondj a koronáról. Kormányt alakítasz, de Szent István koronája a teremben marad.",
+      "outcomes": ["coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "nemzet_kiralya",
+            "optionId": "kossuth_kiraly"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "kozeppart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kossuth_korona_elbukott",
+      "title": "A korona elmarad",
+      "icon": "x-octagon-fill",
+      "body": "A királyi jelölés megosztotta a táborodat, Széchenyi pártja és az ellenzék megakadályozza a koronázást. A kormányzó ellenzékbe vonul.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
         "type": "action-selected",
         "actionId": "nemzet_kiralya",
         "optionId": "kossuth_kiraly"
@@ -1195,6 +1233,18 @@
       "icon": "award-fill",
       "body": "Az országgyűlés Batthyány Lajost választja királlyá, te pedig a kormány élére állsz. Az első miniszterelnök a trónon, a forradalom vezetője a kormányban.",
       "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "type": "action-selected",
+        "actionId": "nemzet_kiralya",
+        "optionId": "batthyany_kiraly"
+      }
+    },
+    {
+      "id": "batthyany_tronon_ellenzek",
+      "title": "Batthyány a trónon, Deák a kormányban",
+      "icon": "award-fill",
+      "body": "Batthyány Lajos elnyeri az országgyűlés bizalmát a koronához, de a kormányalakítási megbízást Deák Ferenc kapja meg. A jelölted trónra lép, a kormányt azonban nem te vezeted.",
+      "outcomes": ["opposition", "failed"],
       "when": {
         "type": "action-selected",
         "actionId": "nemzet_kiralya",
@@ -1242,6 +1292,46 @@
       }
     },
     {
+      "id": "coburg_ures_tron_gyozelem",
+      "title": "Üres trón, Kossuth-kormány",
+      "icon": "building-fill",
+      "body": "Ágost herceg nemet mondott a magyar koronára, a választók mégis neked szavaztak többséget. Kormányt alakítasz, de új uralkodót kell keresni a trónra.",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "europa_uralkodohazai",
+            "optionId": "coburg_agost"
+          },
+          {
+            "type": "event-triggered",
+            "eventId": "coburg_elutasit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coburg_ures_tron_vereseg",
+      "title": "Visszautasított korona",
+      "icon": "x-octagon-fill",
+      "body": "A herceg elutasítása után a választás is elúszott. Az új országgyűlés Deák vezetésével indul újra az uralkodókeresésnek.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "europa_uralkodohazai",
+            "optionId": "coburg_agost"
+          },
+          {
+            "type": "event-triggered",
+            "eventId": "coburg_elutasit"
+          }
+        ]
+      }
+    },
+    {
       "id": "deak_kossuth",
       "title": "Deák–Kossuth-kormány",
       "icon": "people-fill",
@@ -1251,6 +1341,30 @@
         "type": "action-selected",
         "actionId": "europa_uralkodohazai",
         "optionId": "habsburg_istvan"
+      }
+    },
+    {
+      "id": "istvan_alku_nelkul",
+      "title": "Alku nélkül",
+      "icon": "x-octagon-fill",
+      "body": "A Habsburg-jelölés elidegenítette a régi szövetségeseidet, és Deákkal sem jött létre a közös többség. A választást megtartották, de Kossuth-kormány nem alakulhat.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "type": "action-selected",
+        "actionId": "europa_uralkodohazai",
+        "optionId": "habsburg_istvan"
+      }
+    },
+    {
+      "id": "koztarsasag_atyja_szechenyi",
+      "title": "A köztársaság atyja",
+      "icon": "bank2",
+      "body": "A béke fennmarad, Széchenyi és a mérsékeltek többséget szereznek, te pedig átadod a kormányzást. A választási vereség mellett a függetlenség megőrzése a te érdemed.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "type": "action-selected",
+        "actionId": "torvenyhozas_jovoje",
+        "optionId": "egykamaras"
       }
     },
     {
@@ -1282,6 +1396,33 @@
             "type": "focus-status",
             "focusId": "alkotmanyos_monarchia",
             "status": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "haboru_utan",
+      "title": "Elveszett mandátumok",
+      "icon": "map",
+      "body": "A Vajdaság kerületei nem szavaztak. Az új országgyűlés első feladata a délvidéki válság rendezése lesz.",
+      "outcomes": [
+        "single-majority",
+        "coalition",
+        "weak-coalition",
+        "opposition",
+        "failed"
+      ],
+      "when": {
+        "and": [
+          {
+            "type": "event-triggered",
+            "eventId": "karlocai_hatarozat"
+          },
+          {
+            "not": {
+              "type": "event-triggered",
+              "eventId": "vajdasag_visszater"
+            }
           }
         ]
       }

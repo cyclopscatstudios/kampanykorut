@@ -5,7 +5,7 @@ import type {
 import type { FocusOverview, MeterView, RaceView } from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
-import { t } from "i18next";
+import i18next, { t } from "i18next";
 import { Emblem, HoverDetail, Tile } from "./DashboardTile";
 import { FocusEmblem } from "./FocusEmblem";
 import { focusStatusStyle } from "./focusStatusStyle";
@@ -159,7 +159,7 @@ function RaceTile({ race }: { race: RaceView }) {
                   : "font-bold text-red-300"
               }
             >
-              {`${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend).toLocaleString("hu-HU")}`}
+                            {`${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend).toLocaleString(i18next.language === "en" ? "en-US" : "hu-HU")}`}
             </span>{" "}
             {t("politicalDashboard.race.trend")}
           </span>

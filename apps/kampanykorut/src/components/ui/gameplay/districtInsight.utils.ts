@@ -75,22 +75,36 @@ export function getDistrictName(
 
 const DECIDED_DIM = -0.6;
 const DECIDED_FALLBACK = "#1e293b";
+const SECEDED_FILL = "#475569";
+
+export function getSecededFills(
+    rows: CandidateListData[],
+    secededMegyekods: number[] | undefined,
+): Record<string, string> | undefined {
+    if (!secededMegyekods?.length) return undefined;
+    const out = new Set(secededMegyekods);
+    const entries = rows
+        .filter((row) => out.has(row.megyekod))
+        .map((row) => [districtKey(row), SECEDED_FILL] as const);
+    return entries.length ? Object.fromEntries(entries) : undefined;
+}
 
 export function getDecidedFills(
   rows: CandidateListData[],
   decided: Set<string> | undefined,
   parties: RawParty[],
+    secededMegyekods?: number[],
 ): Record<string, string> | undefined {
-  if (!decided?.size) return undefined;
-  return Object.fromEntries(
-    rows
-      .filter((row) => decided.has(districtKey(row)))
-      .map((row) => {
-        const color = getDistrictInsight(row, parties).leadingParty?.color;
-        return [
-          districtKey(row),
-          color ? adjustLightness(color, DECIDED_DIM) : DECIDED_FALLBACK,
-        ];
-      }),
-  );
+    const seceded = getSecededFills(rows, secededMegyekods);
+    if (!decided?.size) return seceded;
+    const decidedEntries = rows
+        .filter((row) => decided.has(districtKey(row)))
+        .map((row) => {
+            const color = getDistrictInsight(row, parties).leadingParty?.color;
+            return [
+                districtKey(row),
+                color ? adjustLightness(color, DECIDED_DIM) : DECIDED_FALLBACK,
+            ] as const;
+        });
+    return { ...Object.fromEntries(decidedEntries), ...seceded };
 }

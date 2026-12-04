@@ -38,7 +38,7 @@ export function applyMeterEffects(
   state: CampaignState,
   effects: MeterEffect[],
   definitions: Meter[] = [],
-  random: () => number = Math.random,
+    random: () => number = () => 0,
 ): CampaignState {
   if (effects.length === 0) {
     return state;
@@ -50,9 +50,14 @@ export function applyMeterEffects(
     if (current?.outcome) {
       continue;
     }
+        const min = definition?.min ?? DEFAULT_MIN;
+        const max = definition?.max ?? DEFAULT_MAX;
+        const span = Math.max(1, max - min);
     const start = current ?? {
-      value: definition?.min ?? DEFAULT_MIN,
-      roll: Math.floor(random() * 100),
+            value: min,
+            roll:
+                min +
+                Math.floor(Math.min(0.999999999999, Math.max(0, random())) * span),
       changedAtTurn: state.turn,
     };
     if (effect.type === "resolve-meter") {

@@ -2,6 +2,7 @@ import { StateEngine } from "@logic/application";
 import { getSeatCountView } from "@logic/view/SeatCountView";
 import {
   getParliamentaryConfig,
+    getSecededMegyekods,
   getSecondRoundCampaignView,
   hasCapitalInset,
   isCityDistrictMap,
@@ -24,7 +25,7 @@ import { useFollowedLine } from "../../../debug/cheat/winningLines";
 import { MapCreator } from "./MapCreator";
 import { MobileMapView } from "./MobileMapView";
 import { QuestionCard } from "./QuestionCard";
-import type { VisitChangeView } from "./visitChange.utils";
+import { districtKey, type VisitChangeView } from "./visitChange.utils";
 import { SeatCountScreen } from "./VoteCountingScreen/SeatCountScreen";
 import { VoteCountingScreen } from "./VoteCountingScreen/VoteCountingScreen";
 
@@ -91,6 +92,22 @@ export function GameView({
       ),
     [campaignRows, state.twoRound, state.results, config.electionConfig],
   );
+
+    const secededMegyekods = getSecededMegyekods(state);
+    const candidateListData = secondRound?.rows ?? campaignRows;
+    const blockedDistricts = useMemo(() => {
+        if (secededMegyekods.length === 0) {
+            return secondRound?.decided;
+        }
+        const out = new Set(secededMegyekods);
+        const merged = new Set(secondRound?.decided);
+        for (const row of candidateListData) {
+            if (out.has(row.megyekod)) {
+                merged.add(districtKey(row));
+            }
+        }
+        return merged;
+    }, [secondRound?.decided, secededMegyekods, candidateListData]);
 
   // The seat count is the reveal of the election night, so unlike the generic
   // counting animation it is shown on mobile too.
@@ -161,12 +178,15 @@ export function GameView({
   }
 
   const visitBlocked = isFocusRequired(state, config);
-  const decided = isDecidedInFirstRound(state, selectedDistrict);
+    const decided =
+        isDecidedInFirstRound(state, selectedDistrict) ||
+        Boolean(
+            selectedDistrict && secededMegyekods.includes(selectedDistrict.megyekod),
+        );
   const isCityMap = isCityDistrictMap(config.electionConfig);
   const capitalCity = hasCapitalInset(config.electionConfig)
     ? getCapitalCity(config.districts)
     : [];
-  const candidateListData = secondRound?.rows ?? campaignRows;
   const percentages = pollsData?.percentages ?? state.results?.percentages;
   const nationalPercentages = isCityMap
     ? percentages?.candidateListResults
@@ -184,7 +204,8 @@ export function GameView({
       electionConfig={electionConfig}
       visitBlocked={visitBlocked}
       decided={decided}
-      decidedDistricts={secondRound?.decided}
+            decidedDistricts={blockedDistricts}
+            secededMegyekods={secededMegyekods}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
@@ -202,7 +223,8 @@ export function GameView({
       onSetView={onSetView}
       visitBlocked={visitBlocked}
       decided={decided}
-      decidedDistricts={secondRound?.decided}
+            decidedDistricts={blockedDistricts}
+            secededMegyekods={secededMegyekods}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}

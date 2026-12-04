@@ -156,7 +156,8 @@
       "regionSeats": "A régió {{count}} mandátuma",
       "round": "{{round}}. forduló",
       "vacant": "A mandátum betöltetlen maradt",
-      "withdrawn": "visszalépett"
+      "withdrawn": "visszalépett",
+      "seceded": "A megye kivált, nem vett részt a választáson."
     },
     "achievements": {
       "completed": "Megszerezve",
@@ -272,9 +273,9 @@
       "elected": "✓ Megválasztva",
       "margin": "Különbség: {{margin}} százalékpont",
       "regions": "Régiók szerint",
-      "regionsWon": "{{won}} / {{total}} régióban vezetsz",
+      "regionsWon": "{{won}} / {{total}} régióban nyertél",
       "seceded": "{{region}}: kivált, nem szavazott",
-      "regionsHint": "A cella a régió nyertesének színe, a szám a te szavazataránya. A kivált régiók szürkék."
+      "regionsHint": "A cella a régió nyertesének színe, a szám a te szavazatarányod. A kivált régiók szürkék."
     }
   },
   "gameHeader": {
@@ -346,7 +347,7 @@
       "tight": "Fej fej mellett",
       "behind": "Hátrányban",
       "versus": "vs",
-      "trend": "az előző térkép óta",
+      "trend": "2 körrel ezelőtthöz képest",
       "chip": "{{title}}, becslés: {{player}} {{playerShare}}%, {{rival}} {{rivalShare}}%. Kattintásra az áttekintés nyílik."
     }
   },

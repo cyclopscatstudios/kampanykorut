@@ -18,6 +18,7 @@ interface DistrictResultProps {
   config: CampaignConfig;
   regionSeats?: number;
   twoRound?: TwoRoundPanel;
+    seceded?: boolean;
 }
 
 export function DistrictResult({
@@ -26,6 +27,7 @@ export function DistrictResult({
   config,
   regionSeats,
   twoRound,
+    seceded,
 }: DistrictResultProps) {
   const [picked, setPicked] = useState<{ key: string; round: 1 | 2 } | null>(
     null,
@@ -81,20 +83,28 @@ export function DistrictResult({
             )}
           </div>
         )}
-        <div className="">
-          <div className="md:max-h-[400px] md:overflow-y-auto md:pr-2">
-            {shown.map((candidate) => {
-              const party = getPartyById(candidate.party, config);
-              return (
-                <CandidateResult
-                  key={`${candidate.party}-${candidate.name}`}
-                  candidate={candidate}
-                  party={party}
-                />
-              );
-            })}
+                {seceded ? (
+                    <div className="mt-4 px-3 text-center">
+                        <Text size="sm" color="gray">
+                            {t("endResult.electionMap.seceded")}
+                        </Text>
           </div>
-        </div>
+                ) : (
+                    <div className="">
+                        <div className="md:max-h-[400px] md:overflow-y-auto md:pr-2">
+                            {shown.map((candidate) => {
+                                const party = getPartyById(candidate.party, config);
+                                return (
+                                    <CandidateResult
+                                        key={`${candidate.party}-${candidate.name}`}
+                                        candidate={candidate}
+                                        party={party}
+                                    />
+                                );
+                            })}
+                        </div>
+                    </div>
+                )}
       </div>
     </CommonWrapper>
   );

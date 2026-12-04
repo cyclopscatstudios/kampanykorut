@@ -1,3 +1,4 @@
+import { getRaceOutcome } from "@shared/domain/political/Races";
 import {
   CandidateRankCondition,
   Condition,
@@ -114,17 +115,14 @@ function evaluateLeaf(
       const race = context.getRace?.(condition.raceId);
       const share =
         race?.playerId !== undefined ? race.shares?.[race.playerId] : undefined;
-      if (share === undefined) {
+            if (share === undefined || race?.playerId === undefined) {
         return false;
       }
-      const won = Object.entries(race?.shares ?? {}).every(
-        ([id, other]) => id === race?.playerId || other < share,
-      );
+            const outcome = getRaceOutcome(race.shares ?? {}, race.playerId);
       return (
         (condition.min === undefined || share >= condition.min) &&
         (condition.max === undefined || share <= condition.max) &&
-        (condition.outcome === undefined ||
-          condition.outcome === (won ? "won" : "lost"))
+                (condition.outcome === undefined || condition.outcome === outcome)
       );
     }
     case "issue-position": {

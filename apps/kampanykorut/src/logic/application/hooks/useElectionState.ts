@@ -18,6 +18,7 @@ import {
   getGameMode,
   getParliamentaryConfig,
   getPlayerVoteKey,
+    getPrimaryRaceOutcome,
   getSeatedElectionConfig,
   getVisibleParties,
   needsCoalitionOffer,
@@ -208,25 +209,30 @@ export function useElectionState(campaignId: string) {
 
   const finishCampaign = () => {
     const finalResults = getFinalResults();
+        const sideConfig = forPlayerSide(config, gameState.playerSide);
+        const primaryRaceOutcome = getPrimaryRaceOutcome(gameState, sideConfig);
     trackOnce(sessionId, "campaign_finished", {
       ...runProperties,
       outcome: gameState.earlyEnd
         ? "early_end"
-        : finalResults?.mayoralResult
-          ? getMayoralCampaignOutcome(
-              finalResults.mayoralResult.outcome,
-              playerCandidateId,
-            )
-          : getCampaignOutcome(
-              finalResults?.winnerParty?.party,
-              Boolean(finalResults?.winnerParty?.hasMajority),
-              playerSideId,
-              needsCoalitionOffer(
-                gameState,
-                forPlayerSide(config, gameState.playerSide),
+                : primaryRaceOutcome
+                    ? primaryRaceOutcome === "won"
+                        ? "win"
+                        : "loss"
+                    : finalResults?.mayoralResult
+                        ? getMayoralCampaignOutcome(
+                            finalResults.mayoralResult.outcome,
+                            playerCandidateId,
+                        )
+                        : getCampaignOutcome(
+                            finalResults?.winnerParty?.party,
+                            Boolean(finalResults?.winnerParty?.hasMajority),
+                            playerSideId,
+                            needsCoalitionOffer(gameState, sideConfig),
               ),
-            ),
-      majority_type: finalResults?.winnerParty?.majorityType ?? null,
+            majority_type: gameState.earlyEnd
+                ? null
+                : (finalResults?.winnerParty?.majorityType ?? null),
       turns: gameState.turn,
     });
     goToFinalResults(campaignId, sessionId);
@@ -295,7 +301,7 @@ export function useElectionState(campaignId: string) {
       return;
     }
     commitState(
-      campaignEngine.refreshCurrentQuestion(
+            campaignEngine.applyActionChoice(
         chosen,
         currentHistory ?? [],
         config.electionConfig,

@@ -1,4 +1,5 @@
-import type { RaceView } from "@shared/domain";
+import { getRaceMatchupCandidates, type RaceView } from "@shared/domain";
+import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import { Tooltip } from "@shared/ui/Tooltip";
 import classNames from "classnames";
@@ -19,45 +20,46 @@ export function RaceChip({
   onOpen?: () => void;
   compact?: boolean;
 }) {
-  const player = race.candidates.find((c) => c.player)!;
-  const rival = race.candidates
-    .filter((c) => !c.player)
-    .sort((a, b) => b.share - a.share)[0];
+  const { player, rival } = getRaceMatchupCandidates(race);
   if (!rival) {
     return null;
   }
+  const playerShare = Math.round(player.share);
+  const rivalShare =
+    race.candidates.length === 2 ? 100 - playerShare : Math.round(rival.share);
   const label = t("politicalDashboard.race.chip", {
     title: race.title,
     player: player.name,
-    playerShare: Math.round(player.share),
+    playerShare,
     rival: rival.name,
-    rivalShare: Math.round(rival.share),
+    rivalShare,
   });
   return (
     <Tooltip content={label} position="bottom">
-      <button
-        type="button"
+      <Button
+        variant="tertiary"
+        size="sm"
         aria-label={label}
-        data-testid={`raceChip-${race.id}`}
+        testId={`raceChip-${race.id}`}
         onClick={onOpen}
         className={classNames(
-          "flex items-center gap-2 rounded-full bg-slate-400/8 pr-3 pl-2 text-sm font-bold tabular-nums shadow-[inset_0_0_0_1px_rgba(148,163,184,0.22)] focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none",
-          compact ? "h-8" : "h-10",
-          onOpen ? "cursor-pointer hover:bg-slate-400/14" : "cursor-default",
+          "!rounded-full !bg-slate-400/8 !pr-3 !pl-2 text-sm font-bold tabular-nums shadow-[inset_0_0_0_1px_rgba(148,163,184,0.22)]",
+          compact ? "!h-8" : "!h-10",
+          !onOpen && "pointer-events-none",
         )}
       >
-        <Icon
-          name={race.icon ?? "person-badge-fill"}
-          size={compact ? 16 : 20}
-          color="currentColor"
-          className="text-amber-200"
-        />
-        <span className={standingText[race.standing]}>
-          {Math.round(player.share)}
+        <span className="flex items-center gap-2">
+          <Icon
+            name={race.icon ?? "person-badge-fill"}
+            size={compact ? 16 : 20}
+            color="currentColor"
+            className="text-slate-300"
+          />
+          <span className={standingText[race.standing]}>{playerShare}</span>
+          <span className="text-slate-500">–</span>
+          <span className="text-slate-200">{rivalShare}</span>
         </span>
-        <span className="text-slate-500">–</span>
-        <span className="text-slate-200">{Math.round(rival.share)}</span>
-      </button>
+      </Button>
     </Tooltip>
   );
 }
