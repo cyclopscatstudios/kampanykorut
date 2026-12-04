@@ -1,5 +1,5 @@
 {
-  "quotes": [
+  "hu": [
     "„A hatalom mindig túl sokat akar, ha nem szólnak rá.” - Konrád György",
     "„Demokratának lenni mindenekelőtt annyit jelent, mint nem félni.” - Bibó István",
     "„Tetszettek volna forradalmat csinálni.” - Antall József",
@@ -15,6 +15,36 @@
     "„Vége van. Vagy ha oroszul jobban érti: tovarisi konyec.” - Magyar Péter",
     "„Csapataink harcban állnak! A kormány a helyén van.” - Nagy Imre",
     "„Egyedül vagyunk Tibor, egyedül. Te meg én, meg a nézők.” - Horn Gyula",
-    "„Útelágazódáshoz érkeztünk, de nem nehéz a választás.” - Medgyessy Péter"
+    "„Útelágazódáshoz érkeztünk, de nem nehéz a választás.” - Medgyessy Péter",
+    "„Kockáztatni mindent szabad a hazáért, de a hazát kockáztatni semmiért nem szabad.” - Deák Ferenc",
+    "„Hullarablók leszünk! A legpocsékabb nemzet.” - Teleki Pál",
+    "„Aki nincs ellenünk, az velünk van.” - Kádár János",
+    "„A politika nem erkölcsi, hanem hatalmi kérdés.” - Bethlen István",
+    "„Jogainkból, önállásunkból, nemzeti szabadságunkból senkinek egy hajszálnyit se engedjünk.” - Kossuth Lajos",
+    "„Sokan azt gondolják: Magyarország – volt, én azt szeretem hinni: lesz!” - Széchenyi István"
+  ],
+  "en": [
+    "“Power always wants too much unless someone speaks up.” - György Konrád",
+    "“Being a democrat means, above all, not being afraid.” - István Bibó",
+    "“You should have made a revolution.” - József Antall",
+    "“We did not win the election in order to do nothing.” - Gyula Horn",
+    "“Don't pay attention to what I say, pay attention to only one thing: what I do.” - Viktor Orbán",
+    "“We won the election, but we lost our credibility.” - Ferenc Gyurcsány",
+    "“Democracy does not work because we love each other.” - Árpád Göncz",
+    "“When fundamental norms become uncertain, there is a moral crisis.” - László Sólyom",
+    "“We didn't come here to be delicate, but to restore order.” - József Torgyán",
+    "“Politics is not a sport of courtesy.” - László Kövér",
+    "“An election is not moral absolution.” - Gáspár Miklós Tamás",
+    "“Act as if you were the decisive factor!” - Oszkár Jászi",
+    "“It's over. Or, if you understand Russian better: tovarishchi, konets.” - Péter Magyar",
+    "“Our troops are fighting! The government is in its place.” - Imre Nagy",
+    "“We are alone, Tibor, alone. You and me, and the viewers.” - Gyula Horn",
+    "“We have reached a fork in the road, but the choice is not difficult.” - Péter Medgyessy",
+    "“One may risk everything for the homeland, but one must never risk the homeland for anything.” - Ferenc Deák",
+    "“We will become grave robbers! The most worthless nation.” - Pál Teleki",
+    "“Whoever is not against us is with us.” - János Kádár",
+    "“Politics is not a question of morality but of power.” - István Bethlen",
+    "“Of our rights, our independence, our national freedom, let us not yield a single hair's breadth to anyone.” - Lajos Kossuth",
+    "“Many think: Hungary was, I like to believe: Hungary will be!” - István Széchenyi"
   ]
 }
