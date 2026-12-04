@@ -3038,6 +3038,38 @@ function checkCoalition(
         "coalition partner weight must be a positive number",
       );
     }
+    if (partner.weightWhen !== undefined) {
+      if (!Array.isArray(partner.weightWhen)) {
+        report(
+          ctx,
+          "error",
+          "coalition-invalid",
+          file,
+          `${path}/weightWhen`,
+          "weightWhen must be an array of { when, weight }",
+        );
+      } else {
+        partner.weightWhen.forEach((entry: unknown, i: number) => {
+          const entryPath = `${path}/weightWhen/${i}`;
+          if (
+            !isObject(entry) ||
+            typeof entry.weight !== "number" ||
+            !(entry.weight > 0)
+          ) {
+            report(
+              ctx,
+              "error",
+              "coalition-invalid",
+              file,
+              entryPath,
+              "weightWhen entry needs a condition and a positive weight",
+            );
+            return;
+          }
+          checkConditionField(ctx, file, entry.when, refs, `${entryPath}/when`);
+        });
+      }
+    }
     checkConditionField(
       ctx,
       file,
@@ -3290,6 +3322,48 @@ function checkRelations(ctx: Context, file: string, data: Json) {
           file,
           `${path}/labels`,
           "labels should name every tone, or a shift into a missing tone keeps the previous label",
+        );
+      }
+    }
+    if (
+      relation.partyId !== undefined &&
+      !ctx.parties.has(String(relation.partyId))
+    ) {
+      report(
+        ctx,
+        "error",
+        "unknown-party",
+        file,
+        `${path}/partyId`,
+        `unknown party "${String(relation.partyId)}"`,
+      );
+    }
+    if (relation.bargaining !== undefined) {
+      const bargaining = relation.bargaining;
+      if (
+        !isObject(bargaining) ||
+        Object.entries(bargaining).some(
+          ([tone, bonus]) =>
+            !RELATION_TONES.includes(tone as RelationTone) ||
+            typeof bonus !== "number",
+        )
+      ) {
+        report(
+          ctx,
+          "error",
+          "relation-invalid",
+          file,
+          `${path}/bargaining`,
+          `bargaining must map ${RELATION_TONES.join(", ")} to numbers`,
+        );
+      } else if (relation.partyId === undefined) {
+        report(
+          ctx,
+          "error",
+          "relation-invalid",
+          file,
+          `${path}/bargaining`,
+          "bargaining needs a partyId",
         );
       }
     }
