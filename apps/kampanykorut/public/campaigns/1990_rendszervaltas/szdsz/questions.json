@@ -171,7 +171,7 @@
   {
     "id": "jelszo",
     "title": "Kampányarc, jelszó",
-    "question": "Kész a plakátterv: egyszerű, tipográfiai, Times betűs. Már csak az kell eldönteni, melyik üzenet kerüljön középre.",
+    "question": "Kész a plakátterv: egyszerű, tipográfiai, Times betűs. Már csak azt kell eldönteni, melyik üzenet kerüljön középre.",
     "possibleAnswers": [
       {
         "id": "A",
@@ -317,7 +317,7 @@
   {
     "id": "media",
     "title": "Média, nyilvánosság",
-    "question": "A Magyar Televízió híradójában a régi rendszer emberei ülnek, és a kampányról szóló tudósítások szerinted elfogultak. Mit teszel?",
+    "question": "Szerinted a Magyar Televízió híradójában még a régi rendszer emberei ülnek, és elfogultan tudósítanak a kampányról. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -333,14 +333,14 @@
       },
       {
         "id": "D",
-        "label": "A tévévitákra koncentrálsz: több műsoridőt kérsz, és ott győzöl."
+        "label": "A tévévitákra koncentrálsz: több műsoridőt kérsz, és ott állsz ki."
       }
     ]
   },
   {
     "id": "kis_igazsagtetel",
     "title": "Igazságtétel",
-    "question": "Egy fórumon azt kérdezik tőled, filozófustól: megbüntetik-e a régi rendszer bűnöseit, ha az SZDSZ kormányra kerül? A teremben 56-osok és fiatal munkások is ülnek.",
+    "question": "Egy fórumon megkérdezik: megbüntetik-e a régi rendszer bűnöseit, ha az SZDSZ kormányra kerül? A teremben 56-osok és fiatal munkások is ülnek.",
     "possibleAnswers": [
       {
         "id": "A",
@@ -393,8 +393,8 @@
   },
   {
     "id": "nemzetpolitika",
-    "title": "Nyugat, nemzetpolitika",
-    "question": "A marosvásárhelyi pogrom után az egész ország a határon túli magyarokról beszél. Az MDF a nemzeti sorskérdést hangsúlyozza. Mit mondasz?",
+    "title": "Marosvásárhely után",
+    "question": "A marosvásárhelyi fekete március után az egész ország a határon túli magyarokról beszél. Az MDF a nemzeti sorskérdést hangsúlyozza. Mit mondasz?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -417,7 +417,7 @@
   {
     "id": "elso_fordulo",
     "title": "Első forduló, március 25.",
-    "question": "Három nap múlva első forduló. A mérések szerint fej fej mellett haladtok az MDF-fel. Hová mész az utolsó napokban?",
+    "question": "Három nap múlva első forduló. A mérések szerint fej fej mellett haladtok az MDF-fel. Mire fordítod az utolsó napokat?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -488,7 +488,7 @@
   {
     "id": "szovetsegesek",
     "title": "A földkérdés",
-    "question": "A kisgazdák szerint a második fordulóban segíthetnének egymásnak, és a választás után akár közös kormány is lehet. Az áruk a föld: az 1947-es birtokviszonyok alapján vissza akarják adni a földet. Mit felelsz?",
+    "question": "A kisgazdák szerint a második fordulóban segíthetnének egymásnak, és a választás után akár közös kormány is lehet. A feltételük a föld: az 1947-es birtokviszonyok alapján vissza akarják adni a földet. Mit felelsz?",
     "possibleAnswers": [
       {
         "id": "A",

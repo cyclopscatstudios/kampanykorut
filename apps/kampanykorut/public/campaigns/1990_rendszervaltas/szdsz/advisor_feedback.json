@@ -134,7 +134,7 @@
       },
       {
         "answerId": "B",
-        "text": "Jó egyensúly. Megmutatjuk, hogy a szabadság nem jelent magárahagyást."
+        "text": "Jó egyensúly. Megmutatjuk, hogy a szabadság nem jelent magára hagyást."
       },
       {
         "answerId": "C",
@@ -222,7 +222,7 @@
       },
       {
         "answerId": "C",
-        "text": "Okos. Ahol külön elveszünk, együtt még nyerhetünk."
+        "text": "Jó számítás. Ahol külön elveszünk, együtt még nyerhetünk."
       },
       {
         "answerId": "D",
@@ -373,7 +373,7 @@
       },
       {
         "answerId": "D",
-        "text": "Okos. A lista adja a mandátumok nagy részét."
+        "text": "Megéri. A listás mandátumok adják a parlament több mint felét."
       }
     ]
   },
@@ -411,7 +411,7 @@
       },
       {
         "answerId": "C",
-        "text": "Okos. Most az MDF-nek kell magyarázkodnia, nem nekünk."
+        "text": "Ügyes. Most az MDF-nek kell magyarázkodnia, nem nekünk."
       },
       {
         "answerId": "D",
@@ -491,7 +491,7 @@
       },
       {
         "answerId": "B",
-        "text": "Ez a legjobb válasz: nem személyekről, hanem munkáról beszélünk."
+        "text": "Ez a legjobb válasz: posztok helyett a munkáról beszélünk."
       },
       {
         "answerId": "C",
@@ -512,7 +512,7 @@
       },
       {
         "answerId": "B",
-        "text": "Okos. A legnagyobb félelem a gazdaság, erre válaszolunk."
+        "text": "Jó választás. A legnagyobb félelem a gazdaság, erre válaszolunk."
       },
       {
         "answerId": "C",
@@ -537,7 +537,7 @@
       },
       {
         "answerId": "C",
-        "text": "Ez meglepi Antallt. Nem a filozófust látják, hanem a kormányfőt."
+        "text": "Ez meglepi Antallt. A néző kormányfőt lát benned."
       },
       {
         "answerId": "D",
@@ -562,7 +562,7 @@
       },
       {
         "answerId": "D",
-        "text": "Nyugodt és magabiztos. Pont az, amit Antalltól várnának."
+        "text": "Nyugodt és magabiztos, így már kormányfőnek látszol."
       }
     ]
   },
@@ -583,7 +583,7 @@
       },
       {
         "answerId": "D",
-        "text": "Szép zárás, de a budapesti körzeteinket már szinte megnyertük."
+        "text": "Szép zárás, de Budapesten már így is erősek vagyunk."
       }
     ]
   },
@@ -600,7 +600,7 @@
       },
       {
         "answerId": "C",
-        "text": "Méltó szavak. Ezt a beszédet évek múlva is idézni fogják."
+        "text": "Méltó szavak, bármi is lesz az eredmény."
       },
       {
         "answerId": "D",

@@ -164,7 +164,8 @@
     "announcement": {
       "title": "Pozsgay a három tömbről",
       "body": "Pozsgay Imre szerint a választás után három tömb lesz: a szocialisták, az MDF köré szerveződő nemzeti oldal és az SZDSZ, a Fidesz és a szociáldemokraták liberális blokkja. A sajtó azt kérdezi, kivel kormányozna az SZDSZ.",
-      "icon": "diagram-3-fill"
+      "imageUri": "/images/1990_rendszervaltas/pozsgay_imre.png",
+      "icon": "/images/1990_rendszervaltas/pozsgay_imre_badge.png"
     }
   },
   {
@@ -342,7 +343,7 @@
     ],
     "announcement": {
       "title": "Nevetnek a háta mögött",
-      "body": "Egy lap kiszivárogtatja, mit mondanak rólad a saját párttársaid: túl puha, túl hideg, nem vezető. A választók azt látják, hogy ha elfordulsz, a munkatársaid a hátad mögött nevetnek.",
+      "body": "Egy lap kiszivárogtatja, mit mondanak rólad a saját párttársaid: túl puha, túl hideg, nem vezető. A cikk után sokan úgy látják: ha elfordulsz, a munkatársaid a hátad mögött nevetnek.",
       "icon": "emoji-laughing-fill",
       "major": true
     },
@@ -383,6 +384,7 @@
     "announcement": {
       "title": "Miniszterelnöki alkat",
       "body": "A lapok szerint a kampány végére megváltozott a kép: a nézők már nem a vitatkozó értelmiségit, hanem a leendő kormányfőt látják benned. A bizonytalanok egy része felétek fordul.",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kormanyzoero.png",
       "icon": "star-fill",
       "major": true
     }
@@ -555,7 +557,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.png"
           }
         ]
       },
@@ -568,7 +570,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_merjuk.webp"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_merjuk.png"
           }
         ]
       },
@@ -581,7 +583,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_szabadsag.webp"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_szabadsag.png"
           }
         ]
       },
@@ -594,7 +596,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_jolet.webp"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_jolet.png"
           }
         ]
       }

@@ -1,9 +1,9 @@
 {
-  "title": "A harmadik Magyar Köztársaság",
+  "title": "Rendszerváltás, vagy amit akartok",
   "year": "1990",
   "background": "/images/1990_rendszervaltas/rendszervaltas_bg.png",
   "intro": {
-    "title": "A harmadik Magyar Köztársaság",
+    "title": "Rendszerváltás, vagy amit akartok",
     "subtitle": "Magyarország · 1990. január 5.",
     "text": "Az 1980-as évek második felére meggyengült a szocialista rendszer. A gazdasági válság és a reformok kudarca egyre nyilvánvalóbbá tette, hogy a pártállam nem tartható fenn változatlanul. Az ellenzéki szervezetek és az állampárt képviselői tárgyalóasztalhoz ültek: a Nemzeti Kerekasztalnál lefektették a békés átmenet és a szabad választások kereteit. 1989. október 23-án Szűrös Mátyás kikiáltotta a Magyar Köztársaságot.\n\nA kelet-európai szocialista rendszerek sorra omlanak össze, Moszkva befolyása visszaszorul, és maga a Szovjetunió is a felbomlás jeleit mutatja. Magyarországon új pártok alakulnak, régiek szerveződnek újjá. Liberálisok, konzervatívok, kisgazdák, szocialisták és kereszténydemokraták készülnek arra, hogy először versenyezzenek szabad választáson az ország vezetéséért.\n\nMa kirobban a Duna-gate-botrány: kiderül, hogy az állambiztonság a rendszerváltás után is megfigyelte az ellenzéket. Alig néhány hónappal a köztársaság kikiáltása után a választók arról döntenek, milyen legyen az új Magyarország. Az MDF vagy az SZDSZ vezesse át az országot a pártállam utáni korszakba?"
   },
@@ -93,8 +93,8 @@
       "id": "szdsz",
       "name": "Szabad Demokraták Szövetsége",
       "shortName": "SZDSZ",
-      "leader": "Tölgyessy Péter",
-      "leaderImageUri": "/images/1990_rendszervaltas/tolgyessy_peter.png",
+      "leader": "Kis János",
+      "leaderImageUri": "/images/1990_rendszervaltas/kiss_janos.png",
       "color": "#1565c0"
     },
     {
@@ -116,6 +116,7 @@
       "id": "fidesz",
       "name": "Fiatal Demokraták Szövetsége",
       "shortName": "Fidesz",
+      "leaderImageUri": "/images/1990_rendszervaltas/orban_viktor.png",
       "leader": "Orbán Viktor",
       "color": "#ef6c00"
     },
@@ -307,16 +308,16 @@
       "candidateAssets": [
         {
           "id": "kis_janos",
-          "portrait": "/images/1990_rendszervaltas/kis_janos.webp",
-          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
+          "portrait": "/images/1990_rendszervaltas/kiss_janos.png",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.png"
         },
         {
           "id": "tolgyessy_peter",
           "portrait": "/images/1990_rendszervaltas/tolgyessy_peter.png",
-          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.png"
         }
       ],
-      "party_logo": "/images/1990_rendszervaltas/szdsz_badge.png"
+      "party_logo": "/images/1990_rendszervaltas/sdsz_logo.png"
     }
   ]
 }

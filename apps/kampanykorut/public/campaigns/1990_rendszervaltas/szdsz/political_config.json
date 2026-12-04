@@ -4,7 +4,7 @@
     {
       "id": "tudjuk",
       "title": "Tudjuk",
-      "icon": "mortarboard-fill",
+      "icon": "/images/1990_rendszervaltas/tudjuk.png",
       "summary": "Felkészült, megnyugtató párt",
       "description": "Mutasd meg, hogy az SZDSZ-nél vannak a szakemberek és a programok. Ne féljenek tőletek: a tudás nyugalmat ad.",
       "completeWhen": {
@@ -30,7 +30,7 @@
     {
       "id": "merjuk",
       "title": "Merjük",
-      "icon": "lightning-charge-fill",
+      "icon": "/images/1990_rendszervaltas/merjuk.png",
       "summary": "A rendszerváltás harcos pártja",
       "description": "A Duna-gate a ti győzelmetek. Legyél a következetes rendszerváltás hangja: nincs alku a pártállammal.",
       "completeWhen": {
@@ -55,8 +55,8 @@
     },
     {
       "id": "nyitott_aktak",
-      "title": "Nyitott akták",
-      "icon": "folder2-open",
+      "title": "Valódi rendszerváltás",
+      "icon": "/images/1990_rendszervaltas/nyitott_aktak_badge.png",
       "summary": "Teljes nyilvánosság",
       "description": "Követeld a múlt teljes feltárását, és tartsd távol a régi rendszer embereit. A Fidesz melletted áll, az MSZP szavazói elfordulnak.",
       "completeWhen": {
@@ -82,7 +82,7 @@
     {
       "id": "nincs_boszorkanyuldozes",
       "title": "Nincs boszorkányüldözés",
-      "icon": "shield-check",
+      "icon": "/images/1990_rendszervaltas/jogallam.png",
       "summary": "Jogállam, nem bosszú",
       "description": "Mondd ki, hogy a jogállamban nincs leszámolás. Az MSZP szavazói megnyugszanak, és a második fordulóban a ti jelöltetekre is szavazhatnak.",
       "completeWhen": {
@@ -113,7 +113,7 @@
     {
       "id": "liberalis_blokk",
       "title": "Liberális blokk",
-      "icon": "link-45deg",
+      "icon": "/images/1990_rendszervaltas/liberalis_blokk.png",
       "summary": "Szövetség a Fidesszel",
       "description": "Kösd össze a sorsotokat a Fidesszel. A második fordulóban ahol bármelyikőtök jobban áll az MDF-fel szemben, ott a másik visszalép.",
       "completeWhen": {
@@ -134,7 +134,7 @@
     {
       "id": "polgari_hid",
       "title": "Polgári híd",
-      "icon": "bricks",
+      "icon": "/images/1990_rendszervaltas/polgari_blokk_badge.png",
       "summary": "Fidesz és kisgazdák",
       "description": "A kormányhoz a kisgazdák is kellhetnek. Építs hidat feléjük, és magyarázd meg nekik a Fidesz kiszólásait is.",
       "completeWhen": {
@@ -155,7 +155,7 @@
     {
       "id": "arnyekkormany",
       "title": "Árnyékkormány",
-      "icon": "briefcase-fill",
+      "icon": "/images/1990_rendszervaltas/arnyekkormany.png",
       "summary": "Kész kormány a választás előtt",
       "description": "Mutasd be, kik kormányoznának. A választó lássa, hogy mögötted csapat áll, és a vezetőt tisztelik.",
       "completeWhen": {
@@ -181,7 +181,7 @@
     {
       "id": "videki_korut",
       "title": "Vidéki körút",
-      "icon": "signpost-2-fill",
+      "icon": "/images/1990_rendszervaltas/videki_korut.png",
       "summary": "A falvakban dől el",
       "description": "A második fordulót a vidéki körzetek döntik el. Menj el oda, ahol még idegennek látnak.",
       "completeWhen": {
@@ -252,7 +252,7 @@
       "id": "tekintely",
       "name": "Tekintély",
       "groupId": "part",
-      "icon": "person-badge-fill",
+      "icon": "/images/1990_rendszervaltas/tekintely.png",
       "tone": "tense",
       "label": "Ingatag",
       "description": "Látják-e benned a vezetőt? Ha elfordulsz, a munkatársaid tisztelettel vagy gúnnyal néznek utánad?",
@@ -260,14 +260,14 @@
         "good": "Erős vezető",
         "calm": "Kérdéses",
         "tense": "Ingatag",
-        "bad": "Nevetnek rajta"
+        "bad": "Nevetnek rajtad"
       }
     },
     {
       "id": "fidesz",
       "name": "Fidesz",
       "groupId": "partok",
-      "icon": "people-fill",
+      "icon": "/images/1990_rendszervaltas/fidesz_badge.png",
       "tone": "good",
       "label": "Szövetséges",
       "description": "A liberális kistestvér. Közös a múlt és a tábor, a második fordulóban egymásra vagytok utalva.",
@@ -325,7 +325,7 @@
       "id": "mdf",
       "name": "MDF",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/mdf.webp",
+      "icon": "/images/1990_rendszervaltas/mdf_badge.png",
       "tone": "tense",
       "label": "Éles rivalizálás",
       "description": "A fő vetélytárs. A kampány a két párt párharca.",
@@ -539,7 +539,7 @@
       "title": "Liberális–kisgazda kormány",
       "icon": "bricks",
       "outcomes": ["coalition", "weak-coalition"],
-      "body": "Az SZDSZ, a Fidesz és a kisgazdák kormánya alakul. A földkérdésben kötött kompromisszum minden héten próbára teszi a koalíciót, de a rendszerváltás gyorsabban halad, mint bárki remélte.",
+      "body": "Az SZDSZ, a Fidesz és a kisgazdák kormánya alakul. A földkérdésben kötött kompromisszum minden héten próbára teszi a koalíciót, de a rendszerváltás törvényei gyorsan átmennek a parlamenten.",
       "when": {
         "and": [
           {
@@ -600,7 +600,7 @@
       "title": "Erős vezető",
       "icon": "person-badge-fill",
       "outcomes": ["coalition", "weak-coalition", "single-majority"],
-      "body": "A választók elhitték, hogy az SZDSZ élén nem vitakör, hanem vezető áll. A kormányfő tekintélye a párton belüli vitákat is lecsendesíti.",
+      "body": "A választók elhitték, hogy az SZDSZ-t erős vezető irányítja. A kormányfő tekintélye a párton belüli vitákat is lecsendesíti.",
       "when": {
         "and": [
           {
