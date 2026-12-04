@@ -4,7 +4,7 @@
     {
       "id": "nyugodt_ero",
       "title": "Nyugodt erő",
-      "icon": "/images/1990_rendszervaltas/nyugodt_ero.png",
+      "icon": "/images/1990_rendszervaltas/nyugodt_ero.webp",
       "summary": "Kormányzásra kész, mérsékelt párt",
       "description": "Legyen az MDF a kiszámítható átmenet pártja. Legyél mérsékelt és válaszolj higgadtan. Győzd meg a városi középosztályt arról, hogy az MDF-re rá lehet bízni az ország kormányzását.",
       "completeWhen": {
@@ -90,7 +90,7 @@
     {
       "id": "elszamoltatas",
       "title": "Elszámoltatás",
-      "icon": "/images/1990_rendszervaltas/elszamoltatas.png",
+      "icon": "/images/1990_rendszervaltas/elszamoltatas.webp",
       "summary": "Ügynökakták és felelősségre vonás",
       "description": "Negyven év bűnei nem maradhatnak következmények nélkül. Követeld az ügynökakták nyilvánosságra hozatalát és a kommunista rendszer vezetőinek felelősségre vonását.",
       "completeWhen": {
@@ -175,7 +175,7 @@
     {
       "id": "nagykoalicio",
       "title": "Antikommunista paktum",
-      "icon": "/images/1990_rendszervaltas/mdf_szdsz_paktum.png",
+      "icon": "/images/1990_rendszervaltas/mdf_szdsz_paktum.webp",
       "summary": "Közös fellépés az SZDSZ-szel az utódpárt ellen",
       "description": "Tedd félre az SZDSZ-szel fennálló nézeteltéréseket, és ígérj közös rendszerváltást a két legnagyobb ellenzéki párt élén. Tárjátok fel az állampárt bűneit, és akadályozzátok meg az utódpárt politikai túlélését, bármi áron",
       "completeWhen": {
@@ -219,7 +219,7 @@
     {
       "id": "jobbkozep_kormany",
       "title": "Jobbközép kormány",
-      "icon": "/images/1990_rendszervaltas/jobbkozep.png",
+      "icon": "/images/1990_rendszervaltas/jobbkozep.webp",
       "summary": "Közös jelöltek, erős polgári kormány",
       "description": "Egyezz meg a kisgazdákkal és a kereszténydemokratákkal a második fordulós visszalépésekről. A szoros körzetekben mindhárom párt a legesélyesebb jelöltet támogassa, hogy együtt többséget szerezzetek egy MDF vezette kormányhoz.",
       "completeWhen": {
@@ -240,7 +240,7 @@
     {
       "id": "nemzeti_egyseg",
       "title": "Nemzeti egység",
-      "icon": "/images/1990_rendszervaltas/nemzeti_egyseg_badge.png",
+      "icon": "/images/1990_rendszervaltas/nemzeti_egyseg_badge.webp",
       "summary": "Csurka István a hajrá arca",
       "description": "Bízd Csurka Istvánra a kampány hajráját, és hívd nagygyűlésekre a nemzeti oldal híveit. Csurka a falvakban azokat is az urnákhoz viheti, akik az első fordulóban otthon maradtak, de éles hangvétele a városokban az SZDSZ táborát is mozgósíthatja.",
       "completeWhen": {
@@ -261,7 +261,7 @@
     {
       "id": "kozos_program",
       "title": "Közös program",
-      "icon": "/images/1990_rendszervaltas/kozos_program.png",
+      "icon": "/images/1990_rendszervaltas/kozos_program.webp",
       "summary": "Közös kormányprogram az SZDSZ-szel",
       "description": "A rendszerváltás legfontosabb lépéseihez kétharmados többségre lesz szükség. Mondjátok ki nyíltan, hogy közös kormányzásra készültök, és már a választások előtt állapodjatok meg az új Magyarország alapjairól.",
       "completeWhen": {
@@ -305,7 +305,7 @@
     {
       "id": "nyitott_ajto",
       "title": "Nyitott ajtó",
-      "icon": "/images/1990_rendszervaltas/nyitott_ajto.png",
+      "icon": "/images/1990_rendszervaltas/nyitott_ajto.webp",
       "summary": "Döntés csak a választás után",
       "description": "A koalíció kérdésére a választók adják meg a választ. Egyelőre összpontosíts az MDF választási előnyének biztosítására, hogy a kormányalakítás feltételeit te diktálhasd.",
       "completeWhen": {
@@ -381,7 +381,7 @@
       "id": "szdsz",
       "name": "SZDSZ",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/szdsz_badge.png",
+      "icon": "/images/1990_rendszervaltas/szdsz_badge.webp",
       "tone": "tense",
       "label": "Éles rivalizálás",
       "description": "A legnagyobb vetélytárs. Ők robbantották ki a Duna-gate-et, és a városokban vezetnek.",
@@ -416,7 +416,7 @@
       "id": "fkgp",
       "name": "Kisgazdák",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/fkgp_badge.png",
+      "icon": "/images/1990_rendszervaltas/fkgp_badge.webp",
       "tone": "good",
       "label": "Szövetséges",
       "description": "Természetes szövetséges vidéken, de a földek visszaadását várják.",
@@ -437,7 +437,7 @@
       "id": "kdnp",
       "name": "KDNP",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/kdnp_badge.png",
+      "icon": "/images/1990_rendszervaltas/kdnp_badge.webp",
       "tone": "good",
       "label": "Testvérpárt",
       "description": "A keresztény szavazók pártja, a legközelebbi rokon.",
@@ -458,7 +458,7 @@
       "id": "mszp",
       "name": "MSZP",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/mszp_badge.png",
+      "icon": "/images/1990_rendszervaltas/mszp_badge.webp",
       "tone": "tense",
       "label": "Ellenfél",
       "description": "Az állampárt utódja. Pozsgay reformerei még remélik, hogy szalonképesek maradnak.",
@@ -473,7 +473,7 @@
       "id": "csurka",
       "name": "Csurka-szárny",
       "groupId": "part",
-      "icon": "/images/1990_rendszervaltas/csurka_badge.png",
+      "icon": "/images/1990_rendszervaltas/csurka_badge.webp",
       "tone": "calm",
       "label": "Fegyelmezett",
       "description": "Csurka István és a Magyar Fórum köre. Hangos, mozgósít, és nem tűri, ha félreállítják.",
@@ -488,7 +488,7 @@
       "id": "nyugat",
       "name": "Nyugat",
       "groupId": "kulfold",
-      "icon": "/images/1990_rendszervaltas/nyugat.png",
+      "icon": "/images/1990_rendszervaltas/nyugat.webp",
       "tone": "calm",
       "label": "Figyel",
       "description": "A nyugati kormányok és a sajtó kiszámítható átmenetet várnak.",
@@ -503,7 +503,7 @@
       "id": "hataron_tul",
       "name": "Határon túli magyarok",
       "groupId": "kulfold",
-      "icon": "/images/1990_rendszervaltas/hataron_tuli_magyarok.png",
+      "icon": "/images/1990_rendszervaltas/hataron_tuli_magyarok.webp",
       "tone": "calm",
       "label": "Figyel",
       "description": "Erdélyben és a Felvidéken az első szabad magyar kormánytól várnak kiállást.",

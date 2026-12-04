@@ -10,8 +10,8 @@
     "year": 1990,
     "tags": ["historical"],
     "defaultGameMode": "strategic",
-    "campaignBanner": "banner.png",
-    "thinCampaignBanner": "banner-thin.png",
+    "campaignBanner": "banner.webp",
+    "thinCampaignBanner": "banner-thin.webp",
     "status": "published",
     "addedAt": "2026-12-03"
   },

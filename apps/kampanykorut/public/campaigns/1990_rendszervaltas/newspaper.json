@@ -36,7 +36,7 @@
       "paper": "magyar_nemzet",
       "headline": "Még most is figyelik az ellenzéket",
       "lead": "Az SZDSZ és a Fidesz sajtótájékoztatón mutatta be: az állambiztonság az új pártokról is gyűjtött adatokat.",
-      "image": "/images/1990_rendszervaltas/szdsz_fidesz_sajto.png",
+      "image": "/images/1990_rendszervaltas/szdsz_fidesz_sajto.webp",
       "when": {
         "type": "turn",
         "max": 3
@@ -47,7 +47,7 @@
       "paper": "magyar_hirlap",
       "headline": "Lemondott a belügyminiszter",
       "lead": "Horváth István távozik a lehallgatási botrány miatt. Az SZDSZ és a Fidesz Végvári őrnagy védelmére kel.",
-      "image": "/images/1990_rendszervaltas/horvath_istvan_lemond.png",
+      "image": "/images/1990_rendszervaltas/horvath_istvan_lemond.webp",
       "when": {
         "type": "turn",
         "min": 2,
@@ -59,7 +59,7 @@
       "paper": "magyar_nemzet",
       "headline": "Nemzeti csúcs – két üres székkel",
       "lead": "16 párt ül asztalhoz a Parlamentben Szűrös Mátyás és Németh Miklós hívására. Az SZDSZ és a Fidesz nem megy el.",
-      "image": "/images/1990_rendszervaltas/nemzeti_csucs.png",
+      "image": "/images/1990_rendszervaltas/nemzeti_csucs.webp",
       "when": {
         "type": "turn",
         "min": 4,
@@ -82,7 +82,7 @@
       "paper": "magyar_nemzet",
       "headline": "Újra van nagykövetünk a Vatikánnál",
       "lead": "Casaroli bíboros Budapesten aláírja a diplomáciai kapcsolatok helyreállítását.",
-      "image": "/images/1990_rendszervaltas/casaroli_biboros.png",
+      "image": "/images/1990_rendszervaltas/casaroli_biboros.webp",
       "when": {
         "type": "turn",
         "min": 5,
@@ -94,7 +94,7 @@
       "paper": "magyar_nemzet",
       "headline": "Kohl kancellár fogadta Antall Józsefet",
       "lead": "Az MDF elnöke a Konrad Adenauer Alapítványnál adott elő.",
-      "image": "/images/1990_rendszervaltas/antall_kohl.png",
+      "image": "/images/1990_rendszervaltas/antall_kohl.webp",
       "when": {
         "type": "turn",
         "min": 7,
@@ -117,7 +117,7 @@
       "paper": "mai_nap",
       "headline": "Csókolózó plakát borzolja a kedélyeket",
       "lead": "A Fidesz plakátja választást kínál: Brezsnyev és Honecker csókja vagy egy fiatal pár csókja.",
-      "image": "/images/1990_rendszervaltas/tessek_valasztani.png",
+      "image": "/images/1990_rendszervaltas/tessek_valasztani.webp",
       "when": {
         "type": "turn",
         "min": 8,
@@ -140,7 +140,7 @@
       "paper": "nepszabadsag",
       "headline": "Litvánia kiválik",
       "lead": "A balti köztársaság a Szovjetunióból való kiválás útjára lép. Moszkva csapatokat vezényel a határra.",
-      "image": "/images/1990_rendszervaltas/litvania.png",
+      "image": "/images/1990_rendszervaltas/litvania.webp",
       "when": {
         "type": "turn",
         "min": 11,
@@ -207,7 +207,7 @@
       "paper": "mai_nap",
       "headline": "Többpártrendszer",
       "lead": "Hofi Géza is megosztotta gondolatait az alakuló demokráciával kapcsolatban, a humorista szerint rendszer még nincs, de több párt már van.",
-      "image": "/images/1990_rendszervaltas/hofi_geza.png",
+      "image": "/images/1990_rendszervaltas/hofi_geza.webp",
       "when": {
         "type": "turn",
         "min": 17,
