@@ -12,22 +12,22 @@
     {
       "id": "magyar_nemzet",
       "name": "Magyar Nemzet",
-      "subtitle": "Független politikai napilap"
+      "subtitle": "Alapította: Pethő Sándor"
     },
     {
       "id": "magyar_hirlap",
       "name": "MAGYAR HÍRLAP",
-      "subtitle": "Független politikai napilap"
+      "subtitle": "Politikai napilap"
     },
     {
       "id": "mai_nap",
       "name": "MAI NAP",
-      "subtitle": "Napilap"
+      "subtitle": "FÜGGETLEN KÉPES HÍRLAP"
     },
     {
       "id": "magyar_forum",
       "name": "MAGYAR FÓRUM",
-      "subtitle": "Politikai hetilap"
+      "subtitle": "AZ MDF ORSZÁGOS HETILAPJA"
     }
   ],
   "items": [
@@ -36,6 +36,7 @@
       "paper": "magyar_nemzet",
       "headline": "Még most is figyelik az ellenzéket",
       "lead": "Az SZDSZ és a Fidesz sajtótájékoztatón mutatta be: az állambiztonság az új pártokról is gyűjtött adatokat.",
+      "image": "/images/1990_rendszervaltas/szdsz_fidesz_sajto.png",
       "when": {
         "type": "turn",
         "max": 3
@@ -58,6 +59,7 @@
       "paper": "magyar_nemzet",
       "headline": "Nemzeti csúcs – két üres székkel",
       "lead": "16 párt ül asztalhoz a Parlamentben Szűrös Mátyás és Németh Miklós hívására. Az SZDSZ és a Fidesz nem megy el.",
+      "image": "/images/1990_rendszervaltas/nemzeti_csucs.png",
       "when": {
         "type": "turn",
         "min": 4,
@@ -80,6 +82,7 @@
       "paper": "magyar_nemzet",
       "headline": "Újra van nagykövetünk a Vatikánnál",
       "lead": "Casaroli bíboros Budapesten aláírja a diplomáciai kapcsolatok helyreállítását.",
+      "image": "/images/1990_rendszervaltas/casaroli_biboros.png",
       "when": {
         "type": "turn",
         "min": 5,
@@ -90,7 +93,8 @@
       "id": "kohl_antall",
       "paper": "magyar_nemzet",
       "headline": "Kohl kancellár fogadta Antall Józsefet",
-      "lead": "Az MDF elnöke a Konrad Adenauer Alapítványnál adott elő. Hetekkel korábban Washingtonban Bush elnökkel is találkozott.",
+      "lead": "Az MDF elnöke a Konrad Adenauer Alapítványnál adott elő.",
+      "image": "/images/1990_rendszervaltas/antall_kohl.png",
       "when": {
         "type": "turn",
         "min": 7,
@@ -113,6 +117,7 @@
       "paper": "mai_nap",
       "headline": "Csókolózó plakát borzolja a kedélyeket",
       "lead": "A Fidesz plakátja választást kínál: Brezsnyev és Honecker csókja vagy egy fiatal pár csókja.",
+      "image": "/images/1990_rendszervaltas/tessek_valasztani.png",
       "when": {
         "type": "turn",
         "min": 8,
@@ -135,6 +140,7 @@
       "paper": "nepszabadsag",
       "headline": "Litvánia kiválik",
       "lead": "A balti köztársaság a Szovjetunióból való kiválás útjára lép. Moszkva csapatokat vezényel a határra.",
+      "image": "/images/1990_rendszervaltas/litvania.png",
       "when": {
         "type": "turn",
         "min": 11,
@@ -197,10 +203,11 @@
       "priority": "pinned"
     },
     {
-      "id": "petofi_emlekmu",
-      "paper": "magyar_forum",
-      "headline": "Felrobbantották a Petőfi-emlékművet",
-      "lead": "Ismeretlenek robbantották fel Petőfi emlékművét Erdődnél. Hajdúszoboszlón erdélyi menekülteket fogadnak.",
+      "id": "hofi_tobbpart_rendszer",
+      "paper": "mai_nap",
+      "headline": "Többpártrendszer",
+      "lead": "Hofi Géza is megosztotta gondolatait az alakuló demokráciával kapcsolatban, a humorista szerint rendszer még nincs, de több párt már van.",
+      "image": "/images/1990_rendszervaltas/hofi_geza.png",
       "when": {
         "type": "turn",
         "min": 17,
@@ -222,7 +229,7 @@
       "id": "munkasor_vagyon",
       "paper": "nepszabadsag",
       "headline": "Kié lesz a munkásőrség vagyona?",
-      "lead": "Kihirdették a feloszlatott munkásőrség vagyonára kiírt pályázat eredményét. A Csepeli Elektronnál nagy elbocsátás.",
+      "lead": "Kihirdették a feloszlatott munkásőrség vagyonára kiírt pályázat eredményét.",
       "when": {
         "type": "turn",
         "min": 18,
