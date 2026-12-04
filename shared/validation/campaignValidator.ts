@@ -2610,6 +2610,19 @@ function checkMeters(ctx: Context, file: string, data: Json) {
     if (min >= max) {
       invalid(path, "min must be below max");
     }
+        if (meter.initialValue !== undefined) {
+            if (
+                typeof meter.initialValue !== "number" ||
+                !Number.isFinite(meter.initialValue)
+            ) {
+                invalid(`${path}/initialValue`, "initialValue must be a number");
+            } else if (meter.initialValue < min || meter.initialValue > max) {
+                invalid(
+                    `${path}/initialValue`,
+                    `initialValue must be between ${min} and ${max}`,
+                );
+            }
+        }
   });
 }
 

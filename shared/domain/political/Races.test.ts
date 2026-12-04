@@ -2,6 +2,7 @@ import { CampaignState, Race } from "@shared/types";
 import {
   applyRaceEffects,
   buildRaceRegions,
+    buildRaceResultSummary,
   buildRaceViews,
   computeRaceShares,
   getRaceOutcome,
@@ -197,4 +198,63 @@ describe("Races", () => {
       { id: "south", name: "Dél", seceded: true },
     ]);
   });
+
+    it("summarises duel outcome, regional tally, closest battle, and portraits", () => {
+        const withRegionsAndAssets = {
+            ...config,
+            electionConfig: {
+                ...config.electionConfig,
+                electionAssets: [
+                    {
+                        id: "F",
+                        candidateAssets: [
+                            { id: "kossuth", portrait: "/portraits/kossuth.png" },
+                        ],
+                    },
+                ],
+                election: {
+                    regions: [
+                        { id: "west", megyekods: [1, 2] },
+                        { id: "east", megyekods: [3] },
+                        { id: "south", megyekods: [8, 9] },
+                    ],
+                },
+            },
+        } as unknown as Config;
+        const state = recordRaces(
+            {
+                ...at(24, { F: 54, H: 46 }),
+                playerSide: { partyId: "F", candidateId: "kossuth" },
+                secededMegyekods: [8, 9],
+                results: {
+                    percentages: { partyListResults: { F: 54, H: 46 } },
+                    regions: [
+                        { id: "west", name: "Nyugat", votes: { F: 52, H: 48 } },
+                        { id: "east", name: "Kelet", votes: { F: 35, H: 65 } },
+                        { id: "south", name: "Dél", votes: { F: 90, H: 10 } },
+                    ],
+                },
+            } as unknown as CampaignState,
+            withRegionsAndAssets,
+            [],
+        );
+        const [view] = buildRaceViews(state, withRegionsAndAssets);
+        const summary = buildRaceResultSummary(view, state, withRegionsAndAssets);
+
+        expect(summary.winnerId).toBe("kossuth");
+        expect(summary.rival?.id).toBe("gorgei");
+        expect(summary.margin).toBeCloseTo(8, 1);
+        expect(summary.regionsWon).toBe(1);
+        expect(summary.regionsLost).toBe(1);
+        expect(summary.regionsSeceded).toBe(1);
+        expect(summary.regionsCounted).toBe(2);
+        expect(summary.closestRegionId).toBe("west");
+        expect(summary.portraits.kossuth).toBe("/portraits/kossuth.png");
+        expect(summary.regions[0]).toMatchObject({
+            id: "west",
+            megyekods: [1, 2],
+            winnerId: "kossuth",
+            margin: 4,
+        });
+    });
 });

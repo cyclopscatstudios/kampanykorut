@@ -7,7 +7,7 @@ Backwards-compatible additions for branching campaign progressions, risk meters,
 - `election_config.json`: new `districtMap: "1848"` (24 historical regions).
 - `political_config.json`:
   - `focusBranches[]`: optional `requiresCompleted: boolean` (opens only after `requires` completes; failed focus keeps it closed).
-  - `meters[]`: visible 0–100 gauges (`id`, `title`, `description`, optional `icon`, `min`, `max`).
+  - `meters[]`: visible 0–100 gauges (`id`, `title`, `description`, optional `icon`, `min`, `max`, `initialValue`).
   - `actions[]`: one-off final choices triggered after `afterFocus` completes (`id`, `title`, `afterFocus`, `options[]` with optional `opponent`, `tone`, and conditional `toneWhen`).
   - `races[]`: head-to-head votes tracked alongside parliamentary elections (`id`, `title`, `description`, optional `icon`, `activeWhen`, `decidesOutcome`, `candidates[]` with `support` party weights and optional `when`).
 - Campaign event effects: `set-meter`, `shift-meter`, `resolve-meter`, `shift-race`, `end-campaign` (`endingId`), `set-county-status` (`megyekods`, `"seceded" | "active"`).

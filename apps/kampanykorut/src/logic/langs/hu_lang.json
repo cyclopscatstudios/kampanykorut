@@ -270,12 +270,24 @@
     "race": {
       "won": "Megnyerted",
       "lost": "Elvesztetted",
-      "elected": "✓ Megválasztva",
+      "elected": "Megválasztva",
+      "wonBy": "{{name}} győzött",
+      "tie": "Döntetlen",
       "margin": "Különbség: {{margin}} százalékpont",
+      "marginShort": "+{{margin}} pp",
+      "majorityLine": "50%",
       "regions": "Régiók szerint",
       "regionsWon": "{{won}} / {{total}} régióban nyertél",
+      "regionsTally": "{{won}}–{{lost}} régió",
+      "regionsSecededCount": "{{count}} kivált",
       "seceded": "{{region}}: kivált, nem szavazott",
-      "regionsHint": "A cella a régió nyertesének színe, a szám a te szavazatarányod. A kivált régiók szürkék."
+      "secededBadge": "Kivált, nem szavazott",
+      "closestBattle": "Legszorosabb csata",
+      "filterAll": "Mind",
+      "filterWon": "Nyert",
+      "filterLost": "Vesztett",
+      "clickMapHint": "Kattints egy régióra a térképen vagy a listában.",
+      "regionsHint": "A szín a régió nyertese, a sötétebb árnyalat nagyobb fölényt jelez."
     }
   },
   "gameHeader": {
@@ -342,7 +354,23 @@
     "relations": {
       "new": "Új"
     },
+    "visitChange": {
+        "title": "A látogatás hatása",
+        "subtitle": "Becsült változás a felmérések átlaga alapján",
+        "national": "{{party}} országos lista",
+        "city": "{{party}} fővárosi eredménye",
+        "gained": "Átvetted a vezetést {{count}} körzetben",
+        "lost": "Elvesztetted a vezetést {{count}} körzetben",
+        "noneToggle": "Miért nincs változás?",
+        "none": "A felmérések nem mutatnak fél százalékpontnál nagyobb változást.",
+        "close": "Összefoglaló bezárása",
+        "up": "{{value}} százalékponttal nőtt",
+        "down": "{{value}} százalékponttal csökkent",
+        "countUp": "{{count}} körzetben nőtt a támogatottság",
+        "countDown": "{{count}} körzetben csökkent a támogatottság"
+    },
     "race": {
+      "activeBadge": "{{title}} is zajlik",
       "lead": "Vezetsz",
       "tight": "Fej fej mellett",
       "behind": "Hátrányban",
@@ -440,7 +468,8 @@
     "scope": {
       "district": "Körzet",
       "national": "Országos",
-      "city": "Fővárosi"
+      "city": "Fővárosi",
+      "race": "Elnöki"
     },
     "status": {
       "safe": "Biztos",
@@ -454,6 +483,7 @@
     "nationalSubtitle": "pártlista, becsült",
     "cityTitle": "Fővárosi becslés",
     "citySubtitle": "jelöltek, becsült",
+    "raceSubtitle": "elnökjelöltek, becsült",
     "margin": "Hibahatár",
     "help": {
       "toggle": "Mit jelentenek a becslés adatai?",

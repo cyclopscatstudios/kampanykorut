@@ -83,3 +83,23 @@
     @apply h-auto max-w-full rounded-md;
   }
 }
+
+@keyframes race-bar-sweep {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.race-bar-sweep {
+    animation: race-bar-sweep 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .race-bar-sweep {
+    animation: none;
+  }
+}

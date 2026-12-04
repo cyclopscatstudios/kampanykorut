@@ -1,3 +1,4 @@
+import type { RaceView } from "@shared/domain";
 import { AreaIssueView } from "@shared/domain/political/Issues";
 import { CandidateListData, RawParty } from "@shared/types";
 import { Icon } from "@shared/ui/Icon";
@@ -29,6 +30,7 @@ interface DistrictEstimateProps {
   isMayoral: boolean;
   issues?: AreaIssueView[];
   visitChange?: VisitChange;
+    race?: RaceView;
 }
 
 export function DistrictEstimate({
@@ -40,34 +42,48 @@ export function DistrictEstimate({
   isMayoral,
   issues = [],
   visitChange,
+    race,
 }: DistrictEstimateProps) {
   const [scope, setScope] = useState<EstimateScope>("district");
+    const activeScope: EstimateScope =
+        scope === "race" && !race ? "district" : scope;
 
-  const isNational = scope === "national";
-  const deltas = isNational
-    ? visitChange?.national
-    : district && visitChange?.districts[districtKey(district)]?.deltas;
+    const isRace = activeScope === "race";
+    const isNational = activeScope === "national";
+    const deltas = isRace
+        ? undefined
+        : isNational
+            ? visitChange?.national
+            : district && visitChange?.districts[districtKey(district)]?.deltas;
   const estimate = getScopedEstimate({
-    scope,
+        scope: activeScope,
     district,
     swingFactor,
     parties,
     nationalPercentages,
+        race,
   });
 
-  const title = isNational
-    ? t(isCityMap ? "estimatePanel.cityTitle" : "estimatePanel.nationalTitle")
-    : district && getDistrictTitle(district, isCityMap);
-  const subtitle = isNational
-    ? t(
-        isCityMap
-          ? "estimatePanel.citySubtitle"
-          : "estimatePanel.nationalSubtitle",
-      )
-    : district &&
-      (district.telepules === district.megye
-        ? t("estimatePanel.districtSubtitle")
-        : `${district.telepules} · ${t("estimatePanel.districtSubtitle")}`);
+    const title = isRace
+        ? race?.title
+        : isNational
+            ? t(isCityMap ? "estimatePanel.cityTitle" : "estimatePanel.nationalTitle")
+            : district && getDistrictTitle(district, isCityMap);
+    const subtitle = isRace
+        ? t("estimatePanel.raceSubtitle")
+        : isNational
+            ? t(
+                isCityMap
+                    ? "estimatePanel.citySubtitle"
+                    : "estimatePanel.nationalSubtitle",
+            )
+            : district &&
+            (district.telepules === district.megye
+                ? t("estimatePanel.districtSubtitle")
+                : `${district.telepules} · ${t("estimatePanel.districtSubtitle")}`);
+    const scopes: readonly EstimateScope[] = race
+        ? (["district", "national", "race"] as const)
+        : (["district", "national"] as const);
 
   return (
     <div className="flex h-full flex-col gap-3.5 px-5 pt-4.5 pb-4">
@@ -82,8 +98,8 @@ export function DistrictEstimate({
             </div>
             <StatusTag
               estimate={estimate}
-              isNational={isNational}
-              isMayoral={isMayoral}
+                            isNational={isNational || isRace}
+                            isMayoral={isMayoral || isRace}
             />
           </div>
           <div className="flex min-h-0 flex-col gap-3 overflow-y-auto pb-5 [mask-image:linear-gradient(to_bottom,black_calc(100%-24px),transparent)]">
@@ -92,15 +108,15 @@ export function DistrictEstimate({
                 key={row.partyId}
                 row={row}
                 isLeader={estimate.leader?.partyId === row.partyId}
-                showParty={!isNational && !!row.candidateName}
-                partyNameOnly={isNational}
+                                showParty={!isNational && !isRace && !!row.candidateName}
+                                partyNameOnly={isNational || isRace}
                 scale={getBarScale(estimate)}
                 delta={deltas?.[row.partyId]}
                 deltaDigits={isNational ? 1 : 0}
               />
             ))}
           </div>
-          {!isNational && <AreaIssues issues={issues} />}
+                    {!isNational && !isRace && <AreaIssues issues={issues} />}
         </>
       ) : (
         <div className="flex flex-1 items-center justify-center text-center text-sm font-light text-slate-400">
@@ -122,15 +138,16 @@ export function DistrictEstimate({
           )}
         </span>
         <div className="flex gap-0.5 rounded-md border border-white/8 bg-slate-950/60 p-0.5">
-          {(["district", "national"] as const).map((option) => (
+                    {scopes.map((option) => (
             <button
               key={option}
               type="button"
-              aria-pressed={scope === option}
+                            aria-pressed={activeScope === option}
+                            data-testid={`estimateScope-${option}`}
               onClick={() => setScope(option)}
               className={classNames(
                 "cursor-pointer rounded px-2 py-1 text-xs font-semibold",
-                scope === option
+                                activeScope === option
                   ? "bg-white/10 text-white"
                   : "text-slate-400 hover:text-slate-200",
               )}

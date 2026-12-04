@@ -1,4 +1,4 @@
-import { isCityDistrictMap } from "@shared/domain";
+import { isCityDistrictMap, type RaceView } from "@shared/domain";
 import {
   CandidateListData,
   CurrentView,
@@ -54,6 +54,7 @@ interface MapCreatorProps {
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
+    race?: RaceView;
 }
 
 export function MapCreator({
@@ -72,6 +73,7 @@ export function MapCreator({
   isReturning,
   mapOverlay,
   visitChange,
+    race,
 }: MapCreatorProps) {
   const swingFactor = getSwingFactorByDistrict(selectedDistrict);
   const [view, setView] = useState<MapViewMode>("map");
@@ -187,6 +189,7 @@ export function MapCreator({
             changes={changes}
             fills={decidedFills}
             visitChange={visitChange?.change}
+                        race={race}
           />
         )}
       </div>

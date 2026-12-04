@@ -2300,6 +2300,42 @@
     ]
   },
   {
+    "id": "haborus_esely_korai_nyito",
+    "label": "Háborús esély: a pozsonyi béke visszhangja",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -5
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "haborus_esely_d1",
     "label": "Háborús esély: Vilmos levele",
     "once": true,
@@ -2717,6 +2753,11 @@
               "fuggetlensegi": -0.5,
               "nemzetisegi": 0.5
             }
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
           }
         ]
       },
@@ -2818,6 +2859,11 @@
               "bekepart": 0.4,
               "nemzetisegi": 0.3
             }
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
           }
         ]
       }
@@ -2878,6 +2924,11 @@
             "type": "set-county-status",
             "megyekods": [8, 9],
             "status": "active"
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -20
           }
         ]
       }
@@ -4056,6 +4107,15 @@
             "params": {
               "fuggetlensegi": 0.3
             }
+          },
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 0
+          },
+          {
+            "type": "resolve-meter",
+            "meterId": "haborus_esely"
           }
         ]
       }

@@ -1,5 +1,6 @@
 import { CampaignAction, CampaignState, Condition } from "@shared/types";
 import {
+    buildActionOverview,
   chooseAction,
   getPendingAction,
   resolveActionTones,
@@ -92,4 +93,28 @@ describe("CampaignActions", () => {
       "toneWhen",
     );
   });
+
+    it("reports a placeholder overview before a choice and the chosen option afterwards", () => {
+        expect(buildActionOverview(withOutcome("completed"), config)).toEqual({
+            hasActions: true,
+        });
+        const chosen = chooseAction(
+            withOutcome("completed"),
+            config,
+            "rush",
+            "limited",
+        );
+        expect(buildActionOverview(chosen, config)).toEqual({
+            hasActions: true,
+            chosen: {
+                actionId: "rush",
+                actionTitle: "Merre indul a hajrá?",
+                optionId: "limited",
+                title: "limited",
+                caption: "limited",
+                description: "limited",
+                opponent: undefined,
+            },
+        });
+    });
 });

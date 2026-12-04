@@ -537,7 +537,8 @@
       "id": "haborus_esely",
       "title": "Esély a háborúra",
       "icon": "exclamation-triangle-fill",
-      "description": "Vilmos porosz herceg levele után Bécs fegyveres beavatkozást fontolgat. A döntéseid folyamatosan változtatják az esélyt. A válság végén dől el, hogy kitör-e a háború. Ha három jó döntést hozol, a béke biztos."
+      "initialValue": 30,
+      "description": "A pozsonyi béke törékeny, Bécs és a nagyhatalmak minden lépésedet figyelik. A döntéseid folyamatosan változtatják a háborús veszélyt — köztársaság esetén a válság végén dől el, hogy kitör-e a háború; alkotmányos monarchiával a nagyhatalmak megnyugszanak."
     }
   ],
   "actions": [

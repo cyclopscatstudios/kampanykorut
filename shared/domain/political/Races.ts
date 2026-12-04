@@ -51,14 +51,27 @@ export interface RaceRegionView {
   playerShare?: number;
 }
 
+export interface RaceRegionDetail extends RaceRegionView {
+    megyekods: number[];
+    shares?: Record<string, number>;
+    margin?: number;
+}
+
 export interface RaceResultSummary {
   ranked: RaceCandidateView[];
+    player: RaceCandidateView;
+    rival?: RaceCandidateView;
+    winner?: RaceCandidateView;
   winnerId?: string;
   margin: number;
-  regions: RaceRegionView[];
+    regions: RaceRegionDetail[];
   regionsWon: number;
+    regionsLost: number;
+    regionsSeceded: number;
   regionsCounted: number;
+    closestRegionId?: string;
   colors: Record<string, string>;
+    portraits: Record<string, string>;
 }
 
 export function getRaces(
@@ -269,6 +282,7 @@ function getStrictWinnerId(shares: Record<string, number>): string | undefined {
 export function buildRaceViews(
   state: CampaignState,
   config: RaceConfig,
+    estimatedVotes?: Record<string, number>,
 ): RaceView[] {
   const recorded = state.politicalDashboard?.races ?? {};
   return getRaces(config).flatMap((race) => {
@@ -276,22 +290,22 @@ export function buildRaceViews(
     if (!current?.shares || !current.playerId || !current.candidateIds) {
       return [];
     }
-    const shares = current.shares;
-    const candidates = current.candidateIds.flatMap((id) => {
+        const activeCandidates = current.candidateIds.flatMap((id) => {
       const candidate = race.candidates.find((c) => c.id === id);
-      return candidate
-        ? [
-            {
-              id,
-              name: candidate.name,
-              initials: candidate.initials ?? initialsOf(candidate.name),
-              color: candidateColor(candidate, config.electionConfig?.parties),
-              share: shares[id] ?? 0,
-              player: id === current.playerId,
-            },
-          ]
-        : [];
+            return candidate ? [candidate] : [];
     });
+        const shares =
+            estimatedVotes && Object.keys(estimatedVotes).length > 0
+                ? computeRaceShares(activeCandidates, estimatedVotes, current.bonus)
+                : current.shares;
+        const candidates = activeCandidates.map((candidate) => ({
+            id: candidate.id,
+            name: candidate.name,
+            initials: candidate.initials ?? initialsOf(candidate.name),
+            color: candidateColor(candidate, config.electionConfig?.parties),
+            share: shares[candidate.id] ?? 0,
+            player: candidate.id === current.playerId,
+        }));
     const playerShare = shares[current.playerId] ?? 0;
     const rival = Math.max(
       ...candidates.filter((c) => !c.player).map((c) => c.share),
@@ -341,11 +355,11 @@ export function getPrimaryRaceOutcome(
   return getPrimaryRaceView(state, config)?.outcome;
 }
 
-export function buildRaceRegions(
+function buildRaceRegionDetails(
   state: CampaignState,
   config: RaceConfig,
   raceId: string,
-): RaceRegionView[] {
+): RaceRegionDetail[] {
   const race = getRaces(config).find((r) => r.id === raceId);
   const current = state.politicalDashboard?.races?.[raceId];
   const resultRegions = state.results?.regions;
@@ -381,17 +395,45 @@ export function buildRaceRegions(
       (region.megyekods.length > 0 &&
         region.megyekods.every((m) => seceded.has(m)))
     ) {
-      return { id: region.id, name: region.name, seceded: true };
+            return {
+                id: region.id,
+                name: region.name,
+                megyekods: region.megyekods,
+                seceded: true,
+            };
     }
     const shares = computeRaceShares(candidates, region.votes, current.bonus);
+        const ordered = Object.values(shares).sort((a, b) => b - a);
+        const margin = ordered.length > 1 ? round(ordered[0] - ordered[1]) : 0;
     return {
       id: region.id,
       name: region.name,
+            megyekods: region.megyekods,
       seceded: false,
       winnerId: getStrictWinnerId(shares),
       playerShare: shares[playerId],
+            shares,
+            margin,
     };
   });
+}
+
+export function buildRaceRegions(
+    state: CampaignState,
+    config: RaceConfig,
+    raceId: string,
+): RaceRegionView[] {
+    return buildRaceRegionDetails(state, config, raceId).map((region) =>
+        region.seceded
+            ? { id: region.id, name: region.name, seceded: true }
+            : {
+                id: region.id,
+                name: region.name,
+                seceded: false,
+                winnerId: region.winnerId,
+                playerShare: region.playerShare,
+            },
+    );
 }
 
 export function buildRaceResultSummary(
@@ -399,29 +441,55 @@ export function buildRaceResultSummary(
   state: CampaignState,
   config: RaceConfig,
 ): RaceResultSummary {
-  const regions = buildRaceRegions(state, config, race.id);
+    const regions = buildRaceRegionDetails(state, config, race.id);
   const ranked = [...race.candidates].sort((a, b) => b.share - a.share);
-  const winnerId =
+    const { player, rival } = getRaceMatchupCandidates(race);
+    const winner =
     ranked.length > 1 && ranked[0].share === ranked[1].share
       ? undefined
-      : ranked[0]?.id;
-  const playerId = race.candidates.find((c) => c.player)?.id;
-  const regionsWon = regions.filter(
-    (r) => !r.seceded && r.winnerId !== undefined && r.winnerId === playerId,
+            : ranked[0];
+    const winnerId = winner?.id;
+    const playerId = player.id;
+    const counted = regions.filter((r) => !r.seceded);
+    const regionsWon = counted.filter(
+        (r) => r.winnerId !== undefined && r.winnerId === playerId,
   ).length;
-  const regionsCounted = regions.filter((r) => !r.seceded).length;
+    const regionsLost = counted.filter(
+        (r) => r.winnerId !== undefined && r.winnerId !== playerId,
+    ).length;
+    const regionsSeceded = regions.length - counted.length;
+    const closestRegionId = [...counted].sort(
+        (a, b) => (a.margin ?? 100) - (b.margin ?? 100),
+    )[0]?.id;
   const margin =
     ranked.length > 1 ? round(ranked[0].share - ranked[1].share) : 0;
   const colors = Object.fromEntries(
     race.candidates.map((c) => [c.id, c.color]),
   );
+    const playerPartyId = state.playerSide?.partyId;
+    const playerCandidateId =
+        state.playerSide?.activeCandidateId ?? state.playerSide?.candidateId;
+    const playerPortrait = config.electionConfig?.electionAssets
+        ?.find((a) => a.id === playerPartyId)
+        ?.candidateAssets?.find((c) => c.id === playerCandidateId)?.portrait;
+    const portraits: Record<string, string> = {};
+    if (playerPortrait) {
+        portraits[playerId] = playerPortrait;
+    }
   return {
     ranked,
+        player,
+        rival,
+        winner,
     winnerId,
     margin,
     regions,
     regionsWon,
-    regionsCounted,
+        regionsLost,
+        regionsSeceded,
+        regionsCounted: counted.length,
+        closestRegionId,
     colors,
+        portraits,
   };
 }

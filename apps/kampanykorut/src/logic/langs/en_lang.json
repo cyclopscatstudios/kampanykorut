@@ -271,12 +271,24 @@
     "race": {
       "won": "You won",
       "lost": "You lost",
-      "elected": "✓ Elected",
+      "elected": "Elected",
+      "wonBy": "{{name}} won",
+      "tie": "Tie",
       "margin": "Margin: {{margin}} points",
+      "marginShort": "+{{margin}} pp",
+      "majorityLine": "50%",
       "regions": "By region",
       "regionsWon": "You won {{won}} of {{total}} regions",
+      "regionsTally": "{{won}}–{{lost}} regions",
+      "regionsSecededCount": "{{count}} seceded",
       "seceded": "{{region}}: seceded, did not vote",
-      "regionsHint": "Each cell has the colour of the region's winner; the number is your share. Seceded regions are grey."
+      "secededBadge": "Seceded, did not vote",
+      "closestBattle": "Closest battleground",
+      "filterAll": "All",
+      "filterWon": "Won",
+      "filterLost": "Lost",
+      "clickMapHint": "Select a region on the map or in the list.",
+      "regionsHint": "Each colour marks the region's winner; deeper shades show a wider lead."
     }
   },
   "gameHeader": {
@@ -343,7 +355,27 @@
     "relations": {
       "new": "New"
     },
+    "visitChange": {
+        "title": "Effect of your visit",
+        "subtitle": "Estimated change, based on the poll average",
+        "national": "{{party}} national list",
+        "city": "{{party}} city-wide result",
+        "gained_one": "Took the lead in {{count}} district",
+        "gained_other": "Took the lead in {{count}} districts",
+        "lost_one": "Lost the lead in {{count}} district",
+        "lost_other": "Lost the lead in {{count}} districts",
+        "noneToggle": "Why is there no change?",
+        "none": "The polls show no change larger than half a percentage point.",
+        "close": "Close summary",
+        "up": "up {{value}} percentage points",
+        "down": "down {{value}} percentage points",
+        "countUp_one": "Support rose in {{count}} district",
+        "countUp_other": "Support rose in {{count}} districts",
+        "countDown_one": "Support fell in {{count}} district",
+        "countDown_other": "Support fell in {{count}} districts"
+    },
     "race": {
+      "activeBadge": "{{title}} is underway",
       "lead": "You lead",
       "tight": "Neck and neck",
       "behind": "Behind",
@@ -445,7 +477,8 @@
     "scope": {
       "district": "District",
       "national": "National",
-      "city": "Citywide"
+      "city": "Citywide",
+      "race": "Presidential"
     },
     "status": {
       "safe": "Safe",
@@ -459,6 +492,7 @@
     "nationalSubtitle": "party list, estimated",
     "cityTitle": "Citywide estimate",
     "citySubtitle": "candidates, estimated",
+    "raceSubtitle": "presidential candidates, estimated",
     "margin": "Margin of error",
     "help": {
       "toggle": "What do the estimate figures mean?",

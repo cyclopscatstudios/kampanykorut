@@ -10,6 +10,7 @@ import {
 } from "@logic/view/PoliticalDashboard";
 import {
   autoSelectCompletedFocus,
+    buildActionOverview,
   buildFocusOverview,
   buildMeterViews,
   buildRaceViews,
@@ -103,6 +104,10 @@ export function PoliticalDashboardPage() {
     }
   }, [state, stored, stateEngine]);
 
+    const actionOverview = useMemo(
+        () => (state ? buildActionOverview(state, config) : undefined),
+        [state, config],
+    );
   const meters = useMemo(
     () => (state ? buildMeterViews(state, config) : []),
     [state, config],
@@ -224,6 +229,7 @@ export function PoliticalDashboardPage() {
             <OverviewTab
               overview={overview}
               focus={focusOverview}
+                            action={actionOverview}
               meters={meters}
               races={races}
               onOpenFocuses={() => setTab("focuses")}
