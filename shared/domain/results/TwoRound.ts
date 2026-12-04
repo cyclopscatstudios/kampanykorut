@@ -21,7 +21,7 @@ export function getSecondRoundTransfers(
 ): SecondRoundTransfers | undefined {
   const config = getParliamentaryConfig(electionConfig);
   return isTwoRoundMixedElection(config)
-    ? config.election.transfers
+    ? (config.election.transfers ?? {})
     : undefined;
 }
 
