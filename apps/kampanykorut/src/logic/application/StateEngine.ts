@@ -28,6 +28,12 @@ type AutoSaveRegistryEntry = {
   sessionId: string;
 };
 
+type CurrentSession = {
+  sessionId: string;
+  state?: CampaignState | null;
+  history?: HistoryItem[] | null;
+};
+
 export function toStoredCampaignState(state: CampaignState): CampaignState {
   if (!state.pollingOpnions) {
     return state;
@@ -48,6 +54,8 @@ export type ClearTypes = "restart" | "exit";
 
 @singleton()
 export class StateEngine extends Emitter<CampaignState> {
+  private current: CurrentSession = { sessionId: "" };
+
   constructor(
     private gameConfigEngine: ConfigEngine,
     private voterEnvironment: VoterEnvironment,
@@ -86,15 +94,9 @@ export class StateEngine extends Emitter<CampaignState> {
   }
 
   getHistory(): HistoryItem[] | null {
-    const sessionId = this.getSessionId();
-    const history = this.storage.getItem(
-      "turnHistory",
-      "localStorage",
-      sessionId,
-    );
-    return history
-      ? this.trimToCommittedTurns(readTurnHistory(history), sessionId)
-      : null;
+    const { sessionId } = this.currentSession();
+    const history = this.getStoredHistory();
+    return history ? this.trimToCommittedTurns(history, sessionId) : null;
   }
 
   getSavedGameSessions() {
@@ -198,13 +200,11 @@ export class StateEngine extends Emitter<CampaignState> {
   }
 
   getCampaignState(): CampaignState | null {
-    const sessionId = this.getSessionId();
-    const savedState = this.storage.getItem(
-      "campaignState",
-      "localStorage",
-      sessionId,
-    );
-    return savedState ? JSON.parse(savedState) : null;
+    const session = this.currentSession();
+    if (session.state === undefined) {
+      session.state = this.getCampaignStateById(session.sessionId);
+    }
+    return session.state;
   }
 
   getTurnHistory() {
@@ -212,7 +212,7 @@ export class StateEngine extends Emitter<CampaignState> {
   }
 
   private trimToCommittedTurns(history: HistoryItem[], sessionId: string) {
-    const turn = this.getCampaignStateById(sessionId)?.turn;
+    const turn = this.getCampaignState()?.turn;
     if (turn === undefined || history.length <= turn) {
       return history;
     }
@@ -315,6 +315,7 @@ export class StateEngine extends Emitter<CampaignState> {
         this.restoreItem(`turnHistory-${targetSessionId}`, previousHistory);
         return false;
       }
+      this.forgetSession(targetSessionId);
       this.touchAutoSaveTimestamp(targetSessionId);
       if ((state.turn ?? 0) > 0) {
         this.registerAutoSaveSession(campaignId, targetSessionId);
@@ -358,20 +359,14 @@ export class StateEngine extends Emitter<CampaignState> {
 
   saveToSlot(sessionName?: string, existingId?: string) {
     const sessionId = this.getSessionId();
-    const raw = this.storage.getItem(
-      "campaignState",
-      "localStorage",
-      sessionId,
-    );
-    const currentState = raw
-      ? JSON.parse(raw)
-      : this.stateHandler.get("campaignState");
+    const storedState = this.getCampaignState();
+    const currentState = storedState ?? this.stateHandler.get("campaignState");
     const campaignId = currentState?.activeCampaignId;
     if (!campaignId || campaignId === DEFAULT_CAMPAIGN_ID) {
       log.error("no campaign id found, skipping slot save", {
         sessionId,
         campaignId,
-        hasStoredState: Boolean(raw),
+        hasStoredState: Boolean(storedState),
       });
       return;
     }
@@ -508,7 +503,7 @@ export class StateEngine extends Emitter<CampaignState> {
   }
 
   clearGameState(type: ClearTypes) {
-    const state = this.getCurrentCampaignState();
+    const state = this.getCampaignState();
     const sessionId = this.getSessionId();
     log.info("Clearing game state", {
       type,
@@ -553,25 +548,30 @@ export class StateEngine extends Emitter<CampaignState> {
   updateCampaignState(state: Partial<CampaignState> | null) {
     if (!state) {
       log.debug("Clearing campaign session");
-      const sessionId = this.getSessionId();
+      const session = this.currentSession();
+      session.state = null;
       this.stateHandler.set("campaignState", null);
-      this.storage.clearItem(`campaignState-${sessionId}`, "localStorage");
+      this.storage.clearItem(
+        `campaignState-${session.sessionId}`,
+        "localStorage",
+      );
       return;
     }
 
-    const sessionId = this.getSessionId();
-    const currentCampaignState = this.getCurrentCampaignState();
+    const session = this.currentSession();
+    const { sessionId } = session;
 
     const updated = {
-      ...(currentCampaignState ?? {}),
+      ...(this.getCampaignState() ?? {}),
       ...state,
     } as CampaignState;
 
     this.stateHandler.set("campaignState", updated);
 
+    session.state = toStoredCampaignState(updated);
     this.storage.setItem(
       `campaignState-${sessionId}`,
-      JSON.stringify(toStoredCampaignState(updated)),
+      JSON.stringify(session.state),
       "localStorage",
     );
     this.touchAutoSaveTimestamp(sessionId);
@@ -590,31 +590,38 @@ export class StateEngine extends Emitter<CampaignState> {
     return storedCampaignState ? JSON.parse(storedCampaignState) : null;
   }
 
-  private getCurrentCampaignState() {
+  private currentSession() {
     const sessionId = this.getSessionId();
-    const storedCampaignState = this.storage.getItem(
-      "campaignState",
-      "localStorage",
-      sessionId,
-    );
-    const parsed = storedCampaignState
-      ? (JSON.parse(storedCampaignState) as CampaignState)
-      : null;
-    return parsed;
+    if (this.current.sessionId !== sessionId) {
+      this.current = { sessionId };
+    }
+    return this.current;
+  }
+
+  private forgetSession(sessionId: string) {
+    if (this.current.sessionId === sessionId) {
+      this.current = { sessionId: "" };
+    }
+  }
+
+  private getStoredHistory() {
+    const session = this.currentSession();
+    if (session.history === undefined) {
+      const raw = this.storage.getItem(
+        "turnHistory",
+        "localStorage",
+        session.sessionId,
+      );
+      session.history = raw ? readTurnHistory(raw) : null;
+    }
+    return session.history;
   }
 
   private updateTurnHistory(historyItem: HistoryItem) {
-    const sessionId = this.getSessionId();
-    const currentHistory = this.storage.getItem(
-      "turnHistory",
-      "localStorage",
-      sessionId,
-    );
-    let newHistory: HistoryItem[] = [];
-    if (currentHistory) {
-      newHistory = readTurnHistory(currentHistory);
-    }
-    newHistory.push(historyItem);
+    const session = this.currentSession();
+    const { sessionId } = session;
+    const newHistory = [...(this.getStoredHistory() ?? []), historyItem];
+    session.history = newHistory;
     const value = writeTurnHistory(newHistory);
     this.storage.setItem(`turnHistory-${sessionId}`, value, "localStorage");
     this.touchAutoSaveTimestamp(sessionId);
@@ -659,10 +666,13 @@ export class StateEngine extends Emitter<CampaignState> {
     if (!campaignId || campaignId === DEFAULT_CAMPAIGN_ID) {
       return;
     }
+    const current = this.getAutoSaveRegistry();
+    const latest = current.at(-1);
+    if (latest?.sessionId === sessionId && latest.campaignId === campaignId) {
+      return;
+    }
     const registry = [
-      ...this.getAutoSaveRegistry().filter(
-        (entry) => entry.sessionId !== sessionId,
-      ),
+      ...current.filter((entry) => entry.sessionId !== sessionId),
       { campaignId, sessionId },
     ];
     const pruned = registry.splice(
@@ -723,6 +733,7 @@ export class StateEngine extends Emitter<CampaignState> {
   }
 
   private clearSessionStorage(sessionId: string) {
+    this.forgetSession(sessionId);
     this.storage.clearItem(`campaignState-${sessionId}`, "localStorage");
     this.storage.clearItem(`turnHistory-${sessionId}`, "localStorage");
     this.storage.clearItem(`autoSaveTimestamp-${sessionId}`, "localStorage");

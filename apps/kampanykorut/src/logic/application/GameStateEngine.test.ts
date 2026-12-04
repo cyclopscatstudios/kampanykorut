@@ -1257,6 +1257,44 @@ describe("StateEngine", () => {
       expect(stored.turn).toBe(5);
     });
 
+    it("serves repeated reads from memory instead of storage", () => {
+      const { engine } = makeEngine();
+      engine.updateCampaignState({
+        activeCampaignId: "c-1",
+        turn: 1,
+        isEnded: false,
+      });
+      engine.saveState("turnHistory", { questionId: "q1", answerId: "a1" });
+      mem.getItem.mockClear();
+
+      engine.getCampaignState();
+      engine.getHistory();
+
+      expect(mem.getItem).not.toHaveBeenCalledWith(
+        `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
+      );
+      expect(mem.getItem).not.toHaveBeenCalledWith(
+        `kampanykorut_turnHistory-${FIXED_SESSION_ID}`,
+      );
+    });
+
+    it("does not rewrite the auto-save registry when the session is already the latest", () => {
+      const { engine } = makeEngine();
+      engine.updateCampaignState({
+        activeCampaignId: "c-1",
+        turn: 1,
+        isEnded: false,
+      });
+      mem.setItem.mockClear();
+
+      engine.updateCampaignState({ turn: 2 });
+
+      expect(mem.setItem).not.toHaveBeenCalledWith(
+        "kampanykorut_autoSaveRegistry",
+        expect.anything(),
+      );
+    });
+
     it("clears localStorage and in-memory state when called with null", () => {
       const { engine } = makeEngine();
       engine.updateCampaignState({
