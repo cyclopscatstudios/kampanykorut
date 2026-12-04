@@ -20,7 +20,6 @@ import {
   needsCoalitionOffer,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
-import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import {
   Answer,
   CampaignState,
@@ -182,20 +181,13 @@ export function useElectionState(campaignId: string) {
     rawAnswer,
     decision,
   }: PendingTurn): CampaignState => {
-    let persisted = true;
-    const stopListening = container.resolve(StorageEngine).onWriteError(() => {
-      persisted = false;
-    });
-    try {
-      preserveState(rawAnswer, newGameState, decision);
-    } finally {
-      stopListening();
-    }
-    track("turn_committed", {
-      ...runProperties,
-      turn: newGameState.turn,
-      persisted,
-    });
+    void preserveState(rawAnswer, newGameState, decision).then((persisted) =>
+      track("turn_committed", {
+        ...runProperties,
+        turn: newGameState.turn,
+        persisted,
+      }),
+    );
     return newGameState;
   };
 
@@ -336,8 +328,9 @@ export function useElectionState(campaignId: string) {
       turn: newGameState.turn,
       results: newGameState.results,
     } as HistoryItem;
-    persistTurn(historyEntry, newGameState);
+    const persisted = persistTurn(historyEntry, newGameState);
     setGameState(newGameState);
+    return persisted;
   };
 
   const candidates = gameState?.candidates;

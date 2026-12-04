@@ -5,10 +5,10 @@ import { db } from "./db";
 function turn(sessionId: string, n: number) {
   return {
     sessionId,
-    turn: n,
+    index: n,
     questionId: `q${n}`,
     answerId: "a",
-  } as HistoryItem & { sessionId: string };
+  } as HistoryItem & { sessionId: string; index: number };
 }
 
 describe("db", () => {
@@ -22,16 +22,17 @@ describe("db", () => {
       await db.turns.bulkPut([turn("s1", 2), turn("s1", 1), turn("s2", 1)]);
       await db.sessions.put({
         sessionId: "s1",
-        campaignId: "c",
         state: { activeCampaignId: "c", turn: 2 } as never,
-        turn: 2,
         updatedAt: 1,
       });
     });
 
-    const turns = await db.turns.where("sessionId").equals("s1").sortBy("turn");
+    const turns = await db.turns
+      .where("sessionId")
+      .equals("s1")
+      .sortBy("index");
     expect(turns.map((t) => t.questionId)).toEqual(["q1", "q2"]);
-    expect((await db.sessions.get("s1"))?.turn).toBe(2);
+    expect((await db.sessions.get("s1"))?.state?.turn).toBe(2);
   });
 
   it("writes nothing when the transaction fails", async () => {
