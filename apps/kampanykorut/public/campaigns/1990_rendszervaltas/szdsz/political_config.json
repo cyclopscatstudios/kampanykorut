@@ -56,7 +56,7 @@
     {
       "id": "nyitott_aktak",
       "title": "Nincs bocsánat",
-      "icon": "/images/1990_rendszervaltas/nyitott_aktak_badge.png",
+      "icon": "/images/1990_rendszervaltas/nyitott_aktak_badge.webp",
       "summary": "Teljes nyilvánosság, valódi elszámoltatás",
       "description": "A rendszerváltás nem jelenthet felmentést a múlt bűnei alól. Követeld az állambiztonsági akták teljes nyilvánosságát és a pártállam visszaéléseinek feltárását, még akkor is, ha az politikai konfliktusokkal jár. Az új köztársaságban ne juthassanak ismét hatalomhoz azok, akik évtizedeken át a diktatúrát szolgálták.",
       "completeWhen": {

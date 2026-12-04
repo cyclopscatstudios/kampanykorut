@@ -34,7 +34,7 @@
     {
       "id": "nemzeti_megujulas",
       "title": "Nemzeti megújulás",
-      "icon": "/images/1990_rendszervaltas/nemzeti_megujulas.png",
+      "icon": "/images/1990_rendszervaltas/nemzeti_megujulas.webp",
       "summary": "Népi-nemzeti hang",
       "description": "Az ország sorsa a falvakban dől el, távol a városi értelmiség kávéházaitól. Vállald büszkén az MDF népi-nemzeti hagyományait, és állj ki a magyar falvak és a határon túli magyarok ügyéért. Adj hangot a választáson a negyven éve elhallgattatott jobboldalnak.",
       "completeWhen": {
@@ -64,7 +64,7 @@
     {
       "id": "kerekasztal_utja",
       "title": "Békés átmenet",
-      "icon": "/images/1990_rendszervaltas/bekes_atmenet.png",
+      "icon": "/images/1990_rendszervaltas/bekes_atmenet.webp",
       "summary": "Számonkérés bosszú nélkül",
       "description": "Ragaszkodj a kerekasztal-tárgyalásokon aláírt megállapodáshoz, és vezesd át az országot békésen a demokráciába. Negyven év megosztottsága után teremtsd meg a nemzeti megbékélés alapjait.",
       "completeWhen": {
@@ -111,7 +111,7 @@
     {
       "id": "polgari_blokk",
       "title": "Polgári blokk",
-      "icon": "/images/1990_rendszervaltas/polgari_blokk.webp",
+      "icon": "/images/1990_rendszervaltas/polgari_blokk_badege.webp",
       "summary": "Szövetség a kisgazdákkal és a KDNP-vel",
       "description": "Köss alkut az MDF természetes szövetségeseivel, a kisgazdákkal és a kereszténydemokratákkal. Teremts egyetértést a földkérdésben és az egyházak szerepében, és rakd le egy közös jobboldali kormány alapjait.",
       "completeWhen": {
