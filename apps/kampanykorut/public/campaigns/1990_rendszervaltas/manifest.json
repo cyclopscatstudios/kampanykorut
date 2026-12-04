@@ -5,13 +5,14 @@
   },
   "listing": {
     "id": "1990_rendszervaltas",
-    "label": "1990: Rendszerváltás (vázlat)",
-    "description": "Az első szabad országgyűlési választás, 1990. január 5. és április 8. között. Antall József MDF-je a Duna-gate után az SZDSZ mögül indul: 176 egyéni körzet két fordulóval, 152 területi és 58 országos listás hely. Vázlat, a második forduló kérdései még hiányoznak.",
+    "label": "1990: A harmadik Magyar Köztársaság",
+    "description": "Az első szabad országgyűlési választás, 1990. január 5. és április 8. között. Antall József MDF-je a Duna-gate után az SZDSZ mögül indul: 176 egyéni körzet két fordulóval, alku a fordulók között, és a végén koalíciót kell építeni.",
     "year": 1990,
-    "tags": ["test"],
+    "tags": ["historical"],
     "campaignBanner": "default-banner.webp",
     "thinCampaignBanner": "default-banner-thin.webp",
-    "status": "draft"
+    "status": "published",
+    "addedAt": "2026-12-03"
   },
   "files": {
     "electionConfig": "election_config.json",
@@ -26,7 +27,8 @@
           "answerEffect": "mdf/antall_jozsef/answer_effects.json",
           "advisorFeedback": "mdf/antall_jozsef/advisor_feedback.json",
           "advisorFeedbackAssets": "mdf/antall_jozsef/advisor_feedback_assets.json",
-          "campaignEvents": "mdf/antall_jozsef/campaign_events.json"
+          "campaignEvents": "mdf/antall_jozsef/campaign_events.json",
+          "endResults": "mdf/antall_jozsef/end_results.json"
         }
       }
     },

@@ -5,13 +5,79 @@
     "partners": [
       {
         "partyId": "fkgp",
+        "acceptWhen": {
+          "not": {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "szovetsegesek",
+                "answerId": "D"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "egyuttmukodes_hatarai",
+                "answerId": "D"
+              },
+              {
+                "and": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szovetsegesek",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "visszalepesek",
+                    "answerId": "D"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         "acceptReason": "A kisgazdák a polgári kormányban látják a földkérdés rendezését. Igent mondanak.",
-        "rejectReason": "A kisgazdák többet kérnek, mint amit adni tudsz. Nemet mondanak."
+        "rejectReason": "A kisgazdák nem felejtik el, hogyan bántál velük a két forduló között. Nemet mondanak."
       },
       {
         "partyId": "kdnp",
+        "acceptWhen": {
+          "not": {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "szovetsegesek",
+                "answerId": "D"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "egyuttmukodes_hatarai",
+                "answerId": "D"
+              }
+            ]
+          }
+        },
         "acceptReason": "A kereszténydemokraták beszállnak a polgári koalícióba.",
-        "rejectReason": "A kereszténydemokraták kimaradnak a kormányból."
+        "rejectReason": "A kereszténydemokraták úgy érzik, nem számítottál rájuk. Kimaradnak a kormányból."
+      },
+      {
+        "partyId": "szdsz",
+        "weight": 3,
+        "acceptWhen": {
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "egyuttmukodes_hatarai",
+              "answerId": "B"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "egyuttmukodes_hatarai",
+              "answerId": "D"
+            }
+          ]
+        },
+        "acceptReason": "Az SZDSZ a nyitott ajtóra hivatkozva beszáll egy nagykoalícióba, de a kormány minden lépéséért alkudni kell.",
+        "rejectReason": "Az SZDSZ nem kér a nagykoalícióból, ellenzékben marad."
       }
     ]
   }

@@ -933,7 +933,7 @@
     ]
   },
   {
-    "id": "round2_q1",
+    "id": "eredmeny_utan",
     "answers": [
       {
         "id": "A",
@@ -941,7 +941,13 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 1.0
+              "mdf": 0.5
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
             }
           }
         ]
@@ -952,8 +958,44 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.6,
-              "szdsz": -0.4
+              "mdf": 0.2,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01,
+              "szdsz": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.1
             }
           }
         ]
@@ -961,7 +1003,7 @@
     ]
   },
   {
-    "id": "round2_q2",
+    "id": "eldurvulo_kampany",
     "answers": [
       {
         "id": "A",
@@ -969,8 +1011,14 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.6,
-              "fkgp": 0.4
+              "mdf": 0.5,
+              "szdsz": -0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
             }
           }
         ]
@@ -981,7 +1029,546 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.8
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "szovetsegesek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "fkgp": 0.1,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visszalepesek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "fkgp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "fkgp": -0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "egyuttmukodes_hatarai",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.2,
+              "szdsz": 0.2,
+              "fkgp": 0.1,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabor_egyben",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "eldurvulo_kampany",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "szdsz": 0.2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tevevita",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.3
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "eldurvulo_kampany",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "mdf": -0.1,
+                  "szdsz": 0.2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reszvetel",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.04
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "helyi_szervezetek",
+                "answerId": "A"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "turnout-change",
+                "params": {
+                  "mdf": 0.01
+                }
+              }
+            ]
+          },
+          {
+            "if": [
+              {
+                "questionId": "helyi_szervezetek",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "turnout-change",
+                "params": {
+                  "mdf": 0.01
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.03
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valasztas_napja",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
             }
           }
         ]
