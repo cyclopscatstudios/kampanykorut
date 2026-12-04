@@ -4,7 +4,7 @@
     {
       "id": "nyugodt_ero",
       "title": "Nyugodt erő",
-      "icon": "shield-check",
+      "icon": "/images/1990_rendszervaltas/nyugodt_ero.png",
       "summary": "Kormányzásra kész, mérsékelt párt",
       "description": "Legyen az MDF a kiszámítható átmenet pártja. Legyél mérsékelt és válaszolj higgadtan. Győzd meg a városi középosztályt arról, hogy az MDF-re rá lehet bízni az ország kormányzását.",
       "completeWhen": {
@@ -34,7 +34,7 @@
     {
       "id": "nemzeti_megujulas",
       "title": "Nemzeti megújulás",
-      "icon": "flag-fill",
+      "icon": "/images/1990_rendszervaltas/nemzeti_megujulas.png",
       "summary": "Népi-nemzeti hang",
       "description": "Az ország sorsa a falvakban dől el, távol a városi értelmiség kávéházaitól. Vállald büszkén az MDF népi-nemzeti hagyományait, és állj ki a magyar falvak és a határon túli magyarok ügyéért. Adj hangot a választáson a negyven éve elhallgattatott jobboldalnak.",
       "completeWhen": {
@@ -63,10 +63,10 @@
     },
     {
       "id": "kerekasztal_utja",
-      "title": "Kerekasztal útja",
-      "icon": "table",
+      "title": "Békés átmenet",
+      "icon": "/images/1990_rendszervaltas/bekes_atmenet.png",
       "summary": "Számonkérés bosszú nélkül",
-      "description": "Az MDF tárgyalt és aláírt, a jogállamban számol el a múlttal. A bizonytalan és idősebb szavazóknak szól, az SZDSZ félmegoldásnak tartja.",
+      "description": "Ragaszkodj a kerekasztal-tárgyalásokon aláírt megállapodáshoz, és vezesd át az országot békésen a demokráciába. Negyven év megosztottsága után teremtsd meg a nemzeti megbékélés alapjait.",
       "completeWhen": {
         "or": [
           {
@@ -90,9 +90,9 @@
     {
       "id": "elszamoltatas",
       "title": "Elszámoltatás",
-      "icon": "folder2-open",
-      "summary": "Ügynökakták, felelősségre vonás",
-      "description": "Az akták megnyitása és a régi vezetők felelőssége a kampány középpontja. Az antikommunista szavazókat megnyeri, az MSZP keményen visszatámad.",
+      "icon": "/images/1990_rendszervaltas/elszamoltatas.png",
+      "summary": "Ügynökakták és felelősségre vonás",
+      "description": "Negyven év bűnei nem maradhatnak következmények nélkül. Követeld az ügynökakták nyilvánosságra hozatalát és a kommunista rendszer vezetőinek felelősségre vonását.",
       "completeWhen": {
         "or": [
           {
@@ -111,9 +111,9 @@
     {
       "id": "polgari_blokk",
       "title": "Polgári blokk",
-      "icon": "people-fill",
+      "icon": "/images/1990_rendszervaltas/polgari_blokk.webp",
       "summary": "Szövetség a kisgazdákkal és a KDNP-vel",
-      "description": "Előre kötött szövetség a földkérdésre és az egyházi ügyekre. A második fordulóban könnyebb az alku a partnerekkel, a városi szavazók viszont távolodnak.",
+      "description": "Köss alkut az MDF természetes szövetségeseivel, a kisgazdákkal és a kereszténydemokratákkal. Teremts egyetértést a földkérdésben és az egyházak szerepében, és rakd le egy közös jobboldali kormány alapjait.",
       "completeWhen": {
         "or": [
           {
@@ -174,10 +174,10 @@
     },
     {
       "id": "nagykoalicio",
-      "title": "Nagykoalíció",
-      "icon": "link-45deg",
-      "summary": "Közös rendszerváltás az SZDSZ-szel",
-      "description": "A két nagy ellenzéki párt együtt söpri el a régi rendszert, és tárja fel a bűneit. Az MSZP ellenségnek tekint, a kisgazdák és a KDNP kimaradnak, a Csurka-szárny lázong.",
+      "title": "Antikommunista paktum",
+      "icon": "/images/1990_rendszervaltas/mdf_szdsz_paktum.png",
+      "summary": "Közös fellépés az SZDSZ-szel az utódpárt ellen",
+      "description": "Tedd félre az SZDSZ-szel fennálló nézeteltéréseket, és ígérj közös rendszerváltást a két legnagyobb ellenzéki párt élén. Tárjátok fel az állampárt bűneit, és akadályozzátok meg az utódpárt politikai túlélését, bármi áron",
       "completeWhen": {
         "or": [
           {
@@ -219,9 +219,9 @@
     {
       "id": "jobbkozep_kormany",
       "title": "Jobbközép kormány",
-      "icon": "bank",
+      "icon": "/images/1990_rendszervaltas/jobbkozep.png",
       "summary": "Közös jelöltek, erős polgári kormány",
-      "description": "Közös jelöltek minden szoros körzetben, a cél az MDF–FKGP–KDNP kormány. Kevésbé látványos hajrá, de biztos többség.",
+      "description": "Egyezz meg a kisgazdákkal és a kereszténydemokratákkal a második fordulós visszalépésekről. A szoros körzetekben mindhárom párt a legesélyesebb jelöltet támogassa, hogy együtt többséget szerezzetek egy MDF vezette kormányhoz.",
       "completeWhen": {
         "or": [
           {
@@ -240,9 +240,9 @@
     {
       "id": "nemzeti_egyseg",
       "title": "Nemzeti egység",
-      "icon": "megaphone-fill",
-      "summary": "Csurka a hajrá arca, nagy mozgósítás",
-      "description": "A hajrában a keményebb hangok vezetnek, a vidéki tábor teljes erővel mozgósít. A városokban ez az SZDSZ-nek ad lendületet.",
+      "icon": "/images/1990_rendszervaltas/nemzeti_egyseg_badge.png",
+      "summary": "Csurka István a hajrá arca",
+      "description": "Bízd Csurka Istvánra a kampány hajráját, és hívd nagygyűlésekre a nemzeti oldal híveit. Csurka a falvakban azokat is az urnákhoz viheti, akik az első fordulóban otthon maradtak, de éles hangvétele a városokban az SZDSZ táborát is mozgósíthatja.",
       "completeWhen": {
         "or": [
           {
@@ -261,9 +261,9 @@
     {
       "id": "kozos_program",
       "title": "Közös program",
-      "icon": "file-earmark-text",
+      "icon": "/images/1990_rendszervaltas/kozos_program.png",
       "summary": "Közös kormányprogram az SZDSZ-szel",
-      "description": "A két párt közös programot hirdet a gyors rendszerváltásért. Ha sikerül, erős kormány jön, de a Csurka-szárny ezt árulásnak tartja.",
+      "description": "A rendszerváltás legfontosabb lépéseihez kétharmados többségre lesz szükség. Mondjátok ki nyíltan, hogy közös kormányzásra készültök, és már a választások előtt állapodjatok meg az új Magyarország alapjairól.",
       "completeWhen": {
         "or": [
           {
@@ -305,9 +305,9 @@
     {
       "id": "nyitott_ajto",
       "title": "Nyitott ajtó",
-      "icon": "door-open",
+      "icon": "/images/1990_rendszervaltas/nyitott_ajto.png",
       "summary": "Döntés csak a választás után",
-      "description": "Nem köteleződsz el, a választók döntése után alakítasz kormányt. Mindkét oldal bizalmatlan, de a kisgazdák és a KDNP is visszahozhatók.",
+      "description": "A koalíció kérdésére a választók adják meg a választ. Egyelőre összpontosíts az MDF választási előnyének biztosítására, hogy a kormányalakítás feltételeit te diktálhasd.",
       "completeWhen": {
         "type": "answer-selected",
         "questionId": "egyuttmukodes_hatarai",
@@ -482,21 +482,6 @@
         "calm": "Fegyelmezett",
         "tense": "Morgolódó",
         "bad": "Lázadó"
-      }
-    },
-    {
-      "id": "egyhazak",
-      "name": "Egyházak",
-      "groupId": "tarsadalom",
-      "icon": "bell-fill",
-      "tone": "calm",
-      "label": "Jóindulatú",
-      "description": "A történelmi egyházak a vallásszabadságot és az elvett ingatlanokat figyelik.",
-      "labels": {
-        "good": "Áldását adja",
-        "calm": "Jóindulatú",
-        "tense": "Óvatos",
-        "bad": "Elutasító"
       }
     },
     {
