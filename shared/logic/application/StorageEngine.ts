@@ -28,6 +28,7 @@ export class StorageEngine<TKey extends string = string> {
     this.clearItem = this.clearItem.bind(this);
     this.clearItemsWithPrefix = this.clearItemsWithPrefix.bind(this);
     this.onWriteError = this.onWriteError.bind(this);
+    this.reportWriteError = this.reportWriteError.bind(this);
     this.getPrefixedKey = this.getPrefixedKey.bind(this);
   }
 
@@ -70,11 +71,19 @@ export class StorageEngine<TKey extends string = string> {
         error,
       });
       this.unsavedValues[storageType].set(prefixedKey, value);
-      this.writeErrorListeners.forEach((listener) =>
-        listener(reason, prefixedKey, error),
-      );
+      this.reportWriteError(reason, prefixedKey, error);
       return false;
     }
+  }
+
+  reportWriteError(
+    reason: StorageWriteErrorReason,
+    key: string,
+    error: unknown,
+  ) {
+    this.writeErrorListeners.forEach((listener) =>
+      listener(reason, key, error),
+    );
   }
 
   onWriteError(listener: StorageWriteErrorListener) {

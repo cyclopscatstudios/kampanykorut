@@ -11,6 +11,7 @@
     "og-images": "vite build --config vite.prerender.config.ts && node scripts/generate-og-images.mjs"
   },
   "dependencies": {
+    "dexie": "^4.4.7",
     "posthog-js": "^1.438.13"
   }
 }
