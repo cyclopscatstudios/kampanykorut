@@ -488,6 +488,7 @@
     "announcement": {
       "title": "Vidéki áttörés",
       "body": "A falusi fórumokon már nem idegenként fogadnak titeket. Több vidéki körzetben a felmérések szerint fej fej mellett álltok az MDF-fel.",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kozgyules.png",
       "icon": "geo-alt-fill",
       "major": true
     }
@@ -539,6 +540,7 @@
     "announcement": {
       "title": "Kisgazda kézfogás",
       "body": "A kisgazdák vezetői bejelentik, hogy a második fordulóban több vidéki körzetben az SZDSZ jelöltjét támogatják az MDF-fel szemben. A földkérdésben tovább tárgyaltok.",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kisgazdak.png",
       "icon": "/images/1990_rendszervaltas/fkgp_badge.png",
       "major": true
     }
