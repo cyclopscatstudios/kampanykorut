@@ -27,6 +27,7 @@ import {
   Decision,
   District,
   ElectionConfig,
+  HistoryItem,
   PendingTurn,
 } from "@shared/types";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
@@ -42,8 +43,13 @@ const log = createLogger("useElectionState");
 
 export function useElectionState(campaignId: string) {
   const config = container.resolve(ConfigEngine).getCampaignConfig(campaignId);
-  const { saveSession, currentState, currentHistory, sessionId } =
-    useStateEngine();
+  const {
+    saveSession,
+    commitTurn: persistTurn,
+    currentState,
+    currentHistory,
+    sessionId,
+  } = useStateEngine();
   const playerSideId = currentState?.playerSide?.partyId;
   const playerCandidateId = currentState?.playerSide?.candidateId;
   const { campaignEngine } = useMemo(
@@ -321,7 +327,7 @@ export function useElectionState(campaignId: string) {
   ) => {
     const visitedDistrict = {
       oevk: decision.selectedDistrict?.oevk,
-      megykod: decision.selectedDistrict?.megyekod,
+      megyekod: decision.selectedDistrict?.megyekod,
     };
     const historyEntry = {
       questionId: gameState.currentQuestion?.id ?? "",
@@ -329,9 +335,8 @@ export function useElectionState(campaignId: string) {
       visitedDistrict,
       turn: newGameState.turn,
       results: newGameState.results,
-    };
-    saveSession("turnHistory", historyEntry);
-    saveSession("campaignState", newGameState);
+    } as HistoryItem;
+    persistTurn(historyEntry, newGameState);
     setGameState(newGameState);
   };
 

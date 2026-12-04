@@ -845,6 +845,32 @@ describe("StateEngine", () => {
     });
   });
 
+  describe("commitTurn", () => {
+    it("stores the turn's history entry together with the new state", () => {
+      const { engine } = makeEngine();
+      const item = { questionId: "q1", answerId: "a1", turn: 1 };
+
+      engine.commitTurn(item as never, {
+        activeCampaignId: "c-1",
+        turn: 1,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      });
+
+      expect(
+        JSON.parse(
+          mem._map.get(`kampanykorut_turnHistory-${FIXED_SESSION_ID}`)!,
+        ),
+      ).toEqual([item]);
+      expect(
+        JSON.parse(
+          mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
+        ).turn,
+      ).toBe(1);
+      expect(engine.getHistory()).toEqual([item]);
+    });
+  });
+
   describe("saveState", () => {
     it("routes campaignState to updateCampaignState", () => {
       const { engine } = makeEngine();

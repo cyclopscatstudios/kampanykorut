@@ -71,6 +71,7 @@ export class StateEngine extends Emitter<CampaignState> {
     this.updateCampaignState = this.updateCampaignState.bind(this);
     this.safeStringify = this.safeStringify.bind(this);
     this.saveState = this.saveState.bind(this);
+    this.commitTurn = this.commitTurn.bind(this);
     this.init();
     this.getSavedGameSessions();
   }
@@ -355,6 +356,11 @@ export class StateEngine extends Emitter<CampaignState> {
     if (sessionKey === "turnHistory") {
       this.updateTurnHistory(session as HistoryItem);
     }
+  }
+
+  commitTurn(historyItem: HistoryItem, state: CampaignState) {
+    this.updateTurnHistory(historyItem);
+    this.updateCampaignState(state);
   }
 
   saveToSlot(sessionName?: string, existingId?: string) {
