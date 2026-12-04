@@ -1,4 +1,10 @@
-import { getAffinity, getBargainingTransfers, isDealPartner } from "./TwoRound";
+import type { ElectionConfig } from "@shared/types";
+import {
+  getAffinity,
+  getBargainingTransfers,
+  getSecondRoundTransfers,
+  isDealPartner,
+} from "./TwoRound";
 
 const transfers = { fkgp: { mdf: 55 }, szdsz: { mdf: 0 }, mdf: { fkgp: 40 } };
 const relations = [
@@ -65,5 +71,17 @@ describe("getBargainingTransfers", () => {
     expect(bad?.mdf.fkgp).toBe(0);
     expect(getAffinity("mdf", "fkgp", bad)).toBe(15);
     expect(isDealPartner("mdf", "fkgp", bad)).toBe(false);
+  });
+
+  it("applies the bonus when the election has no transfer table", () => {
+    const config = {
+      election: { type: "two-round-mixed" },
+    } as unknown as ElectionConfig;
+    const good = getBargainingTransfers(
+      getSecondRoundTransfers(config),
+      stateWith({ szdsz: "good" }),
+      relations,
+    );
+    expect(isDealPartner("mdf", "szdsz", good)).toBe(true);
   });
 });
