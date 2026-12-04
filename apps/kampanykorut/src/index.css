@@ -6,7 +6,7 @@
 @font-face {
   font-family: "Montserrat";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 300 800;
   font-display: swap;
   src: url("/fonts/montserrat-latin-ext.woff2") format("woff2");
   unicode-range:
@@ -18,7 +18,7 @@
 @font-face {
   font-family: "Montserrat";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 300 800;
   font-display: swap;
   src: url("/fonts/montserrat-latin.woff2") format("woff2");
   unicode-range:

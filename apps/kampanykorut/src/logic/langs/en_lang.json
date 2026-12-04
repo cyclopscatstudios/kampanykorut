@@ -216,6 +216,8 @@
     "share": {
       "native": "Share",
       "download": "Download image",
+      "copyLink": "Copy link",
+      "copied": "Result and link copied to clipboard!",
       "close": "Close",
       "loading": "Preparing your result card…",
       "failed": "Sharing failed. Please try again.",
@@ -596,8 +598,9 @@
   },
   "landing": {
     "hero": {
+      "kicker": "Hungarian election simulator",
       "heading": "You run the campaign.",
-      "description": "Pick a campaign and a side, make decisions week by week, and see how many seats election night brings. Free, no sign-up, in your browser.",
+      "description": "Pick a historical, contemporary or alternate-history Hungarian election, make decisions district by district, and see how many seats election night brings. Free browser political game, no sign-up.",
       "chooseCampaign": "Choose a campaign",
       "randomStart": "Random campaign",
       "aboutLink": "How does the game work?",
@@ -605,17 +608,145 @@
       "continue": "Continue",
       "continueDetail": "{{campaign}} · after {{turn}} turns",
       "menu": "Menu",
+      "campaigns": "Campaigns",
+      "news": "News",
       "mapAlt": "The in-game district map of Hungary",
       "mapCaption": "Real constituencies, seats counted under the Hungarian electoral system."
     },
     "campaigns": {
       "heading": "Available campaigns",
+      "allLink": "All campaigns",
       "previous": "Previous campaigns",
       "next": "Next campaigns",
       "pause": "Pause autoplay",
       "play": "Start autoplay"
     },
-    "footer": "Kampánykörút — a free election simulation that runs in your browser."
+    "bugReporter": {
+        "title": "Report a bug",
+        "report": "Report",
+        "sending": "Sending…",
+        "close": "Close",
+        "warningText": "The title, description and steps will be public on GitHub, so please do not include personal data.",
+        "tooltip": "Your report becomes a public GitHub issue. No GitHub account is needed.",
+        "emailHelper": "We will let you know at this address when the bug is fixed. We use it for nothing else.",
+        "fallback": "Report on GitHub",
+        "placeholder": {
+            "title": "Briefly describe the problem",
+            "description": "What happened? What did you expect instead?",
+            "steps": "1. Go to...\n2. Click...\n3. See the error...",
+            "email": "you@example.com"
+        },
+        "label": {
+            "title": "Title",
+            "description": "Description",
+            "steps": "Steps to reproduce",
+            "email": "Email address (optional)"
+        },
+        "success": {
+            "message": "Thank you, your report has been recorded.",
+            "messageWithIssue": "Thank you, your report has been recorded (#{{issueNumber}}).",
+            "emailSent": "We sent you an email; use its button to get notified when the bug is fixed."
+        },
+        "error": {
+            "failed": "Your report could not be sent right now. Try again, or report it directly on GitHub (needs a GitHub account).",
+            "unavailable": "Bug reporting is not available right now. Please report it directly on GitHub (needs a GitHub account)."
+        }
+    },
+    "warning": {
+        "lowResolution": {
+            "label": "This screen size is not yet supported",
+            "description": "It looks like you're viewing the site on a smaller screen, most likely a mobile device. The mobile version is not fully supported yet, so some features are intentionally hidden. For the full game experience, please open the site on a desktop or laptop."
+        }
+    },
+    "landing": {
+        "hero": {
+            "kicker": "Hungarian election simulator",
+            "heading": "You run the campaign.",
+            "description": "Pick a historical, contemporary or alternate-history Hungarian election, make decisions district by district, and see how many seats election night brings. Free browser political game, no sign-up.",
+            "chooseCampaign": "Choose a campaign",
+            "randomStart": "Random campaign",
+            "aboutLink": "How does the game work?",
+            "randomStartHint": "Random campaign starts a classic campaign with a random side.",
+            "continue": "Continue",
+            "continueDetail": "{{campaign}} · after {{turn}} turns",
+            "menu": "Menu",
+            "campaigns": "Campaigns",
+            "news": "News",
+            "mapAlt": "The in-game district map of Hungary",
+            "mapCaption": "Real constituencies, seats counted under the Hungarian electoral system."
+        },
+        "campaigns": {
+            "heading": "Available campaigns",
+            "allLink": "All campaigns",
+            "previous": "Previous campaigns",
+            "next": "Next campaigns",
+            "pause": "Pause autoplay",
+            "play": "Start autoplay"
+        },
+        "highlights": {
+            "heading": "How the election simulator works",
+            "moreLink": "Read the full game guide",
+            "items": [
+                {
+                    "title": "Real constituencies",
+                    "body": "Era-accurate single-member districts, multi-member constituencies and Budapest districts — plan your trail on an interactive map."
+                },
+                {
+                    "title": "Authentic seat calculation",
+                    "body": "Constituency, party-list and winner-compensation seats, runoff withdrawal bargaining and post-election coalition talks."
+                },
+                {
+                    "title": "Classic and Strategic modes",
+                    "body": "Quick Q&A campaigns playable on mobile, or deeper party-building with focus trees, regional issues and period newspapers."
+                },
+                {
+                    "title": "Historical & alternate history",
+                    "body": "Real Hungarian parliamentary and local elections alongside alternate-history scenarios, playable from every major side."
+                }
+            ]
+        },
+        "faq": {
+            "heading": "Frequently asked questions",
+            "items": [
+                {
+                    "q": "Is Kampánykörút free and does it require an account?",
+                    "a": "Kampánykörút is a completely free, open-source election simulator. It runs directly in your browser with no sign-up or download, and automatically saves your progress."
+                },
+                {
+                    "q": "Which election campaigns can I play?",
+                    "a": "Real Hungarian parliamentary and mayoral elections as well as alternate-history scenarios are playable across different eras and parties. Browse the full lineup on the Campaigns page."
+                },
+                {
+                    "q": "How does the game calculate election results?",
+                    "a": "Each campaign uses the electoral rules of its era: single-round and two-round mixed systems (with constituency, party-list and compensation seats), proportional D'Hondt allocation, or single-round mayoral voting."
+                },
+                {
+                    "q": "Can I play on my phone?",
+                    "a": "Yes. Classic-mode campaigns are comfortable to play on a phone, while deeper Strategic-mode campaigns shine best on larger screens."
+                },
+                {
+                    "q": "Is it similar to The Campaign Trail?",
+                    "a": "Yes — Kampánykörút draws inspiration from The Campaign Trail genre, built specifically for Hungarian electoral systems, districts and political history, expanded with focus trees, newspapers and coalition talks."
+                }
+            ]
+        },
+        "footer": "Kampánykörút — a free Hungarian election simulator that runs in your browser.",
+        "footerNav": {
+            "label": "Pages",
+            "home": "Home",
+            "about": "About the game",
+            "news": "News",
+            "campaigns": "Campaigns"
+        }
+    },
+    "footer": "Kampánykörút — a free Hungarian election simulator that runs in your browser.",
+    "footerNav": {
+      "label": "Pages",
+      "home": "Home",
+      "about": "About the game",
+      "news": "News",
+      "campaigns": "Campaigns"
+    }
   },
   "news": {
     "heading": "What’s new",
@@ -795,10 +926,48 @@
     "sides": "Pick a side",
     "otherSides": "Other sides",
     "background": "Campaign background",
+    "partyBackground": "About the party",
+    "candidateBackground": "About the candidate",
+    "candidates": "Playable candidates",
+    "otherCampaigns": "More campaigns",
+    "breadcrumbHome": "Home",
+    "breadcrumbHub": "Campaigns",
+    "hub": {
+      "kicker": "Hungarian election simulator",
+      "heading": "Election campaigns",
+      "description": "Real Hungarian elections and alternate-history scenarios across different eras. Open a campaign for its background, or jump straight to a playable candidate.",
+      "filterAll": "All ({{count}})",
+      "filterHistorical": "Historical elections",
+      "filterAlternate": "Alternate history",
+      "filterStrategic": "Strategic mode",
+      "playableSides": "Playable sides:",
+      "details": "Campaign details",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "empty": "No campaigns match this filter.",
+      "meta": {
+        "title": "Election campaigns – Hungarian election simulator | Kampánykörút",
+        "description": "Every playable Hungarian election campaign in Kampánykörút: historical, contemporary and alternate-history elections, playable from every side."
+      }
+    },
+    "facts": {
+      "system": "Electoral system",
+      "seats": "Total seats",
+      "seatsValue": "{{count}} seats",
+      "mode": "Game mode",
+      "sides": "Playable sides",
+      "sidesValue": "{{count}} sides",
+      "electionType": {
+        "parliamentary": "Single-round mixed (parliamentary)",
+        "two-round-mixed": "Two-round mixed (parliamentary)",
+        "proportional": "Proportional list (parliamentary)",
+        "mayoral": "Mayoral election"
+      }
+    },
     "meta": {
       "campaignTitle": "{{campaign}} – election simulator | Kampánykörút",
-      "sideTitle": "{{candidate}}'s campaign – {{year}} election | Kampánykörút",
-      "sideDescription": "{{campaign}}: lead {{candidate}}'s campaign!"
+      "sideTitle": "{{candidate}} ({{party}}) – {{year}} election simulator | Kampánykörút",
+      "sideDescription": "{{campaign}}: lead {{candidate}} ({{party}})!"
     }
   },
   "cheat": {
@@ -877,8 +1046,8 @@
   },
   "aboutPage": {
     "meta": {
-      "title": "About the game – election simulator | Kampánykörút",
-      "description": "What is Kampánykörút? A browser-based Hungarian election simulator with real districts, Classic and Strategic modes, from 1957 to 2026."
+      "title": "About the game – Hungarian election simulator | Kampánykörút",
+      "description": "What is Kampánykörút? A free browser-based Hungarian election simulator with real districts, Classic and Strategic modes, and historical and alternate-history campaigns."
     },
     "hero": {
       "kicker": "About the game",
@@ -909,7 +1078,7 @@
           "Advisor feedback after your decisions",
           "Campaign events that depend on your earlier answers"
         ],
-        "where": "Classic campaigns: 2022, 2024 (Budapest) and 2026. Fully playable on a phone."
+        "where": "Campaigns supporting Classic mode are marked in the campaign selector and are fully playable on a phone."
       },
       "strategic": {
         "summary": "Beyond the questions you build your party over the long run: choose a direction, take positions on issues and watch your relations with the other parties.",
@@ -920,7 +1089,7 @@
           "A newspaper that reports on the campaign issue by issue",
           "A coalition offer if you have no majority after the election"
         ],
-        "where": "Strategic campaign: 1957: A forradalom öröksége (The Legacy of the Revolution), with three playable parties."
+        "where": "Campaigns supporting Strategic mode are marked in the campaign selector; with their extra panels and maps, they play best on larger screens."
       }
     },
     "night": {

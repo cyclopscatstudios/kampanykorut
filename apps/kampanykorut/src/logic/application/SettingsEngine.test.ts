@@ -25,20 +25,20 @@ describe("SettingsEngine", () => {
 
       const settings = engine.getGameSettings();
       expect(settings.showAdvisorFeedback).toBe(true);
-      expect(settings.language).toBe("en");
+            expect(settings.language).toBe("hu");
     });
 
     it("loads stored settings on init", () => {
       const stored = JSON.stringify({
         showAdvisorFeedback: false,
-        language: "hu",
+                language: "en",
       });
       const storage = makeStorageMock(stored);
       const engine = new SettingsEngine(storage as unknown as StorageEngine);
 
       const settings = engine.getGameSettings();
       expect(settings.showAdvisorFeedback).toBe(false);
-      expect(settings.language).toBe("hu");
+            expect(settings.language).toBe("en");
     });
 
     it("re-saves the stored language to storage during initialization", () => {
@@ -64,7 +64,7 @@ describe("SettingsEngine", () => {
 
       const settings = engine.getGameSettings();
       expect(settings.showAdvisorFeedback).toBe(true);
-      expect(settings.language).toBe("en");
+            expect(settings.language).toBe("hu");
     });
 
     it("returns parsed settings when storage has a value", () => {

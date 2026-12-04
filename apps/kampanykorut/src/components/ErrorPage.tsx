@@ -21,9 +21,31 @@ export function ErrorPage() {
         statusText: error.statusText,
         path,
       });
-      return;
+        } else {
+            log.error("Unhandled route error", { error, path });
     }
-    log.error("Unhandled route error", { error, path });
+
+        const previousTitle = document.title;
+        document.title = "Az oldal nem található – Kampánykörút";
+        const robotsMeta = document.head.querySelector<HTMLMetaElement>(
+            'meta[name="robots"]',
+        );
+        const previousRobots = robotsMeta?.getAttribute("content") ?? null;
+        const targetMeta = robotsMeta ?? document.createElement("meta");
+        if (!robotsMeta) {
+            targetMeta.setAttribute("name", "robots");
+            document.head.appendChild(targetMeta);
+        }
+        targetMeta.setAttribute("content", "noindex, nofollow");
+
+        return () => {
+            document.title = previousTitle;
+            if (!robotsMeta) {
+                targetMeta.remove();
+            } else if (previousRobots !== null) {
+                robotsMeta.setAttribute("content", previousRobots);
+            }
+        };
   }, [error]);
   return (
     <div className="h-screen w-screen flex flex-col gap-5 justify-center items-center">

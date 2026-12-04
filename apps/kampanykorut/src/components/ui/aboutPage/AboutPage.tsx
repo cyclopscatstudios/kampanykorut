@@ -3,6 +3,7 @@ import {
   useGetCampaigns,
   useSettings,
 } from "@logic/application";
+import type { CampaignHeader } from "@logic/application/hooks/useGetCampaigns";
 import { track } from "@logic/infra/posthog/track";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
@@ -16,10 +17,12 @@ import { campaignPagePath } from "../campaignPage/campaignPage.data";
 import { useDocumentMeta } from "../campaignPage/useDocumentMeta";
 import { CampaignChips } from "../menu/campaignSelector/CampaignChips";
 import { sortCampaigns } from "../menu/campaignSelector/campaignSelector.utils";
+import { LandingFaq } from "../menu/landing/LandingFaq";
 import { LandingFooter } from "../menu/landing/LandingFooter";
 import { LanguageSwitcher } from "../menu/landing/LanguageSwitcher";
+import { ABOUT_PAGE_PATH, buildAboutPageMeta } from "./aboutPage.meta";
 
-export const ABOUT_PAGE_PATH = "/about-the-game";
+export { ABOUT_PAGE_PATH };
 
 const DISPLAY = "font-bold tracking-tight";
 
@@ -168,12 +171,7 @@ export function AboutPage() {
   const [isStartingRandom, setIsStartingRandom] = useState(false);
 
   const meta = useMemo(
-    () => ({
-      title: t("aboutPage.meta.title"),
-      description: t("aboutPage.meta.description"),
-      path: ABOUT_PAGE_PATH,
-      image: "/about/classic-map.jpg",
-    }),
+        () => buildAboutPageMeta(),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [settings.language],
   );
@@ -191,6 +189,29 @@ export function AboutPage() {
     quickStart.start().finally(() => setIsStartingRandom(false));
   };
 
+    return (
+        <AboutPageView
+            campaigns={campaigns}
+            onChooseCampaign={chooseCampaign}
+            onRandomStart={randomStart}
+            isStartingRandom={isStartingRandom}
+        />
+    );
+}
+
+interface AboutPageViewProps {
+    campaigns: CampaignHeader[];
+    onChooseCampaign: (placement: "hero" | "footer") => () => void;
+    onRandomStart: (placement: "hero" | "footer") => () => void;
+    isStartingRandom?: boolean;
+}
+
+export function AboutPageView({
+    campaigns,
+    onChooseCampaign,
+    onRandomStart,
+    isStartingRandom = false,
+}: AboutPageViewProps) {
   const steps = list("aboutPage.how.steps");
 
   return (
@@ -230,8 +251,8 @@ export function AboutPage() {
                 {t("aboutPage.hero.description")}
               </p>
               <StartButtons
-                onChoose={chooseCampaign("hero")}
-                onRandom={randomStart("hero")}
+                                onChoose={onChooseCampaign("hero")}
+                                onRandom={onRandomStart("hero")}
                 isStartingRandom={isStartingRandom}
               />
               <p className="text-sm text-slate-400">
@@ -427,6 +448,8 @@ export function AboutPage() {
           </section>
         )}
 
+                <LandingFaq />
+
         <section className="relative isolate overflow-hidden border-t border-white/10">
           <div
             aria-hidden
@@ -443,8 +466,8 @@ export function AboutPage() {
               {t("aboutPage.cta.description")}
             </p>
             <StartButtons
-              onChoose={chooseCampaign("footer")}
-              onRandom={randomStart("footer")}
+                            onChoose={onChooseCampaign("footer")}
+                            onRandom={onRandomStart("footer")}
               isStartingRandom={isStartingRandom}
             />
             <p className="text-sm text-slate-400">
@@ -453,7 +476,7 @@ export function AboutPage() {
           </div>
         </section>
       </main>
-      <LandingFooter />
+            <LandingFooter campaigns={campaigns} />
     </div>
   );
 }

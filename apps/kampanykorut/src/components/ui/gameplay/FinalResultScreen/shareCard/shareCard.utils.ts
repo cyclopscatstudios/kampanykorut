@@ -101,8 +101,12 @@ const outcomeToStory = {
   deadlock: "deadlock",
 } as const;
 
-export function buildShareUrl(origin: string, campaignId: string) {
-  const url = new URL(campaignPagePath(campaignId), origin);
+export function buildShareUrl(
+    origin: string,
+    campaignId: string,
+    sideId?: string,
+) {
+    const url = new URL(campaignPagePath(campaignId, sideId), origin);
   url.searchParams.set("utm_source", "result_card");
   url.searchParams.set("utm_medium", "share");
   url.searchParams.set("utm_campaign", campaignId);
@@ -191,7 +195,7 @@ export function buildShareCard({
       campaign: campaignTitle,
       article: hungarianArticle(campaignTitle),
     }),
-    shareUrl: buildShareUrl(origin, campaignId),
+        shareUrl: buildShareUrl(origin, campaignId, playerPartyId),
     fileName: `kampanykorut-${slugify(campaignId)}-${base.outcome}.png`,
   };
 }

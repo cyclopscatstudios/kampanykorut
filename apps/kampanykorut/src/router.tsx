@@ -10,6 +10,7 @@ import {
 } from "./AppLayout";
 import { ErrorPage } from "./components/ErrorPage";
 import { campaignPageLoader } from "./components/loaders/campaignPage.loader";
+import { campaignsHubLoader } from "./components/loaders/campaignsHub.loader";
 import { coalitionLoader } from "./components/loaders/coalition.loader";
 import { finalResultLoader } from "./components/loaders/finalResult.loader";
 import { mainGameScreenLoader } from "./components/loaders/mainGameScreen.loader";
@@ -27,6 +28,8 @@ import {
 } from "./components/ui/aboutPage/AboutPage";
 import { CampaignPage } from "./components/ui/campaignPage/CampaignPage";
 import { CAMPAIGN_PAGE_PATH } from "./components/ui/campaignPage/campaignPage.data";
+import { CAMPAIGNS_HUB_PATH } from "./components/ui/campaignPage/campaignsHub.data";
+import { CampaignsHubPage } from "./components/ui/campaignPage/CampaignsHubPage";
 import { CoalitionPage } from "./components/ui/coalition/CoalitionPage";
 import { PoliticalDashboardPage } from "./components/ui/dashboard/PoliticalDashboardPage";
 import { FinalResultScreen } from "./components/ui/gameplay/FinalResultScreen/EndResultScreen";
@@ -72,6 +75,12 @@ export const router = createBrowserRouter([
         element: <NewsDetailPage />,
         errorElement: <ErrorPage />,
       },
+            {
+                path: CAMPAIGNS_HUB_PATH,
+                element: <CampaignsHubPage />,
+                loader: campaignsHubLoader,
+                errorElement: <ErrorPage />,
+            },
       {
         path: `${CAMPAIGN_PAGE_PATH}/:campaignId/:sideId?`,
         element: <CampaignPage />,

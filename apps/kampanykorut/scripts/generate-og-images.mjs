@@ -74,6 +74,9 @@ await new Promise((resolve) => server.listen(0, resolve));
 const baseUrl = `http://127.0.0.1:${server.address().port}`;
 
 function cardHtml({ campaign, side }) {
+  const candidateNames = side
+    ? (side.candidates ?? [side.candidate]).map((c) => c.label).join(" / ")
+    : "";
   const portrait = side?.portrait
     ? `<div class="portrait"><img src="${side.portrait}" alt="" />${
         side.partyLogo
@@ -83,7 +86,7 @@ function cardHtml({ campaign, side }) {
     : "";
   const title = side
     ? `<div class="eyebrow">${escapeHtml(campaign.label)}</div>
-       <h1>${escapeHtml(side.candidate.label)}</h1>
+       <h1>${escapeHtml(candidateNames)}</h1>
        <div class="party">${escapeHtml(side.label)}</div>`
     : `<h1>${escapeHtml(campaign.label)}</h1>`;
   return `<!doctype html><html lang="hu"><head><meta charset="utf-8" /><style>
@@ -96,7 +99,7 @@ function cardHtml({ campaign, side }) {
     .content { position: absolute; inset: 0; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; }
     .logo { height: 44px; width: auto; align-self: flex-start; }
     .text { max-width: ${side?.portrait ? 680 : 900}px; display: flex; flex-direction: column; gap: 16px; }
-    h1 { font-size: ${side ? 68 : 76}px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+    h1 { font-size: ${side ? (candidateNames.length > 22 ? 54 : 68) : 76}px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
     .eyebrow { font-size: 26px; font-weight: 600; color: #93c5fd; }
     .party { font-size: 30px; font-weight: 600; color: #dbeafe; }
     .footer { display: flex; align-items: center; gap: 16px; font-size: 24px; font-weight: 600; color: #cbd5e1; }
@@ -111,6 +114,36 @@ function cardHtml({ campaign, side }) {
       <img class="logo" src="/__logo.svg" alt="" />
       <div class="text">${title}</div>
       <div class="footer"><span class="cta">Kampány indítása</span><span>kampanykorut.hu</span></div>
+    </div>
+  </body></html>`;
+}
+
+function staticCardHtml({ bg, eyebrow, heading, subtitle, cta }) {
+    return `<!doctype html><html lang="hu"><head><meta charset="utf-8" /><style>
+    @font-face { font-family: Montserrat; font-weight: 300 800; src: url(/fonts/montserrat-latin-ext.woff2) format("woff2"); unicode-range: U+0100-024F; }
+    @font-face { font-family: Montserrat; font-weight: 300 800; src: url(/fonts/montserrat-latin.woff2) format("woff2"); }
+    * { box-sizing: border-box; margin: 0; }
+    body { width: 1200px; height: 630px; overflow: hidden; font-family: Montserrat, sans-serif; color: #fff; background: #0f172a; }
+    .bg { position: absolute; inset: 0; background: url("${bg}") center / cover; }
+    .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0f172a 0%, rgba(15,23,42,.9) 52%, rgba(15,23,42,.45) 100%), linear-gradient(0deg, rgba(15,23,42,.92) 0%, transparent 45%); }
+    .content { position: absolute; inset: 0; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+    .logo { height: 48px; width: auto; align-self: flex-start; }
+    .text { max-width: 860px; display: flex; flex-direction: column; gap: 16px; }
+    .eyebrow { font-size: 24px; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 1.5px; }
+    h1 { font-size: 68px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+    .sub { font-size: 26px; font-weight: 500; color: #cbd5e1; line-height: 1.35; }
+    .footer { display: flex; align-items: center; gap: 18px; font-size: 24px; font-weight: 600; color: #cbd5e1; }
+    .cta { padding: 10px 22px; border-radius: 10px; background: #2563eb; color: #fff; }
+  </style></head><body>
+    <div class="bg"></div><div class="shade"></div>
+    <div class="content">
+      <img class="logo" src="/__logo.svg" alt="" />
+      <div class="text">
+        <div class="eyebrow">${escapeHtml(eyebrow)}</div>
+        <h1>${escapeHtml(heading)}</h1>
+        <div class="sub">${escapeHtml(subtitle)}</div>
+      </div>
+      <div class="footer"><span class="cta">${escapeHtml(cta)}</span><span>kampanykorut.hu</span></div>
     </div>
   </body></html>`;
 }
@@ -131,6 +164,48 @@ for (const dirent of await readdir(campaignsDir, { withFileTypes: true })) {
   }
 }
 let count = 0;
+
+if (!only || only === "static") {
+    const staticCards = [
+        {
+            out: "/og/home.jpg",
+            bg: "/parlament_night.webp",
+            eyebrow: "Magyar választási szimulátor",
+            heading: "Te vezeted a kampányt.",
+            subtitle:
+                "Ingyenes böngészős politikai játék valódi választókerületekkel és hiteles mandátumszámítással.",
+            cta: "Játssz ingyen",
+        },
+        {
+            out: "/og/about.jpg",
+            bg: "/about/classic-map.jpg",
+            eyebrow: "A játékról",
+            heading: "Így működik a Kampánykörút",
+            subtitle:
+                "Klasszikus és Stratégiai mód, hiteles mandátumszámítás és koalíciós tárgyalások.",
+            cta: "Kampány választása",
+        },
+        {
+            out: "/og/campaigns.jpg",
+            bg: "/images/1990_rendszervaltas/banner.webp",
+            eyebrow: "Kampánykörút",
+            heading: "Választási kampányok",
+            subtitle:
+                "Valódi magyar választások és alternatív történelmi kampányok – minden játszható oldalról.",
+            cta: "Kampányok böngészése",
+        },
+    ];
+    for (const card of staticCards) {
+        await page.goto(`${baseUrl}/`);
+        await page.setContent(staticCardHtml(card), { waitUntil: "networkidle" });
+        await page.evaluate(() => document.fonts.ready);
+        const out = path.join(publicDir, card.out);
+        await mkdir(path.dirname(out), { recursive: true });
+        await page.screenshot({ path: out, type: "jpeg", quality: 85 });
+        count++;
+    }
+}
+
 for (const campaign of campaigns) {
   const electionConfig = await readJSON(
     path.join(publicDir, "campaigns", campaign.route, "election_config.json"),

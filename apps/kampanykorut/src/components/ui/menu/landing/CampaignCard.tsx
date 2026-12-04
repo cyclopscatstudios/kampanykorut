@@ -45,9 +45,15 @@ export function CampaignCard({
       </div>
       <div className="flex flex-col gap-2 p-4">
         <span className="flex items-center gap-2">
-          <Heading level={3} color="white" className="text-xl! lg:text-xl!">
-            {campaign.label}
-          </Heading>
+                    {isClone ? (
+                        <span className="font-display text-xl font-bold tracking-tight text-white">
+                            {campaign.label}
+                        </span>
+                    ) : (
+                        <Heading level={3} color="white" className="text-xl! lg:text-xl!">
+                            {campaign.label}
+                        </Heading>
+                    )}
           {isNewCampaign(campaign) && <NewBadge />}
         </span>
         <CampaignChips campaign={campaign} />

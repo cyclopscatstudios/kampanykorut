@@ -50,6 +50,8 @@ export interface CampaignListing {
   id: string;
   label: string;
   description: string;
+    seoTitle?: string;
+    seoDescription?: string;
   year: number;
   tags: string[];
   campaignBanner: string;
