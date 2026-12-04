@@ -6,6 +6,7 @@ Backwards-compatible additions for branching campaign progressions, risk meters,
 
 - `election_config.json`: new `districtMap: "1848"` (24 historical regions).
 - `political_config.json`:
+  - `totalTurns`: optional positive integer declaring the campaign's full turn count from turn 0 when mandatory focuses/actions unlock later slots.
   - `focusBranches[]`: optional `requiresCompleted: boolean` (opens only after `requires` completes; failed focus keeps it closed).
   - `meters[]`: visible 0–100 gauges (`id`, `title`, `description`, optional `icon`, `min`, `max`, `initialValue`).
   - `actions[]`: one-off final choices triggered after `afterFocus` completes (`id`, `title`, `afterFocus`, `options[]` with optional `opponent`, `tone`, and conditional `toneWhen`).

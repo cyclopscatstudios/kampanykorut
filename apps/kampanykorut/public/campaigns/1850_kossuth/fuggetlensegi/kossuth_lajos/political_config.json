@@ -1,5 +1,6 @@
 {
   "gameMode": "strategic",
+  "totalTurns": 24,
   "focuses": [
     {
       "id": "regi_torvenyek",
@@ -35,8 +36,8 @@
         {
           "type": "uniform-swing",
           "params": {
-            "fuggetlensegi": -1.5,
-            "bekepart": 1.0
+            "fuggetlensegi": -5.0,
+            "bekepart": 5.0
           }
         }
       ]

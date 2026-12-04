@@ -52,7 +52,7 @@ function runCampaign({
 
 describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
   it("T01: V3 skips Görgei's request and does not trigger Vajdaság secession even under N1", () => {
-    const { seenQuestions, result } = runCampaign({
+        const { seenQuestions, snapshots, result } = runCampaign({
       focuses: [
         "kiterjesztett_valasztojog",
         "egy_nemzet_egy_nyelv",
@@ -61,6 +61,8 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
       ],
       actions: ["batthyany_kiraly"],
     });
+        expect(snapshots.get("gyozelem_ara")?.decisionCount).toBe(24);
+        expect(seenQuestions).toHaveLength(24);
     expect(seenQuestions).not.toContain("gorgei_kerese");
     expect(seenQuestions).toContain("honvedek_nevjegyzeke");
     expect(result.events).not.toContain("karlocai_hatarozat");

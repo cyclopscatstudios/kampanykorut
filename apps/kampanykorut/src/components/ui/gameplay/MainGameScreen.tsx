@@ -13,6 +13,9 @@ import {
   shouldOpenEdition,
 } from "@logic/view/Newspaper";
 import {
+    type FocusOutcomeChange,
+    forPlayerSide,
+    getNewFocusOutcomes,
   getPendingAction,
   getPendingAnnouncement,
   hasCapitalInset,
@@ -27,8 +30,9 @@ import {
   CurrentView,
   PendingTurn,
 } from "@shared/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { container } from "tsyringe";
+import { useNavigation } from "../../../hooks/navigationHook";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
@@ -41,6 +45,7 @@ import { useGameFlow } from "./hooks/useGameFlow";
 import { useVisitChange } from "./hooks/useVisitChange";
 import { getMapView } from "./mapView";
 import { RoundBreakScreen } from "./RoundBreakScreen";
+import { focusToast } from "./toaster";
 import { resolvePlayerKey } from "./visitChange.utils";
 
 const log = createLogger("MainGameScreen");
@@ -65,15 +70,25 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     getAggregateProjection,
   } = useElectionState(campaignId);
   const { settings, updateSettings } = useSettings();
+    const { goToPoliticalDashboard } = useNavigation();
   const [isArchiveOpen, setIsArchiveOpen] = useState(false);
+    const pendingFocusToastsRef = useRef<FocusOutcomeChange[]>([]);
   const visitChange = useVisitChange(
     state,
     getAggregateProjection,
     isCityDistrictMap(config.electionConfig),
   );
   const commitAndTrackChange = (pending: PendingTurn) => {
+        const newOutcomes = getNewFocusOutcomes(
+            state,
+            pending.newGameState,
+            forPlayerSide(config, pending.newGameState.playerSide),
+        );
     const result = commitTurn(pending);
     visitChange.onTurnCommitted(result);
+        if (newOutcomes.length > 0) {
+            pendingFocusToastsRef.current.push(...newOutcomes);
+        }
     return result;
   };
   const { flow, dispatch, handleAnswer, handleAdvisorClose } = useGameFlow(
@@ -146,6 +161,36 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !pendingAction &&
     !isIntroOpen &&
     flow.currentView === "MapView";
+
+    const isMapClearForToast =
+        !state.isEnded &&
+        flow.currentView === "MapView" &&
+        !isIntroOpen &&
+        !flow.pendingAdvisor &&
+        !pendingAnnouncement &&
+        !pendingAction &&
+        !isRoundBreakOpen &&
+        !isArrivalOpen &&
+        !isArchiveOpen;
+
+    const openFocusesTab = useEffectEvent(() =>
+        goToPoliticalDashboard(campaignId, sessionId, "focuses"),
+    );
+
+    useEffect(() => {
+        if (!isMapClearForToast || pendingFocusToastsRef.current.length === 0) {
+            return;
+        }
+        const queued = pendingFocusToastsRef.current;
+        pendingFocusToastsRef.current = [];
+        for (const { focus, outcome } of queued) {
+            focusToast(focus, {
+                id: `focus-${outcome}-${focus.id}`,
+                status: outcome,
+                onClick: openFocusesTab,
+            });
+        }
+    }, [isMapClearForToast, state.turn]);
 
   const openArchive = () => {
     setIsArchiveOpen(true);

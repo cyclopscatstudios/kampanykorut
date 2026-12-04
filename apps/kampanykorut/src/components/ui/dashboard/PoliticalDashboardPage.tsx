@@ -26,6 +26,7 @@ import { CampaignState } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import { container } from "tsyringe";
 import { useFollowedLine } from "../../../debug/cheat/winningLines";
 import { useNavigation } from "../../../hooks/navigationHook";
@@ -70,7 +71,7 @@ export function PoliticalDashboardPage() {
         )
       : null,
   );
-  const [tab, setTab] = useState<DashboardTab>("overview");
+    const [searchParams] = useSearchParams();
   const hasFocuses = getFocuses(config).length > 0;
   const relationGroups = useMemo(
     () => (stored ? buildRelationGroups(stored, config) : []),
@@ -82,6 +83,10 @@ export function PoliticalDashboardPage() {
     ...(relationGroups.length > 0 ? (["relations"] as const) : []),
     "chronicle",
   ];
+    const requestedTab = searchParams.get("tab") as DashboardTab | null;
+    const [tab, setTab] = useState<DashboardTab>(() =>
+        requestedTab && tabs.includes(requestedTab) ? requestedTab : "overview",
+    );
 
   const overview = useMemo(
     () => (state ? buildDashboardOverview(state, config) : undefined),

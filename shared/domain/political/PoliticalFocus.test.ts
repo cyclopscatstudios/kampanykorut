@@ -3,6 +3,7 @@ import {
   autoSelectCompletedFocus,
   buildFocusOverview,
   canSelectFocus,
+    getNewFocusOutcomes,
   hasFocusNews,
   isFocusRequired,
   markFocusSeen,
@@ -315,4 +316,36 @@ describe("PoliticalFocus", () => {
     expect(canSelectFocus({ ...state, turn: 1 }, flat, "b")).toBe(false);
     expect(isFocusRequired(stateWith(), flat)).toBe(false);
   });
+
+    it("reports newly completed and failed focus outcomes without repeating seen ones", () => {
+        const start = pick(stateWith({ turn: 1 }), "without_kadar");
+        const failed = autoSelectCompletedFocus({ ...start, turn: 2 }, config, [
+            { questionId: "q1", answerId: "A" },
+        ]);
+        expect(getNewFocusOutcomes(start, failed, config)).toEqual([
+            {
+                focus: expect.objectContaining({ id: "without_kadar" }),
+                outcome: "failed",
+            },
+        ]);
+        expect(getNewFocusOutcomes(failed, failed, config)).toEqual([]);
+
+        const pact = {
+            triggeredEventIds: ["pact"],
+            pendingAnnouncementIds: [],
+        };
+        const autoCompleted = autoSelectCompletedFocus(
+            stateWith({ turn: 1, campaignEvents: pact }),
+            config,
+            [],
+        );
+        expect(
+            getNewFocusOutcomes(stateWith({ turn: 1 }), autoCompleted, config),
+        ).toEqual([
+            {
+                focus: expect.objectContaining({ id: "with_kadar" }),
+                outcome: "completed",
+            },
+        ]);
+    });
 });

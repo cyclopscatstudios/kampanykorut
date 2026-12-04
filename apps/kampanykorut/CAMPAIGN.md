@@ -561,6 +561,7 @@ The campaign validator checks the shape, unknown papers, duplicate ids, missing 
 Strategic-mode campaigns also support:
 
 - **Completion-gated focus branches**: set `"requiresCompleted": true` on a `focusBranches` entry so it only opens after `requires` reaches `"completed"` (never if it failed). Use `{ "type": "focus-status", "focusId": "...", "status": "completed" | "failed" }` in conditions to branch fallback questions/events.
+- **Explicit total turn count (`politicalConfig.totalTurns`)**: optional positive integer for branching campaigns whose later slots unlock only after mandatory focuses or actions, so the HUD displays the full turn count (e.g. `0 / 24`) from turn 0.
 - **Meters (`politicalConfig.meters[]`)**: visible 0–100 gauges (`id`, `title`, `description`, optional `icon`, `min`, `max`, `initialValue`). Setting `initialValue` shows the gauge on the dashboard from turn 0; otherwise it appears once an event touches it. Events modify them via `set-meter`, `shift-meter`, and `resolve-meter` (the roll is drawn once on start and persisted across reloads; resolved meters ignore further changes). Check them with `{ "type": "meter", "meterId": "...", "min"?, "max"?, "outcome"?: "hit" | "miss" | "open" }`.
 - **Early endings (`end-campaign`) & county secession (`set-county-status`)**:
   - `{ "type": "end-campaign", "endingId": "..." }` ends the campaign immediately without an election or coalition offer, displaying `endResults.earlyEndings[endingId]`.

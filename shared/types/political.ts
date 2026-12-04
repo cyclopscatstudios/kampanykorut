@@ -161,6 +161,9 @@ export type RaceOutcome = "won" | "lost";
 export interface PoliticalConfig {
   gameMode?: GameMode;
   gameModes?: GameMode[];
+    // Explicit turn count for branching campaigns whose later slots unlock only
+    // after mandatory focuses or actions are chosen (so turn 0 shows e.g. 0/24).
+    totalTurns?: number;
   focuses?: PoliticalFocus[];
   focusBranches?: FocusBranch[];
   relationGroups?: RelationGroup[];

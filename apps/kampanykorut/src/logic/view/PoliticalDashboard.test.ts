@@ -136,6 +136,38 @@ describe("PoliticalDashboard", () => {
     expect(getTotalTurns({ playerSide }, config)).toBe(3);
     expect(getTotalTurns({ playerSide, decisionCount: 12 }, config)).toBe(12);
     expect(getTotalTurns({}, config)).toBe(0);
+
+        const configured = {
+            playableSides: {
+                mszmp: {
+                    nagy: {
+                        questions: [{}, {}, {}],
+                        answerEffect: [],
+                        politicalConfig: { totalTurns: 24 },
+                    },
+                },
+            },
+        } as unknown as Pick<CampaignConfig, "playableSides">;
+        expect(getTotalTurns({ playerSide, decisionCount: 13 }, configured)).toBe(
+            24,
+        );
+        expect(
+            getTotalTurns(
+                {
+                    playerSide,
+                    decisionCount: 13,
+                    isEnded: true,
+                    earlyEnd: { endingId: "war", turn: 10 },
+                },
+                configured,
+            ),
+        ).toBe(24);
+        expect(
+            getTotalTurns(
+                { playerSide, decisionCount: 22, isEnded: true },
+                configured,
+            ),
+        ).toBe(22);
   });
 
   it("builds an empty overview before any public event", () => {
