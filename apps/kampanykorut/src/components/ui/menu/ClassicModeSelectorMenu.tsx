@@ -10,7 +10,7 @@ import { track } from "@logic/infra/posthog/track";
 import { Button } from "@shared/ui/Button";
 import { MenuLayout } from "@shared/ui/menu/MenuLayout";
 import { t } from "i18next";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { container } from "tsyringe";
 import { useMediaQuery } from "usehooks-ts";
 import { useNavigation } from "../../../hooks/navigationHook";
@@ -51,11 +51,21 @@ export function CampaignSelectorMenuList({
   campaignHeaders,
 }: CampaignSelectorMenuListProps) {
   const { saveSession } = useStateEngine();
+  const storage = container.resolve(StorageEngine);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [sort, setSort] = useState<CampaignSort>("year");
+  const sortedBy = storage.getItem("sortBy") as CampaignSort;
+  const [sort, setSort] = useState<CampaignSort>(sortedBy ?? "year");
   const [strategic, setStrategic] = useState(false);
   const { goToMainMenu, goToSideSelector } = useNavigation();
   const isDesktop = useMediaQuery("(min-width: 768px)");
+
+  const handleSort = useCallback(
+    (value: CampaignSort) => {
+      setSort(value);
+      storage.setItem("sortBy", value);
+    },
+    [storage],
+  );
 
   useEffect(() => {
     container.resolve(StateEngine).startNewSession();
@@ -133,7 +143,7 @@ export function CampaignSelectorMenuList({
           </h1>
           <div className="relative z-5 mt-2 flex items-center justify-between gap-3">
             <p className="text-sm text-slate-400">{countLabel}</p>
-            <SortMenu value={sort} onChange={setSort} />
+            <SortMenu value={sort} onChange={handleSort} />
           </div>
           {!selected && (
             <p className="mt-2 text-sm font-medium text-slate-300">
@@ -190,7 +200,7 @@ export function CampaignSelectorMenuList({
       <div className="grid grid-cols-[500px_minmax(0,1fr)] gap-x-8 gap-y-3">
         <div className="relative z-5 flex items-center justify-between gap-3 pr-2 pl-0.5">
           <p className="text-sm text-slate-400">{countLabel}</p>
-          <SortMenu value={sort} onChange={setSort} />
+          <SortMenu value={sort} onChange={handleSort} />
         </div>
         <div />
         <div
