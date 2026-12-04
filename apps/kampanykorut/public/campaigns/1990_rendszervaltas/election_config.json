@@ -263,12 +263,12 @@
     {
       "id": "mdf",
       "label": "Magyar Demokrata Fórum",
-      "description": "Az 1987-es lakiteleki találkozóból kinőtt nemzeti-konzervatív gyűjtőpárt, amely a népi-nemzeti értelmiség hagyományaira épít. A kereszténydemokrata, nemzeti liberális és népi irányzatokat egyesítő mozgalom meghatározó szerepet játszott a demokratikus ellenzék megszervezésében és a tárgyalásos rendszerváltásban.",
+      "description": "Az 1987-es lakiteleki találkozóból kinőtt nemzeti-konzervatív gyűjtőpárt, amely a népi-nemzeti értelmiség hagyományaira épít. A kereszténydemokrata, nemzeti liberális és népi irányzatokat egyesítő mozgalom az Ellenzéki Kerekasztal tagjaként tárgyalt a rendszerváltás feltételeiről.",
       "mainCandidates": [
         {
           "id": "antall_jozsef",
           "label": "Antall József",
-          "description": "Történész, tanár és muzeológus, politikai gondolkodását a polgári parlamentarizmus, a nemzeti liberalizmus és a kereszténydemokrácia hagyományai határozzák meg. Az 1956-os forradalom résztvevője, a rendszerváltás idején a Nemzeti Kerekasztal egyik meghatározó ellenzéki tárgyalója. 1989 októberében választották az MDF elnökévé."
+          "description": "Történész, tanár és muzeológus, politikai gondolkodását a polgári parlamentarizmus, a nemzeti liberalizmus és a kereszténydemokrácia hagyományai határozzák meg. Az 1956-os forradalom résztvevője, a Nemzeti Kerekasztalon az MDF fő tárgyalója. 1989 októberében választották az MDF elnökévé."
         }
       ],
       "playableCandidates": ["antall_jozsef"]
@@ -276,17 +276,17 @@
     {
       "id": "szdsz",
       "label": "Szabad Demokraták Szövetsége",
-      "description": "Az 1980-as évek demokratikus ellenzékéből, a szamizdatkiadványok és a Beszélő folyóirat köré szerveződő értelmiségből kinőtt liberális párt. Politikai gondolkodásának középpontjában az egyéni szabadságjogok, a jogállamiság és az alkotmányos demokrácia állnak. Az 1988-ban megalakult párt a kommunista rendszerrel való határozott szakítás egyik legfőbb képviselője.",
+      "description": "Az 1980-as évek demokratikus ellenzékéből, a szamizdatkiadványok és a Beszélő folyóirat köré szerveződő értelmiségből kinőtt liberális párt. Az egyéni szabadságjogokat, a jogállamiságot és az alkotmányos demokráciát tartja a legfontosabbnak. Az 1988-ban megalakult párt a kommunista rendszerrel való teljes szakítást követeli.",
       "mainCandidates": [
         {
           "id": "kis_janos",
           "label": "Kis János",
-          "description": "Filozófus, a demokratikus ellenzék egyik meghatározó alakja és a szamizdat Beszélő társalapítója. A marxizmustól eltávolodva a liberális demokrácia és az emberi jogok elkötelezett képviselőjévé vált. Rendszerkritikus tevékenysége miatt kiszorították a hivatalos tudományos életből. Az SZDSZ alapító tagja és elnöke."
+          "description": "Filozófus, a demokratikus ellenzék egyik vezetője és a szamizdat Beszélő társalapítója. Marxistaként kezdte, később a liberális demokrácia és az emberi jogok szószólója lett. 1973-ban politikai okokból elbocsátották az MTA Filozófiai Intézetéből. Az SZDSZ alapító tagja és elnöke."
         },
         {
           "id": "tolgyessy_peter",
           "label": "Tölgyessy Péter",
-          "description": "Alkotmányjogász, a magyar közjogi rendszer és a parlamentarizmus szakértője. Az Ellenzéki Kerekasztal egyik meghatározó tárgyalójaként kulcsszerepet játszott a demokratikus Magyarország alkotmányos kereteinek kialakításában. Politikai gondolkodásának alapja a jogállamiság, a hatalommegosztás és az alkotmányos demokrácia."
+          "description": "Alkotmányjogász, a magyar közjogi rendszer és a parlamentarizmus szakértője. A Nemzeti Kerekasztalon az SZDSZ tárgyalójaként sokat dolgozott az új alkotmányos szabályokon. A jogállamiságot és a hatalommegosztást tartja a legfontosabbnak."
         }
       ],
       "playableCandidates": ["kis_janos", "tolgyessy_peter"]

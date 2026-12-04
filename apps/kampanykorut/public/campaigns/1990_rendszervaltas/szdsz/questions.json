@@ -573,7 +573,7 @@
       },
       {
         "id": "D",
-        "label": "A bizonytalanokat kéred, hogy legalább a listán ránk szavazzanak."
+        "label": "A bizonytalanokat kéred, hogy legalább a listán az SZDSZ-re szavazzanak."
       }
     ]
   },
@@ -897,7 +897,7 @@
   {
     "id": "kis_tevevita",
     "title": "Antall–Kis vita",
-    "question": "Április 4., a nagy televíziós vita Antall Józseffel. Az ország fele nézi. Mire építed a vitát?",
+    "question": "A második forduló előtt a televízióban vitázol Antall Józseffel. Mire építed a vitát?",
     "round": 2,
     "visibleIf": {
       "type": "player-candidate",
@@ -925,7 +925,7 @@
   {
     "id": "tolgyessy_tevevita",
     "title": "Antall–Tölgyessy vita",
-    "question": "A televízió két jogászt ültet le egymással szemben: Antall Józsefet és téged. Az ország fele nézi. Mire építed a vitát?",
+    "question": "A televízió két jogászt ültet le egymással szemben: Antall Józsefet és téged. Mire építed a vitát?",
     "round": 2,
     "visibleIf": {
       "type": "player-candidate",

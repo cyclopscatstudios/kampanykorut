@@ -41,6 +41,7 @@ interface DistrictMapProps {
   electionConfig?: ElectionConfig;
   fills?: Record<string, string>;
   defs?: ReactNode;
+    locked?: boolean;
 }
 
 function getDistrictId(e: { target: EventTarget | null }) {
@@ -68,6 +69,7 @@ export function DistrictMap({
   changes,
   fills,
   defs,
+    locked,
 }: DistrictMapProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [pressed, setPressed] = useState<string | null>(null);
@@ -219,14 +221,18 @@ export function DistrictMap({
       width={width}
       height={height}
       style={{
-        cursor: wheel.isPanning.current ? "grabbing" : "grab",
-        touchAction: "none",
+                cursor: locked
+                    ? undefined
+                    : wheel.isPanning.current
+                        ? "grabbing"
+                        : "grab",
+                touchAction: locked ? "manipulation" : "none",
       }}
       viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`}
       preserveAspectRatio="xMidYMid meet"
-      onWheel={wheel.handleWheel}
+            onWheel={locked ? undefined : wheel.handleWheel}
       onPointerDown={handleMouseDown}
-      onPointerMove={(e) => e.isPrimary && wheel.handleMouseMove(e)}
+            onPointerMove={(e) => !locked && e.isPrimary && wheel.handleMouseMove(e)}
       onPointerUp={(e) => e.isPrimary && handleMouseUp()}
       onPointerCancel={(e) => e.isPrimary && handleMouseUp()}
       onMouseOver={handleMouseOver}

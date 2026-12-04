@@ -6,7 +6,7 @@ import { Tooltip } from "@shared/ui/Tooltip";
 import classNames from "classnames";
 import { t } from "i18next";
 import { type RefObject, useMemo, useRef } from "react";
-import { useResizeObserver } from "usehooks-ts";
+import { useMediaQuery, useResizeObserver } from "usehooks-ts";
 import type { SecondRoundPlan } from "../../../logic/application/hooks/useSecondRoundPlan";
 import { HATCH_FILL, keyOf, mood } from "./bargaining.utils";
 import { HatchPattern, MoodFace, PartyAvatar } from "./BargainingParts";
@@ -48,6 +48,7 @@ export function NegotiationTable({
   districts: DistrictPoligon[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
+    const isDesktop = useMediaQuery("(min-width: 768px)");
   const { width = 0 } = useResizeObserver({
     ref: ref as RefObject<HTMLDivElement>,
   });
@@ -170,6 +171,7 @@ export function NegotiationTable({
             width={mapWidth}
             height={mapHeight}
             controls={false}
+                        locked={!isDesktop}
             className="!border-0 !bg-transparent"
           />
         )}

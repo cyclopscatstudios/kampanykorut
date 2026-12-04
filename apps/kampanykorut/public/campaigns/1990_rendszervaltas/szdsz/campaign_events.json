@@ -343,7 +343,7 @@
     ],
     "announcement": {
       "title": "Nevetnek a háta mögött",
-      "body": "Egy lap kiszivárogtatja, mit mondanak rólad a saját párttársaid: túl puha, túl hideg, nem vezető. A cikk után sokan úgy látják: ha elfordulsz, a munkatársaid a hátad mögött nevetnek.",
+      "body": "Egy lap kiszivárogtatja, mit mondanak rólad a saját párttársaid: túl puha, túl hideg, nem vezető. A cikk után sokan úgy látják: a saját munkatársaid sem vesznek komolyan.",
       "icon": "emoji-laughing-fill",
       "major": true
     },
@@ -2401,7 +2401,7 @@
             "type": "shift-relation",
             "relationId": "fidesz",
             "steps": 1,
-            "description": "Közös nagygyűlés, közös lendület."
+            "description": "A közös nagygyűlés mindkét tábort lendületbe hozza."
           }
         ]
       }

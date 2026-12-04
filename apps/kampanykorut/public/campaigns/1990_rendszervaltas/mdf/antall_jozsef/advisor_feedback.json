@@ -92,7 +92,7 @@
       },
       {
         "answerId": "B",
-        "text": "Ez a nyugodt erő lényege. A bizonytalan választók nem forradalmat akarnak, hanem rendet és biztonságot."
+        "text": "Erről szól a nyugodt erő. A bizonytalan választók rendet és biztonságot akarnak."
       },
       {
         "answerId": "C",
@@ -508,7 +508,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Ez a szövetség ereje: a szavazók látják, hogy a vezetők együtt állnak ki. Így a kisgazda szavazók is hozzánk jönnek."
+        "text": "A szavazók látják, hogy a vezetők együtt állnak ki, így a kisgazda szavazók is hozzánk jönnek."
       },
       {
         "answerId": "B",
@@ -634,7 +634,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Két hang, egy üzenet. Ez így működik."
+        "text": "Csurka a falvakban, te a városokban mondod ugyanazt, és a két közönség nem zavarja egymást."
       },
       {
         "answerId": "B",

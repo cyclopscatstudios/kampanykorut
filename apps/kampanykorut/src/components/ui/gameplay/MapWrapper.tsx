@@ -30,6 +30,7 @@ export function MapWrapper({
   fills,
   defs,
   controls = true,
+    locked,
 }: {
   districts: DistrictPoligon[];
   handleDistrict?: (r: District) => void;
@@ -47,6 +48,7 @@ export function MapWrapper({
   fills?: Record<string, string>;
   defs?: ReactNode;
   controls?: boolean;
+    locked?: boolean;
 }) {
   const initialView = view ?? { x: 0, y: 0, w: width, h: height };
   const [viewBox, setViewBox] = useState<ViewBox>(initialView);
@@ -88,6 +90,7 @@ export function MapWrapper({
         electionConfig={electionConfig}
         fills={fills}
         defs={defs}
+                locked={locked}
       />
       {overlay && <div className="absolute left-2 top-2 z-10">{overlay}</div>}
       {isCityDistrictMap(electionConfig) && (

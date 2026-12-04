@@ -4,7 +4,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Komoly, törvényes út. Nem kiabálunk, hanem bizonyítunk. Így a nyugalmat váró választó is ránk figyel."
+        "text": "Komoly, törvényes út: a bizonyítékok beszélnek helyettünk, így a nyugalmat váró választó is ránk figyel."
       },
       {
         "answerId": "B",
@@ -180,7 +180,7 @@
       },
       {
         "answerId": "C",
-        "text": "Okos fordulat. A múltunkat a néző jövőjévé tesszük."
+        "text": "Okos fordulat: a mi zaklatásunkból az lesz az ígéret, hogy a nézővel ilyen már nem történhet meg."
       },
       {
         "answerId": "D",
