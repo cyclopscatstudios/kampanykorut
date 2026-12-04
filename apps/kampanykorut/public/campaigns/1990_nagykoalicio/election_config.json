@@ -17,6 +17,10 @@
         "mdf": 60,
         "szdsz": 10
       },
+      "szdsz": {
+        "mdf": 25,
+        "fidesz": 35
+      },
       "fidesz": {
         "szdsz": 50,
         "mdf": 15
