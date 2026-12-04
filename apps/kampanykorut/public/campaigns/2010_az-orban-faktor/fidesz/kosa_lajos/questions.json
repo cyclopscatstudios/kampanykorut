@@ -2,7 +2,7 @@
   {
     "id": "vereseg_masnapja",
     "title": "A vereség másnapja",
-    "question": "2009. június 8. Az MSZP 37 százalékkal megnyerte az európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második lett, a Jobbik–MIÉP 17 százalékot kapott. Az elnökség téged kér fel miniszterelnök-jelöltnek. Mivel lépsz először a nyilvánosság elé?",
+    "question": "Az MSZP 37 százalékkal megnyerte a 2009. júniusi európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második lett, a Jobbik–MIÉP 17 százalékot kapott. Másnap az elnökség téged kér fel miniszterelnök-jelöltnek. Mi az első lépésed?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -14,7 +14,7 @@
       },
       {
         "id": "C",
-        "label": "Vállalom a vereség felelősségét, és felajánlom a lemondásomat az elnökségnek."
+        "label": "Vállalom a vereség felelősségét, és bizalmi szavazást kérek az elnökségtől."
       },
       {
         "id": "D",
@@ -48,7 +48,7 @@
   {
     "id": "kover_biralat",
     "title": "Kövér üzenete",
-    "question": "Kövér László egy vidéki fórumon azt mondja: „A pártnak programja van, vezére nincs.” A mondatot másnap minden újság idézi. Mit teszel?",
+    "question": "Kövér László egy vidéki fórumon azt mondja: „A pártnak programja van, vezére nincs.” A mondatot másnap minden újság idézi. Hogyan kezeled Kövért?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -71,7 +71,7 @@
   {
     "id": "garda_itelet",
     "title": "A Gárda feloszlatása",
-    "question": "Július 2-án a Fővárosi Ítélőtábla jogerősen feloszlatja a Magyar Gárdát. A Jobbik tüntetést szervez, a kormány a Fidesztől is állásfoglalást vár. Mit mondasz?",
+    "question": "Július 2-án a Fővárosi Ítélőtábla jogerősen feloszlatja a Magyar Gárdát. A Jobbik tüntetést szervez, a kormány a Fidesztől is állásfoglalást vár. Mi lesz a Fidesz álláspontja?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -94,7 +94,7 @@
   {
     "id": "valsagkezeles",
     "title": "Válságkezelés",
-    "question": "Augusztus. A forint gyengül, Gyurcsány Ferenc kormánya újabb megszorításokat jelent be az IMF-hitel feltételeként. A közvélemény a Fidesz alternatíváját kérdezi. Mit állítasz a középpontba?",
+    "question": "Augusztusra tovább gyengül a forint, Gyurcsány Ferenc kormánya pedig újabb megszorításokat jelent be az IMF-hitel feltételeként. A közvélemény a Fidesz alternatíváját kérdezi. Mit állítasz a középpontba?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -117,7 +117,7 @@
   {
     "id": "polgari_korok",
     "title": "A polgári körök",
-    "question": "Szeptember. Az egykori polgári körök országszerte kulturális találkozókat tartanak. A meghívókon nincs pártlogó, a vendégek között régi fideszes polgármesterek ülnek. Mit kezdesz velük?",
+    "question": "Szeptemberben az egykori polgári körök országszerte kulturális találkozókat tartanak. A meghívókon nincs pártlogó, a vendégek között régi fideszes polgármesterek ülnek. Mit kezdesz velük?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -140,7 +140,7 @@
   {
     "id": "kdnp_igenyek",
     "title": "A KDNP feltételei",
-    "question": "Semjén Zsolt levélben kér több befutó helyet a közös listán és külön KDNP-frakciót a választás után. Mit válaszolsz?",
+    "question": "Semjén Zsolt levélben kér több befutó helyet a közös listán és külön KDNP-frakciót a választás után. Mennyit engedsz Semjénnek?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -163,7 +163,7 @@
   {
     "id": "mdf_ajanlat",
     "title": "Dávid Ibolya ajánlata",
-    "question": "Október. Dávid Ibolya körzeti egyeztetést ajánl a Fidesznek. Feltétele: a közös jelöltek között nem lehet orbánista keményvonalas, és a Fidesz nem tárgyal a radikálisokkal. Mit válaszolsz?",
+    "question": "Októberben Dávid Ibolya körzeti egyeztetést ajánl a Fidesznek. Feltétele: a közös jelöltek között nem lehet orbánista keményvonalas, és a Fidesz nem tárgyal a radikálisokkal. Mit üzensz Dávid Ibolyának?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -186,7 +186,7 @@
   {
     "id": "kosa_orszagjaras",
     "title": "Országjárás",
-    "question": "Ősz. A kampánystáb szerint a választók fele nem ismer. Hogyan mutatkozol be az országnak?",
+    "question": "A kampánystáb őszi felmérése szerint a választók fele nem ismer. Hogyan mutatkozol be az országnak?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -209,7 +209,7 @@
   {
     "id": "csurka_vona",
     "title": "Csurka és Vona",
-    "question": "November. Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Mit teszel?",
+    "question": "Novemberben Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Beleszólsz a radikálisok vitájába?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -244,7 +244,7 @@
       },
       {
         "id": "C",
-        "label": "Megállapodást ígérek a bankszövetséggel."
+        "label": "Semmit, előbb a Bankszövetséggel tárgyalok."
       },
       {
         "id": "D",
@@ -255,7 +255,7 @@
   {
     "id": "bkv_botrany",
     "title": "A BKV-ügy",
-    "question": "December. Kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
+    "question": "Decemberre kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a sajtó szerint a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -278,7 +278,7 @@
   {
     "id": "kosa_orban",
     "title": "Kósa vagy Orbán?",
-    "question": "A jobboldali lapok cikksorozatban hasonlítanak össze Orbán Viktorral. Az egyik címlap: „Hol van a vezér?” Hogyan reagálsz?",
+    "question": "A jobboldali lapok cikksorozatban hasonlítanak össze Orbán Viktorral. Az egyik címlap: „Hol van a vezér?” Mit kezdesz az összehasonlítással?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -301,7 +301,7 @@
   {
     "id": "jeloltallitas",
     "title": "Jelöltállítás",
-    "question": "December vége. El kell dönteni a 176 egyéni körzet jelöltjeit. A megyei elnökök a régi jelölteket akarják, te új arcokat. Hogyan döntesz?",
+    "question": "Az év végéig el kell dönteni a 176 egyéni körzet jelöltjeit. A megyei elnökök a régi jelölteket akarják, te új arcokat. Kik lesznek a jelöltek?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -324,7 +324,7 @@
   {
     "id": "orban_beszede",
     "title": "Orbán beszéde",
-    "question": "2010. január. Orbán Viktor egy polgári köri találkozón a nemzeti egységről beszél: „A jobboldal szétesett, és ennek ára van.” A beszédet a közmédia is közvetíti. Mit teszel?",
+    "question": "2010 januárjában Orbán Viktor polgári köri beszédét a közmédia is közvetíti. A jobboldali sajtó a visszatérését találgatja. Hogyan reagálsz Orbán felbukkanására?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -411,7 +411,7 @@
   {
     "id": "mozgalom_valasz",
     "title": "A Polgári Mozgalom",
-    "question": "Orbán Viktor megalapította a Polgári Mozgalmat, és a KDNP vele ment. A fideszes körzetelnökök telefonja nem áll meg. Mit teszel elsőként?",
+    "question": "Orbán Viktor megalapította a Polgári Mozgalmat, és a KDNP vele ment. A fideszes körzetelnökök telefonja nem áll meg. Hogyan tartod egyben a pártot?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -438,7 +438,7 @@
   {
     "id": "semjen_feltetelei",
     "title": "Semjén Zsolt feltételei",
-    "question": "A KDNP visszatért melléd, de Semjén Zsolt a közös lista minden negyedik helyét és két minisztériumot kér. Mit válaszolsz?",
+    "question": "A KDNP visszatért melléd, de Semjén Zsolt a közös lista minden negyedik helyét és két minisztériumot kér. Mit adsz meg ebből?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -465,7 +465,7 @@
   {
     "id": "kdnp_sorsa",
     "title": "A KDNP sorsa",
-    "question": "Semjén Zsolt nem ítéli el Orbán lépését, a KDNP-frakció fele Orbán gyűlésén ül. Dávid Ibolya üzen: amíg a KDNP veletek van, az MDF nem tárgyal. Mit teszel?",
+    "question": "Semjén Zsolt nem ítéli el Orbán lépését, a KDNP-frakció fele Orbán gyűlésén ül. Dávid Ibolya üzen: amíg a KDNP veletek van, az MDF nem tárgyal. Mi lesz a KDNP-vel?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -502,7 +502,7 @@
   {
     "id": "atallok",
     "title": "Átállók",
-    "question": "Hetente jelentenek be átállást: polgármesterek, körzetelnökök, jobboldali újságírók. A Hír TV már a Mozgalomról tudósít. Mit teszel?",
+    "question": "Hetente jelentenek be átállást: polgármesterek, körzetelnökök, jobboldali újságírók. A Hír TV már a Mozgalomról tudósít. Hogyan felelsz az átállásokra?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -529,7 +529,7 @@
   {
     "id": "david_ibolya_uzenete",
     "title": "Dávid Ibolya üzenete",
-    "question": "Dávid Ibolya kijelenti: az MDF soha nem kormányoz Orbán Viktorral. Az MDF-es szavazók egy része mégis hozzád húz. Mit teszel?",
+    "question": "Dávid Ibolya kijelenti: az MDF soha nem kormányoz Orbán Viktorral. Az MDF-es szavazók egy része mégis hozzád húz. Hogyan reagálsz az elutasításra?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -620,7 +620,7 @@
   {
     "id": "valsagprogram",
     "title": "Válságprogram",
-    "question": "Március. A forint gyenge, a munkanélküliség tíz százalék fölött van. Mi lesz a programod gazdasági pillére?",
+    "question": "Márciusban is gyenge a forint, a munkanélküliség tíz százalék fölött van. Mi lesz a programod gazdasági pillére?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -707,7 +707,7 @@
   {
     "id": "orban_ajanlata",
     "title": "Orbán ajánlata",
-    "question": "Orbán Viktor üzen: ha a Fidesz a választás után beáll a Mozgalom mögé, te lehetsz a házelnök. Az ajánlatról a Magyar Nemzet is ír. Mit teszel?",
+    "question": "Orbán Viktor üzen: ha a Fidesz a választás után beáll a Mozgalom mögé, te lehetsz a házelnök. Az ajánlatról a Magyar Nemzet is ír. Mit kezdesz az ajánlattal?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -734,7 +734,7 @@
   {
     "id": "tevevita",
     "title": "Tévévita",
-    "question": "Gyurcsány Ferenc vitára hív a köztévében. A kisebb pártok listavezetői is helyet követelnek a stúdióban. Mit válaszolsz?",
+    "question": "Gyurcsány Ferenc vitára hív a köztévében. A kisebb pártok listavezetői is helyet követelnek a stúdióban. Hogyan felelsz a meghívásra?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -757,7 +757,7 @@
   {
     "id": "kampanyzaras",
     "title": "Kampányzárás",
-    "question": "Április 9., két nappal az első forduló előtt. Hol zárod a kampányt?",
+    "question": "Két nap van hátra az első fordulóig. Hol zárod a kampányt?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -780,7 +780,7 @@
   {
     "id": "elso_fordulo_utan",
     "title": "Az első forduló után",
-    "question": "Április 11., éjjel. Lezárult az első forduló, a körzetek többségében második forduló lesz. Mit mondasz az eredményváróban?",
+    "question": "Éjjel lezárult az első forduló: a körzetek többségében második forduló lesz. Mit mondasz az eredményváróban?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -804,7 +804,7 @@
   {
     "id": "visszalepesek",
     "title": "Visszalépések",
-    "question": "Kedd reggel. A harmadik helyen végzett jelöltekről egy napon belül dönteni kell. Kivel tárgyalsz először?",
+    "question": "Kedd reggel van, és a harmadik helyen végzett jelöltekről egy napon belül dönteni kell. Kivel tárgyalsz először?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -852,7 +852,7 @@
   {
     "id": "utolso_het",
     "title": "Az utolsó hét",
-    "question": "Négy nappal a második forduló előtt a kormánypárti sajtó egy régi hangfelvételt közöl, amelyen fideszes vezetők a privatizációról beszélnek. Mit teszel?",
+    "question": "Négy nappal a második forduló előtt a kormánypárti sajtó egy régi hangfelvételt közöl, amelyen fideszes vezetők a privatizációról beszélnek. Hogyan kezeled a felvételt?",
     "possibleAnswers": [
       {
         "id": "A",
