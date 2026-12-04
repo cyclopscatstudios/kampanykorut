@@ -164,8 +164,8 @@
     "announcement": {
       "title": "Pozsgay a három tömbről",
       "body": "Pozsgay Imre szerint a választás után három tömb lesz: a szocialisták, az MDF köré szerveződő nemzeti oldal és az SZDSZ, a Fidesz és a szociáldemokraták liberális blokkja. A sajtó azt kérdezi, kivel kormányozna az SZDSZ.",
-      "imageUri": "/images/1990_rendszervaltas/pozsgay_imre.png",
-      "icon": "/images/1990_rendszervaltas/pozsgay_imre_badge.png"
+      "imageUri": "/images/1990_rendszervaltas/pozsgay_imre.webp",
+      "icon": "/images/1990_rendszervaltas/pozsgay_imre_badge.webp"
     }
   },
   {
@@ -384,7 +384,7 @@
     "announcement": {
       "title": "Miniszterelnöki alkat",
       "body": "A lapok szerint a kampány végére megváltozott a kép: a nézők már nem a vitatkozó értelmiségit, hanem a leendő kormányfőt látják benned. A bizonytalanok egy része felétek fordul.",
-      "imageUri": "/images/1990_rendszervaltas/szdsz_kormanyzoero.png",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kormanyzoero.webp",
       "icon": "star-fill",
       "major": true
     }
@@ -488,7 +488,7 @@
     "announcement": {
       "title": "Vidéki áttörés",
       "body": "A falusi fórumokon már nem idegenként fogadnak titeket. Több vidéki körzetben a felmérések szerint fej fej mellett álltok az MDF-fel.",
-      "imageUri": "/images/1990_rendszervaltas/szdsz_kozgyules.png",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kozgyules.webp",
       "icon": "geo-alt-fill",
       "major": true
     }
@@ -540,7 +540,7 @@
     "announcement": {
       "title": "Kisgazda kézfogás",
       "body": "A kisgazdák vezetői bejelentik, hogy a második fordulóban több vidéki körzetben az SZDSZ jelöltjét támogatják az MDF-fel szemben. A földkérdésben tovább tárgyaltok.",
-      "imageUri": "/images/1990_rendszervaltas/szdsz_kisgazdak.png",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kisgazdak.webp",
       "icon": "/images/1990_rendszervaltas/fkgp_badge.png",
       "major": true
     }
@@ -559,7 +559,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.png"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
           }
         ]
       },
@@ -572,7 +572,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_merjuk.png"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_merjuk.webp"
           }
         ]
       },
@@ -585,7 +585,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_szabadsag.png"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_szabadsag.webp"
           }
         ]
       },
@@ -598,7 +598,7 @@
         "effects": [
           {
             "type": "set-slogan",
-            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_jolet.png"
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_jolet.webp"
           }
         ]
       }
@@ -3652,7 +3652,7 @@
   {
     "id": "nyitott_aktak_teljesult",
     "gameModes": ["strategic"],
-    "label": "Teljesült fókusz: Valódi rendszerváltás",
+    "label": "Teljesült fókusz: Nincs bocsánat",
     "once": true,
     "conditions": [
       {
@@ -3698,7 +3698,7 @@
   {
     "id": "nincs_boszorkanyuldozes_teljesult",
     "gameModes": ["strategic"],
-    "label": "Teljesült fókusz: Nincs boszorkányüldözés",
+    "label": "Teljesült fókusz: Jogállami elégtétel",
     "once": true,
     "conditions": [
       {

@@ -831,17 +831,13 @@ function checkQuestionAlternatives(
   });
 }
 
-function checkQuestionConditions(
+function buildConditionRefs(
   ctx: Context,
-  file: string,
-  data: unknown[],
-  questions: Map<string, QuestionInfo>,
-  eventIds: Set<string>,
-) {
-  const refs = {
-    questions: new Map(
-      [...questions].map(([id, info]) => [id, info.answers] as const),
-    ),
+    questions: Map<string, Set<string>>,
+    eventIds: Set<string> = ctx.eventIds,
+): ConditionReferences {
+    return {
+        questions,
     candidateIds: ctx.parties,
     playerCandidateIds: ctx.playableCandidates,
     eventIds,
@@ -849,6 +845,20 @@ function checkQuestionConditions(
     relationIds: ctx.relationIds,
     issueIds: ctx.issueIds,
   };
+}
+
+function checkQuestionConditions(
+    ctx: Context,
+    file: string,
+    data: unknown[],
+    questions: Map<string, QuestionInfo>,
+    eventIds: Set<string>,
+) {
+    const refs = buildConditionRefs(
+        ctx,
+        new Map([...questions].map(([id, info]) => [id, info.answers] as const)),
+        eventIds,
+    );
   let valid = true;
   data.forEach((question, index) => {
     if (!isObject(question)) {
@@ -2579,15 +2589,7 @@ function checkCampaignEvents(
       .filter((id): id is string => typeof id === "string"),
   );
   const seen = new Set<string>();
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    playerCandidateIds: ctx.playableCandidates,
-    eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+    const refs = buildConditionRefs(ctx, questions, eventIds);
 
   data.forEach((event, index) => {
     const path = `/${index}`;
@@ -2838,15 +2840,7 @@ function checkPoliticalConfig(
   }
   checkRelations(ctx, file, data);
   checkFocusBranches(ctx, file, data);
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    playerCandidateIds: ctx.playableCandidates,
-    eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+    const refs = buildConditionRefs(ctx, questions, eventIds);
   checkCoalition(ctx, file, data, refs);
   checkEpilogues(ctx, file, data, refs);
   checkRelationPacts(ctx, file, data, refs);
@@ -2999,15 +2993,7 @@ function checkNewspaper(
     invalid("/items", "items must be an array");
     return;
   }
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    playerCandidateIds: ctx.playableCandidates,
-    eventIds: ctx.eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+    const refs = buildConditionRefs(ctx, questions);
   const itemIds = new Set<string>();
   data.items.forEach((item, index) => {
     const path = `/items/${index}`;

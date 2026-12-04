@@ -4,7 +4,7 @@
     {
       "id": "tudjuk",
       "title": "Tudjuk",
-      "icon": "/images/1990_rendszervaltas/tudjuk.png",
+      "icon": "/images/1990_rendszervaltas/tudjuk.webp",
       "summary": "Szakértelem és felkészültség",
       "description": "A rendszerváltáshoz nem elég a lelkesedés, az ország újjáépítéséhez tudás és felkészültség is kell. Helyezd előtérbe az SZDSZ szakértőit és gazdasági programját, és mutasd meg, hogy a párt nemcsak a diktatúrával való szakításra, hanem az ország kormányzására is készen áll.",
       "completeWhen": {
@@ -30,7 +30,7 @@
     {
       "id": "merjuk",
       "title": "Merjük",
-      "icon": "/images/1990_rendszervaltas/merjuk.png",
+      "icon": "/images/1990_rendszervaltas/merjuk.webp",
       "summary": "A következetes rendszerváltás pártja",
       "description": "A Duna-gate megmutatta, hogy a pártállam lebontásához nemcsak tudásra, hanem bátorságra is szükség van. Vállald a konfliktusokat, utasítsd el a régi rendszer átmentését, és tedd az SZDSZ-t a megalkuvás nélküli rendszerváltás zászlóvivőjévé.",
       "completeWhen": {
@@ -82,7 +82,7 @@
     {
       "id": "nincs_boszorkanyuldozes",
       "title": "Jogállami elégtétel",
-      "icon": "/images/1990_rendszervaltas/jogallam.png",
+      "icon": "/images/1990_rendszervaltas/jogallam.webp",
       "summary": "Igazságtétel, nem bosszú",
       "description": "Az új köztársaság ne a múlt sérelmeire, hanem a jogállam alapjaira épüljön. A pártállam bűneinek feltárása nem vezethet kollektív bűnösséghez és politikai leszámoláshoz. Mutasd meg, hogy a demokratikus Magyarország azoknak is otthona lehet, akik egykor a régi rendszerben hittek.",
       "completeWhen": {
@@ -113,7 +113,7 @@
     {
       "id": "liberalis_blokk",
       "title": "Liberális blokk",
-      "icon": "/images/1990_rendszervaltas/liberalis_blokk.png",
+      "icon": "/images/1990_rendszervaltas/liberalis_blokk.webp",
       "summary": "A természetes szövetséges",
       "description": "A két liberális pártot közös értékek és a rendszerváltásért folytatott küzdelem köti össze. Köss választási szövetséget a Fidesszel, és hangoljátok össze a második fordulós visszalépéseket. Minden szoros körzetben az a jelölt maradjon versenyben, akinek nagyobb esélye van legyőzni az MDF jelöltjét.",
       "completeWhen": {
@@ -144,7 +144,7 @@
     {
       "id": "polgari_hid",
       "title": "Polgári híd",
-      "icon": "/images/1990_rendszervaltas/polgari_blokk_badge.png",
+      "icon": "/images/1990_rendszervaltas/polgari_blokk_badge.webp",
       "summary": "Vidéki összefogás a kisgazdákkal",
       "description": "A választást nem lehet pusztán a nagyvárosokban megnyerni. Nyiss a kisgazdák felé, keresd a közös pontokat, és hangoljátok össze a második fordulós visszalépéseket. A kisgazdákkal való együttműködés olyan vidéki körzetekben is esélyt teremthet az SZDSZ számára, ahol a liberális összefogás önmagában kevés lenne.",
       "completeWhen": {
@@ -165,7 +165,7 @@
     {
       "id": "arnyekkormany",
       "title": "Árnyékkormány",
-      "icon": "/images/1990_rendszervaltas/arnyekkormany.png",
+      "icon": "/images/1990_rendszervaltas/arnyekkormany.webp",
       "summary": "Felkészülés a kormányzásra",
       "description": "Ne a választás második fordulójára, hanem a kormányzásra készülj! Mutasd be leendő kormányod tagjait és az ország vezetésére vonatkozó terveiteket. Az SZDSZ ne csupán a rendszerváltás pártjaként, hanem az új köztársaság irányítására felkészült politikai erőként álljon a választók elé.",
       "completeWhen": {
@@ -191,7 +191,7 @@
     {
       "id": "videki_korut",
       "title": "Vidéki körút",
-      "icon": "/images/1990_rendszervaltas/videki_korut.png",
+      "icon": "/images/1990_rendszervaltas/videki_korut.webp",
       "summary": "A választás vidéken dől el",
       "description": "Korai még a kormányzásról beszélni, a választás korántsem dőlt el. A kampány hajrájában járd be a vidéki körzeteket, találkozz a helyiekkel, és mutasd meg, hogy az SZDSZ nem csupán a nagyvárosi értelmiség pártja. Minden megszerzett mandátum közelebb vihet a kormányalakításhoz.",
       "completeWhen": {
@@ -253,7 +253,7 @@
       "id": "tekintely",
       "name": "Tekintély",
       "groupId": "part",
-      "icon": "/images/1990_rendszervaltas/tekintely.png",
+      "icon": "/images/1990_rendszervaltas/tekintely.webp",
       "tone": "tense",
       "label": "Ingatag",
       "description": "Látják-e benned a vezetőt? Ha elfordulsz, a munkatársaid tisztelettel vagy gúnnyal néznek utánad?",
@@ -268,7 +268,7 @@
       "id": "fidesz",
       "name": "Fidesz",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/fidesz_badge.png",
+      "icon": "/images/1990_rendszervaltas/fidesz_badge.webp",
       "tone": "good",
       "label": "Szövetséges",
       "description": "A liberális kistestvér. Közös a múlt és a tábor, a második fordulóban egymásra vagytok utalva.",
@@ -326,7 +326,7 @@
       "id": "mdf",
       "name": "MDF",
       "groupId": "partok",
-      "icon": "/images/1990_rendszervaltas/mdf_badge.png",
+      "icon": "/images/1990_rendszervaltas/mdf_badge.webp",
       "tone": "tense",
       "label": "Éles rivalizálás",
       "description": "A fő vetélytárs. A kampány a két párt párharca.",

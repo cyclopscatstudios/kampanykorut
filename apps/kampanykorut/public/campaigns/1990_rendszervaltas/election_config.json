@@ -94,7 +94,7 @@
       "name": "Szabad Demokraták Szövetsége",
       "shortName": "SZDSZ",
       "leader": "Kis János",
-      "leaderImageUri": "/images/1990_rendszervaltas/kiss_janos.png",
+      "leaderImageUri": "/images/1990_rendszervaltas/kis_janos.webp",
       "color": "#1565c0"
     },
     {
@@ -116,7 +116,7 @@
       "id": "fidesz",
       "name": "Fiatal Demokraták Szövetsége",
       "shortName": "Fidesz",
-      "leaderImageUri": "/images/1990_rendszervaltas/orban_viktor.png",
+      "leaderImageUri": "/images/1990_rendszervaltas/orban_viktor.webp",
       "leader": "Orbán Viktor",
       "color": "#ef6c00"
     },
@@ -308,16 +308,16 @@
       "candidateAssets": [
         {
           "id": "kis_janos",
-          "portrait": "/images/1990_rendszervaltas/kiss_janos.png",
-          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.png"
+          "portrait": "/images/1990_rendszervaltas/kis_janos.webp",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
         },
         {
           "id": "tolgyessy_peter",
-          "portrait": "/images/1990_rendszervaltas/tolgyessy_peter.png",
-          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.png"
+          "portrait": "/images/1990_rendszervaltas/tolgyessy_peter.webp",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
         }
       ],
-      "party_logo": "/images/1990_rendszervaltas/sdsz_logo.png"
+      "party_logo": "/images/1990_rendszervaltas/szdsz_logo.webp"
     }
   ]
 }
