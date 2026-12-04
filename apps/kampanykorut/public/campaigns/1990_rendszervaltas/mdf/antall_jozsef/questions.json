@@ -1,61 +1,346 @@
 [
   {
-    "id": "q1",
-    "title": "Kampánynyitó",
-    "question": "Teszt kérdés: mivel nyitod a kampányt?",
+    "id": "duna_gate",
+    "title": "Duna-gate",
+    "question": "1990. január 5-én az SZDSZ és a Fidesz sajtótájékoztatón hozza nyilvánosságra, hogy a belügyi elhárítás a köztársaság kikiáltása után is megfigyelte az ellenzéki pártokat. A leleplezés az SZDSZ-é, a botrány az egész kampányt meghatározhatja. Hogyan reagálsz?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Nyugodt erő"
+        "label": "Közös nyilatkozatot írsz alá az SZDSZ-szel és a Fidesszel, és a belügyminiszter lemondását követeled."
       },
       {
         "id": "B",
-        "label": "Gyors változás"
+        "label": "Önálló nyilatkozatban parlamenti vizsgálatot és az elhárítás feloszlatását követeled, az SZDSZ sajtótájékoztatóira nem mész el."
+      },
+      {
+        "id": "C",
+        "label": "Nem nyilatkozol az ügyről, a kampánynyitón a gazdaságról beszélsz."
+      },
+      {
+        "id": "D",
+        "label": "Kikéred az MDF-ről készült megfigyelési jelentéseket, és naponta újabb részleteket adsz ki a sajtónak."
       }
     ]
   },
   {
-    "id": "q2",
-    "title": "Szövetségesek",
-    "question": "Teszt kérdés: kiket szólítasz meg?",
+    "id": "atmenet",
+    "title": "A rendszerváltás lezárása",
+    "question": "Az MDF aláírta a kerekasztal-megállapodást, az SZDSZ és a Fidesz nem. Az ország köztársaság, a választás időpontja kitűzve. Az SZDSZ szerint a rendszerváltás csak félig történt meg, a régi apparátus a helyén maradt. Mit mondasz az átmenetről?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "A kisgazdákat"
+        "label": "Kiállsz a kerekasztal-megállapodás mellett: az MDF tárgyalt, aláírt, és erre építve kormányoz majd."
       },
       {
         "id": "B",
-        "label": "A liberálisokat"
+        "label": "Azt ígéred, hogy a választás lezárja a rendszerváltást, utána jöhet a számonkérés, de bosszú nélkül."
+      },
+      {
+        "id": "C",
+        "label": "Teljes leszámolást ígérsz: a választás után a régi vezetők kivétel nélkül távoznak."
+      },
+      {
+        "id": "D",
+        "label": "Nem beszélsz az átmenetről: a gyűléseken csak a következő évek programja kerül elő."
       }
     ]
   },
   {
-    "id": "q3",
-    "title": "Vidéki körút",
-    "question": "Teszt kérdés: hova mész kampányolni?",
+    "id": "allambiztonsag",
+    "title": "Állambiztonsági múlt",
+    "question": "A Duna-gate után minden pártban felmerül: ki dolgozott az állambiztonságnak? Az SZDSZ a nyilvánosságot sürgeti. Az MDF jelöltjeiről sem tudhatsz mindent. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kisvárosokba"
+        "label": "Minden MDF-jelölttől írásos nyilatkozatot kérsz, hogy nem volt ügynök, és ezeket nyilvánosságra hozod."
       },
       {
         "id": "B",
-        "label": "A fővárosba"
+        "label": "A kérdést a megválasztott parlamentre bízod, a kampányban nem teszed napirendre."
+      },
+      {
+        "id": "C",
+        "label": "Bejelented, hogy kormányra kerülve az összes aktát megnyitjátok."
+      },
+      {
+        "id": "D",
+        "label": "Az MSZP vezetőinek múltját állítod a kampány középpontjába."
       }
     ]
   },
   {
-    "id": "q4",
-    "title": "Záróbeszéd",
-    "question": "Teszt kérdés: mivel zársz?",
+    "id": "partidentitas",
+    "title": "Pártidentitás",
+    "question": "Az MDF a lakiteleki találkozóból nőtt ki, és ma népi-nemzeti, kereszténydemokrata és nemzeti-liberális tagjai is vannak. A programírásnál mindegyik irányzat a saját hangsúlyait kéri. Mi kerüljön előre?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Nemzeti egységgel"
+        "label": "Széles programot írsz: mindhárom irányzat kap egy fejezetet, a szöveg a középhez szól."
       },
       {
         "id": "B",
-        "label": "Piacgazdasággal"
+        "label": "A keresztény-nemzeti értékeket teszed előre: család, egyház, hagyomány."
+      },
+      {
+        "id": "C",
+        "label": "A népi-nemzeti hagyományt állítod előre: falu, földművesek, vidék."
+      },
+      {
+        "id": "D",
+        "label": "Nemzeti-liberális, városi programmal versenyzel az SZDSZ szavazóiért."
+      }
+    ]
+  },
+  {
+    "id": "belso_hangok",
+    "title": "Belső hangok",
+    "question": "Csurka István, az MDF egyik alapítója a Magyar Fórum szerkesztőjeként és a rádió Vasárnapi Újságjában keményebb hangot üt meg. Szerinte a régi elit már átmentette magát. A párt mérsékelt szárnya attól tart, hogy ez elriasztja a városi szavazókat. Mennyi teret kap?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Csurka írhat és beszélhet, de nyilvánosan kimondod, hogy a kampány hivatalos hangja a tiéd."
+      },
+      {
+        "id": "B",
+        "label": "Csurkát a vidéki nagygyűlések szónokává teszed, a városokban mérsékelt arcok beszélnek."
+      },
+      {
+        "id": "C",
+        "label": "Csurka hangját az egész kampányra kiterjeszted, a Magyar Fórum a kampány szócsöve lesz."
+      },
+      {
+        "id": "D",
+        "label": "Megkéred, hogy a kampány idejére hallgasson."
+      }
+    ]
+  },
+  {
+    "id": "gazdasag",
+    "title": "Gazdasági átmenet",
+    "question": "Állami vállalatok vezetői a saját cégüket privatizálják, nő az infláció, sokan féltik a munkahelyüket. A kisgazdák a földek 1947-es tulajdonviszonyok szerinti visszaadását követelik. Mit ígérsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Fokozatos privatizációt ígérsz, leállítod a vállalatvezetők spontán privatizációját, a régi tulajdonosoknak részleges kárpótlást adnál."
+      },
+      {
+        "id": "B",
+        "label": "Gyors, nyugati tőkére épülő privatizációt ígérsz, és vállalod az átmeneti nehézségeket."
+      },
+      {
+        "id": "C",
+        "label": "A kisgazdák mellé állsz: a földet a régi tulajdonosoknak adnád vissza."
+      },
+      {
+        "id": "D",
+        "label": "Szociális piacgazdaságot ígérsz: a munkahelyek védelme előbb jön, mint a privatizáció tempója."
+      }
+    ]
+  },
+  {
+    "id": "jelszo",
+    "title": "Kampányarc, jelszó",
+    "question": "A plakátok nyomdába mennek. A kampánystáb négy irányt javasol: kiszámíthatóság, nemzeti színek, leszámolás a régi renddel, vagy a gyors változás. Melyik kerül a plakátokra?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "„Nyugodt erő”: a plakátokon Antall és a kormányzásra kész csapat."
+      },
+      {
+        "id": "B",
+        "label": "Nemzeti színekre és történelmi jelképekre épülő plakátsorozatot rendelsz."
+      },
+      {
+        "id": "C",
+        "label": "A régi rend arcait mutató, búcsúztató plakátokat választasz."
+      },
+      {
+        "id": "D",
+        "label": "A változás sebességét hirdeted, sürgető, fiatalos plakátokkal."
+      }
+    ]
+  },
+  {
+    "id": "televizio",
+    "title": "Televízió, ismertség",
+    "question": "A pártok ingyenes műsoridőt kapnak a Magyar Televízióban. Antallt kevesen ismerik, az SZDSZ fiatal szónokai otthonosan mozognak a képernyőn. Mire használod a műsoridőt?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Antall egyedül, nyugodt hangon beszél a kamerába."
+      },
+      {
+        "id": "B",
+        "label": "Csapatot mutatsz: a leendő miniszterek egymás után mutatkoznak be."
+      },
+      {
+        "id": "C",
+        "label": "Rövid, gyors vágású klipeket készíttetsz fiatal szereplőkkel."
+      },
+      {
+        "id": "D",
+        "label": "Az SZDSZ-t és a Fideszt bíráló spotokra költöd a műsoridőt."
+      }
+    ]
+  },
+  {
+    "id": "jeloltallitas",
+    "title": "Jelöltállítás",
+    "question": "Március elejéig minden egyéni körzetben ajánlószelvényeket kell gyűjteni a jelölteknek. Kiket indítasz a 176 körzetben?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Országosan ismert értelmiségieket: írókat, történészeket, tanárokat."
+      },
+      {
+        "id": "B",
+        "label": "Helyben ismert embereket: orvost, agronómust, iskolaigazgatót."
+      },
+      {
+        "id": "C",
+        "label": "Vegyesen: a városokban ismert arcokat, vidéken helybelieket."
+      },
+      {
+        "id": "D",
+        "label": "Ahol a kisgazdák erősek, nem állítasz jelöltet, cserébe ők máshol lépnek hátrébb."
+      }
+    ]
+  },
+  {
+    "id": "helyi_szervezetek",
+    "title": "Helyi szervezetek",
+    "question": "Az MDF-nek sok helyen működik helyi csoportja, gyakran erősebb, mint bármelyik másik új pártnak. A helyi vezetők szabad kezet kérnek a kampányban. Mennyit adsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Teljesen szabad kezet: maguk szervezik a gyűléseket és a plakátolást."
+      },
+      {
+        "id": "B",
+        "label": "Központi forgatókönyvet küldesz, minden helyi rendezvényt a pártközpont hagy jóvá."
+      },
+      {
+        "id": "C",
+        "label": "A központ adja az üzenetet és a pénzt, a helyiek döntenek a módszerről."
+      },
+      {
+        "id": "D",
+        "label": "A helyi aktivistákat a nagyvárosokba vezényled, ahol az SZDSZ a legerősebb."
+      }
+    ]
+  },
+  {
+    "id": "jeloltek_multja",
+    "title": "A jelöltek múltja",
+    "question": "Néhány MDF-jelölt évekig MSZMP-tag volt, mielőtt csatlakozott. Az ellenfelek azt kérdezik, hogyan fér ez meg az MDF antikommunista hangjával. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Megtartod a volt párttagokat, ha helyben tisztelik őket, és nyíltan beszélnek a múltjukról."
+      },
+      {
+        "id": "B",
+        "label": "Minden volt MSZMP-tagot visszaléptetsz."
+      },
+      {
+        "id": "C",
+        "label": "Nem foglalkozol vele: a jelöltlista lezárult."
+      },
+      {
+        "id": "D",
+        "label": "Visszavágsz: az SZDSZ-es vezetők családi hátterét hozod szóba."
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "title": "Média, nyilvánosság",
+    "question": "A nagy napilapokban és a tévében az SZDSZ fiatal értelmiségijei ismert arcok, az MDF vezetői kevésbé. Az MDF-nek ott a Magyar Fórum és a vasárnapi rádióműsor. Hogyan jutsz el a választókhoz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Napi sajtótájékoztatót tartasz, a megyei lapoknak külön interjúkat adsz."
+      },
+      {
+        "id": "B",
+        "label": "A Magyar Fórumra és a rádióra építesz, a napilapokat elfogultsággal vádolod."
+      },
+      {
+        "id": "C",
+        "label": "Panaszt teszel a televízió elfogultsága miatt, és kampánytémává teszed."
+      },
+      {
+        "id": "D",
+        "label": "Plakátokra és szórólapokra költöd a pénzt, interjút alig adsz."
+      }
+    ]
+  },
+  {
+    "id": "mszp_orokseg",
+    "title": "MSZP és állampárti örökség",
+    "question": "Az MSZP a reformerek pártjaként kampányol, Pozsgay Imre a kerekasztal egyik főszereplője volt. Sok választó a Németh-kormányt is a változás részének tartja. Hol húzod meg a határt?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kizárod a koalíciót az MSZP-vel, de a reformerek érdemeit elismered."
+      },
+      {
+        "id": "B",
+        "label": "Nyitva hagyod az együttműködést a szakértő reformerekkel."
+      },
+      {
+        "id": "C",
+        "label": "Az MSZP-t kivétel nélkül a régi rendszer folytatásaként támadod."
+      },
+      {
+        "id": "D",
+        "label": "Nem beszélsz az MSZP-ről, mintha már nem is számítana."
+      }
+    ]
+  },
+  {
+    "id": "nemzetpolitika",
+    "title": "Nyugat, nemzetpolitika",
+    "question": "Marosvásárhely után a határon túli magyarok sorsa a kampány közepébe kerül. Március 10-én aláírták a szovjet csapatok kivonásáról szóló megállapodást, a nyugati fővárosok a következő kormányra figyelnek. Mit mondasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A határon túli magyarok védelmét a következő kormány alapfeladatának nevezed, és ehhez európai támogatást kérsz."
+      },
+      {
+        "id": "B",
+        "label": "Tüntetésre hívod a híveidet a román nagykövetség elé."
+      },
+      {
+        "id": "C",
+        "label": "Az európai integrációt teszed előre: a nemzeti ügyeket a nyugati szövetségekben képviselnéd."
+      },
+      {
+        "id": "D",
+        "label": "Diplomáciai ügynek tekinted, a kampányban nem foglalkozol vele."
+      }
+    ]
+  },
+  {
+    "id": "elso_fordulo",
+    "title": "Első forduló, március 25.",
+    "question": "Néhány nap van a március 25-i első fordulóig. Sok körzetben senki nem kapja meg a szavazatok felét, a második fordulóba a legjobb három és a 15 százalék felett szerzők jutnak tovább. Hová összpontosítasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A szoros körzetekbe küldöd Antallt és a vezetőket."
+      },
+      {
+        "id": "B",
+        "label": "Országos tévés felhívásban mindenkit szavazni hívsz, aki változást akar."
+      },
+      {
+        "id": "C",
+        "label": "A listás szavazatra koncentrálsz: bárhol lakik, az MDF listájára szavazzon."
+      },
+      {
+        "id": "D",
+        "label": "Már most bejelented a második fordulós együttműködést a kisgazdákkal és a KDNP-vel."
       }
     ]
   },
