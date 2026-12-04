@@ -261,8 +261,8 @@
       "id": "arculat",
       "title": "Milyen párt legyen az SZDSZ?",
       "focuses": ["tudjuk", "merjuk"],
-      "availableFromTurn": 3,
-      "requiredBeforeTurn": 3
+      "availableFromTurn": 0,
+      "requiredBeforeTurn": 1
     },
     {
       "id": "mult",
