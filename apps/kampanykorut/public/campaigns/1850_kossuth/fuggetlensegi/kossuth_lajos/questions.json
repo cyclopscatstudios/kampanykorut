@@ -6,42 +6,19 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "„A horvátoknak éppúgy joguk van dönteni a sorsukról, mint nekünk.”"
+        "label": "A horvátoknak éppúgy joguk van dönteni a sorsukról, mint nekünk."
       },
       {
         "id": "B",
-        "label": "„Fájdalmas áldozatot hoztunk. Ennek köszönhetjük, hogy ma szabad országban élünk.”"
+        "label": "Fájdalmas áldozatot hoztunk. Ennek köszönhetjük, hogy ma szabad országban élünk."
       },
       {
         "id": "C",
-        "label": "„Annyit értünk el Pozsonyban, amennyit ma lehetett. Utódaink kezét nem köthetjük meg örökre.”"
+        "label": "Annyit értünk el Pozsonyban, amennyit ma lehetett. Utódaink kezét nem köthetjük meg örökre."
       },
       {
         "id": "D",
-        "label": "„Ha eljön az ideje, ismét egyesítjük a Szent Korona országait.”"
-      }
-    ]
-  },
-  {
-    "id": "lanchid",
-    "title": "Kézfogás a Lánchídon",
-    "question": "November 20-án megnyílik a Lánchíd. A pesti hídfőnél Széchenyi István, aki Döblingből tért haza, a kezét nyújtja neked, és a tömeg mindkettőtöket élteti. Az ünnepség után beszédet kell mondanod. Miről szóljon?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Széchenyit nevezem a legnagyobb magyarnak, és meghívom a kormány tanácsadó testületébe."
-      },
-      {
-        "id": "B",
-        "label": "A hídról mint a független ország első közös művéről beszélek."
-      },
-      {
-        "id": "C",
-        "label": "Kijelentem, hogy a reformok kora lezárult, most a nép akaratán a sor."
-      },
-      {
-        "id": "D",
-        "label": "Rövid beszédet mondok, és az ünnepséget a hídépítő munkásoknak ajánlom."
+        "label": "Ha eljön az ideje, ismét egyesítjük a Szent Korona országait."
       }
     ]
   },
@@ -96,6 +73,29 @@
       {
         "id": "D",
         "label": "A nemzetőrség és a honvédség parancsnokait kérem fel a falvak bejárására."
+      }
+    ]
+  },
+  {
+    "id": "lanchid",
+    "title": "Kézfogás a Lánchídon",
+    "question": "November 20-án megnyílik a Lánchíd. A pesti hídfőnél Széchenyi István, aki Döblingből tért haza, a kezét nyújtja neked, és a tömeg mindkettőtöket élteti. Az ünnepség után beszédet kell mondanod. Miről szóljon?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Széchenyit nevezem a legnagyobb magyarnak, és meghívom a kormány tanácsadó testületébe."
+      },
+      {
+        "id": "B",
+        "label": "A hídról mint a független ország első közös művéről beszélek."
+      },
+      {
+        "id": "C",
+        "label": "Kijelentem, hogy a reformok kora lezárult, most a nép akaratán a sor."
+      },
+      {
+        "id": "D",
+        "label": "Rövid beszédet mondok, és az ünnepséget a hídépítő munkásoknak ajánlom."
       }
     ]
   },
@@ -204,6 +204,52 @@
       {
         "id": "D",
         "label": "A törvényt a nemzetiségi vezetőkkel közösen írom meg."
+      }
+    ]
+  },
+  {
+    "id": "urberi_karparlas",
+    "title": "Az úrbéri kárpótlás",
+    "question": "A jobbágyfelszabadítás után a földbirtokosok kárpótlást várnak az elvesztett úrbéri szolgáltatásokért. Az állami pénztár üres, a parasztok pedig attól tartanak, hogy végül velük fizettetik meg. Mi legyen?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Állami kötvényekkel fizetek, húsz év alatt."
+      },
+      {
+        "id": "B",
+        "label": "A kárpótlást a földbirtokosok adójából fedezem."
+      },
+      {
+        "id": "C",
+        "label": "A kárpótlás kérdését a választás utáni országgyűlés dönti el."
+      },
+      {
+        "id": "D",
+        "label": "A kincstári birtokokból adok földet kárpótlásként."
+      }
+    ]
+  },
+  {
+    "id": "petofi_koztarsasag",
+    "title": "Petőfi követelése",
+    "question": "Március 15-én Petőfi a Nemzeti Múzeum lépcsőjén azt kérdezi a tömegtől: ha a Habsburgokat trónfosztottuk, miért nem mondjuk ki a köztársaságot? A kormány hallgatását mindenki figyeli. Mit mondasz másnap?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kijelentem, hogy a köztársaság a forradalom logikus folytatása."
+      },
+      {
+        "id": "B",
+        "label": "Azt mondom, hogy az államformáról a nemzet dönt, nem egy beszéd."
+      },
+      {
+        "id": "C",
+        "label": "Kijelentem, hogy egy alkotmányos király jobban védi a függetlenséget, mint egy elnök."
+      },
+      {
+        "id": "D",
+        "label": "Meghívom Petőfit, és négyszemközt egyeztetünk a kormány álláspontjáról."
       }
     ]
   },
@@ -399,32 +445,9 @@
     ]
   },
   {
-    "id": "petofi_koztarsasag",
-    "title": "Petőfi követelése",
-    "question": "Március 15-én Petőfi a Nemzeti Múzeum lépcsőjén azt kérdezi a tömegtől: ha a Habsburgokat trónfosztottuk, miért nem mondjuk ki a köztársaságot? A kormány hallgatását mindenki figyeli. Mit mondasz másnap?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Kijelentem, hogy a köztársaság a forradalom logikus folytatása."
-      },
-      {
-        "id": "B",
-        "label": "Azt mondom, hogy az államformáról a nemzet dönt, nem egy beszéd."
-      },
-      {
-        "id": "C",
-        "label": "Kijelentem, hogy egy alkotmányos király jobban védi a függetlenséget, mint egy elnök."
-      },
-      {
-        "id": "D",
-        "label": "Meghívom Petőfit, és négyszemközt egyeztetünk a kormány álláspontjáról."
-      }
-    ]
-  },
-  {
     "id": "kikialtas",
     "title": "A köztársaság kikiáltása",
-    "question": "A kormány a köztársaság kikiáltására készül. A kérdés az, ki mondja ki: az országgyűlés, egy népgyűlés vagy a megyék. Hogyan történjen?",
+    "question": "A kormány a köztársaság kikiáltására készül. Kimondhatja az országgyűlés, egy népgyűlés vagy a megyék. Hogyan történjen?",
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "koztarsasag"
@@ -451,7 +474,7 @@
   {
     "id": "uj_alkotmany",
     "title": "Az alkotmányos monarchia",
-    "question": "Az alkotmányos monarchia tervezete szerint a királyt az országgyűlés választja, és felelős kormány mellett uralkodik. A kérdés az, mennyi hatalma legyen. Mi kerül a tervezetbe?",
+    "question": "Az alkotmányos monarchia tervezete szerint a királyt az országgyűlés választja, és felelős kormány mellett uralkodik. A hatalmáról még vita folyik. Mi kerül a tervezetbe?",
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "alkotmanyos_monarchia"
@@ -476,6 +499,29 @@
     ]
   },
   {
+    "id": "kortesek",
+    "title": "Kortesnóták és pálinka",
+    "question": "A megyékben a kortesek pálinkával és sült ökörrel toborozzák a szavazókat. A te embereid is kérdezik, hogy szabad-e. Mit felelsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Megtiltom: a Függetlenségi Párt nem vesz szavazatot."
+      },
+      {
+        "id": "B",
+        "label": "Megengedem, de csak a saját pénzükből itathatnak."
+      },
+      {
+        "id": "C",
+        "label": "Népgyűléseket szervezek ingyenes ebéddel, de pálinka nélkül."
+      },
+      {
+        "id": "D",
+        "label": "Törvényt javaslok a vesztegetés ellen, minden pártra."
+      }
+    ]
+  },
+  {
     "id": "nemesi_cimek",
     "title": "A nemesi címek sorsa",
     "question": "A köztársasági alkotmány tervezete eltörölné a nemesi címeket és a rangokat. A főrendek közül többen jelezték, hogy ebben az esetben elhagyják az országot. Mi kerül az alkotmányba?",
@@ -494,7 +540,7 @@
       },
       {
         "id": "C",
-        "label": "A címeket csak az újonnan adományozottakra törlöm el."
+        "label": "A régi címek megmaradnak, újat nem adományozunk."
       },
       {
         "id": "D",
@@ -560,7 +606,7 @@
   {
     "id": "tronjeloltek",
     "title": "Ki üljön a trónra?",
-    "question": "A monarchia alkotmánya elfogadta, hogy a királyt az országgyűlés választja. A lapok már jelölteket találgatnak: magyar főurat, külföldi herceget, sőt téged. Hogyan kezded a jelöltkeresést?",
+    "question": "A monarchia alkotmánya kimondja, hogy a királyt az országgyűlés választja. A lapok már jelölteket találgatnak: magyar főurat, külföldi herceget, sőt téged. Hogyan kezded a jelöltkeresést?",
     "visibleIf": {
       "type": "focus-status",
       "focusId": "alkotmanyos_monarchia",
@@ -623,32 +669,9 @@
     ]
   },
   {
-    "id": "urberi_karparlas",
-    "title": "Az úrbéri kárpótlás",
-    "question": "A jobbágyfelszabadítás után a földbirtokosok kárpótlást várnak az elvesztett úrbéri szolgáltatásokért. Az állami pénztár üres, a parasztok pedig attól tartanak, hogy végül velük fizettetik meg. Mi legyen?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Állami kötvényekkel fizetek, húsz év alatt."
-      },
-      {
-        "id": "B",
-        "label": "A kárpótlást a földbirtokosok adójából fedezem."
-      },
-      {
-        "id": "C",
-        "label": "A kárpótlás kérdését a választás utáni országgyűlés dönti el."
-      },
-      {
-        "id": "D",
-        "label": "A kincstári birtokokból adok földet kárpótlásként."
-      }
-    ]
-  },
-  {
     "id": "elnoki_jogkor",
     "title": "Az elnök jogkörei",
-    "question": "A prezidenciális köztársaság alkotmányában az elnök vezetné a kormányt. A kérdés az, kinek felel: a népnek, az országgyűlésnek vagy senkinek. Mit javasolsz?",
+    "question": "A prezidenciális köztársaság alkotmányában az elnök vezetné a kormányt. Még nem dőlt el, mekkora legyen a hatalma, és mi korlátozza. Mit javasolsz?",
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "prezidencialis"
@@ -675,7 +698,7 @@
   {
     "id": "miniszteri_felelosseg",
     "title": "A miniszterek felelőssége",
-    "question": "A parlamentáris köztársaságban a kormány az országgyűlésnek felel. A kérdés az, mennyire könnyen lehet megbuktatni. Mit javasolsz?",
+    "question": "A parlamentáris köztársaságban a kormány az országgyűlésnek felel. Mennyire legyen könnyű megbuktatni?",
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "parlamentaris"
@@ -702,7 +725,7 @@
   {
     "id": "magyar_kiraly",
     "title": "Magyar király",
-    "question": "A Nemzeti dinasztia fókusz szerint magyar ember ül a trónra. Az ellenfeleid szerint a koronát magadnak szánod. Hogyan beszélsz a kérdésről?",
+    "question": "A terved szerint magyar ember ül a trónra. Az ellenfeleid szerint a koronát magadnak szánod. Hogyan beszélsz a kérdésről?",
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "nemzeti_dinasztia"
@@ -729,7 +752,7 @@
   {
     "id": "europai_kovetseg",
     "title": "Követség Európába",
-    "question": "Az Európai dinasztia fókusz szerint egy uralkodóház hercege ülne a trónra. Ez kapcsolatot teremtene a nagyhatalmakkal, de a radikálisok szerint idegen királyt hoznál. Hová küldöd a követeket?",
+    "question": "A terved szerint egy uralkodóház hercege ülne a trónra. Ez kapcsolatot teremtene a nagyhatalmakkal, de a radikálisok szerint idegen királyt hoznál. Hová küldöd a követeket?",
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "europai_dinasztia"
@@ -787,6 +810,159 @@
       {
         "id": "D",
         "label": "A kormányt honvédtábornokokkal egészítem ki."
+      }
+    ]
+  },
+  {
+    "id": "francia_kapcsolat_deak",
+    "title": "A francia kapcsolat",
+    "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Deák kész a kormány és az ellenzék közös megbízottjaként Párizsba utazni. Kit küldesz?",
+    "visibleIf": {
+      "and": [
+        {
+          "type": "focus-status",
+          "focusId": "koztarsasag",
+          "status": "completed"
+        },
+        "possibleAnswers": [
+            {
+                "id": "A",
+                "label": "Bizalmi szavazást kérek az országgyűléstől."
+            },
+            {
+                "id": "B",
+                "label": "Deákot hívom a kormányba igazságügy-miniszternek."
+            },
+            {
+                "id": "C",
+                "label": "Kiírom a választás napját, és a kampányt a kormány programjára építem."
+            },
+            {
+                "id": "D",
+                "label": "A kormányt honvédtábornokokkal egészítem ki."
+            }
+        ]
+    },
+    {
+        "id": "francia_kapcsolat_deak",
+        "title": "A francia kapcsolat",
+        "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Deák kész a kormány és az ellenzék közös megbízottjaként Párizsba utazni. Kit küldesz?",
+        "visibleIf": {
+            "and": [
+                {
+                    "type": "focus-status",
+                    "focusId": "koztarsasag",
+                    "status": "completed"
+                },
+                {
+                    "type": "answer-selected",
+                    "questionId": "kozos_fellepes",
+                    "answerId": "A"
+                }
+            ]
+        },
+        "possibleAnswers": [
+            {
+                "id": "A",
+                "label": "Deákot, a kormány és az ellenzék közös megbízottjaként."
+            },
+            {
+                "id": "B",
+                "label": "Személyesen írok levelet Louis-Napoléonnak."
+            },
+            {
+                "id": "C",
+                "label": "Batthyány Kázmér külügyminisztert küldöm."
+            },
+            {
+                "id": "D",
+                "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
+            }
+        ]
+    },
+    {
+        "id": "francia_kapcsolat",
+        "title": "A francia kapcsolat",
+        "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Kit bízol meg a tárgyalással?",
+        "visibleIf": {
+            "and": [
+                {
+                    "type": "focus-status",
+                    "focusId": "koztarsasag",
+                    "status": "completed"
+                },
+                {
+                    "not": {
+                        "type": "answer-selected",
+                        "questionId": "kozos_fellepes",
+                        "answerId": "A"
+                    }
+                }
+            ]
+        },
+        "possibleAnswers": [
+            {
+                "id": "A",
+                "label": "Személyesen írok levelet Louis-Napoléonnak."
+            },
+            {
+                "id": "B",
+                "label": "Batthyány Kázmér külügyminisztert küldöm."
+            },
+            {
+                "id": "C",
+                "label": "Teleki László párizsi követre bízom."
+            },
+            {
+                "id": "D",
+                "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
+            }
+        ]
+    },
+    {
+        "id": "kiralyvalasztas_szabalya",
+        "title": "A királyválasztás szabálya",
+        "question": "Az országgyűlés választja a királyt, de a szükséges többség még nyitott. Az ellenfelek egyszerű többséget, a te tanácsadóid kétharmadot javasolnak. Mit javasolsz?",
+        "visibleIf": {
+            "type": "focus-status",
+            "focusId": "alkotmanyos_monarchia",
+            "status": "completed"
+        },
+        "possibleAnswers": [
+            {
+                "id": "A",
+                "label": "Kétharmados többséget: a királyt az egész nemzet válassza."
+            },
+            {
+                "id": "B",
+                "label": "Egyszerű többséget: a választás győztese döntsön."
+            },
+            {
+                "id": "C",
+                "label": "Két fordulót: ha nincs kétharmad, egyszerű többség dönt."
+            },
+            {
+                "id": "D",
+                "label": "A vármegyék is szavazzanak, nemcsak a parlament."
+            }
+        ]
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A választás győztes pártjának vezetője, miniszterelnökként."
+      },
+      {
+        "id": "B",
+        "label": "Egy háromtagú kormányzótanács, amelyben Deák is helyet kap."
+      },
+      {
+        "id": "C",
+        "label": "A nemzetgyűlés elnöke, a kormány a parlamentnek felel."
+      },
+      {
+        "id": "D",
+        "label": "Továbbra is én, amíg az alkotmány el nem készül."
       }
     ]
   },
@@ -901,7 +1077,7 @@
   {
     "id": "alkotmanyozo_tervezet",
     "title": "Az alkotmánytervezet",
-    "question": "A Függetlenségi Párt alkotmánytervezetét a lapok részletesen elemzik. A kérdés: mit ígér az államformáról?",
+    "question": "A Függetlenségi Párt alkotmánytervezetét a lapok részletesen elemzik. Mit ígérsz benne az államformáról?",
     "visibleIf": {
       "or": [
         {
@@ -1016,7 +1192,7 @@
       },
       {
         "id": "B",
-        "label": "Alkotmánybíróságot javaslok a felsőház helyett."
+        "label": "Külön alkotmányvédő bíróságot javaslok a felsőház helyett."
       },
       {
         "id": "C",
@@ -1055,7 +1231,7 @@
       },
       {
         "id": "B",
-        "label": "Alkotmánybíróságot javaslok a felsőház helyett."
+        "label": "Külön alkotmányvédő bíróságot javaslok a felsőház helyett."
       },
       {
         "id": "C",
@@ -1091,7 +1267,7 @@
       },
       {
         "id": "D",
-        "label": "Közös vitát ajánlok Deáknak a Pesti Vigadóban."
+        "label": "Közös vitát ajánlok Deáknak a Nemzeti Múzeumban."
       }
     ]
   },
@@ -1253,85 +1429,37 @@
     ]
   },
   {
-    "id": "francia_kapcsolat_deak",
-    "title": "A francia kapcsolat",
-    "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Deák kész a kormány és az ellenzék közös megbízottjaként Párizsba utazni. Kit küldesz?",
+    "id": "nemzet_valasza",
+    "title": "A nemzet válasza",
+    "question": "A válság a csúcsára ér. Bécsből csapatmozgásokat jelentenek a határ mentén. A parlamentben mindenki rád figyel: mit mondasz a nemzetnek?",
     "visibleIf": {
-      "and": [
-        {
-          "type": "focus-status",
-          "focusId": "koztarsasag",
-          "status": "completed"
-        },
-        {
-          "type": "answer-selected",
-          "questionId": "kozos_fellepes",
-          "answerId": "A"
-        }
-      ]
+      "type": "focus-status",
+      "focusId": "koztarsasag",
+      "status": "completed"
     },
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Deákot, a kormány és az ellenzék közös megbízottjaként."
+        "label": "„Ha szabadságunkat ismét veszély fenyegeti, pártállásra való tekintet nélkül, egy emberként fogunk fegyvert ragadni!”"
       },
       {
         "id": "B",
-        "label": "Személyesen írok levelet Louis-Napoléonnak."
+        "label": "Kivárok, és a diplomáciára bízom a válságot."
       },
       {
         "id": "C",
-        "label": "Batthyány Kázmér külügyminisztert küldöm."
+        "label": "Engedményeket teszek: a határ menti honvédcsapatokat visszavonom."
       },
       {
         "id": "D",
-        "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
+        "label": "Mozgósítom a nemzetőrséget a nyugati határon."
       }
     ]
   },
   {
-    "id": "francia_kapcsolat",
-    "title": "A francia kapcsolat",
-    "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Kit bízol meg a tárgyalással?",
-    "visibleIf": {
-      "and": [
-        {
-          "type": "focus-status",
-          "focusId": "koztarsasag",
-          "status": "completed"
-        },
-        {
-          "not": {
-            "type": "answer-selected",
-            "questionId": "kozos_fellepes",
-            "answerId": "A"
-          }
-        }
-      ]
-    },
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Személyesen írok levelet Louis-Napoléonnak."
-      },
-      {
-        "id": "B",
-        "label": "Batthyány Kázmér külügyminisztert küldöm."
-      },
-      {
-        "id": "C",
-        "label": "Teleki László párizsi követre bízom."
-      },
-      {
-        "id": "D",
-        "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
-      }
-    ]
-  },
-  {
-    "id": "kiralyvalasztas_szabalya",
-    "title": "A királyválasztás szabálya",
-    "question": "Az országgyűlés választja a királyt, de a szükséges többség még nyitott. Az ellenfelek egyszerű többséget, a te tanácsadóid kétharmadot javasolnak. Mit javasolsz?",
+    "id": "koronazasi_hitlevel",
+    "title": "A koronázási hitlevél",
+    "question": "A koronázási hitlevél rögzíti, mit ígér a király a nemzetnek. A tervezet vitája a kampány közepébe kerül. Mi legyen benne?",
     "visibleIf": {
       "type": "focus-status",
       "focusId": "alkotmanyos_monarchia",
@@ -1340,26 +1468,26 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kétharmados többséget: a királyt az egész nemzet válassza."
+        "label": "Az 1848-as törvények megtartása és a felelős kormány."
       },
       {
         "id": "B",
-        "label": "Egyszerű többséget: a választás győztese döntsön."
+        "label": "A nemzetiségek nyelvi jogai."
       },
       {
         "id": "C",
-        "label": "Két fordulót: ha nincs kétharmad, egyszerű többség dönt."
+        "label": "A Szent Korona országainak egyesítése, ha eljön az ideje."
       },
       {
         "id": "D",
-        "label": "A vármegyék is szavazzanak, nemcsak a parlament."
+        "label": "A vallásszabadság és a sajtószabadság."
       }
     ]
   },
   {
-    "id": "ideiglenes_hatalom",
-    "title": "Az ideiglenes hatalom",
-    "question": "Mivel az államforma nem dőlt el, a kormányzói hatalom a választás után megszűnik. Ki vezesse az országot az alkotmány elfogadásáig?",
+    "id": "alkotmanyozo_program",
+    "title": "Az alkotmányozó program",
+    "question": "Az alkotmányozó nemzetgyűlés választásán a pártok programokkal versenyeznek. A tiéd melyik pontja legyen az első?",
     "visibleIf": {
       "or": [
         {
@@ -1377,26 +1505,26 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "A választás győztes pártjának vezetője, miniszterelnökként."
+        "label": "A független Magyarország alkotmánya."
       },
       {
         "id": "B",
-        "label": "Egy háromtagú kormányzótanács, amelyben Deák is helyet kap."
+        "label": "Az államforma népszavazással dől el."
       },
       {
         "id": "C",
-        "label": "A nemzetgyűlés elnöke, a kormány a parlamentnek felel."
+        "label": "A jogok listája: sajtó, gyülekezés, vallás."
       },
       {
         "id": "D",
-        "label": "Továbbra is én, amíg az alkotmány el nem készül."
+        "label": "A föld és a szabadság."
       }
     ]
   },
   {
     "id": "honved_szavazatok",
     "title": "A honvédek szavazatai",
-    "question": "A honvédek szavazatai döntik el az elnökválasztást. Görgei a táborokban kampányol, a te megbízottaid a falvakban. Hová összpontosítasz?",
+    "question": "A honvédek szavazatai döntik el az elnökválasztást. Görgei a táborokban kampányol, a te megbízottaid a falvakban. Mivel nyered meg a katonákat?",
     "visibleIf": {
       "type": "action-selected",
       "actionId": "elnok_hatalma",
@@ -1433,7 +1561,7 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Megígérem, hogy a régi választójogi törvények maradnak."
+        "label": "Megígérem, hogy a választójog nem bővül tovább."
       },
       {
         "id": "B",
@@ -1461,7 +1589,7 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "A megyék megtartják az önkormányzatukat és a követeik utasítási jogát."
+        "label": "A megyék megtartják az önkormányzatukat, és újra utasíthatják a követeiket."
       },
       {
         "id": "B",
@@ -1663,118 +1791,25 @@
     ]
   },
   {
-    "id": "nemzet_valasza",
-    "title": "A nemzet válasza",
-    "question": "A válság a csúcsára ér. Bécsből csapatmozgásokat jelentenek a határ mentén. A parlamentben mindenki rád figyel: mit mondasz a nemzetnek?",
-    "visibleIf": {
-      "type": "focus-status",
-      "focusId": "koztarsasag",
-      "status": "completed"
-    },
+    "id": "sajtoszabadsag",
+    "title": "A sajtó szabadsága",
+    "question": "A Budapesti Híradó sorozatot közöl a kormány hibáiról, és azt írja, hogy a kormányzó diktatúrára készül. Belügyminisztered a lap felfüggesztését javasolja. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "„Ha szabadságunkat ismét veszély fenyegeti, pártállásra való tekintet nélkül, egy emberként fogunk fegyvert ragadni!”"
+        "label": "Nem nyúlok a laphoz, a sajtó szabad."
       },
       {
         "id": "B",
-        "label": "Kivárok, és a diplomáciára bízom a válságot."
+        "label": "Sajtópert indítok a rágalmak miatt."
       },
       {
         "id": "C",
-        "label": "Engedményeket teszek: a határ menti honvédcsapatokat visszavonom."
+        "label": "Felfüggesztem a lapot a választásig."
       },
       {
         "id": "D",
-        "label": "Mozgósítom a nemzetőrséget a nyugati határon."
-      }
-    ]
-  },
-  {
-    "id": "koronazasi_hitlevel",
-    "title": "A koronázási hitlevél",
-    "question": "A koronázási hitlevél rögzíti, mit ígér a király a nemzetnek. A tervezet vitája a kampány közepébe kerül. Mi legyen benne?",
-    "visibleIf": {
-      "type": "focus-status",
-      "focusId": "alkotmanyos_monarchia",
-      "status": "completed"
-    },
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Az 1848-as törvények megtartása és a felelős kormány."
-      },
-      {
-        "id": "B",
-        "label": "A nemzetiségek nyelvi jogai."
-      },
-      {
-        "id": "C",
-        "label": "A Szent Korona országainak egyesítése, ha eljön az ideje."
-      },
-      {
-        "id": "D",
-        "label": "A vallásszabadság és a sajtószabadság."
-      }
-    ]
-  },
-  {
-    "id": "alkotmanyozo_program",
-    "title": "Az alkotmányozó program",
-    "question": "Az alkotmányozó nemzetgyűlés választásán a pártok programokkal versenyeznek. A tiéd melyik pontja legyen az első?",
-    "visibleIf": {
-      "or": [
-        {
-          "type": "focus-status",
-          "focusId": "koztarsasag",
-          "status": "failed"
-        },
-        {
-          "type": "focus-status",
-          "focusId": "alkotmanyos_monarchia",
-          "status": "failed"
-        }
-      ]
-    },
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "A független Magyarország alkotmánya."
-      },
-      {
-        "id": "B",
-        "label": "Az államforma népszavazással dől el."
-      },
-      {
-        "id": "C",
-        "label": "A jogok listája: sajtó, gyülekezés, vallás."
-      },
-      {
-        "id": "D",
-        "label": "A föld és a szabadság."
-      }
-    ]
-  },
-  {
-    "id": "kortesek",
-    "title": "Kortesnóták és pálinka",
-    "question": "A megyékben a kortesek pálinkával és sült ökörrel toborozzák a szavazókat. A te embereid is kérdezik, hogy szabad-e. Mit felelsz?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Megtiltom: a Függetlenségi Párt nem vesz szavazatot."
-      },
-      {
-        "id": "B",
-        "label": "Megengedem, de csak a saját pénzükből itathatnak."
-      },
-      {
-        "id": "C",
-        "label": "Népgyűléseket szervezek ingyenes ebéddel, de pálinka nélkül."
-      },
-      {
-        "id": "D",
-        "label": "Törvényt javaslok a vesztegetés ellen, minden pártra."
+        "label": "Nyílt levélben válaszolok a Pesti Hírlapban."
       }
     ]
   },
@@ -2096,32 +2131,9 @@
     ]
   },
   {
-    "id": "sajtoszabadsag",
-    "title": "A sajtó szabadsága",
-    "question": "A Budapesti Híradó sorozatot közöl a kormány hibáiról, és azt írja, hogy a kormányzó diktatúrára készül. Belügyminisztered a lap felfüggesztését javasolja. Mit teszel?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Nem nyúlok a laphoz, a sajtó szabad."
-      },
-      {
-        "id": "B",
-        "label": "Sajtópert indítok a rágalmak miatt."
-      },
-      {
-        "id": "C",
-        "label": "Felfüggesztem a lapot a választásig."
-      },
-      {
-        "id": "D",
-        "label": "Nyílt levélben válaszolok a Pesti Hírlapban."
-      }
-    ]
-  },
-  {
     "id": "hidfo",
     "title": "A komáromi hídfő",
-    "question": "A kampány utolsó hetében Görgei Komáromban, a győztes csata helyszínén tart nagygyűlést. A te hívek ugyanarra a napra Pestre szerveznek gyűlést. Hová mész?",
+    "question": "A kampány utolsó hetében Görgei Komáromban, a győztes csata helyszínén tart nagygyűlést. A híveid ugyanarra a napra Pestre szerveznek gyűlést. Hová mész?",
     "visibleIf": {
       "type": "action-selected",
       "actionId": "elnok_hatalma",
@@ -2138,7 +2150,7 @@
       },
       {
         "id": "C",
-        "label": "Debrecenbe, a köztársaság születésének helyére."
+        "label": "Debrecenbe, a trónfosztás városába."
       },
       {
         "id": "D",
@@ -2205,7 +2217,7 @@
   {
     "id": "utolso_vita",
     "title": "Az utolsó vita",
-    "question": "A Pesti Vigadóban Deák és te zárjátok a kampányt. Deák azt mondja: a forradalom után a nemzetnek nyugalomra van szüksége. Mit felelsz?",
+    "question": "A Nemzeti Múzeum dísztermében Deák és te zárjátok a kampányt. Deák azt mondja: a forradalom után a nemzetnek nyugalomra van szüksége. Mit felelsz?",
     "visibleIf": {
       "type": "action-selected",
       "actionId": "torvenyhozas_jovoje",
@@ -2214,7 +2226,7 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "A nyugalmat a független kormány biztosítja, nem a felsőház."
+        "label": "A nyugalmat a független kormány biztosítja, nem a felsőház vétója."
       },
       {
         "id": "B",
@@ -2390,7 +2402,7 @@
   {
     "id": "utolso_korut",
     "title": "Az utolsó körút",
-    "question": "Három nap van hátra. A kampányvonat Cegléd, Szolnok és Debrecen felé indulhat, de a tanácsadóid szerint a bizonytalan megyékben kellene zárni. Merre mész?",
+    "question": "Három nap van hátra. A kampánykörút Cegléd, Szolnok és Debrecen felé indulhat, de a tanácsadóid szerint a bizonytalan megyékben kellene zárni. Merre mész?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -2425,7 +2437,7 @@
       },
       {
         "id": "C",
-        "label": "„A szabadság nem ajándék, hanem munka. Holnap kezdődik.”"
+        "label": "„A szabadsággal dolgunk van. Holnap kezdjük.”"
       },
       {
         "id": "D",

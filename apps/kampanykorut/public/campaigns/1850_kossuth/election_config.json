@@ -1,14 +1,20 @@
 {
   "title": "Mit kíván a magyar nemzet?",
   "year": "1850",
-  "background": "/images/1850_kossuth/hatter.webp",
+  "background": "/images/1850_kossuth/Országgyűlés_megnyitása_1848.jpg",
   "intro": {
     "title": "A független Magyarország",
     "subtitle": "Magyarország · 1849. november",
-    "text": "1849 tavaszán a honvédsereg sikerei után a cár a nagyhatalmak nyomására elállt a katonai beavatkozástól, Bécs pedig nem bírta tovább a kétfrontos háborút. Szeptemberben brit közvetítéssel megszületett a pozsonyi béke: Ferenc József elismerte Magyarország függetlenségét és Erdély unióját, a magyar kormány cserébe lemondott Horvátországról és Szlavóniáról, Fiume pedig nemzetközi garanciákkal szabadkikötő lett. Október 6-án Batthyány Lajos hazatért a fogságból, és novemberben a Lánchíd megnyitására Széchenyi is visszatér.\n\nKormányzó-elnökként készülsz az 1850 tavaszi első független választásra. A Függetlenségi Párt a győzelem pártja, Deák Ferenc Békepártja viszont a rendkívüli kormányzás lezárását sürgeti.\n\nA kampányban el kell döntened, ki kapjon szavazati jogot, hogyan bánj a nemzetiségekkel, és köztársaság legyen-e az ország vagy monarchia. Minden döntésed új szövetségeseket és új ellenfeleket hoz."
+    "text": "1849 tavaszán a honvédsereg sikerei után a cár a nagyhatalmak nyomására elállt a katonai beavatkozástól, Bécs pedig nem bírta tovább a kétfrontos háborút. Szeptemberben brit közvetítéssel megszületett a pozsonyi béke: Ferenc József elismerte Magyarország függetlenségét és Erdély unióját, a magyar kormány cserébe lemondott Horvátországról és Szlavóniáról, Fiume pedig nemzetközi garanciákkal szabadkikötő lett. Október 6-án Batthyány Lajos hazatért a fogságból, és novemberben a Lánchíd megnyitására Széchenyi is visszatér.\n\nKormányzó-elnökként készülsz az 1850 tavaszi első független választásra. A Függetlenségi Párt a győzelem pártja, Deák Ferenc Békepártja viszont a rendkívüli kormányzás lezárását sürgeti.\n\nA kampányban el kell döntened, ki kapjon szavazati jogot, hogyan bánj a nemzetiségekkel, és köztársaság legyen-e az ország vagy monarchia. A döntéseid miatt szövetségesek fordulhatnak el tőled, és új pártok is alakulhatnak."
   },
   "election": {
     "type": "proportional"
+  },
+  "baseResults": {
+    "fuggetlensegi": {
+      "fuggetlensegi": -4,
+      "bekepart": 4
+    }
   },
   "listSeats": 40,
   "allSeats": 400,
@@ -33,21 +39,21 @@
     },
     {
       "id": "konzervativ",
-      "name": "Konzervatív Párt",
+      "name": "Konzervatívok és Legitimisták",
       "shortName": "Konzervatívok",
       "leader": "Dessewffy Emil",
       "color": "#7f8c8d"
     },
     {
       "id": "nemzetisegi",
-      "name": "Nemzetiségi Szövetség",
+      "name": "Nemzetiségi Kisebbségek Szövetsége",
       "shortName": "Nemzetiségiek",
       "leader": "Eftimie Murgu",
       "color": "#d4a017"
     },
     {
       "id": "radikalis",
-      "name": "Radikális Párt",
+      "name": "Márciusi Ifjak",
       "shortName": "Radikálisok",
       "leader": "Petőfi Sándor",
       "color": "#e67e22",
@@ -62,7 +68,7 @@
     },
     {
       "id": "kozeppart",
-      "name": "Nemzeti Középpárt",
+      "name": "Nemzeti Polgárság",
       "shortName": "Középpárt",
       "leader": "Széchenyi István",
       "color": "#9d4edd",
@@ -105,11 +111,11 @@
       "candidateAssets": [
         {
           "id": "kossuth_lajos",
-          "portrait": "/images/1850_kossuth/kossuth_lajos.webp",
+          "portrait": "/images/1850_kossuth/kossuth_lajos.png",
           "slogan": "/images/1850_kossuth/fuggetlensegi_szlogen.webp"
         }
       ],
-      "party_logo": "/images/1850_kossuth/fuggetlensegi_logo.webp"
+      "party_logo": "/images/1850_kossuth/fuggetlen_part.png"
     }
   ]
 }
