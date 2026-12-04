@@ -210,7 +210,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
           : undefined
       }
     >
-      <div className="flex w-full h-[5px] overflow-hidden">
+            {/*  <div className="flex w-full h-[5px] overflow-hidden">
         {config.electionConfig.parties.map((party) => (
           <div
             key={party.id}
@@ -219,7 +219,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
             title={party.name}
           />
         ))}
-      </div>
+      </div> */}
       <CampaignIntroDialog
         open={isIntroOpen}
         intro={config.electionConfig.intro}
