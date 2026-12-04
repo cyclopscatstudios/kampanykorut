@@ -10,7 +10,13 @@ import {
 } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
-import { type ReactNode, type RefObject, useRef, useState } from "react";
+import {
+  type ReactNode,
+  type RefObject,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useResizeObserver } from "usehooks-ts";
 import { BottomSheet } from "../BottomSheet";
 import { getWinnerResultByCandidateList } from "../map.utils";
@@ -86,6 +92,15 @@ export function MobileMapView({
   const listChanges = visitChange
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)
     : undefined;
+  const decidedFills = useMemo(
+    () =>
+      getDecidedFills(
+        candidateListData,
+        decidedDistricts,
+        electionConfig.parties,
+      ),
+    [candidateListData, decidedDistricts, electionConfig.parties],
+  );
   const [view, setViewState] = useState<MobileView>(() => {
     try {
       return sessionStorage.getItem(MOBILE_VIEW_KEY) === "map" ? "map" : "list";
@@ -183,11 +198,7 @@ export function MobileMapView({
           onSelect={openDistrict}
           onOpenEstimate={openEstimate}
           changes={changes}
-          fills={getDecidedFills(
-            candidateListData,
-            decidedDistricts,
-            electionConfig.parties,
-          )}
+          fills={decidedFills}
         />
       )}
 

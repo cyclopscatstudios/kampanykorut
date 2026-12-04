@@ -11,8 +11,6 @@ Entry point for a campaign folder (`CampaignManifest`, [shared/types/configs/cam
 - `listing` (optional): campaign selector entry aggregated into `/assets/jsons/campaigns.json` at build/dev time (`id`, `label`, `description`, `year`, `tags`, `campaignBanner`, `thinCampaignBanner?`, `status: "draft" | "candidate" | "published"`, `addedAt?`). Note that `listing.id` is separate from the folder `route` name.
 - `files`: relative paths inside the campaign folder. Required: `electionConfig`, `voterEnvironmentConfig`, `candidateListData`. Optional: `partyListData`, `regions`, `issues`, `customGroups`, `customPollsters`, `campaignEvents`, `politicalConfig`, `newspaper`, and `playableSides.<partyId>.<candidateId>` (`questions`, `answerEffect`, `campaignStrategies`, `advisorFeedback`, `advisorFeedbackAssets`, `endResults`, `politicalConfig`, `campaignEvents`).
 
-Manifest file paths are relative to the campaign folder. A campaign can reuse a file of a sibling campaign with `../<campaign>/<file>` (e.g. `../1990_rendszervaltas/oevk_list_results.json`), so an alternative campaign does not duplicate the election data. No other path may leave the campaign folder.
-
 ### `{year}_questions.json`
 
 An array of question objects, shown to the player one per turn. Corresponds to the `RawQuestion` type ([shared/types/question.ts](../../shared/types/question.ts)).

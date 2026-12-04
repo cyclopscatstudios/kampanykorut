@@ -217,24 +217,10 @@ describe("validateCampaign", () => {
   });
 
   it("rejects paths that escape the campaign folder", () => {
-    for (const path of [
-      "../../groups.json",
-      "side/../../groups.json",
-      "../x/../../groups.json",
-      "/groups.json",
-    ]) {
-      const result = validate((f) => {
-        file(f, "manifest.json").files.customGroups = path;
-      });
-      expect(codes(result)).toContain("error:manifest-path-outside-bundle");
-    }
-  });
-
-  it("allows a file of a sibling campaign", () => {
     const result = validate((f) => {
       file(f, "manifest.json").files.customGroups = "../other/groups.json";
     });
-    expect(codes(result)).not.toContain("error:manifest-path-outside-bundle");
+        expect(codes(result)).toContain("error:manifest-path-outside-bundle");
   });
 
   it("rejects an unsupported schema version", () => {

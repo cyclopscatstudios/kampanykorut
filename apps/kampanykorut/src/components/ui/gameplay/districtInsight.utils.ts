@@ -3,6 +3,7 @@ import { SwingFactorId } from "../../../types/utils";
 import { adjustLightness } from "../color.utils";
 import { getWinnerResultByCandidateList } from "../map.utils";
 import { getSwingFactorByDistrict, SwingFactor } from "./swingFactor.utils";
+import { districtKey } from "./visitChange.utils";
 
 export type DistrictInsight = {
   district: CandidateListData;
@@ -83,11 +84,11 @@ export function getDecidedFills(
   if (!decided?.size) return undefined;
   return Object.fromEntries(
     rows
-      .filter((row) => decided.has(`${row.megyekod}-${row.oevk}`))
+            .filter((row) => decided.has(districtKey(row)))
       .map((row) => {
         const color = getDistrictInsight(row, parties).leadingParty?.color;
         return [
-          `${row.megyekod}-${row.oevk}`,
+                    districtKey(row),
           color ? adjustLightness(color, DECIDED_DIM) : DECIDED_FALLBACK,
         ];
       }),
