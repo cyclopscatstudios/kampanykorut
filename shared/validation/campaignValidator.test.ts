@@ -1005,6 +1005,46 @@ describe("validateCampaign", () => {
       expect(check(1.5)).toEqual(["error:coalition-invalid"]);
     });
 
+    it("checks conditional coalition weights", () => {
+      const check = (weightWhen: unknown) =>
+        codes(
+          validate(
+            withPolitical({
+              gameMode: "strategic",
+              coalition: {
+                partners: [
+                  {
+                    partyId: "party_b",
+                    acceptReason: "Igen",
+                    rejectReason: "Nem",
+                    weightWhen,
+                  },
+                ],
+              },
+            }),
+          ),
+        );
+      const when = { type: "turn", min: 1 };
+      expect(check([{ when, weight: 1 }])).toEqual([]);
+      expect(check({ when, weight: 1 })).toEqual(["error:coalition-invalid"]);
+      expect(check([{ when, weight: 0 }])).toEqual(["error:coalition-invalid"]);
+    });
+
+    it("checks relation bargaining bonuses", () => {
+      const check = (relation: object) =>
+        codes(validate(withPolitical(relationConfig(relation))));
+      expect(check({ partyId: "party_b", bargaining: { good: 30 } })).toEqual(
+        [],
+      );
+      expect(check({ partyId: "ghost" })).toEqual(["error:unknown-party"]);
+      expect(check({ bargaining: { good: 30 } })).toEqual([
+        "error:relation-invalid",
+      ]);
+      expect(check({ partyId: "party_b", bargaining: { angry: 30 } })).toEqual([
+        "error:relation-invalid",
+      ]);
+    });
+
     const relationConfig = (relation: object) => ({
       gameMode: "strategic",
       relationGroups: [{ id: "party", title: "Párton belül" }],
