@@ -220,6 +220,20 @@ describe("PoliticalFocus", () => {
 
     const quiet = stateWith({ turn: 1 });
     expect(autoSelectCompletedFocus(quiet, config, [])).toBe(quiet);
+
+    const classic = stateWith({
+      turn: 1,
+      campaignEvents: pact,
+      gameMode: "classic",
+    });
+    const dual = {
+      ...config,
+      politicalConfig: {
+        ...config.politicalConfig,
+        gameModes: ["classic", "strategic"],
+      },
+    } as typeof config;
+    expect(autoSelectCompletedFocus(classic, dual, [])).toBe(classic);
   });
 
   it("rules out a focus that already failed and picks its pair", () => {

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "version": "0.1.0"
+  },
+  "listing": {
+    "id": "1990_nagykoalicio",
+    "label": "1990: Nagykoalíció",
+    "description": "Mi lett volna, ha az MDF az SZDSZ-szel fog össze? Stratégiai kampány az első szabad választásról: fókuszfa, viszonyok és koalícióépítés. A nagykoalíció gyorsabban söpri el a régi rendszert, de a kisgazdák, a KDNP és a Csurka-szárny ára is megvan.",
+    "year": 1990,
+    "tags": ["alternate-history"],
+    "campaignBanner": "../1990_rendszervaltas/default-banner.webp",
+    "thinCampaignBanner": "../1990_rendszervaltas/default-banner-thin.webp",
+    "status": "draft"
+  },
+  "files": {
+    "electionConfig": "election_config.json",
+    "regions": "../1990_rendszervaltas/regions.json",
+    "voterEnvironmentConfig": "../1990_rendszervaltas/voter_environment_config.json",
+    "candidateListData": "../1990_rendszervaltas/oevk_constituency_results.json",
+    "partyListData": "../1990_rendszervaltas/oevk_list_results.json",
+    "playableSides": {
+      "mdf": {
+        "antall_jozsef": {
+          "questions": "../1990_rendszervaltas/mdf/antall_jozsef/questions.json",
+          "answerEffect": "../1990_rendszervaltas/mdf/antall_jozsef/answer_effects.json",
+          "advisorFeedback": "../1990_rendszervaltas/mdf/antall_jozsef/advisor_feedback.json",
+          "advisorFeedbackAssets": "../1990_rendszervaltas/mdf/antall_jozsef/advisor_feedback_assets.json",
+          "campaignEvents": "mdf/antall_jozsef/campaign_events.json",
+          "endResults": "mdf/antall_jozsef/end_results.json",
+          "politicalConfig": "mdf/antall_jozsef/political_config.json"
+        }
+      }
+    }
+  }
+}

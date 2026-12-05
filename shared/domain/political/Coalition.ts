@@ -79,7 +79,7 @@ function getSeatSetup(state: CampaignState, config: CoalitionConfig) {
   if (
     !(
       twoRound ||
-      (isStrategicMode(config) && isProportionalElection(parliamentary))
+      (isStrategicMode(config, state) && isProportionalElection(parliamentary))
     ) ||
     !state.results
   ) {

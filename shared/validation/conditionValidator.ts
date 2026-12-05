@@ -16,6 +16,7 @@ export interface ConditionIssue {
 const OPERATORS = ["<", "<=", ">", ">="];
 const STATUSES = ["active", "inactive", "dormant"];
 const TONES = ["good", "calm", "tense", "bad"];
+const GAME_MODES = ["classic", "strategic"];
 const COMBINATORS = ["and", "or", "not"] as const;
 
 type Json = Record<string, unknown>;
@@ -335,6 +336,18 @@ function check(
       return;
     case "coalition-partner":
       checkCandidate(condition.partyId, refs, `${path}/partyId`, issue);
+      return;
+    case "game-mode":
+      if (
+        typeof condition.mode !== "string" ||
+        !GAME_MODES.includes(condition.mode)
+      ) {
+        issue(
+          "condition-invalid",
+          `${path}/mode`,
+          `mode must be one of ${GAME_MODES.join(", ")}`,
+        );
+      }
       return;
     default:
       issue(

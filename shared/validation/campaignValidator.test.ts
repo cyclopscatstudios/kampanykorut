@@ -217,10 +217,24 @@ describe("validateCampaign", () => {
   });
 
   it("rejects paths that escape the campaign folder", () => {
+    for (const path of [
+      "../../groups.json",
+      "side/../../groups.json",
+      "../x/../../groups.json",
+      "/groups.json",
+    ]) {
+      const result = validate((f) => {
+        file(f, "manifest.json").files.customGroups = path;
+      });
+      expect(codes(result)).toContain("error:manifest-path-outside-bundle");
+    }
+  });
+
+  it("allows a file of a sibling campaign", () => {
     const result = validate((f) => {
       file(f, "manifest.json").files.customGroups = "../other/groups.json";
     });
-    expect(codes(result)).toContain("error:manifest-path-outside-bundle");
+    expect(codes(result)).not.toContain("error:manifest-path-outside-bundle");
   });
 
   it("rejects an unsupported schema version", () => {
@@ -823,6 +837,21 @@ describe("validateCampaign", () => {
       expect(codes(validate(withPolitical({ gameMode: "grand" })))).toEqual([
         "error:game-mode-invalid",
       ]);
+    });
+
+    it("accepts a side playable in both modes", () => {
+      expect(
+        validate(withPolitical({ gameModes: ["classic", "strategic"] })),
+      ).toEqual([]);
+    });
+
+    it("reports an empty or unknown mode list", () => {
+      expect(codes(validate(withPolitical({ gameModes: [] })))).toEqual([
+        "error:game-mode-invalid",
+      ]);
+      expect(
+        codes(validate(withPolitical({ gameModes: ["classic", "grand"] }))),
+      ).toEqual(["error:game-mode-invalid"]);
     });
 
     const focus = (id: string, extra: object = {}) => ({

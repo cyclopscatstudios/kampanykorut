@@ -1,0 +1,2220 @@
+[
+  {
+    "id": "duna_gate_lemondas",
+    "label": "Lemond a belügyminiszter",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "duna_gate",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.4,
+              "mdf": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "duna_gate",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "duna_gate",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "mdf": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "turn",
+          "min": 1,
+          "max": 1
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.6,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Lemond a belügyminiszter",
+      "body": "A Duna-gate után Horváth István belügyminiszter január 23-án lemond. A botrányt az SZDSZ robbantotta ki, a mérések szerint egyelőre ők nyernek a legtöbbet.",
+      "icon": "eye-slash-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "marosvasarhely",
+    "label": "Fekete március Marosvásárhelyen",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "turn",
+          "min": 12,
+          "max": 12
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": 0.1,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Fekete március",
+      "body": "Március 19–20-án magyarellenes támadások és utcai összecsapások törnek ki Marosvásárhelyen, Sütő András írót súlyosan bántalmazzák. A határon túli magyarok ügye a kampány egyik fő témája lesz.",
+      "imageUri": "/images/1990_rendszervaltas/fekete_marcius.webp",
+      "icon": "exclamation-triangle-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "apak_es_fiuk",
+    "label": "Az „Apák és fiúk” újraközlése",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "belso_hangok",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.3,
+              "szdsz": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "belso_hangok",
+              "answerId": "B"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.2,
+              "szdsz": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "turn",
+          "min": 16,
+          "max": 16
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Apák és fiúk",
+      "body": "A két forduló között a Magyar Fórum újraközli Grezsa Ferenc „Apák és fiúk” című írását, amely SZDSZ-es vezetőket és családi hátterüket támadja. A lapot Csurka István szerkeszti. Az ügy a második forduló egyik fő témája lesz.",
+      "icon": "newspaper",
+      "major": true
+    }
+  },
+  {
+    "id": "kisgazdak_ellepnek",
+    "label": "A kisgazdák ellépnek",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 18,
+              "max": 18
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.4,
+              "fkgp": 0.3
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A kisgazdák ellépnek",
+      "body": "A Független Kisgazdapárt vezetése bejelenti, hogy nem kéri a szavazóit az MDF jelöltjeinek támogatására. Vidéken sok kisgazda szavazó otthon marad, vagy a saját jelöltjére szavaz.",
+      "icon": "signpost-split-fill"
+    }
+  },
+  {
+    "id": "v_duna_gate_a",
+    "label": "Viszonyok: duna_gate A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "duna_gate",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Közösen léptetek fel a megfigyelések ellen."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_duna_gate_b",
+    "label": "Viszonyok: duna_gate B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "duna_gate",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Kerülted az SZDSZ sajtótájékoztatóit."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_atmenet_b",
+    "label": "Viszonyok: atmenet B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atmenet",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": 1,
+            "description": "A reformerek megnyugodtak: nem lesz bosszú."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_atmenet_c",
+    "label": "Viszonyok: atmenet C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atmenet",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -1,
+            "description": "Teljes leszámolást ígértél."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Az SZDSZ is a régi vezetők távozását akarja."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_allambiztonsag_c",
+    "label": "Viszonyok: allambiztonsag C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "allambiztonsag",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Az aktanyitás az SZDSZ régi követelése."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_allambiztonsag_d",
+    "label": "Viszonyok: allambiztonsag D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "allambiztonsag",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -1,
+            "description": "Az MSZP vezetőinek múltját támadod."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_partidentitas_b",
+    "label": "Viszonyok: partidentitas B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "partidentitas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "A keresztény értékek a programod élén állnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "egyhazak",
+            "steps": 1,
+            "description": "A program a családot és az egyházat teszi előre."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_partidentitas_c",
+    "label": "Viszonyok: partidentitas C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "partidentitas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A népi-nemzeti hang a Csurka-szárnyé is."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A falu és a föld a kisgazdák témája."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_partidentitas_d",
+    "label": "Viszonyok: partidentitas D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "partidentitas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "A nemzeti-liberális program idegen a radikálisoknak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_belso_hangok_a",
+    "label": "Viszonyok: belso_hangok A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "belso_hangok",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "Kimondtad, hogy a kampány hangja a tiéd."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_belso_hangok_b",
+    "label": "Viszonyok: belso_hangok B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "belso_hangok",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "Csurka a vidéki gyűlések szónoka lett."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_belso_hangok_c",
+    "label": "Viszonyok: belso_hangok C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "belso_hangok",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 2,
+            "description": "A Magyar Fórum a kampány szócsöve."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint Csurka hangja a párté is."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -1,
+            "description": "A nyugati sajtó a Magyar Fórum írásait idézi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_belso_hangok_d",
+    "label": "Viszonyok: belso_hangok D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "belso_hangok",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -2,
+            "description": "Csurka nem érti, miért kellene hallgatnia."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_gazdasag_b",
+    "label": "Viszonyok: gazdasag B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gazdasag",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": 1,
+            "description": "A nyugati befektetők a gyors privatizációt várják."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák a földet féltik a külföldi tőkétől."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_gazdasag_c",
+    "label": "Viszonyok: gazdasag C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gazdasag",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A földek visszaadása a kisgazdák fő követelése."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_televizio_d",
+    "label": "Viszonyok: televizio D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "televizio",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "A spotok az SZDSZ-t és a Fideszt támadják."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltallitas_d",
+    "label": "Viszonyok: jeloltallitas D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltallitas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Hátrébb léptél, ahol a kisgazdák erősek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltek_multja_d",
+    "label": "Viszonyok: jeloltek_multja D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltek_multja",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ-es vezetők családját hoztad szóba."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_media_b",
+    "label": "Viszonyok: media B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "media",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A Magyar Fórumra építesz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_mszp_orokseg_b",
+    "label": "Viszonyok: mszp_orokseg B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mszp_orokseg",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": 1,
+            "description": "Nyitva hagytad az ajtót a reformerek előtt."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint az MDF az MSZP-vel kacérkodik."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "A radikálisok szerint ez a régi rendszer felmentése."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_mszp_orokseg_c",
+    "label": "Viszonyok: mszp_orokseg C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mszp_orokseg",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -2,
+            "description": "Az MSZP-t a régi rendszer folytatásaként támadod."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A radikálisok szerint végre kimondtad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_a",
+    "label": "Viszonyok: nemzetpolitika A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "hataron_tul",
+            "steps": 2,
+            "description": "A határon túli magyarok védelme a kormány alapfeladata lesz."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": 1,
+            "description": "Európai fórumokon képviselnéd az ügyet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_b",
+    "label": "Viszonyok: nemzetpolitika B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "hataron_tul",
+            "steps": 1,
+            "description": "Kiálltál az erdélyi magyarok mellett."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -2,
+            "description": "A nagykövetség előtti tüntetés aggasztja a nyugati kormányokat."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A radikálisok az utcán vannak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_c",
+    "label": "Viszonyok: nemzetpolitika C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": 1,
+            "description": "Az európai integrációt teszed előre."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "hataron_tul",
+            "steps": -1,
+            "description": "Erdélyben keveslik a kiállást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_d",
+    "label": "Viszonyok: nemzetpolitika D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "hataron_tul",
+            "steps": -2,
+            "description": "Marosvásárhely után hallgattál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_elso_fordulo_d",
+    "label": "Viszonyok: elso_fordulo D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elso_fordulo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Már most bejelentetted a közös második fordulót."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Már most bejelentetted a közös második fordulót."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eredmeny_utan_c",
+    "label": "Viszonyok: eredmeny_utan C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eredmeny_utan",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Kétpárti párharcot hirdettél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_a",
+    "label": "Viszonyok: eldurvulo_kampany A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -2,
+            "description": "Nyilvánosan elhatárolódtál a Magyar Fórumtól."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Az SZDSZ elismeri az elhatárolódást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_c",
+    "label": "Viszonyok: eldurvulo_kampany C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 2,
+            "description": "Kiálltál a lap mellett."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -3,
+            "description": "Az SZDSZ szerint az MDF vállalta az írást."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -2,
+            "description": "A nyugati sajtó antiszemitizmusról ír."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_d",
+    "label": "Viszonyok: eldurvulo_kampany D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Visszatámadtál az SZDSZ-re."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_b",
+    "label": "Viszonyok: szovetsegesek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Elfogadtad a KDNP feltételeit."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -2,
+            "description": "A földek visszaadását elutasítottad."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "egyhazak",
+            "steps": 1,
+            "description": "Az egyházi ügyek rendezését vállaltad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_c",
+    "label": "Viszonyok: szovetsegesek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Minden feltételt elfogadtál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Minden feltételt elfogadtál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "egyhazak",
+            "steps": 1,
+            "description": "Az egyházi ügyek rendezését vállaltad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_d",
+    "label": "Viszonyok: szovetsegesek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -2,
+            "description": "Egyik feltételt sem fogadtad el."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": -2,
+            "description": "Egyik feltételt sem fogadtad el."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_a",
+    "label": "Viszonyok: visszalepesek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Közös plakátokkal jártad a körzeteket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_c",
+    "label": "Viszonyok: visszalepesek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A helyiekre bíztad a támogatást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_d",
+    "label": "Viszonyok: visszalepesek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -2,
+            "description": "A helyi MDF-esek a megállapodás ellenére kampányolnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_egyuttmukodes_hatarai_a",
+    "label": "Viszonyok: egyuttmukodes_hatarai A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "egyuttmukodes_hatarai",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -2,
+            "description": "Kizártad az együttműködést az SZDSZ-szel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_egyuttmukodes_hatarai_b",
+    "label": "Viszonyok: egyuttmukodes_hatarai B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "egyuttmukodes_hatarai",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Nyitva hagytad az együttműködést."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_egyuttmukodes_hatarai_d",
+    "label": "Viszonyok: egyuttmukodes_hatarai D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "egyuttmukodes_hatarai",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Nyilvánosan nagykoalíciót ajánlottál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák szerint mögöttük alkudtál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": -1,
+            "description": "A KDNP szerint mögöttük alkudtál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tabor_egyben_b",
+    "label": "Viszonyok: tabor_egyben B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabor_egyben",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A keményebb hangoknak adtál igazat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tabor_egyben_c",
+    "label": "Viszonyok: tabor_egyben C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabor_egyben",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -2,
+            "description": "A radikálisokat kivontad a nyilvánosságból."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tevevita_d",
+    "label": "Viszonyok: tevevita D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tevevita",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -2,
+            "description": "Kis János múltjáról kérdeztél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_reszvetel_a",
+    "label": "Viszonyok: reszvetel A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "reszvetel",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "A templomba járókat külön megkeresed."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "egyhazak",
+            "steps": 1,
+            "description": "Az aktivisták a templomok előtt is ott vannak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nyugodt_ero",
+    "label": "Fókusz: nyugodt_ero",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nyugodt_ero"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "A radikálisok szerint a nyugodt erő túl óvatos."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": 1,
+            "description": "A nyugati sajtó kiszámítható pártot lát."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nemzeti_megujulas",
+    "label": "Fókusz: nemzeti_megujulas",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nemzeti_megujulas"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 2,
+            "description": "A népi-nemzeti hang a Csurka-szárnyé."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák rokon hangot hallanak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint az MDF a múltba néz."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -1,
+            "description": "A nyugati sajtó nacionalizmustól tart."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "hataron_tul",
+            "steps": 1,
+            "description": "A határon túli magyarok kiállást várnak."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "fkgp": -0.1,
+              "szdsz": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_kerekasztal_utja",
+    "label": "Fókusz: kerekasztal_utja",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "kerekasztal_utja"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ félmegoldásnak tartja."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": 1,
+            "description": "Az MSZP megkönnyebbült."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_elszamoltatas",
+    "label": "Fókusz: elszamoltatas",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "elszamoltatas"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -2,
+            "description": "Az MSZP hajtóvadászatot emleget."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Az SZDSZ is az akták megnyitását akarja."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A radikálisok elégedettek."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "mszp": -0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_polgari_blokk",
+    "label": "Fókusz: polgari_blokk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "polgari_blokk"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 2,
+            "description": "Szövetséget kötöttetek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 2,
+            "description": "Szövetséget kötöttetek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "egyhazak",
+            "steps": 1,
+            "description": "Az egyházi ügyek a közös program részei."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint az MDF a vidéki múltba fordul."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": -0.1,
+              "kdnp": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nagykoalicio",
+    "label": "Fókusz: nagykoalicio",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nagykoalicio"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Közeledtek egymáshoz."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -2,
+            "description": "A kisgazdák árulást emlegetnek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": -2,
+            "description": "A KDNP nem érti, miért a liberálisok."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -2,
+            "description": "A Magyar Fórum szerint az MDF feladta önmagát."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -1,
+            "description": "Az MSZP a két párt közös támadásától tart."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": -0.2,
+              "mszp": -0.3,
+              "fkgp": 0.2,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_jobbkozep_kormany",
+    "label": "Fókusz: jobbkozep_kormany",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "jobbkozep_kormany"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Közös jelöltek a szoros körzetekben."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Közös jelöltek a szoros körzetekben."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nemzeti_egyseg",
+    "label": "Fókusz: nemzeti_egyseg",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nemzeti_egyseg"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 2,
+            "description": "Csurka a hajrá arca."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -1,
+            "description": "A nyugati sajtó a radikális hangot idézi."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ a régi Magyarország visszatérésétől óv."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_kozos_program",
+    "label": "Fókusz: kozos_program",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "kozos_program"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Közös programot hirdettetek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -2,
+            "description": "A radikálisok árulásnak tartják."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nyitott_ajto",
+    "label": "Fókusz: nyitott_ajto",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nyitott_ajto"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ kevesli az elköteleződést."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák újra számítanak rá."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "A KDNP újra számít rá."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csurka_kivalik",
+    "label": "Csurka kiválik",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 12,
+              "max": 14
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            {
+              "type": "relation",
+              "relationId": "csurka",
+              "tone": ["bad"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "magyar_ut",
+            "from": {
+              "mdf": 0.14
+            }
+          },
+          {
+            "type": "set-relation",
+            "relationId": "csurka",
+            "tone": "bad",
+            "label": "Kivált",
+            "description": "Csurka István és hívei kiléptek, és Magyar Út néven saját listát állítanak."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Kivált a Csurka-szárny",
+      "body": "Csurka István szerint az SZDSZ-szel kötött szövetség a rendszerváltás elárulása. Híveivel kilép, és Magyar Út néven saját listát állít. Vidéken sok MDF-szervezet követi.",
+      "icon": "scissors",
+      "major": true
+    },
+    "priority": 100
+  },
+  {
+    "id": "akta_lavina",
+    "label": "Aktalavina",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "elszamoltatas"
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": 0.2,
+              "mszp": -0.6
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -2,
+            "description": "Az MSZP szerint boszorkányüldözés folyik."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Megnyílnak az akták",
+      "body": "Az MDF és az SZDSZ közösen követeli a III/III-as akták nyilvánosságát. Napról napra újabb nevek kerülnek elő, az MSZP védekezésre kényszerül.",
+      "icon": "folder2-open",
+      "major": true
+    }
+  },
+  {
+    "id": "pasztorlevel",
+    "label": "Pásztorlevél",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 22
+            },
+            {
+              "type": "relation",
+              "relationId": "egyhazak",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "kdnp": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Pásztorlevél",
+      "body": "A püspöki kar pásztorlevélben kéri a híveket, hogy a keresztény értékeket tisztelő jelöltekre szavazzanak. A templomokban az MDF szórólapjai is ott vannak.",
+      "icon": "bell-fill"
+    }
+  },
+  {
+    "id": "nyugati_elismeres",
+    "label": "Nyugati elismerés",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 14
+            },
+            {
+              "type": "relation",
+              "relationId": "nyugat",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Nyugati elismerés",
+      "body": "Bonnban és Washingtonban is elismerően beszélnek Antall Józsefről. A nyugati lapok szerint az MDF a kiszámítható átmenet pártja.",
+      "icon": "globe-americas"
+    }
+  },
+  {
+    "id": "nyugati_aggodalom",
+    "label": "Aggódó nyugati sajtó",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 14
+            },
+            {
+              "type": "relation",
+              "relationId": "nyugat",
+              "tone": ["bad"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.3,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Aggódó nyugati sajtó",
+      "body": "A nyugati lapok nacionalizmusról és a régi Magyarország árnyairól írnak. A városi szavazók egy része elbizonytalanodik.",
+      "icon": "newspaper"
+    }
+  },
+  {
+    "id": "erdelyi_uzenet",
+    "label": "Erdélyi üzenet",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 15
+            },
+            {
+              "type": "relation",
+              "relationId": "hataron_tul",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Erdélyi üzenet",
+      "body": "Tőkés László levélben köszöni meg az MDF kiállását. A levelet a kampánygyűléseken is felolvassák.",
+      "icon": "signpost-split-fill"
+    }
+  },
+  {
+    "id": "mszp_visszatamad",
+    "label": "Az MSZP visszatámad",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 20
+            },
+            {
+              "type": "relation",
+              "relationId": "mszp",
+              "tone": ["bad"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.3,
+              "mszp": 0.2
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Az MSZP visszatámad",
+      "body": "Az MSZP kiszivárogtatja néhány MDF-jelölt régi párttagságát. A második forduló előtt a párt napokig védekezik.",
+      "icon": "hammer"
+    }
+  },
+  {
+    "id": "kisgazda_kulonut",
+    "label": "Kisgazda különút",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 17
+            },
+            {
+              "type": "relation",
+              "relationId": "fkgp",
+              "tone": ["bad"]
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "kisgazdak_ellepnek"
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.3,
+              "fkgp": 0.3
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Kisgazda különút",
+      "body": "Torgyán József bejelenti, hogy a kisgazdák nem lépnek vissza az MDF javára. Vidéken több körzetben három jelölt marad versenyben.",
+      "icon": "tree-fill"
+    }
+  },
+  {
+    "id": "kozos_jeloltek",
+    "label": "Közös jelöltek",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 20
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "jobbkozep_kormany"
+            },
+            {
+              "type": "relation",
+              "relationId": "fkgp",
+              "tone": ["good"]
+            },
+            {
+              "type": "relation",
+              "relationId": "kdnp",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "fkgp": -0.1,
+              "kdnp": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Közös jelöltek",
+      "body": "Az MDF, a kisgazdák és a KDNP közös plakátokon mutatja be a jelöltjeit. A szoros körzetekben a polgári szavazók egy jelölt mögé állnak.",
+      "icon": "people-fill"
+    }
+  },
+  {
+    "id": "nemzeti_mozgositas",
+    "label": "Nemzeti mozgósítás",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 20
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "nemzeti_egyseg"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Nemzeti mozgósítás",
+      "body": "A hajrában Csurka István nagygyűlései töltik meg a vidéki tereket. A tábor mozgósít, de a városokban sokakat elriaszt a hang.",
+      "icon": "megaphone-fill"
+    }
+  },
+  {
+    "id": "kozos_program_siker",
+    "label": "Közös program a rendszerváltásért",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 20
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "kozos_program"
+            },
+            {
+              "type": "relation",
+              "relationId": "szdsz",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": 0.2,
+              "mszp": -0.4
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Közös program a rendszerváltásért",
+      "body": "Antall József és Kis János együtt mutatja be a két párt közös kormányprogramját. A szavazók szerint így a régi rendszer végleg eltűnik.",
+      "icon": "file-earmark-text",
+      "major": true
+    }
+  }
+]

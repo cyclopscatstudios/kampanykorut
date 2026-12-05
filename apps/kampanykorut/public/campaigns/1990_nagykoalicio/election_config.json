@@ -1,0 +1,279 @@
+{
+  "title": "Nagykoalíció",
+  "year": "1990",
+  "intro": {
+    "title": "A harmadik Magyar Köztársaság",
+    "subtitle": "Magyarország · 1990. január 5.",
+    "text": "Az 1980-as évek második felére meggyengült a szocialista rendszer. A gazdasági válság és a reformok kudarca egyre nyilvánvalóbbá tette, hogy a pártállam nem tartható fenn változatlanul. Az ellenzéki szervezetek és az állampárt képviselői tárgyalóasztalhoz ültek: a Nemzeti Kerekasztalnál lefektették a békés átmenet és a szabad választások kereteit. 1989. október 23-án Szűrös Mátyás kikiáltotta a Magyar Köztársaságot.\n\nA kelet-európai szocialista rendszerek sorra omlanak össze, Moszkva befolyása visszaszorul, és maga a Szovjetunió is a felbomlás jeleit mutatja. Magyarországon új pártok alakulnak, régiek szerveződnek újjá. Liberálisok, konzervatívok, kisgazdák, szocialisták és kereszténydemokraták készülnek arra, hogy először versenyezzenek szabad választáson az ország vezetéséért.\n\nMa kirobban a Duna-gate-botrány: kiderül, hogy az állambiztonság a rendszerváltás után is megfigyelte az ellenzéket. Alig néhány hónappal a köztársaság kikiáltása után a választók arról döntenek, milyen legyen az új Magyarország. Az MDF vagy az SZDSZ vezesse át az országot a pártállam utáni korszakba?"
+  },
+  "election": {
+    "type": "two-round-mixed",
+    "transfers": {
+      "fkgp": {
+        "mdf": 55,
+        "szdsz": 10
+      },
+      "kdnp": {
+        "mdf": 60,
+        "szdsz": 10
+      },
+      "szdsz": {
+        "mdf": 25,
+        "fidesz": 35
+      },
+      "fidesz": {
+        "szdsz": 50,
+        "mdf": 15
+      },
+      "mszp": {
+        "szdsz": 25,
+        "mdf": 10
+      },
+      "mszmp": {
+        "mszp": 30
+      },
+      "mszdp": {
+        "szdsz": 25,
+        "mdf": 15,
+        "mszp": 15
+      },
+      "agrar": {
+        "mdf": 25,
+        "fkgp": 20,
+        "mszp": 15
+      },
+      "hvk": {
+        "mszp": 25,
+        "mdf": 10
+      },
+      "vp": {
+        "szdsz": 30,
+        "mdf": 25
+      },
+      "_other": {
+        "mdf": 20,
+        "szdsz": 20
+      },
+      "magyar_ut": {
+        "mdf": 35,
+        "fkgp": 15
+      }
+    }
+  },
+  "listSeats": 58,
+  "allSeats": 386,
+  "thresholdPercent": 4,
+  "districtMap": "1990",
+  "districtBoost": true,
+  "randomAnswerOrder": true,
+  "baseResults": {
+    "mdf": {
+      "mdf": -4,
+      "szdsz": 4
+    }
+  },
+  "parties": [
+    {
+      "id": "mdf",
+      "name": "Magyar Demokrata Fórum",
+      "shortName": "MDF",
+      "leader": "Antall József",
+      "leaderImageUri": "/images/1990_rendszervaltas/antall_jozsef.webp",
+      "color": "#2e7d32"
+    },
+    {
+      "id": "szdsz",
+      "name": "Szabad Demokraták Szövetsége",
+      "shortName": "SZDSZ",
+      "leader": "Tölgyessy Péter",
+      "color": "#1565c0"
+    },
+    {
+      "id": "fkgp",
+      "name": "Független Kisgazdapárt",
+      "shortName": "FKgP",
+      "leader": "Vörös Vince",
+      "leaderImageUri": "/images/1990_rendszervaltas/voros_vincze.webp",
+      "color": "#9e9d24"
+    },
+    {
+      "id": "mszp",
+      "name": "Magyar Szocialista Párt",
+      "shortName": "MSZP",
+      "leader": "Pozsgay Imre",
+      "color": "#d32f2f"
+    },
+    {
+      "id": "fidesz",
+      "name": "Fiatal Demokraták Szövetsége",
+      "shortName": "Fidesz",
+      "leader": "Orbán Viktor",
+      "color": "#ef6c00"
+    },
+    {
+      "id": "kdnp",
+      "name": "Kereszténydemokrata Néppárt",
+      "shortName": "KDNP",
+      "leader": "Keresztes Sándor",
+      "leaderImageUri": "/images/1990_rendszervaltas/keresztes_sandor.webp",
+      "color": "#f9a825"
+    },
+    {
+      "id": "magyar_ut",
+      "name": "Magyar Út",
+      "leader": "Csurka István",
+      "color": "#6d4c41",
+      "dormant": true
+    },
+    {
+      "id": "mszmp",
+      "name": "Magyar Szocialista Munkáspárt",
+      "shortName": "MSZMP",
+      "color": "#7f0000"
+    },
+    {
+      "id": "mszdp",
+      "name": "Magyarországi Szociáldemokrata Párt",
+      "shortName": "MSZDP",
+      "color": "#e57373"
+    },
+    {
+      "id": "agrar",
+      "name": "Agrárszövetség",
+      "shortName": "ASZ",
+      "color": "#6d4c41"
+    },
+    {
+      "id": "hvk",
+      "name": "Hazafias Választási Koalíció",
+      "shortName": "HVK",
+      "color": "#8d6e63"
+    },
+    {
+      "id": "vp",
+      "name": "Vállalkozók Pártja",
+      "shortName": "VP",
+      "color": "#00838f"
+    },
+    {
+      "id": "fidesz_szdsz",
+      "name": "Fidesz–SZDSZ közös jelölt",
+      "color": "#9e9e9e",
+      "jointOf": {
+        "fidesz": 50,
+        "szdsz": 50
+      }
+    },
+    {
+      "id": "fidesz_kdnp_szdsz",
+      "name": "Fidesz–KDNP–SZDSZ közös jelölt",
+      "color": "#9e9e9e",
+      "jointOf": {
+        "fidesz": 33,
+        "kdnp": 33,
+        "szdsz": 33
+      }
+    },
+    {
+      "id": "agrar_hvk",
+      "name": "Agrárszövetség–HVK közös jelölt",
+      "color": "#9e9e9e",
+      "jointOf": {
+        "agrar": 50,
+        "hvk": 50
+      }
+    },
+    {
+      "id": "hvk_mszp",
+      "name": "HVK–MSZP közös jelölt",
+      "color": "#9e9e9e",
+      "jointOf": {
+        "hvk": 50,
+        "mszp": 50
+      }
+    },
+    {
+      "id": "agrar_mszp",
+      "name": "Agrárszövetség–MSZP közös jelölt",
+      "color": "#9e9e9e",
+      "jointOf": {
+        "agrar": 50,
+        "mszp": 50
+      }
+    },
+    {
+      "id": "agrar_szfv",
+      "name": "Agrárszövetség–SZFV közös jelölt",
+      "color": "#9e9e9e",
+      "jointOf": {
+        "agrar": 50
+      }
+    },
+    {
+      "id": "fuggetlen_1",
+      "name": "Független jelölt",
+      "color": "#bdbdbd",
+      "independent": true
+    },
+    {
+      "id": "fuggetlen_2",
+      "name": "Független jelölt",
+      "color": "#bdbdbd",
+      "independent": true
+    },
+    {
+      "id": "fuggetlen_3",
+      "name": "Független jelölt",
+      "color": "#bdbdbd",
+      "independent": true
+    },
+    {
+      "id": "fuggetlen_4",
+      "name": "Független jelölt",
+      "color": "#bdbdbd",
+      "independent": true
+    }
+  ],
+  "partyListVotes": {
+    "mdf": 1214359,
+    "szdsz": 1050799,
+    "fkgp": 576315,
+    "mszp": 535064,
+    "fidesz": 439649,
+    "kdnp": 317278,
+    "mszmp": 180964,
+    "mszdp": 174434,
+    "agrar": 154004,
+    "vp": 92689,
+    "hvk": 91922,
+    "_other": 83764
+  },
+  "playableSides": [
+    {
+      "id": "mdf",
+      "label": "Magyar Demokrata Fórum",
+      "description": "Az 1987-es lakiteleki találkozón létrejött, konzervatív-nemzeti értelmiségiekből kinőtt gyűjtőpárt. A Duna-gate után az SZDSZ vezet, és az MDF-nek el kell döntenie, kire épít: a kisgazdákra és a KDNP-re, vagy a nagy riválisra, az SZDSZ-re.",
+      "mainCandidates": [
+        {
+          "id": "antall_jozsef",
+          "label": "Antall József",
+          "description": "Történész és politikus, az MDF elnöke, listavezetője és miniszterelnök-jelöltje. 1989 őszén került a párt élére; a Nemzeti Kerekasztal egyik vezető ellenzéki tárgyalójaként a békés, törvényes átmenetet képviselte. A kampányban a „nyugodt erő” és a működőképes kormány ígéretével lép fel."
+        }
+      ],
+      "playableCandidates": ["antall_jozsef"]
+    }
+  ],
+  "electionAssets": [
+    {
+      "id": "mdf",
+      "candidateAssets": [
+        {
+          "id": "antall_jozsef",
+          "portrait": "/images/1990_rendszervaltas/antall_jozsef.webp",
+          "slogan": "/images/1990_rendszervaltas/mdf_szlogen.webp"
+        }
+      ],
+      "party_logo": "/images/1990_rendszervaltas/mdf.webp"
+    }
+  ]
+}
