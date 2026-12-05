@@ -419,7 +419,11 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
       ? "Minden fókuszúthoz egy válaszsor, amellyel mind a 4 fókusz teljesül, és létrejön a kormány. "
       : mayoral
         ? "Minden kampánystratégiához egy válaszsor, amellyel a stratégia teljes jutalma teljesül, és a jelölt megnyeri a választást. "
-        : "Minden útvonalhoz egy válaszsor, amellyel a párt önálló többséget szerez. ") +
+        : fixture.lines.every((line) =>
+              line.governments.some((g) => g.outcome === "single-majority"),
+            )
+          ? "Minden útvonalhoz egy válaszsor, amellyel a párt önálló többséget szerez. "
+          : "Minden útvonalhoz egy válaszsor, amellyel a párt kormányt alakít. ") +
       "A `winningPaths.test.ts` ezeket játssza végig. Hangolás után: `UPDATE_WINNING_PATHS=1 yarn test winningPaths`.",
   );
 

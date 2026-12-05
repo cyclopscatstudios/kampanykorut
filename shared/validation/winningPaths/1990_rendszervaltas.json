@@ -1,0 +1,74 @@
+{
+  "campaign": "1990_rendszervaltas",
+  "gameMode": "classic",
+  "lines": [
+    {
+      "name": "Polgári koalíció",
+      "side": "mdf/antall_jozsef",
+      "focuses": [],
+      "governments": [{ "partners": ["fkgp", "kdnp"], "outcome": "coalition" }],
+      "answers": {
+        "duna_gate": "D",
+        "atmenet": "B",
+        "allambiztonsag": "C",
+        "partidentitas": "A",
+        "belso_hangok": "C",
+        "gazdasag": "A",
+        "jelszo": "A",
+        "televizio": "B",
+        "jeloltallitas": "C",
+        "helyi_szervezetek": "A",
+        "jeloltek_multja": "A",
+        "media": "A",
+        "mszp_orokseg": "A",
+        "nemzetpolitika": "B",
+        "elso_fordulo": "B",
+        "eredmeny_utan": "A",
+        "eldurvulo_kampany": "C",
+        "szovetsegesek": "A",
+        "visszalepesek": "A",
+        "egyuttmukodes_hatarai": "A",
+        "tabor_egyben": "B",
+        "tevevita": "A",
+        "reszvetel": "A",
+        "valasztas_napja": "A"
+      }
+    },
+    {
+      "name": "Nemzeti hangú kampány",
+      "side": "mdf/antall_jozsef",
+      "focuses": [],
+      "governments": [
+        { "partners": ["fkgp"], "outcome": "coalition" },
+        { "partners": ["fkgp", "kdnp"], "outcome": "coalition" },
+        { "partners": ["kdnp"], "outcome": "coalition" }
+      ],
+      "answers": {
+        "duna_gate": "B",
+        "atmenet": "B",
+        "allambiztonsag": "A",
+        "partidentitas": "A",
+        "belso_hangok": "A",
+        "gazdasag": "A",
+        "jelszo": "A",
+        "televizio": "B",
+        "jeloltallitas": "C",
+        "helyi_szervezetek": "A",
+        "jeloltek_multja": "A",
+        "media": "A",
+        "mszp_orokseg": "A",
+        "nemzetpolitika": "A",
+        "elso_fordulo": "C",
+        "eredmeny_utan": "A",
+        "eldurvulo_kampany": "A",
+        "szovetsegesek": "A",
+        "visszalepesek": "A",
+        "egyuttmukodes_hatarai": "A",
+        "tabor_egyben": "B",
+        "tevevita": "A",
+        "reszvetel": "A",
+        "valasztas_napja": "A"
+      }
+    }
+  ]
+}
