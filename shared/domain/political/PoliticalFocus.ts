@@ -232,7 +232,11 @@ export function autoSelectCompletedFocus(
   config: FocusConfig,
   answers: Answers,
 ): CampaignState {
-  if (state.isEnded || getFocuses(config).length === 0) {
+  if (
+    state.isEnded ||
+    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    getFocuses(config).length === 0
+  ) {
     return state;
   }
   const holds = createConditionCheck(
