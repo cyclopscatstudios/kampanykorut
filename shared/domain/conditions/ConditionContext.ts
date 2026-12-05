@@ -60,6 +60,7 @@ export function createConditionContext(
     coalitionPartnerIds: state.coalition?.responses
       .filter((r) => r.accepted)
       .map((r) => r.partyId),
+    gameMode: state.gameMode,
     getIssuePosition: (issueId, party = state.playerSide?.partyId) => {
       const issue = getIssues(electionConfig).find((i) => i.id === issueId);
       return issue && party
