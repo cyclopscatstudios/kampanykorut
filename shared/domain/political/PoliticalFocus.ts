@@ -3,6 +3,7 @@ import {
   createConditionCheck,
 } from "@shared/domain/conditions/ConditionCheck";
 import { getSelectedFocusIds } from "@shared/domain/engine/CampaignStateAccess";
+import { getStateGameMode } from "@shared/domain/engine/GameMode";
 import {
   CampaignConfig,
   CampaignState,
@@ -140,6 +141,9 @@ export function isFocusRequired(
   state: CampaignState,
   config: BranchConfig,
 ): boolean {
+  if (getStateGameMode(state, config.politicalConfig) !== "strategic") {
+    return false;
+  }
   const branch = getCurrentBranch(state, config);
   return (
     !state.isEnded &&
@@ -160,7 +164,11 @@ export function hasFocusNews(
   config: FocusConfig,
   answers: Answers,
 ): boolean {
-  if (state.isEnded || getFocuses(config).length === 0) {
+  if (
+    state.isEnded ||
+    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    getFocuses(config).length === 0
+  ) {
     return false;
   }
   const overview = buildFocusOverview(state, config, answers);
