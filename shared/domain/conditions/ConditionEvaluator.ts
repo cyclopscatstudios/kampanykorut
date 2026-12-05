@@ -106,6 +106,8 @@ function evaluateLeaf(
     }
     case "coalition-partner":
       return context.coalitionPartnerIds?.includes(condition.partyId) ?? false;
+    case "game-mode":
+      return (context.gameMode ?? "classic") === condition.mode;
     default:
       throw new ConditionEvaluationError(
         `unknown condition type "${(condition as { type?: unknown }).type}"`,
