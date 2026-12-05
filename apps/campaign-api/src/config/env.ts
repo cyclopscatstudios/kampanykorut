@@ -216,8 +216,6 @@ export type AppConfig = z.output<typeof EnvSchema>;
 export type GithubConfig = NonNullable<AppConfig["github"]>;
 export type StorageConfig = NonNullable<AppConfig["storage"]>;
 export type MailConfig = NonNullable<AppConfig["mail"]>;
-export type BugReportsConfig = AppConfig["bugReports"];
-
 export function loadConfig(
   source: Record<string, string | undefined> = process.env,
 ): AppConfig {

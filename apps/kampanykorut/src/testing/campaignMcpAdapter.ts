@@ -1,3 +1,4 @@
+import "reflect-metadata";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -237,7 +238,7 @@ export function createCampaignMcpAdapter(publicDir: string) {
       voterEnvironment,
     );
     const resultModifier = new ResultModifier(
-      new UnionSwingTransformer(),
+      new UnionSwingTransformer(voterEnvironment),
       new VoteShareTransformer(voterEnvironment),
       districtVoteTransformer,
     );
@@ -436,7 +437,7 @@ export function createCampaignMcpAdapter(publicDir: string) {
             const answer = state.answerEffects?.find(
               (item) => item.id === answerId,
             );
-            if (!answer) {
+            if (answerId === undefined || !answer) {
               throw new Error(
                 `No answer effects found for question "${question.id}" answerId "${answerId}"`,
               );
@@ -446,7 +447,7 @@ export function createCampaignMcpAdapter(publicDir: string) {
               state,
               {
                 questionId: question.id,
-                answerId,
+                answerId: answer.id,
                 effects: answer.effects,
                 conditionalEffects: answer.conditionalEffects,
                 selectedDistrict: null,
@@ -463,11 +464,20 @@ export function createCampaignMcpAdapter(publicDir: string) {
             );
             history.push({
               questionId: question.id,
-              answerId,
+              answerId: answer.id,
               visitedDistrict: {} as HistoryItem["visitedDistrict"],
               turn: state.turn,
               results: state.results!,
             });
+            if (state.twoRound?.awaitingSecondRound) {
+              state = engine.startSecondRound(
+                state,
+                undefined,
+                history,
+                config.electionConfig,
+                campaignStrategies,
+              );
+            }
           }
 
           const results = state.results;

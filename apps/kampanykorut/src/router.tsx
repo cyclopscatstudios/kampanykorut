@@ -1,6 +1,13 @@
 import { NEWS_PATH } from "@logic/application/news/newsPaths";
+import { SessionStore } from "@logic/infra/sessionStore";
 import { createBrowserRouter, redirect } from "react-router";
-import { MainGameScreenWrapper, NewGameLayout, RootLayout } from "./AppLayout";
+import { container } from "tsyringe";
+import {
+  MainGameScreenWrapper,
+  NewGameLayout,
+  RootLayout,
+  ScrollLayout,
+} from "./AppLayout";
 import { ErrorPage } from "./components/ErrorPage";
 import { campaignPageLoader } from "./components/loaders/campaignPage.loader";
 import { coalitionLoader } from "./components/loaders/coalition.loader";
@@ -14,6 +21,10 @@ import {
   rootLoader,
 } from "./components/loaders/route.loader";
 import { sideSelectorLoader } from "./components/loaders/sideSelector.loader";
+import {
+  ABOUT_PAGE_PATH,
+  AboutPage,
+} from "./components/ui/aboutPage/AboutPage";
 import { CampaignPage } from "./components/ui/campaignPage/CampaignPage";
 import { CAMPAIGN_PAGE_PATH } from "./components/ui/campaignPage/campaignPage.data";
 import { CoalitionPage } from "./components/ui/coalition/CoalitionPage";
@@ -30,80 +41,101 @@ import { SideSelectorMenu } from "./components/ui/menu/SideSelectorMenu";
 import { NewsArchivePage } from "./components/ui/news/NewsArchivePage";
 import { NewsDetailPage } from "./components/ui/news/NewsDetailPage";
 
+function afterHydration<A extends unknown[], R>(loader: (...args: A) => R) {
+  return async (...args: A) => {
+    await container.resolve(SessionStore).ready();
+    return loader(...args);
+  };
+}
+
 export const router = createBrowserRouter([
   {
-    path: "/",
-    element: <LandingPage />,
-    loader: landingPageRouter,
-  },
-  {
-    path: NEWS_PATH,
-    element: <NewsArchivePage />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: `${NEWS_PATH}/:number`,
-    element: <NewsDetailPage />,
-    errorElement: <ErrorPage />,
-  },
-  {
-    path: `${CAMPAIGN_PAGE_PATH}/:campaignId/:sideId?`,
-    element: <CampaignPage />,
-    loader: campaignPageLoader,
-    errorElement: <ErrorPage />,
-  },
-  {
-    element: <RootLayout />,
-    loader: rootLoader,
-    errorElement: <ErrorPage />,
-    hydrateFallbackElement: <div>loading...</div>,
+    element: <ScrollLayout />,
     children: [
-      { path: "menu", element: <MainMenu />, loader: mainMenuLoader },
-      { path: "settings", element: <SettingsMenu /> },
-      { path: "load-game", element: <LoadSavedSessionsMenu /> },
-      { path: "about", element: <AboutMenu /> },
-      { path: "privacy", element: <PrivacyPage /> },
       {
-        path: "new-game",
-        element: <NewGameLayout />,
+        path: "/",
+        element: <LandingPage />,
+        loader: afterHydration(landingPageRouter),
+      },
+      {
+        path: ABOUT_PAGE_PATH,
+        element: <AboutPage />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: NEWS_PATH,
+        element: <NewsArchivePage />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: `${NEWS_PATH}/:number`,
+        element: <NewsDetailPage />,
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: `${CAMPAIGN_PAGE_PATH}/:campaignId/:sideId?`,
+        element: <CampaignPage />,
+        loader: campaignPageLoader,
+        errorElement: <ErrorPage />,
+      },
+      {
+        element: <RootLayout />,
+        loader: afterHydration(rootLoader),
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <div>loading...</div>,
         children: [
-          { index: true, loader: () => redirect("/new-game/classic") },
           {
-            path: "classic",
+            path: "menu",
+            element: <MainMenu />,
+            loader: afterHydration(mainMenuLoader),
+          },
+          { path: "settings", element: <SettingsMenu /> },
+          { path: "load-game", element: <LoadSavedSessionsMenu /> },
+          { path: "about", element: <AboutMenu /> },
+          { path: "privacy", element: <PrivacyPage /> },
+          {
+            path: "new-game",
+            element: <NewGameLayout />,
             children: [
+              { index: true, loader: () => redirect("/new-game/classic") },
               {
-                index: true,
-                element: <ClassicModeSelectorMenu />,
-                loader: newGameSelectorLoader,
-              },
-              {
-                path: "sides/:campaignId",
-                element: <SideSelectorMenu />,
-                loader: sideSelectorLoader,
+                path: "classic",
+                children: [
+                  {
+                    index: true,
+                    element: <ClassicModeSelectorMenu />,
+                    loader: afterHydration(newGameSelectorLoader),
+                  },
+                  {
+                    path: "sides/:campaignId",
+                    element: <SideSelectorMenu />,
+                    loader: afterHydration(sideSelectorLoader),
+                  },
+                ],
               },
             ],
           },
+          {
+            path: "game/:id",
+            element: <MainGameScreenWrapper />,
+            loader: afterHydration(mainGameScreenLoader),
+          },
+          {
+            path: "game/:id/dashboard",
+            element: <PoliticalDashboardPage />,
+            loader: afterHydration(politicalDashboardLoader),
+          },
+          {
+            path: "game/:id/coalition",
+            element: <CoalitionPage />,
+            loader: afterHydration(coalitionLoader),
+          },
+          {
+            path: "game/:id/end-results",
+            element: <FinalResultScreen />,
+            loader: afterHydration(finalResultLoader),
+          },
         ],
-      },
-      {
-        path: "game/:id",
-        element: <MainGameScreenWrapper />,
-        loader: mainGameScreenLoader,
-      },
-      {
-        path: "game/:id/dashboard",
-        element: <PoliticalDashboardPage />,
-        loader: politicalDashboardLoader,
-      },
-      {
-        path: "game/:id/coalition",
-        element: <CoalitionPage />,
-        loader: coalitionLoader,
-      },
-      {
-        path: "game/:id/end-results",
-        element: <FinalResultScreen />,
-        loader: finalResultLoader,
       },
     ],
   },

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "prop_q1",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 1.2,
+              "red_party": -0.6
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 0.6,
+              "yellow_party": -0.4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prop_q2",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "yellow_party": 0.8,
+              "red_party": -0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 0.4,
+              "yellow_party": -0.6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prop_q3",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 0.4,
+              "red_party": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prop_q4",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 0.8,
+              "red_party": -0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 1.2,
+              "yellow_party": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "round2_q1",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 1.6
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 0.8,
+              "red_party": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "round2_q2",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 1.2,
+              "yellow_party": -1.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "green_party": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

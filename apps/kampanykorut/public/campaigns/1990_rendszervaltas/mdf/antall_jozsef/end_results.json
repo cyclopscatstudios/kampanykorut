@@ -1,0 +1,20 @@
+{
+  "playerSideDefeat": {
+    "title": "Az SZDSZ nyert",
+    "subtitle": "Az MDF ellenzékbe szorul",
+    "description": "Az első szabad országgyűlési választáson a Szabad Demokraták Szövetsége lett a legerősebb párt. A Duna-gate után megszerzett előnyt az SZDSZ a második fordulóig megtartotta, a városok és a fiatal szavazók a gyors rendszerváltást választották. Az MDF ellenzékből figyeli az átmenetet, és Antall Józsefnek újra kell gondolnia, hogyan szólíthatja meg a következő választáson azokat, akik most nem a nyugodt erőre szavaztak.",
+    "imageUri": "/images/1990_rendszervaltas/antall_jozsef.webp"
+  },
+  "playerSideVictory": {
+    "title": "A nyugodt erő győzelme",
+    "subtitle": "Az MDF nyeri az első szabad választást",
+    "description": "Az első szabad országgyűlési választás lezárásával a rendszerváltás új szakaszba lép. A Magyar Demokrata Fórum az Országgyűlés legnagyobb pártja lesz. A győzelem a kerekasztal-tárgyalások után demokratikus felhatalmazást ad a konzervatív-nemzeti programnak. De az új kabinet előtt súlyos feladatok állnak: meg kell szilárdítania a demokratikus intézményeket, kezelnie kell a gazdasági átmenetet, és le kell zárnia a szovjet csapatok kivonulását. A rendszerváltás politikai kerete megszületett; most a mindennapokban kell bizonyítani, hogy a szabadság működőképes országot teremt.",
+    "imageUri": "/images/1990_rendszervaltas/mdf_gyozelem.webp"
+  },
+  "deadlock": {
+    "title": "Elmaradt a többség",
+    "subtitle": "Bizonytalan kormányalakítás",
+    "description": "Az MDF lett a legnagyobb párt, de nem tudott többséget építeni: a lehetséges partnerek nemet mondtak. A rendszerváltás első parlamentjében egyik oldal sem kormányozhat biztosan. Antall Józsefnek újra le kell ülnie a kisgazdákkal és a kereszténydemokratákkal, különben kisebbségi kormány vagy új választás jöhet.",
+    "imageUri": "/images/1990_rendszervaltas/antall_jozsef.webp"
+  }
+}

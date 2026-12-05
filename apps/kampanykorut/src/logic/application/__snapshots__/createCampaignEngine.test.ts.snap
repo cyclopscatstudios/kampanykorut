@@ -764,6 +764,7 @@ exports[`createCampaignEngine > should create a new campaign engine instance 1`]
       "districtVoteTransformer": DistrictVoteTransformer {
         "voterEnvironment": VoterEnvironment {
           "maxAvailableVoters": 6983008,
+          "maxTurnout": 85,
           "voterBases": [
             {
               "id": "1-1",
@@ -777,10 +778,27 @@ exports[`createCampaignEngine > should create a new campaign engine instance 1`]
           "voters": 40000,
         },
       },
-      "unionSwingTransformer": UnionSwingTransformer {},
-      "voterShareTransformer": VoteShareTransformer {
-        "voterEnviroment": VoterEnvironment {
+      "unionSwingTransformer": UnionSwingTransformer {
+        "voterEnvironment": VoterEnvironment {
           "maxAvailableVoters": 6983008,
+          "maxTurnout": 85,
+          "voterBases": [
+            {
+              "id": "1-1",
+              "valasztopolgar": 600000,
+            },
+            {
+              "id": "1-2",
+              "valasztopolgar": 600000,
+            },
+          ],
+          "voters": 40000,
+        },
+      },
+      "voterShareTransformer": VoteShareTransformer {
+        "voterEnvironment": VoterEnvironment {
+          "maxAvailableVoters": 6983008,
+          "maxTurnout": 85,
           "voterBases": [
             {
               "id": "1-1",
@@ -950,6 +968,7 @@ exports[`createCampaignEngine > should create a new campaign engine instance 1`]
       "getPrefixedKey": [Function],
       "onWriteError": [Function],
       "prefix": "kampanykorut",
+      "reportWriteError": [Function],
       "setItem": [Function],
       "unsavedValues": {
         "localStorage": Map {},

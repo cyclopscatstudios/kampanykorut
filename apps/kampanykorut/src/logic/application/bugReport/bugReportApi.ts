@@ -2,7 +2,7 @@ import type { BugReportRequest, BugReportResponse } from "@shared/types";
 
 const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
-export const BUG_REPORT_GITHUB_REPO = "cyclopscatstudios/kampanykorut";
+export const GITHUB_REPO_NAME = "cyclopscatstudios/kampanykorut";
 
 export class BugReportApiError extends Error {
   constructor(readonly status: number) {
@@ -55,5 +55,5 @@ export function githubIssueUrl(
     labels: "bug",
   });
 
-  return `https://github.com/${BUG_REPORT_GITHUB_REPO}/issues/new?${params}`;
+  return `https://github.com/${GITHUB_REPO_NAME}/issues/new?${params}`;
 }

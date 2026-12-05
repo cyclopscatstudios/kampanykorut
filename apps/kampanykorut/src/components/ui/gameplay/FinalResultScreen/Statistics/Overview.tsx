@@ -1,4 +1,8 @@
-import { getParliamentaryConfig, isProportionalElection } from "@shared/domain";
+import {
+  getParliamentaryConfig,
+  getTwoRoundSeatTiers,
+  isProportionalElection,
+} from "@shared/domain";
 import {
   CampaignConfig,
   CampaignState,
@@ -7,12 +11,16 @@ import {
 } from "@shared/types";
 import { Text } from "@shared/ui/Text";
 import { t } from "i18next";
+import { lazy, Suspense } from "react";
 import type { StatisticResult } from "../statistics.utils";
-import { SupportChart } from "./Chart";
 import { ListOverview } from "./ListOverview";
 import { MandateOverview } from "./MandateOverview";
 import { MobileRankings } from "./MobileRankings";
 import { PercentagesOverview } from "./PercentagesOverview";
+
+const SupportChart = lazy(() =>
+  import("./Chart").then((m) => ({ default: m.SupportChart })),
+);
 
 export function Overview({
   results,
@@ -36,34 +44,63 @@ export function Overview({
   const percentage = results.percentages.partyListResults[playerSide];
   const seatConfig = getParliamentaryConfig(config.electionConfig);
   const proportional = isProportionalElection(seatConfig);
+  const tiers = getTwoRoundSeatTiers(results, playerSide);
+  const seatTiles = tiers
+    ? [
+        {
+          key: "constituencySeats",
+          label: t("endResult.statistics.overview.constituencySeats"),
+          ...tiers.constituency,
+        },
+        {
+          key: "regionalSeats",
+          label: t("endResult.statistics.overview.regionalSeats"),
+          ...tiers.territorial,
+        },
+        {
+          key: "nationalListSeats",
+          label: t("endResult.statistics.overview.nationalListSeats"),
+          ...tiers.national,
+        },
+      ]
+    : seatConfig
+      ? [
+          {
+            key: "constituency",
+            label: t(
+              proportional
+                ? "endResult.statistics.overview.regionalSeats"
+                : "endResult.statistics.overview.constituencySeats",
+            ),
+            won: party?.constituencySeats ?? 0,
+            all: seatConfig.allSeats - seatConfig.listSeats,
+          },
+          {
+            key: "list",
+            label: t(
+              proportional
+                ? "endResult.statistics.overview.nationalSeats"
+                : "endResult.statistics.overview.listSeats",
+            ),
+            won: party?.listSeats ?? 0,
+            all: seatConfig.listSeats,
+          },
+        ]
+      : [];
 
   return (
     <div className="flex flex-col justify-center items-stretch md:items-center min-w-0">
       <div
-        className={`${seatConfig ? "grid grid-cols-3" : "flex justify-center"} md:flex gap-2 mb-3`}
+        className={`${tiers ? "grid grid-cols-2" : seatConfig ? "grid grid-cols-3" : "flex justify-center"} md:flex gap-2 mb-3`}
       >
-        {seatConfig && (
-          <>
-            <MandateOverview
-              all={seatConfig.allSeats - seatConfig.listSeats}
-              mandates={party?.constituencySeats ?? 0}
-              label={t(
-                proportional
-                  ? "endResult.statistics.overview.regionalSeats"
-                  : "endResult.statistics.overview.constituencySeats",
-              )}
-            />
-            <MandateOverview
-              all={seatConfig.listSeats}
-              mandates={party?.listSeats ?? 0}
-              label={t(
-                proportional
-                  ? "endResult.statistics.overview.nationalSeats"
-                  : "endResult.statistics.overview.listSeats",
-              )}
-            />
-          </>
-        )}
+        {seatTiles.map((tile) => (
+          <MandateOverview
+            key={tile.key}
+            all={tile.all}
+            mandates={tile.won}
+            label={tile.label}
+          />
+        ))}
         <PercentagesOverview
           label={t("endResult.statistics.overview.partyListResults")}
           percentage={Number(percentage.toFixed(2)) * 100}
@@ -112,11 +149,13 @@ export function Overview({
         />
       </div>
       <div className="w-full mt-4">
-        <SupportChart
-          label={t("endResult.statistics.overview.supportTrendLabel")}
-          turnHistory={turnHistory}
-          config={config}
-        />
+        <Suspense>
+          <SupportChart
+            label={t("endResult.statistics.overview.supportTrendLabel")}
+            turnHistory={turnHistory}
+            config={config}
+          />
+        </Suspense>
       </div>
     </div>
   );

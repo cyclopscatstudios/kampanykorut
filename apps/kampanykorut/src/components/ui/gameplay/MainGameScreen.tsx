@@ -5,17 +5,27 @@ import {
   getRunProperties,
 } from "@logic/infra/posthog/events";
 import { takeCampaignLoadDuration } from "@logic/infra/posthog/loadTiming";
-import { trackOnce } from "@logic/infra/posthog/track";
+import { track, trackOnce } from "@logic/infra/posthog/track";
+import { isIntroPending } from "@logic/view/CampaignIntro";
 import {
   buildNewspaperEditions,
-  getPendingAnnouncement,
   hasUnreadEdition,
-  isIntroPending,
-  PollsterEngine,
   shouldOpenEdition,
+} from "@logic/view/Newspaper";
+import {
+  getPendingAnnouncement,
+  hasCapitalInset,
+  isAwaitingSecondRound,
+  isCityDistrictMap,
+  PollsterEngine,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
-import { CampaignConfig, CampaignState, CurrentView } from "@shared/types";
+import {
+  CampaignConfig,
+  CampaignState,
+  CurrentView,
+  PendingTurn,
+} from "@shared/types";
 import { useEffect, useMemo, useState } from "react";
 import { container } from "tsyringe";
 import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
@@ -26,6 +36,10 @@ import { EventAnnouncementDialog } from "./EventAnnouncementDialog";
 import { GameChrome } from "./GameChrome";
 import { GameView } from "./GameView";
 import { useGameFlow } from "./hooks/useGameFlow";
+import { useVisitChange } from "./hooks/useVisitChange";
+import { getMapView } from "./mapView";
+import { RoundBreakScreen } from "./RoundBreakScreen";
+import { resolvePlayerKey } from "./visitChange.utils";
 
 const log = createLogger("MainGameScreen");
 
@@ -38,16 +52,29 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     processAnswer,
     commitTurn,
     finishCampaign,
+    secondRoundPlan,
+    startSecondRound,
     acknowledgeAnnouncement,
     markNewspaperRead,
     markIntroSeen,
     getMapDataByPolls,
+    getAggregateProjection,
   } = useElectionState(campaignId);
   const { settings, updateSettings } = useSettings();
   const [isArchiveOpen, setIsArchiveOpen] = useState(false);
+  const visitChange = useVisitChange(
+    state,
+    getAggregateProjection,
+    isCityDistrictMap(config.electionConfig),
+  );
+  const commitAndTrackChange = (pending: PendingTurn) => {
+    const result = commitTurn(pending);
+    visitChange.onTurnCommitted(result);
+    return result;
+  };
   const { flow, dispatch, handleAnswer, handleAdvisorClose } = useGameFlow(
     processAnswer,
-    commitTurn,
+    commitAndTrackChange,
     (result) => Boolean(getPendingAnnouncement(result, config.campaignEvents)),
   );
   const sessionId = stateEngine.getSessionId();
@@ -75,6 +102,20 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     }
   }, [isFinaleAcknowledged, dispatch]);
 
+  const isRoundBreakOpen =
+    isAwaitingSecondRound(state) &&
+    !flow.pendingAdvisor &&
+    !pendingAnnouncement &&
+    flow.currentView === "MapView";
+
+  const continueToSecondRound = () => {
+    const next = startSecondRound();
+    dispatch({
+      type: "CHANGE_VIEW",
+      view: next.isEnded ? "VoteCountingView" : "MapView",
+    });
+  };
+
   const editions = useMemo(
     () => buildNewspaperEditions(state, config),
     [state, config],
@@ -86,6 +127,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     shouldOpenEdition(state) &&
     !isArchiveOpen &&
     !state.isEnded &&
+    !isAwaitingSecondRound(state) &&
     !flow.pendingAdvisor &&
     !pendingAnnouncement &&
     !isIntroOpen &&
@@ -119,6 +161,11 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     }
   }, [flow.currentView, state.turn, runProperties]);
 
+  const closeIntro = () => {
+    track("campaign_intro_closed", runProperties);
+    markIntroSeen();
+  };
+
   const handlePollsterChange = (
     id: string,
     state?: CampaignState,
@@ -135,6 +182,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
   };
 
   const handleView = (view: CurrentView) => {
+    if (view === "QuestionView") visitChange.closeSummary();
     dispatch(
       view === "MapView" && flow.currentView === "QuestionView"
         ? { type: "PAUSE_QUESTION" }
@@ -176,7 +224,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
         open={isIntroOpen}
         intro={config.electionConfig.intro}
         fallbackTitle={config.electionConfig.title}
-        onConfirm={markIntroSeen}
+        onConfirm={closeIntro}
       />
       <AdvisorModal
         advice={flow.pendingAdvisor?.feedback.text ?? ""}
@@ -204,39 +252,71 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
         onOptOut={optOutOfPaper}
         onClose={() => setIsArchiveOpen(false)}
       />
-      <GameView
-        mapOverlay={
-          editions.length > 0 ? (
-            <NewspaperButton
-              hasUnread={hasUnreadPaper}
-              ribbon={
-                (!autoOpenPaper || !shouldOpenEdition(state)) && hasUnreadPaper
-                  ? editions[editions.length - 1].item.headline
-                  : undefined
-              }
-              onOpen={openArchive}
-            />
-          ) : undefined
-        }
-        currentView={flow.currentView}
-        state={state}
-        pollsData={state.pollingOpnions ?? null}
-        config={config}
-        answer={flow.answer}
-        selectedDistrict={flow.selectedDistrict}
-        isReturning={
-          flow.questionPaused &&
-          flow.selectedDistrict?.megyekod === flow.visitingDistrict?.megyekod &&
-          flow.selectedDistrict?.oevk === flow.visitingDistrict?.oevk
-        }
-        onAnswer={handleAnswer}
-        onSetAnswer={(answer) => dispatch({ type: "SET_ANSWER", answer })}
-        onSetView={handleView}
-        onSetDistrict={(district) =>
-          dispatch({ type: "SELECT_DISTRICT", district })
-        }
-        onVoteCountingComplete={finishCampaign}
-      />
+      {isRoundBreakOpen ? (
+        <RoundBreakScreen
+          plan={secondRoundPlan}
+          parties={config.electionConfig.parties}
+          districts={config.districts}
+          capitalCity={
+            hasCapitalInset(config.electionConfig)
+              ? config.districts.filter((d) => d.maz.startsWith("01"))
+              : []
+          }
+          onContinue={continueToSecondRound}
+        />
+      ) : (
+        <GameView
+          mapOverlay={
+            editions.length > 0 ? (
+              <NewspaperButton
+                hasUnread={hasUnreadPaper}
+                ribbon={
+                  (!autoOpenPaper || !shouldOpenEdition(state)) &&
+                  hasUnreadPaper
+                    ? editions[editions.length - 1].item.headline
+                    : undefined
+                }
+                onOpen={openArchive}
+              />
+            ) : undefined
+          }
+          currentView={flow.currentView}
+          state={state}
+          pollsData={state.pollingOpnions ?? null}
+          config={config}
+          answer={flow.answer}
+          selectedDistrict={flow.selectedDistrict}
+          isReturning={
+            flow.questionPaused &&
+            flow.selectedDistrict?.megyekod ===
+              flow.visitingDistrict?.megyekod &&
+            flow.selectedDistrict?.oevk === flow.visitingDistrict?.oevk
+          }
+          onAnswer={handleAnswer}
+          onSetAnswer={(answer) => dispatch({ type: "SET_ANSWER", answer })}
+          onSetView={handleView}
+          onSetDistrict={(district) =>
+            dispatch({ type: "SELECT_DISTRICT", district })
+          }
+          onVoteCountingComplete={finishCampaign}
+          visitChange={
+            visitChange.change && getMapView(settings) === "detailed"
+              ? {
+                  change: visitChange.change,
+                  visited: flow.visitingDistrict,
+                  partyId: resolvePlayerKey(
+                    visitChange.change,
+                    partyId,
+                    candidateId,
+                  ),
+                  isCityMap: isCityDistrictMap(config.electionConfig),
+                  isSummaryOpen: visitChange.isSummaryOpen,
+                  onCloseSummary: visitChange.closeSummary,
+                }
+              : undefined
+          }
+        />
+      )}
     </GameChrome>
   );
 }

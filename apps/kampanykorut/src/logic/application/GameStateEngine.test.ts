@@ -1,11 +1,14 @@
+import { db } from "@logic/infra/db";
+import { SessionStore } from "@logic/infra/sessionStore";
 import { DistrictGroupEngine, VoterEnvironment } from "@shared/domain";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import { container } from "tsyringe";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ConfigEngine } from "./ConfigEngine";
 import { Navigation } from "./navigation/Navigation";
 import { type SavedCampaignSessionInfo, StateEngine } from "./StateEngine";
 import { StateHandler } from "./StateHandler";
+import { readTurnHistory } from "./turnHistoryStorage";
 
 const FIXED_SESSION_ID = "fixed-test-session-id";
 const FIXED_GENERATED_ID = "generated-uuid";
@@ -31,11 +34,64 @@ function makeMemoryLocalStorage() {
   };
 }
 
+let mem: ReturnType<typeof makeMemoryLocalStorage>;
+let storage: StorageEngine;
+let store: SessionStore;
+
+function parseKey(key: string) {
+  const name = key.slice("kampanykorut_".length);
+  const dash = name.indexOf("-");
+  return dash === -1
+    ? { kind: name, id: "" }
+    : { kind: name.slice(0, dash), id: name.slice(dash + 1) };
+}
+
+function seed(key: string, value: string) {
+  const { kind, id } = parseKey(key);
+  if (kind === "campaignState") {
+    store.setState(id, JSON.parse(value));
+  } else if (kind === "turnHistory") {
+    store.setHistory(id, readTurnHistory(value));
+  } else if (kind === "autoSaveTimestamp") {
+    store.touch(id, new Date(value).getTime());
+  } else if (kind === "savedSessions") {
+    store.setSaves(JSON.parse(value));
+  } else {
+    mem._map.set(key, value);
+  }
+}
+
+function readStored(key: string): string | undefined {
+  const { kind, id } = parseKey(key);
+  if (kind === "campaignState") {
+    const state = store.getState(id);
+    return state ? JSON.stringify(state) : undefined;
+  }
+  if (kind === "turnHistory") {
+    const history = store.getHistory(id);
+    return history ? JSON.stringify(history) : undefined;
+  }
+  if (kind === "autoSaveTimestamp") {
+    const updatedAt = store.getUpdatedAt(id);
+    return updatedAt === undefined
+      ? undefined
+      : new Date(updatedAt).toISOString();
+  }
+  if (kind === "savedSessions") {
+    const saves = store.getSaves();
+    return saves ? JSON.stringify(saves) : undefined;
+  }
+  return mem._map.get(key);
+}
+
+function has(key: string) {
+  return readStored(key) !== undefined;
+}
+
 function makeEngine(
   navigation: Navigation = new Navigation(),
   generateId: () => string = () => FIXED_GENERATED_ID,
 ) {
-  const storage = new StorageEngine("kampanykorut");
   const stateHandler = new StateHandler();
   const configEngine = new ConfigEngine(storage, stateHandler);
   const voterEnv = { configure: vi.fn() } as unknown as VoterEnvironment;
@@ -51,20 +107,26 @@ function makeEngine(
     generateId,
     navigation,
     stateHandler,
+    store,
   );
   (engine as unknown as { sessionId: string }).sessionId = FIXED_SESSION_ID;
   return { engine, configEngine, navigation, stateHandler };
 }
 
 describe("StateEngine", () => {
-  let mem: ReturnType<typeof makeMemoryLocalStorage>;
-
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
+    await Promise.all([
+      db.sessions.clear(),
+      db.turns.clear(),
+      db.saves.clear(),
+    ]);
     mem = makeMemoryLocalStorage();
     global.localStorage = mem;
+    storage = new StorageEngine("kampanykorut");
+    store = new SessionStore(storage);
     window.history.pushState({}, "", "/game/x?sessionId=" + FIXED_SESSION_ID);
-    mem._map.set("kampanykorut_currentSessionId", FIXED_SESSION_ID);
+    seed("kampanykorut_currentSessionId", FIXED_SESSION_ID);
   });
 
   describe("getCampaignState", () => {
@@ -83,7 +145,7 @@ describe("StateEngine", () => {
     it("returns parsed history when present", () => {
       const { engine } = makeEngine();
       const items = [{ questionId: "q1", answerId: "a1" }];
-      mem._map.set(
+      seed(
         `kampanykorut_turnHistory-${FIXED_SESSION_ID}`,
         JSON.stringify(items),
       );
@@ -98,11 +160,11 @@ describe("StateEngine", () => {
         { questionId: "q2", answerId: "a2" },
         { questionId: "q3", answerId: "a3" },
       ];
-      mem._map.set(
+      seed(
         `kampanykorut_turnHistory-${FIXED_SESSION_ID}`,
         JSON.stringify(items),
       );
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
         JSON.stringify({ activeCampaignId: "c", turn: 2, isEnded: false }),
       );
@@ -114,11 +176,11 @@ describe("StateEngine", () => {
     it("keeps history that matches the committed campaign state", () => {
       const { engine } = makeEngine();
       const items = [{ questionId: "q1", answerId: "a1" }];
-      mem._map.set(
+      seed(
         `kampanykorut_turnHistory-${FIXED_SESSION_ID}`,
         JSON.stringify(items),
       );
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
         JSON.stringify({ activeCampaignId: "c", turn: 1, isEnded: false }),
       );
@@ -153,7 +215,7 @@ describe("StateEngine", () => {
       vi.spyOn(navigation, "go").mockImplementation(() => {});
       const { engine } = makeEngine(navigation);
       window.history.pushState({}, "", "/game/x?sessionId=" + FIXED_SESSION_ID);
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
         JSON.stringify(extended),
       );
@@ -164,8 +226,7 @@ describe("StateEngine", () => {
       expect(engine.loadState(slot)).toBe(true);
 
       const loaded = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`) ??
-          "null",
+        readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`) ?? "null",
       );
       expect(loaded).toEqual(extended);
     });
@@ -186,7 +247,7 @@ describe("StateEngine", () => {
           name: "old save",
         } as SavedCampaignSessionInfo,
       ];
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(legacy));
+      seed("kampanykorut_savedSessions", JSON.stringify(legacy));
 
       const result = engine.getSavedGameSessions();
 
@@ -204,12 +265,12 @@ describe("StateEngine", () => {
           name: "old save",
         } as SavedCampaignSessionInfo,
       ];
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(legacy));
+      seed("kampanykorut_savedSessions", JSON.stringify(legacy));
 
       engine.getSavedGameSessions();
 
       const written = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       );
       expect(written[0].id).toBeDefined();
     });
@@ -226,7 +287,7 @@ describe("StateEngine", () => {
           lastSaved: RECENT_SAVE,
         },
       ];
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(sessions));
+      seed("kampanykorut_savedSessions", JSON.stringify(sessions));
       mem.setItem.mockClear();
 
       engine.getSavedGameSessions();
@@ -238,7 +299,7 @@ describe("StateEngine", () => {
   describe("saved session expiry", () => {
     function seedManualSave(id: string, lastSaved?: string) {
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       );
       sessions.push({
         id,
@@ -248,9 +309,9 @@ describe("StateEngine", () => {
         type: "manual",
         lastSaved,
       });
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(sessions));
-      mem._map.set(`kampanykorut_campaignState-snap-${id}`, "{}");
-      mem._map.set(`kampanykorut_turnHistory-snap-${id}`, "[]");
+      seed("kampanykorut_savedSessions", JSON.stringify(sessions));
+      seed(`kampanykorut_campaignState-snap-${id}`, "{}");
+      seed(`kampanykorut_turnHistory-snap-${id}`, "[]");
     }
 
     it("removes saves older than 30 days together with their state and history", () => {
@@ -261,13 +322,11 @@ describe("StateEngine", () => {
       const result = engine.getSavedGameSessions();
 
       expect(result.map((s) => s.id)).toEqual(["fresh"]);
+      expect(readStored("kampanykorut_campaignState-snap-old")).toBeUndefined();
+      expect(readStored("kampanykorut_turnHistory-snap-old")).toBeUndefined();
+      expect(readStored("kampanykorut_campaignState-snap-fresh")).toBe("{}");
       expect(
-        mem._map.get("kampanykorut_campaignState-snap-old"),
-      ).toBeUndefined();
-      expect(mem._map.get("kampanykorut_turnHistory-snap-old")).toBeUndefined();
-      expect(mem._map.get("kampanykorut_campaignState-snap-fresh")).toBe("{}");
-      expect(
-        JSON.parse(mem._map.get("kampanykorut_savedSessions") ?? "[]"),
+        JSON.parse(readStored("kampanykorut_savedSessions") ?? "[]"),
       ).toHaveLength(1);
     });
 
@@ -281,15 +340,15 @@ describe("StateEngine", () => {
       expect(result.lastSaved).toBeDefined();
     });
 
-    it("cleans up expired saves when the engine starts", () => {
+    it("cleans up expired saves when stale states are cleaned up", () => {
       seedManualSave("old", new Date(Date.now() - 40 * DAY_MS).toISOString());
 
-      makeEngine();
+      makeEngine().engine.cleanupUnsavedStates();
 
       expect(
-        JSON.parse(mem._map.get("kampanykorut_savedSessions") ?? "[]"),
+        JSON.parse(readStored("kampanykorut_savedSessions") ?? "[]"),
       ).toEqual([]);
-      expect(mem._map.get("kampanykorut_turnHistory-snap-old")).toBeUndefined();
+      expect(readStored("kampanykorut_turnHistory-snap-old")).toBeUndefined();
     });
   });
 
@@ -305,42 +364,42 @@ describe("StateEngine", () => {
         type: "manual",
         lastSaved: RECENT_SAVE,
       };
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify([save]));
-      mem._map.set("kampanykorut_campaignState-snap-1", "{}");
-      mem._map.set("kampanykorut_turnHistory-snap-1", "[]");
-      mem._map.set(`kampanykorut_campaignState-${FIXED_SESSION_ID}`, "{}");
+      seed("kampanykorut_savedSessions", JSON.stringify([save]));
+      seed("kampanykorut_campaignState-snap-1", "{}");
+      seed("kampanykorut_turnHistory-snap-1", "[]");
+      seed(`kampanykorut_campaignState-${FIXED_SESSION_ID}`, "{}");
 
       engine.deleteSavedSession(save);
 
       expect(engine.getSavedGameSessions()).toEqual([]);
-      expect(mem._map.get("kampanykorut_campaignState-snap-1")).toBeUndefined();
-      expect(mem._map.get("kampanykorut_turnHistory-snap-1")).toBeUndefined();
-      expect(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
-      ).toBe("{}");
+      expect(readStored("kampanykorut_campaignState-snap-1")).toBeUndefined();
+      expect(readStored("kampanykorut_turnHistory-snap-1")).toBeUndefined();
+      expect(readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)).toBe(
+        "{}",
+      );
     });
 
     it("removes an auto-save of another game with its storage", () => {
       const { engine } = makeEngine();
-      mem._map.set(
+      seed(
         "kampanykorut_autoSaveRegistry",
         JSON.stringify([{ campaignId: "c1", sessionId: "other" }]),
       );
-      mem._map.set(
+      seed(
         "kampanykorut_campaignState-other",
         JSON.stringify({ activeCampaignId: "c1", turn: 2 }),
       );
-      mem._map.set("kampanykorut_turnHistory-other", "[]");
-      mem._map.set("kampanykorut_autoSaveTimestamp-other", RECENT_SAVE);
+      seed("kampanykorut_turnHistory-other", "[]");
+      seed("kampanykorut_autoSaveTimestamp-other", RECENT_SAVE);
       const [autoSave] = engine.getAutoSaveSessions();
 
       engine.deleteSavedSession(autoSave);
 
       expect(engine.getAutoSaveSessions()).toEqual([]);
-      expect(mem._map.get("kampanykorut_campaignState-other")).toBeUndefined();
-      expect(mem._map.get("kampanykorut_turnHistory-other")).toBeUndefined();
+      expect(readStored("kampanykorut_campaignState-other")).toBeUndefined();
+      expect(readStored("kampanykorut_turnHistory-other")).toBeUndefined();
       expect(
-        mem._map.get("kampanykorut_autoSaveTimestamp-other"),
+        readStored("kampanykorut_autoSaveTimestamp-other"),
       ).toBeUndefined();
     });
 
@@ -369,7 +428,7 @@ describe("StateEngine", () => {
         campaignId: "c1",
         name: `save ${i}`,
       }));
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(sessions));
+      seed("kampanykorut_savedSessions", JSON.stringify(sessions));
 
       const { availableSlots, usedSlots } = engine.getSessionSlots();
       expect(usedSlots).toHaveLength(2);
@@ -411,7 +470,7 @@ describe("StateEngine", () => {
 
       const [autoSave] = engine.getAutoSaveSessions();
       const state = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${autoSave!.sessionId}`)!,
+        readStored(`kampanykorut_campaignState-${autoSave!.sessionId}`)!,
       );
       expect(state.turn).toBe(7);
     });
@@ -429,11 +488,11 @@ describe("StateEngine", () => {
 
     it("keeps an earlier game of the same campaign when a new game is played", () => {
       const earlierSessionId = "earlier-session-id";
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${earlierSessionId}`,
         JSON.stringify({ activeCampaignId: "c-test", turn: 3, isEnded: false }),
       );
-      mem._map.set(
+      seed(
         "kampanykorut_autoSaveRegistry",
         JSON.stringify([{ campaignId: "c-test", sessionId: earlierSessionId }]),
       );
@@ -454,13 +513,13 @@ describe("StateEngine", () => {
     it("keeps only the most recent auto-saves and removes the storage of pruned ones", () => {
       const olderIds = ["s1", "s2", "s3", "s4", "s5"];
       olderIds.forEach((id) => {
-        mem._map.set(
+        seed(
           `kampanykorut_campaignState-${id}`,
           JSON.stringify({ activeCampaignId: "c-test", turn: 2 }),
         );
-        mem._map.set(`kampanykorut_turnHistory-${id}`, "[]");
+        seed(`kampanykorut_turnHistory-${id}`, "[]");
       });
-      mem._map.set(
+      seed(
         "kampanykorut_autoSaveRegistry",
         JSON.stringify(
           olderIds.map((sessionId) => ({ campaignId: "c-test", sessionId })),
@@ -478,9 +537,9 @@ describe("StateEngine", () => {
       expect(sessionIds).toHaveLength(5);
       expect(sessionIds).not.toContain("s1");
       expect(sessionIds[0]).toBe(FIXED_SESSION_ID);
-      expect(mem._map.get("kampanykorut_campaignState-s1")).toBeUndefined();
-      expect(mem._map.get("kampanykorut_turnHistory-s1")).toBeUndefined();
-      expect(mem._map.get("kampanykorut_campaignState-s2")).toBeDefined();
+      expect(readStored("kampanykorut_campaignState-s1")).toBeUndefined();
+      expect(readStored("kampanykorut_turnHistory-s1")).toBeUndefined();
+      expect(readStored("kampanykorut_campaignState-s2")).toBeDefined();
     });
 
     it("keeps exactly one auto-save slot per session, overwriting on repeated saves", () => {
@@ -502,7 +561,7 @@ describe("StateEngine", () => {
 
     it("keeps a separate auto-save available for another campaign, regardless of which session is currently active", () => {
       const otherSessionId = "other-session-id";
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${otherSessionId}`,
         JSON.stringify({
           activeCampaignId: "c-other",
@@ -510,7 +569,7 @@ describe("StateEngine", () => {
           isEnded: false,
         }),
       );
-      mem._map.set(
+      seed(
         "kampanykorut_autoSaveRegistry",
         JSON.stringify([{ campaignId: "c-other", sessionId: otherSessionId }]),
       );
@@ -554,12 +613,12 @@ describe("StateEngine", () => {
       expect(engine.getSessionId()).toBe("new-session-id");
       expect(engine.getCampaignState()).toBeNull();
       expect(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
+        readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
       ).toBeDefined();
       expect(engine.getAutoSaveSessions()).toEqual([
         expect.objectContaining({ sessionId: FIXED_SESSION_ID }),
       ]);
-      mem._map.set(`kampanykorut_turnHistory-${FIXED_SESSION_ID}`, "[{}]");
+      seed(`kampanykorut_turnHistory-${FIXED_SESSION_ID}`, "[{}]");
       expect(engine.loadState(engine.getAutoSaveSessions()[0])).toBe(true);
     });
 
@@ -574,6 +633,30 @@ describe("StateEngine", () => {
   });
 
   describe("cleanupUnsavedStates", () => {
+    it("prunes a legacy registry and drops sessions it no longer references", () => {
+      const { engine } = makeEngine();
+      const ids = ["old", "s1", "s2", "s3", "s4", FIXED_SESSION_ID];
+      seed(
+        "kampanykorut_autoSaveRegistry",
+        JSON.stringify(
+          ids.map((sessionId) => ({ sessionId, campaignId: "c-test" })),
+        ),
+      );
+      seed("kampanykorut_turnHistory-old", "[]");
+      seed("kampanykorut_autoSaveTimestamp-old", "2000-01-01");
+      seed("kampanykorut_turnHistory-recent-tab", "[]");
+      seed("kampanykorut_autoSaveTimestamp-recent-tab", RECENT_SAVE);
+
+      engine.cleanupUnsavedStates();
+
+      expect(has("kampanykorut_turnHistory-old")).toBe(false);
+      expect(has("kampanykorut_autoSaveTimestamp-old")).toBe(false);
+      expect(has("kampanykorut_turnHistory-recent-tab")).toBe(true);
+      expect(
+        JSON.parse(readStored("kampanykorut_autoSaveRegistry")!),
+      ).toHaveLength(5);
+    });
+
     it("does not delete the live session's storage even without a manual save", () => {
       const { engine } = makeEngine();
       engine.updateCampaignState({
@@ -585,13 +668,13 @@ describe("StateEngine", () => {
       engine.cleanupUnsavedStates();
 
       expect(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
+        readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
       ).toBeDefined();
     });
 
     it("removes campaignState/turnHistory not referenced by any manual save or the live session", () => {
       const { engine } = makeEngine();
-      mem._map.set(
+      seed(
         "kampanykorut_campaignState-orphan-id",
         JSON.stringify({ activeCampaignId: "c1", turn: 0, isEnded: false }),
       );
@@ -599,13 +682,13 @@ describe("StateEngine", () => {
       engine.cleanupUnsavedStates();
 
       expect(
-        mem._map.get("kampanykorut_campaignState-orphan-id"),
+        readStored("kampanykorut_campaignState-orphan-id"),
       ).toBeUndefined();
     });
 
     it("keeps another campaign's auto-save alive even while a different session is active", () => {
       const otherSessionId = "other-session-id";
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${otherSessionId}`,
         JSON.stringify({
           activeCampaignId: "c-other",
@@ -613,7 +696,7 @@ describe("StateEngine", () => {
           isEnded: false,
         }),
       );
-      mem._map.set(
+      seed(
         "kampanykorut_autoSaveRegistry",
         JSON.stringify([{ campaignId: "c-other", sessionId: otherSessionId }]),
       );
@@ -628,14 +711,14 @@ describe("StateEngine", () => {
       engine.cleanupUnsavedStates();
 
       expect(
-        mem._map.get(`kampanykorut_campaignState-${otherSessionId}`),
+        readStored(`kampanykorut_campaignState-${otherSessionId}`),
       ).toBeDefined();
     });
   });
 
   describe("saveToSlot", () => {
     function seedCampaignState(campaignId = "c-test") {
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
         JSON.stringify({
           activeCampaignId: campaignId,
@@ -652,7 +735,7 @@ describe("StateEngine", () => {
       engine.saveToSlot("my-save");
 
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       ) as SavedCampaignSessionInfo[];
       expect(sessions).toHaveLength(1);
       expect(sessions[0].name).toBe("my-save");
@@ -663,7 +746,7 @@ describe("StateEngine", () => {
       // so that continued play never mutates the manual save
       expect(sessions[0].sessionId).not.toBe(FIXED_SESSION_ID);
       const snapshot = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${sessions[0].sessionId}`) ??
+        readStored(`kampanykorut_campaignState-${sessions[0].sessionId}`) ??
           "null",
       );
       expect(snapshot.activeCampaignId).toBe("c-test");
@@ -676,7 +759,7 @@ describe("StateEngine", () => {
       engine.saveToSlot("my-save");
 
       const [session] = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       ) as SavedCampaignSessionInfo[];
       expect(session.sourceSessionId).toBe(FIXED_SESSION_ID);
     });
@@ -687,11 +770,10 @@ describe("StateEngine", () => {
 
       engine.saveToSlot("my-save");
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       ) as SavedCampaignSessionInfo[];
       const snapshotSessionId = sessions[0].sessionId;
 
-      // simulate continuing to play after the manual save
       engine.updateCampaignState({
         activeCampaignId: "c-test",
         turn: 99,
@@ -699,7 +781,7 @@ describe("StateEngine", () => {
       });
 
       const snapshot = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${snapshotSessionId}`)!,
+        readStored(`kampanykorut_campaignState-${snapshotSessionId}`)!,
       );
       expect(snapshot.turn).not.toBe(99);
     });
@@ -716,7 +798,7 @@ describe("StateEngine", () => {
       engine.saveToSlot("from-memory");
 
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       );
       expect(sessions[0].campaignId).toBe("c-mem");
     });
@@ -726,7 +808,7 @@ describe("StateEngine", () => {
 
       engine.saveToSlot("nope");
 
-      expect(mem._map.get("kampanykorut_savedSessions")).toBeUndefined();
+      expect(readStored("kampanykorut_savedSessions")).toBeUndefined();
     });
 
     it("overwrites an existing slot when given its id", () => {
@@ -741,12 +823,12 @@ describe("StateEngine", () => {
           lastSaved: RECENT_SAVE,
         },
       ];
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(existing));
+      seed("kampanykorut_savedSessions", JSON.stringify(existing));
 
       engine.saveToSlot("renamed", "slot-1");
 
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       );
       expect(sessions).toHaveLength(1);
       expect(sessions[0].id).toBe("slot-1");
@@ -762,12 +844,12 @@ describe("StateEngine", () => {
         campaignId: "c1",
         name: `save ${i}`,
       }));
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(full));
+      seed("kampanykorut_savedSessions", JSON.stringify(full));
 
       engine.saveToSlot("one-too-many");
 
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       );
       expect(sessions).toHaveLength(5);
       expect(
@@ -784,15 +866,39 @@ describe("StateEngine", () => {
         campaignId: "c1",
         name: `save ${i}`,
       }));
-      mem._map.set("kampanykorut_savedSessions", JSON.stringify(full));
+      seed("kampanykorut_savedSessions", JSON.stringify(full));
 
       engine.saveToSlot("renamed", "id-2");
 
       const sessions = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions") ?? "[]",
+        readStored("kampanykorut_savedSessions") ?? "[]",
       ) as SavedCampaignSessionInfo[];
       expect(sessions).toHaveLength(5);
       expect(sessions.find((s) => s.id === "id-2")?.name).toBe("renamed");
+    });
+  });
+
+  describe("commitTurn", () => {
+    it("stores the turn's history entry together with the new state", () => {
+      const { engine } = makeEngine();
+      const item = { questionId: "q1", answerId: "a1", turn: 1 };
+
+      engine.commitTurn(item as never, {
+        activeCampaignId: "c-1",
+        turn: 1,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      });
+
+      expect(
+        JSON.parse(readStored(`kampanykorut_turnHistory-${FIXED_SESSION_ID}`)!),
+      ).toEqual([item]);
+      expect(
+        JSON.parse(
+          readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
+        ).turn,
+      ).toBe(1);
+      expect(engine.getHistory()).toEqual([item]);
     });
   });
 
@@ -806,7 +912,7 @@ describe("StateEngine", () => {
         isEnded: false,
       });
 
-      const stored = mem._map.get(
+      const stored = readStored(
         `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
       );
       expect(stored).toBeDefined();
@@ -820,7 +926,7 @@ describe("StateEngine", () => {
       engine.saveState("turnHistory", { questionId: "q2", answerId: "a2" });
 
       const stored = JSON.parse(
-        mem._map.get(`kampanykorut_turnHistory-${FIXED_SESSION_ID}`) ?? "[]",
+        readStored(`kampanykorut_turnHistory-${FIXED_SESSION_ID}`) ?? "[]",
       );
       expect(stored).toHaveLength(2);
       expect(stored[0].questionId).toBe("q1");
@@ -836,7 +942,7 @@ describe("StateEngine", () => {
         isEnded: false,
       });
 
-      expect(mem._map.get("kampanykorut_savedSessions")).toBeUndefined();
+      expect(readStored("kampanykorut_savedSessions")).toBeUndefined();
     });
   });
 
@@ -849,7 +955,7 @@ describe("StateEngine", () => {
     };
 
     function seedHistory(sessionId = "session-abc") {
-      mem._map.set(
+      seed(
         `kampanykorut_turnHistory-${sessionId}`,
         JSON.stringify([{ questionId: "q1", answerId: "a1" }]),
       );
@@ -859,7 +965,7 @@ describe("StateEngine", () => {
       sessionId = "session-abc",
       campaignId = "2022_ogyv_default",
     ) {
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${sessionId}`,
         JSON.stringify({
           activeCampaignId: campaignId,
@@ -899,26 +1005,27 @@ describe("StateEngine", () => {
       expect(goSpy).not.toHaveBeenCalled();
     });
 
-    it("loads a manual save made before the first answered turn", () => {
+    it("loads a manual save made before the first answered turn", async () => {
       window.history.pushState({}, "", "/load-game");
       const navigation = new Navigation();
       const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
       const { engine } = makeEngine(navigation);
-      mem._map.set(
+      seed(
         `kampanykorut_campaignState-${validSession.sessionId}`,
         JSON.stringify({ activeCampaignId: validSession.campaignId, turn: 0 }),
       );
 
       expect(engine.loadState(validSession)).toBe(true);
+      await store.flush();
       expect(goSpy).toHaveBeenCalledWith(
         `/game/${validSession.campaignId}?sessionId=${FIXED_GENERATED_ID}`,
       );
-      expect(
-        mem._map.get(`kampanykorut_turnHistory-${FIXED_GENERATED_ID}`),
-      ).toBe("[]");
+      expect(readStored(`kampanykorut_turnHistory-${FIXED_GENERATED_ID}`)).toBe(
+        "[]",
+      );
     });
 
-    it("navigates to a freshly forked session id for a manual save, leaving the snapshot untouched", () => {
+    it("navigates to a freshly forked session id for a manual save, leaving the snapshot untouched", async () => {
       window.history.pushState({}, "", "/load-game");
       const navigation = new Navigation();
       const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
@@ -927,13 +1034,13 @@ describe("StateEngine", () => {
       seedCampaignStateForSession();
 
       engine.loadState(validSession);
+      await store.flush();
 
       expect(goSpy).toHaveBeenCalledWith(
         `/game/${validSession.campaignId}?sessionId=${FIXED_GENERATED_ID}`,
       );
-      // the original manual snapshot must still exist, unmodified
       expect(
-        mem._map.get(`kampanykorut_campaignState-${validSession.sessionId}`),
+        readStored(`kampanykorut_campaignState-${validSession.sessionId}`),
       ).toBeDefined();
     });
 
@@ -947,11 +1054,11 @@ describe("StateEngine", () => {
 
       engine.loadState(validSession);
 
-      expect(mem._map.get("kampanykorut_currentSessionId")).toBe(
+      expect(readStored("kampanykorut_currentSessionId")).toBe(
         FIXED_GENERATED_ID,
       );
       const forkedState = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_GENERATED_ID}`)!,
+        readStored(`kampanykorut_campaignState-${FIXED_GENERATED_ID}`)!,
       );
       expect(forkedState.turn).toBe(3);
     });
@@ -973,7 +1080,7 @@ describe("StateEngine", () => {
       expect(goSpy).toHaveBeenCalledWith(
         `/game/${autoSession.campaignId}?sessionId=${autoSession.sessionId}`,
       );
-      expect(mem._map.get("kampanykorut_currentSessionId")).toBe(
+      expect(readStored("kampanykorut_currentSessionId")).toBe(
         autoSession.sessionId,
       );
     });
@@ -987,13 +1094,12 @@ describe("StateEngine", () => {
       seedCampaignStateForSession();
 
       engine.loadState(validSession);
-      // simulate playing on after the first load, mutating only the fork
       engine.updateCampaignState({ turn: 50 });
 
       engine.loadState(validSession);
 
       const forkedState = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_GENERATED_ID}`)!,
+        readStored(`kampanykorut_campaignState-${FIXED_GENERATED_ID}`)!,
       );
       expect(forkedState.turn).toBe(3);
     });
@@ -1007,7 +1113,7 @@ describe("StateEngine", () => {
       };
 
       function seedSourceGame() {
-        mem._map.set(
+        seed(
           `kampanykorut_campaignState-${sourceSessionId}`,
           JSON.stringify({
             activeCampaignId: validSession.campaignId,
@@ -1015,8 +1121,8 @@ describe("StateEngine", () => {
             isEnded: false,
           }),
         );
-        mem._map.set(`kampanykorut_turnHistory-${sourceSessionId}`, "[]");
-        mem._map.set(
+        seed(`kampanykorut_turnHistory-${sourceSessionId}`, "[]");
+        seed(
           "kampanykorut_autoSaveRegistry",
           JSON.stringify([
             { campaignId: validSession.campaignId, sessionId: sourceSessionId },
@@ -1024,7 +1130,7 @@ describe("StateEngine", () => {
         );
       }
 
-      it("loads the save back into its source session instead of forking a new one", () => {
+      it("loads the save back into its source session instead of forking a new one", async () => {
         window.history.pushState({}, "", "/load-game");
         const navigation = new Navigation();
         const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
@@ -1034,19 +1140,20 @@ describe("StateEngine", () => {
         seedSourceGame();
 
         expect(engine.loadState(sessionWithSource)).toBe(true);
+        await store.flush();
 
         expect(goSpy).toHaveBeenCalledWith(
           `/game/${validSession.campaignId}?sessionId=${sourceSessionId}`,
         );
-        expect(mem._map.get("kampanykorut_currentSessionId")).toBe(
+        expect(readStored("kampanykorut_currentSessionId")).toBe(
           sourceSessionId,
         );
         const sourceState = JSON.parse(
-          mem._map.get(`kampanykorut_campaignState-${sourceSessionId}`)!,
+          readStored(`kampanykorut_campaignState-${sourceSessionId}`)!,
         );
         expect(sourceState.turn).toBe(3);
         expect(
-          mem._map.get(`kampanykorut_campaignState-${FIXED_GENERATED_ID}`),
+          readStored(`kampanykorut_campaignState-${FIXED_GENERATED_ID}`),
         ).toBeUndefined();
       });
 
@@ -1076,7 +1183,7 @@ describe("StateEngine", () => {
         seedHistory();
         seedCampaignStateForSession();
         seedSourceGame();
-        const snapshotBefore = mem._map.get(
+        const snapshotBefore = readStored(
           `kampanykorut_campaignState-${validSession.sessionId}`,
         );
 
@@ -1084,37 +1191,8 @@ describe("StateEngine", () => {
         engine.updateCampaignState({ turn: 50 });
 
         expect(
-          mem._map.get(`kampanykorut_campaignState-${validSession.sessionId}`),
+          readStored(`kampanykorut_campaignState-${validSession.sessionId}`),
         ).toBe(snapshotBefore);
-      });
-
-      it("restores the source game when copying the save fails", () => {
-        window.history.pushState({}, "", "/load-game");
-        const navigation = new Navigation();
-        const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
-        const { engine } = makeEngine(navigation);
-        seedHistory();
-        seedCampaignStateForSession();
-        seedSourceGame();
-        const sourceStateBefore = mem._map.get(
-          `kampanykorut_campaignState-${sourceSessionId}`,
-        );
-        mem.setItem.mockImplementation((key: string, value: string) => {
-          if (key === `kampanykorut_turnHistory-${sourceSessionId}`) {
-            throw new DOMException("exceeded the quota", "QuotaExceededError");
-          }
-          mem._map.set(key, value);
-        });
-
-        expect(engine.loadState(sessionWithSource)).toBe(false);
-
-        expect(goSpy).not.toHaveBeenCalled();
-        expect(
-          mem._map.get(`kampanykorut_campaignState-${sourceSessionId}`),
-        ).toBe(sourceStateBefore);
-        expect(
-          mem._map.get(`kampanykorut_turnHistory-${sourceSessionId}`),
-        ).toBe("[]");
       });
     });
   });
@@ -1139,7 +1217,7 @@ describe("StateEngine", () => {
       });
 
       const stored = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
+        readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
       );
       expect(stored.pollingOpnions).toEqual({
         selectedPollsterId: "pollster-x",
@@ -1162,10 +1240,10 @@ describe("StateEngine", () => {
       engine.saveToSlot("my-save");
 
       const [session] = JSON.parse(
-        mem._map.get("kampanykorut_savedSessions")!,
+        readStored("kampanykorut_savedSessions")!,
       ) as SavedCampaignSessionInfo[];
       const snapshot = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${session.sessionId}`)!,
+        readStored(`kampanykorut_campaignState-${session.sessionId}`)!,
       );
       expect(snapshot.pollingOpnions).toEqual({
         selectedPollsterId: "pollster-x",
@@ -1184,7 +1262,7 @@ describe("StateEngine", () => {
         isEnded: false,
       });
 
-      const stored = mem._map.get(
+      const stored = readStored(
         `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
       );
       expect(stored).toBeDefined();
@@ -1204,10 +1282,52 @@ describe("StateEngine", () => {
       engine.updateCampaignState({ turn: 5 });
 
       const stored = JSON.parse(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
+        readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
       );
       expect(stored.activeCampaignId).toBe("c-1");
       expect(stored.turn).toBe(5);
+    });
+
+    it("restores the saved state and history from IndexedDB after a reload", async () => {
+      window.history.pushState({}, "", "/game/x?sessionId=reload-session");
+      const { engine } = makeEngine();
+      engine.updateCampaignState({
+        activeCampaignId: "c-1",
+        turn: 0,
+        isEnded: false,
+      });
+      const item = { questionId: "q1", answerId: "a1" } as never;
+      engine.commitTurn(item, {
+        activeCampaignId: "c-1",
+        turn: 1,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      });
+      await store.flush();
+
+      store = new SessionStore(storage);
+      await store.ready();
+      const reloaded = makeEngine().engine;
+
+      expect(reloaded.getCampaignState()?.turn).toBe(1);
+      expect(reloaded.getHistory()).toEqual([item]);
+    });
+
+    it("does not rewrite the auto-save registry when the session is already the latest", () => {
+      const { engine } = makeEngine();
+      engine.updateCampaignState({
+        activeCampaignId: "c-1",
+        turn: 1,
+        isEnded: false,
+      });
+      mem.setItem.mockClear();
+
+      engine.updateCampaignState({ turn: 2 });
+
+      expect(mem.setItem).not.toHaveBeenCalledWith(
+        "kampanykorut_autoSaveRegistry",
+        expect.anything(),
+      );
     });
 
     it("clears localStorage and in-memory state when called with null", () => {
@@ -1221,139 +1341,61 @@ describe("StateEngine", () => {
       engine.updateCampaignState(null);
 
       expect(
-        mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
+        readStored(`kampanykorut_campaignState-${FIXED_SESSION_ID}`),
       ).toBeUndefined();
       expect(engine.getCampaignState()).toBeNull();
     });
   });
 
-  describe("when localStorage is full", () => {
-    const savedSession: SavedCampaignSessionInfo = {
-      id: "slot-1",
-      sessionId: "saved-session",
-      campaignId: "2022_ogyv_default",
-      name: "saved game",
-      type: "manual",
-      lastSaved: RECENT_SAVE,
-    };
-    const savedState = JSON.stringify({
-      activeCampaignId: "2022_ogyv_default",
-      turn: 3,
-      isEnded: false,
-    });
-    const savedHistory = JSON.stringify([{ questionId: "q1", answerId: "a1" }]);
+  describe("when IndexedDB writes fail", () => {
+    const quota = new DOMException("exceeded the quota", "QuotaExceededError");
 
-    function seedSavedGame() {
-      mem._map.set(
-        "kampanykorut_savedSessions",
-        JSON.stringify([savedSession]),
-      );
-      mem._map.set("kampanykorut_campaignState-saved-session", savedState);
-      mem._map.set("kampanykorut_turnHistory-saved-session", savedHistory);
-    }
-
-    function fillStorage() {
-      mem.setItem.mockImplementation(() => {
-        throw new DOMException("exceeded the quota", "QuotaExceededError");
-      });
-    }
-
-    function expectSavedGameUntouched() {
-      expect(mem._map.get("kampanykorut_savedSessions")).toBe(
-        JSON.stringify([savedSession]),
-      );
-      expect(mem._map.get("kampanykorut_campaignState-saved-session")).toBe(
-        savedState,
-      );
-      expect(mem._map.get("kampanykorut_turnHistory-saved-session")).toBe(
-        savedHistory,
-      );
-    }
-
-    it("does not throw from saveState / updateCampaignState", () => {
-      const { engine } = makeEngine();
-      fillStorage();
-
-      expect(() =>
-        engine.saveState("campaignState", {
-          activeCampaignId: "c-1",
-          turn: 1,
-          isEnded: false,
-        }),
-      ).not.toThrow();
-      expect(() => engine.updateCampaignState({ turn: 2 })).not.toThrow();
-      expect(() =>
-        engine.saveState("turnHistory", { questionId: "q1", answerId: "a1" }),
-      ).not.toThrow();
+    beforeEach(() => {
+      vi.spyOn(db.sessions, "put").mockRejectedValue(quota);
+      vi.spyOn(db, "transaction").mockRejectedValue(quota as never);
     });
 
-    it("keeps the game running on the in-memory state", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it("keeps the game running on the in-memory state and reports the failure", async () => {
       const { engine, stateHandler } = makeEngine();
+      const listener = vi.fn();
+      storage.onWriteError(listener);
+
       engine.updateCampaignState({
         activeCampaignId: "c-1",
         turn: 1,
         isEnded: false,
       });
-      fillStorage();
-
       engine.updateCampaignState({ turn: 2 });
-      engine.updateCampaignState({ campaignView: { type: "map" } } as never);
+      await store.flush();
 
-      // the partial update is merged onto the unsaved turn 2, not the stale turn 1
       expect(engine.getCampaignState()?.turn).toBe(2);
       expect(stateHandler.get("campaignState")?.turn).toBe(2);
-      // the last successfully persisted state is left intact
-      expect(
-        JSON.parse(
-          mem._map.get(`kampanykorut_campaignState-${FIXED_SESSION_ID}`)!,
-        ).turn,
-      ).toBe(1);
+      expect(listener).toHaveBeenCalledWith(
+        "quota",
+        `kampanykorut_campaignState-${FIXED_SESSION_ID}`,
+        quota,
+      );
     });
 
-    it("preserves existing saved games when the current session cannot be saved", () => {
-      seedSavedGame();
+    it("reports a committed turn as not persisted", async () => {
       const { engine } = makeEngine();
-      fillStorage();
 
-      engine.updateCampaignState({
-        activeCampaignId: "2022_ogyv_default",
-        turn: 7,
-        isEnded: false,
-      });
+      const persisted = engine.commitTurn(
+        { questionId: "q1", answerId: "a1" } as never,
+        {
+          activeCampaignId: "c-1",
+          turn: 1,
+          isEnded: false,
+          isBaseResultsAlreadyApplied: false,
+        },
+      );
 
-      expectSavedGameUntouched();
-      expect(engine.getSavedGameSessions()).toEqual([savedSession]);
-    });
-
-    it("does not register a save slot whose snapshot could not be stored", () => {
-      seedSavedGame();
-      const { engine } = makeEngine();
-      engine.updateCampaignState({
-        activeCampaignId: "2022_ogyv_default",
-        turn: 4,
-        isEnded: false,
-      });
-      fillStorage();
-
-      engine.saveToSlot("new save");
-
-      expectSavedGameUntouched();
-      expect(engine.getSavedGameSessions()).toEqual([savedSession]);
-    });
-
-    it("aborts loading a manual save instead of starting a half-copied session", () => {
-      seedSavedGame();
-      window.history.pushState({}, "", "/load-game");
-      const navigation = new Navigation();
-      const goSpy = vi.spyOn(navigation, "go").mockImplementation(() => {});
-      const { engine } = makeEngine(navigation);
-      fillStorage();
-
-      engine.loadState(savedSession);
-
-      expect(goSpy).not.toHaveBeenCalled();
-      expectSavedGameUntouched();
-      expect(engine.getCampaignState()).toBeNull();
+      await expect(persisted).resolves.toBe(false);
+      expect(engine.getHistory()).toHaveLength(1);
     });
   });
 });

@@ -1,9 +1,10 @@
 import { StateEngine } from "@logic/application";
+import { buildSeatCountView } from "@logic/view/SeatCountView";
 import {
-  buildSeatCountView,
   getParliamentaryConfig,
   hasCapitalInset,
   isCityDistrictMap,
+  isDecidedInFirstRound,
   isFocusRequired,
   isProportionalElection,
   isStrategicMode,
@@ -14,22 +15,23 @@ import {
   CurrentView,
   District,
   DistrictPoligon,
-  PollingOpnions,
+  PollingOpinions,
 } from "@shared/types";
-import { type ReactNode, useEffect, useMemo } from "react";
+import { type ReactNode, useEffect, useEffectEvent, useMemo } from "react";
 import { container } from "tsyringe";
 import { useMediaQuery } from "usehooks-ts";
 import { useFollowedLine } from "../../../debug/cheat/winningLines";
 import { MapCreator } from "./MapCreator";
 import { MobileMapView } from "./MobileMapView";
 import { QuestionCard } from "./QuestionCard";
+import type { VisitChangeView } from "./visitChange.utils";
 import { SeatCountScreen } from "./VoteCountingScreen/SeatCountScreen";
 import { VoteCountingScreen } from "./VoteCountingScreen/VoteCountingScreen";
 
 interface GameViewProps {
   currentView: CurrentView;
   state: CampaignState;
-  pollsData: PollingOpnions | null;
+  pollsData: PollingOpinions | null;
   config: CampaignConfig;
   answer: string | undefined;
   selectedDistrict: District | null;
@@ -40,6 +42,7 @@ interface GameViewProps {
   onSetDistrict: (district: District | null) => void;
   onVoteCountingComplete: () => void;
   mapOverlay?: ReactNode;
+  visitChange?: VisitChangeView;
 }
 
 export function GameView({
@@ -56,6 +59,7 @@ export function GameView({
   onSetDistrict,
   onVoteCountingComplete,
   mapOverlay,
+  visitChange,
 }: GameViewProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const followedLine = useFollowedLine(state);
@@ -76,9 +80,10 @@ export function GameView({
   // generic counting animation it is shown on mobile too.
   const skipVoteCounting =
     currentView === "VoteCountingView" && !isDesktop && !seatCountView;
+  const completeVoteCounting = useEffectEvent(onVoteCountingComplete);
   useEffect(() => {
     if (skipVoteCounting) {
-      onVoteCountingComplete();
+      completeVoteCounting();
     }
   }, [skipVoteCounting]);
 
@@ -143,6 +148,7 @@ export function GameView({
     isStrategicMode(config, state) || !config.electionConfig.issues
       ? config.electionConfig
       : { ...config.electionConfig, issues: undefined };
+  const decided = isDecidedInFirstRound(state, selectedDistrict);
   const isCityMap = isCityDistrictMap(config.electionConfig);
   const capitalCity = hasCapitalInset(config.electionConfig)
     ? getCapitalCity(config.districts)
@@ -165,8 +171,10 @@ export function GameView({
       setSelectedDistrict={onSetDistrict}
       electionConfig={electionConfig}
       visitBlocked={visitBlocked}
+      decided={decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
+      visitChange={visitChange}
     />
   ) : (
     <MobileMapView
@@ -180,8 +188,10 @@ export function GameView({
       onSetDistrict={onSetDistrict}
       onSetView={onSetView}
       visitBlocked={visitBlocked}
+      decided={decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
+      visitChange={visitChange}
     />
   );
 }

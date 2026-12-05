@@ -1,6 +1,6 @@
+import { mockGameConfig } from "@shared/testing/mocks/mockGameConfig";
 import { container } from "tsyringe";
 import { createCampaignEngine } from "./createCampaignEngine";
-import { mockGameConfig } from "./hooks/MockGameConfig";
 import { StateHandler } from "./StateHandler";
 
 const FIXED_SESSION_ID = "fixed-test-session-id";

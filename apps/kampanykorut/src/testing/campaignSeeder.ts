@@ -4,6 +4,7 @@ import {
   loadCampaignConfig,
   StateEngine,
 } from "@logic/application";
+import { SessionStore } from "@logic/infra/sessionStore";
 import { getPlayerVoteKey } from "@shared/domain";
 import {
   CampaignState,
@@ -55,6 +56,7 @@ export class CampaignApi {
       activeCampaignId: campaignId,
       playerSide,
     });
+    await container.resolve(SessionStore).flush();
     return {
       sessionId: this.stateEngine.getSessionId(),
       state: this.stateEngine.getCampaignState(),
@@ -65,8 +67,9 @@ export class CampaignApi {
     return this.stateEngine.getCampaignState();
   }
 
-  updateCampaignState(patch: Partial<CampaignState>) {
+  async updateCampaignState(patch: Partial<CampaignState>) {
     this.stateEngine.updateCampaignState(patch);
+    await container.resolve(SessionStore).flush();
     return this.stateEngine.getCampaignState();
   }
 
@@ -93,6 +96,7 @@ export class CampaignApi {
 
     this.stateEngine.updateCampaignState(state);
     history.forEach((item) => this.stateEngine.saveState("turnHistory", item));
+    await container.resolve(SessionStore).flush();
 
     return {
       sessionId: this.stateEngine.getSessionId(),
@@ -100,10 +104,6 @@ export class CampaignApi {
     };
   }
 
-  /**
-   * Replays the real campaign engine many times without changing the active
-   * game session or writing turn history to localStorage.
-   */
   async simulateCampaign(
     campaignId: string,
     playerSide?: PlayerSide,
@@ -288,6 +288,15 @@ function runCampaign(
       turn: state.turn,
       results: state.results!,
     });
+    if (state.twoRound?.awaitingSecondRound) {
+      state = campaignEngine.startSecondRound(
+        state,
+        undefined,
+        history,
+        config.electionConfig,
+        campaignStrategies,
+      );
+    }
   }
 
   return { state, history };

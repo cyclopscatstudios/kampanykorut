@@ -21,4 +21,5 @@ export type Mandate = {
   constituencySeats: number;
   listSeats: number;
   totalSeats: number;
+  territorialSeats?: number;
 };

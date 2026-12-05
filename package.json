@@ -1,6 +1,7 @@
 {
   "name": "kampanykorut-workspace",
   "private": true,
+  "type": "module",
   "version": "0.0.0",
   "workspaces": [
     "apps/*"
@@ -23,6 +24,8 @@
     "lint:fix": "eslint . --fix",
     "format:check": "prettier --check .",
     "test": "vitest --config apps/kampanykorut/vite.config.ts",
+    "perf:http": "k6 run performance/http.js",
+    "perf:browser": "k6 run performance/browser.js",
     "validate:campaigns": "vitest run --config apps/kampanykorut/vite.config.ts shared/validation/shippedCampaigns.test.ts",
     "ladle": "npx ladle serve",
     "test-ct": "playwright test --config=apps/kampanykorut/playwright-ct.config.ts",
@@ -33,7 +36,6 @@
   "dependencies": {
     "@ladle/react": "^5.1.1",
     "@sentry/react": "^10.68.0",
-    "@supabase/supabase-js": "^2.101.1",
     "@testing-library/react": "^16.3.2",
     "bootstrap-icons": "^1.13.1",
     "classnames": "^2.5.1",
@@ -76,6 +78,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "eslint-plugin-simple-import-sort": "^13.0.0",
+    "fake-indexeddb": "^6.2.8",
     "globals": "^16.5.0",
     "husky": "^9.1.7",
     "jsdom": "^28.0.0",

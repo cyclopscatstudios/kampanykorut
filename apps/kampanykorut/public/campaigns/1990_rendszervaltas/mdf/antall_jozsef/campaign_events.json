@@ -1,0 +1,255 @@
+[
+  {
+    "id": "duna_gate_lemondas",
+    "label": "Lemond a belügyminiszter",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "duna_gate",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.4,
+              "mdf": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "duna_gate",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "duna_gate",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "mdf": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "turn",
+          "min": 1,
+          "max": 1
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.6,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Lemond a belügyminiszter",
+      "body": "A Duna-gate után Horváth István belügyminiszter január 23-án lemond. A botrányt az SZDSZ robbantotta ki, a mérések szerint egyelőre ők nyernek a legtöbbet.",
+      "icon": "eye-slash-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "marosvasarhely",
+    "label": "Fekete március Marosvásárhelyen",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "turn",
+          "min": 12,
+          "max": 12
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": 0.1,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Fekete március",
+      "body": "Március 19–20-án magyarellenes támadások és utcai összecsapások törnek ki Marosvásárhelyen, Sütő András írót súlyosan bántalmazzák. A határon túli magyarok ügye a kampány egyik fő témája lesz.",
+      "imageUri": "/images/1990_rendszervaltas/fekete_marcius.webp",
+      "icon": "exclamation-triangle-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "apak_es_fiuk",
+    "label": "Az „Apák és fiúk” újraközlése",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "belso_hangok",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.3,
+              "szdsz": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "belso_hangok",
+              "answerId": "B"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.2,
+              "szdsz": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "turn",
+          "min": 16,
+          "max": 16
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Apák és fiúk",
+      "body": "A két forduló között a Magyar Fórum újraközli Grezsa Ferenc „Apák és fiúk” című írását, amely SZDSZ-es vezetőket és családi hátterüket támadja. A lapot Csurka István szerkeszti. Az ügy a második forduló egyik fő témája lesz.",
+      "icon": "newspaper",
+      "major": true
+    }
+  },
+  {
+    "id": "kisgazdak_ellepnek",
+    "label": "A kisgazdák ellépnek",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 18,
+              "max": 18
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.4,
+              "fkgp": 0.3
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A kisgazdák ellépnek",
+      "body": "A Független Kisgazdapárt vezetése bejelenti, hogy nem kéri a szavazóit az MDF jelöltjeinek támogatására. Vidéken sok kisgazda szavazó otthon marad, vagy a saját jelöltjére szavaz.",
+      "icon": "signpost-split-fill"
+    }
+  }
+]

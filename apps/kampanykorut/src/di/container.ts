@@ -6,6 +6,7 @@ import type { SessionKey } from "@logic/application/SessionKey";
 import { SettingsEngine } from "@logic/application/SettingsEngine";
 import { StateEngine } from "@logic/application/StateEngine";
 import { StateHandler } from "@logic/application/StateHandler";
+import { SessionStore } from "@logic/infra/sessionStore";
 import {
   CampaignEventEngine,
   CandidateWithdrawalTransformer,
@@ -19,7 +20,7 @@ import {
   VoterEnvironment,
   VoteShareTransformer,
 } from "@shared/domain";
-import { PollsterEngine } from "@shared/domain/PollsterEngine";
+import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
 import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import { container } from "tsyringe";
 
@@ -47,6 +48,9 @@ container.registerInstance(StateHandler, stateHandler);
 const electionConfigEngine = new ConfigEngine(storageEngine, stateHandler);
 container.registerInstance(ConfigEngine, electionConfigEngine);
 
+const sessionStore = new SessionStore(storageEngine);
+container.registerInstance(SessionStore, sessionStore);
+
 const navigationService = new Navigation();
 container.registerInstance(Navigation, navigationService);
 
@@ -58,10 +62,11 @@ const campaignStateEngine = new StateEngine(
   uuidGenerator,
   navigationService,
   stateHandler,
+  sessionStore,
 );
 container.registerInstance(StateEngine, campaignStateEngine);
 
-const unionSwingTransformer = new UnionSwingTransformer();
+const unionSwingTransformer = new UnionSwingTransformer(voterEnvironment);
 container.registerInstance(UnionSwingTransformer, unionSwingTransformer);
 
 const voterShareTransformer = new VoteShareTransformer(voterEnvironment);

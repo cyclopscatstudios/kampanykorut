@@ -4,9 +4,6 @@ import { t } from "i18next";
 import { useEffect, useState } from "react";
 import { NewspaperFrontPage } from "./NewspaperFrontPage";
 
-// "arrival": a new edition opened by itself, answered with "read" or
-// "no more pop-ups". "archive": opened from the map button, pages back
-// through every edition so far.
 export type NewspaperDialogMode = "arrival" | "archive";
 
 export function NewspaperDialog({

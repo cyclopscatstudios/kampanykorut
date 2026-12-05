@@ -7,7 +7,8 @@
     "loadGame": "Játék betöltése",
     "modMaker": "Mod készítő",
     "settings": "Beállítások",
-    "about": "A játékról"
+    "about": "A játékról",
+    "backToLanding": "Vissza a kezdőlapra"
   },
   "newGameMenu": {
     "classicMode": "Klasszikus mód",
@@ -35,7 +36,7 @@
       "label": "Hírlap lapszámainak automatikus megjelenítése"
     },
     "seasonalTheme": {
-      "label": "Ünnepi téli téma (hóesés, jeges gombok)"
+      "label": "Ünnepi téli téma"
     }
   },
   "loadSavedGamesMenu": {
@@ -127,6 +128,7 @@
         "partyListResults": "Pártlistás eredmény",
         "regionalSeats": "Területi mandátumok",
         "nationalSeats": "Kompenzációs mandátumok",
+        "nationalListSeats": "Országos listás mandátumok",
         "totalSeats": "Összesen {{seats}}/{{all}} mandátum",
         "rankingTabs": {
           "victories": "Győzelmek",
@@ -150,7 +152,10 @@
     "electionMap": {
       "winner": "Győztes",
       "seats": "{{count}} mandátum",
-      "regionSeats": "A régió {{count}} mandátuma"
+      "regionSeats": "A régió {{count}} mandátuma",
+      "round": "{{round}}. forduló",
+      "vacant": "A mandátum betöltetlen maradt",
+      "withdrawn": "visszalépett"
     },
     "achievements": {
       "completed": "Megszerezve",
@@ -255,6 +260,7 @@
   },
   "gameHeader": {
     "turnsTooltip": "Lejátszott fordulók",
+    "turnsLabel": "forduló",
     "campaignBadge": {
       "title": "A kampány",
       "toggle": "Kampány részletei megnyitása",
@@ -311,11 +317,18 @@
   },
   "gameMenuBar": {
     "resumeQuestion": "Vissza a kérdéshez",
+    "openMenu": "Játékmenü megnyitása",
     "save": "Játék mentése",
-    "laod": "Játék visszatöltése",
+    "load": "Játék visszatöltése",
     "settings": "Beállítások",
     "quit": "Kilépés",
     "mapMenu": {
+      "label": "Térkép beállításai",
+      "view": {
+        "menuLabel": "Térképnézet",
+        "classic": "Klasszikus",
+        "detailed": "Részletes"
+      },
       "polls": {
         "menuLabel": "Közvélemény-kutatók",
         "average": "Felmérések átlaga"
@@ -350,15 +363,38 @@
     "title": "Kampányválasztó",
     "description": "Biztosan visszatérsz a kampányválasztóhoz?"
   },
+  "visitChange": {
+    "title": "A látogatás hatása",
+    "subtitle": "Becsült változás a felmérések átlaga alapján",
+    "national": "{{party}} országos lista",
+    "city": "{{party}} fővárosi eredménye",
+    "gained": "Átvetted a vezetést {{count}} körzetben",
+    "lost": "Elvesztetted a vezetést {{count}} körzetben",
+    "noneToggle": "Miért nincs változás?",
+    "none": "A felmérések nem mutatnak fél százalékpontnál nagyobb változást.",
+    "close": "Összefoglaló bezárása",
+    "up": "{{value}} százalékponttal nőtt",
+    "down": "{{value}} százalékponttal csökkent",
+    "countUp": "{{count}} körzetben nőtt a támogatottság",
+    "countDown": "{{count}} körzetben csökkent a támogatottság"
+  },
+  "mapControls": {
+    "zoomIn": "Nagyítás",
+    "reset": "Teljes térkép",
+    "zoomOut": "Kicsinyítés"
+  },
   "bottomBar": {
     "visitDistrict": "Látogass el a körzetbe",
     "returnToDistrict": "Vissza a körzetbe",
-    "swingFactor": "Ingadozási tényező",
-    "population": "Lakosság",
+    "swingFactor": "Ingadozás",
+    "population": "Választópolgár",
     "k": "E",
     "high": "Magas",
     "medium": "Közepes",
-    "low": "Alacsony"
+    "low": "Alacsony",
+    "selectPrompt": "Kattints egy körzetre a térképen, és látogass el oda kampányolni.",
+    "decided": "Az 1. fordulóban eldőlt",
+    "decidedHint": "Ez a körzet már az 1. fordulóban gazdát talált, itt nincs mit kampányolni."
   },
   "estimatePanel": {
     "tabs": {
@@ -383,6 +419,13 @@
     "cityTitle": "Fővárosi becslés",
     "citySubtitle": "jelöltek, becsült",
     "margin": "Hibahatár",
+    "help": {
+      "toggle": "Mit jelentenek a becslés adatai?",
+      "range": "A sáv (pl. 32–46) a várható eredmény tartománya százalékban.",
+      "margin": "Hibahatár: ennyi százalékponttal (pp) térhet el a valós eredmény a becsléstől.",
+      "status": "Billegő: az előny legfeljebb a hibahatár kétszerese. Esélyes: ennél nagyobb az előny. Biztos: legalább 15 pont az előny.",
+      "oevk": "OEVK: egyéni választókerület, ahol egy képviselőt választanak."
+    },
     "selectDistrict": "Válassz egy körzetet a térképen a becsléshez.",
     "noData": "Még nincs becsülhető adat.",
     "newData": "Új becslés érhető el",
@@ -399,7 +442,7 @@
       "map": "Térkép"
     },
     "sort": {
-      "none": "Sorrend",
+      "none": "Alapsorrend",
       "swing": "Ingadozás"
     },
     "swing": "Ingadozás",
@@ -418,7 +461,8 @@
       "label": "Választókerület",
       "currentLead": "Jelenlegi állás",
       "cityLabel": "Kerület"
-    }
+    },
+    "selectPrompt": "Válassz egy körzetet a listából vagy a térképen, és látogass el oda kampányolni."
   },
   "badge": {
     "strategicDecision": {
@@ -430,15 +474,18 @@
     "buttons": {
       "continue": "Következő",
       "mapView": "Térképnézet"
-    }
+    },
+    "location": "Helyszín:",
+    "moreAnswers": "Még {{count}} válasz lejjebb"
   },
   "advisorFeedback": {
     "title": "Tanácsadói visszajelzés",
     "buttons": {
-      "turnOff": "Tanácsadói javaslatokat elrejtése",
+      "turnOff": "Tanácsadói javaslatok elrejtése",
       "ok": "Rendben"
     },
     "modal": {
+      "title": "Elrejted a tanácsadói javaslatokat?",
       "description": "Többé nem kapsz stratégiai tanácsokat a tanácsadóktól.",
       "buttons": {
         "disable": "Letiltás"
@@ -538,15 +585,22 @@
   },
   "landing": {
     "hero": {
-      "heading": "Magyar választási kampányszimulátor",
-      "description": "A Kampánykörút egy ingyenes politikai stratégiai játék, amelyben magyar választási kampányokat irányíthatsz, az országgyűlési választástól a budapesti főpolgármester-választásig. Kampányolj, hozz politikai döntéseket, kövesd a közvélemény-kutatásokat, majd nézd meg, sikerül-e győznöd a választáson.",
-      "startButton": "Játék indítása"
+      "heading": "Te vezeted a kampányt.",
+      "description": "Válassz kampányt és oldalt, dönts hétről hétre, és nézd meg, hány mandátumot hoz a választás éjszakája. Ingyenes, regisztráció nélkül, a böngésződben.",
+      "chooseCampaign": "Kampány választása",
+      "randomStart": "Véletlen kampány",
+      "aboutLink": "Hogyan működik a játék?",
+      "randomStartHint": "A Véletlen kampány egy klasszikus kampányt indít véletlenszerű oldallal.",
+      "continue": "Folytatás",
+      "continueDetail": "{{campaign}} · {{turn}} forduló után",
+      "menu": "Menü",
+      "mapAlt": "Magyarország választókerületi térképe a játékban",
+      "mapCaption": "Valódi választókerületek, a magyar választási rendszer szerint számolt mandátumok."
     },
     "campaigns": {
       "heading": "Elérhető kampányok"
     },
-    "footer": "Kampánykörút — ingyenes, böngészőben futó választási szimuláció.",
-    "footerPrivacy": "Adatkezelési tájékoztató"
+    "footer": "Kampánykörút — ingyenes, böngészőben futó választási szimuláció."
   },
   "news": {
     "heading": "Újdonságok",
@@ -590,6 +644,104 @@
     "label": "Kampányesemény",
     "close": "Tovább"
   },
+  "roundBreak": {
+    "label": "Két forduló között",
+    "continue": "Tovább a 2. fordulóra",
+    "toBargain": "Tovább az alkuhoz",
+    "bargainHint": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet. A visszalépő jelölt 1. fordulós szavazata töredékként az országos listára megy.",
+    "noRunoffs": "Egyik körzetben sem jutottál 2. fordulóba.",
+    "projected": "Várható egyéni győzelem",
+    "projectedHint": "Becslés a mostani beállításokkal. A fordulók közti kérdések még mozdítanak rajta.",
+    "reset": "Ajánlott beállítás",
+    "finish": "Alku lezárása",
+    "accepted": "Megállapodtatok",
+    "rejected": "Elutasította",
+    "noPartners": "Egyik 2. fordulós ellenfeled sem közeli párt.",
+    "firstRound": "1. forduló",
+    "bargainSubtitle": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet.",
+    "turnout": "részvétel",
+    "turnoutHint": "{{percent}}% felett érvényes a forduló. Ahol ennél kevesebben szavaztak, a 2. fordulóban minden jelölt újra indul.",
+    "decidedLabel": "körzet már eldőlt, {{won}} a tiéd",
+    "decidedHint": "Az 1. fordulóban az nyer, aki a szavazatok több mint felét kapja.",
+    "inRunoff": "2. fordulóban ott vagy",
+    "inRunoffHint": "A 2. fordulóba az jut, aki legalább {{percent}}%-ot kapott. Ha így háromnál kevesebben vannak, az első három.",
+    "territorialList": "Területi lista",
+    "final": "már végleges",
+    "unfilled": "{{count}} területi hely nem kelt el, az országos listára kerül",
+    "unfilledHint": "A helyet az a lista kapja, amelynek maradéka több mint a kvóta kétharmada. Ami így sem kel el, az országos listához adódik.",
+    "next": "Most jön",
+    "nextBargain": "Alku",
+    "nextBargainText": "Visszaléptetések, megállapodás a szövetségesekkel",
+    "nextQuestions": "Kérdések",
+    "nextQuestionsText": "Kampány a 2. fordulóig",
+    "nextRound": "2. forduló",
+    "nextRoundText": "Egyéni győztesek, utána az országos lista",
+    "view": {
+      "map": "Térkép",
+      "list": "Körzetlista",
+      "table": "Tárgyalás: {{party}}"
+    },
+    "filter": {
+      "close": "Szoros körzetek",
+      "all": "Mind"
+    },
+    "choice": {
+      "stay": "Indulsz",
+      "withdraw": "Visszalépsz",
+      "ask": "{{party}} visszalép neked"
+    },
+    "cycleHint": "Kattints a váltáshoz: indulsz → visszalépsz → a partner lép vissza neked.",
+    "lockedHint": "Elfogadott alku része, már nem változtatható.",
+    "capital": "Budapest",
+    "mapHint": "Kattints egy körzetre a váltáshoz: indulsz → visszalépsz → a partner lép vissza neked.",
+    "legend": {
+      "lead": "Vezetsz",
+      "behind": "Hátrébb vagy",
+      "withdraw": "Visszalépsz",
+      "ask": "Partner lép vissza",
+      "won": "Már a tiéd",
+      "out": "Nem vagy benne"
+    },
+    "recommendation": "Ajánlás: {{withdraw}} visszalépés, {{ask}} kérés",
+    "current": "Most: {{withdraw}} visszalépés, {{ask}} kérés",
+    "recommendationHint": "Ahol egy szövetséges mögött harmadik vagy, visszalépsz. Ahol egy partner áll mögötted, kéred, hogy lépjen vissza neked.",
+    "ask": "Kérsz tőlük",
+    "give": "Adsz nekik",
+    "askHint": "Körzetek, ahol ők lépnek vissza neked. Minél többet kérsz, annál nehezebben mondanak igent.",
+    "giveHint": "Körzetek, ahol te lépsz vissza nekik. Minden odaadott körzet javítja az esélyt.",
+    "less": "{{label}}: eggyel kevesebb",
+    "more": "{{label}}: eggyel több",
+    "mood": {
+      "eager": "Lelkes",
+      "leaning": "Hajlik rá",
+      "hesitant": "Tétovázik",
+      "refuses": "Elzárkózik"
+    },
+    "moodHint": "Ekkora eséllyel fogadják el: {{percent}}%.",
+    "gainHint": "Ha elfogadják, várhatóan ennyi körzettel többet nyersz.",
+    "offerHint": "Pártonként egy ajánlatot tehetsz. Ha elutasítják, a kért körzetekben ők is indulnak.",
+    "table": {
+      "sit": "Asztalhoz ülök",
+      "handshake": "Kézfogás",
+      "theirs": "{{party}} visszalép neked · {{count}}",
+      "ours": "Te lépsz vissza nekik · {{count}}",
+      "takeBack": "Kattints, és leveszed az asztalról.",
+      "canAsk": "Kérhetsz még",
+      "canGive": "Adhatsz cserébe",
+      "stampAccepted": "Megállapodtunk",
+      "stampRejected": "Elutasítva",
+      "line": {
+        "empty": "Miben segíthetünk? Tegyétek az asztalra, amit kértek.",
+        "eager": "Ez korrekt ajánlat. Kezet rá?",
+        "leaning": "Megfontolandó… de mit kapunk mi cserébe?",
+        "leaningGive": "Megfontolandó. A választmány talán rábólint.",
+        "hesitant": "Ez így sok. Adjatok valamit cserébe.",
+        "refuses": "Ezt nem vihetem a választmány elé.",
+        "accepted": "Megegyeztünk. Holnap közösen jelentjük be.",
+        "rejected": "Sajnálom, ezt így nem fogadhatjuk el."
+      }
+    }
+  },
   "newspaper": {
     "entry": {
       "label": "Hírlap",
@@ -613,11 +765,11 @@
   "issues": {
     "title": "Ügyek a térségben",
     "opinion": {
-      "-2": "Erős ellenzés",
-      "-1": "Inkább ellenzik",
       "0": "Megosztott",
       "1": "Inkább támogatják",
-      "2": "Erős támogatás"
+      "2": "Erős támogatás",
+      "-2": "Erős ellenzés",
+      "-1": "Inkább ellenzik"
     }
   },
   "campaignPage": {
@@ -626,8 +778,8 @@
     "otherSides": "Más oldalak",
     "background": "A kampány háttere",
     "meta": {
-      "campaignTitle": "{{campaign}} – Kampánykörút",
-      "sideTitle": "{{candidate}} – {{campaign}} – Kampánykörút",
+      "campaignTitle": "{{campaign}} – választási szimulátor | Kampánykörút",
+      "sideTitle": "{{candidate}} kampánya – Választás {{year}} | Kampánykörút",
       "sideDescription": "{{campaign}}: vezesd {{candidate}} kampányát!"
     }
   },
@@ -670,5 +822,97 @@
     },
     "expiryHint": "A mentések 30 nap után automatikusan törlődnek.",
     "expiryLabel": "30 napig őrizzük"
+  },
+  "aboutPage": {
+    "meta": {
+      "title": "A játékról – választási szimulátor | Kampánykörút",
+      "description": "Mi a Kampánykörút? Böngészős magyar választási szimulátor valódi választókerületekkel, Klasszikus és Stratégiai móddal, az 1957-es alternatív történelemtől a 2026-os választásig."
+    },
+    "hero": {
+      "kicker": "A játékról",
+      "heading": "Te vezeted a kampányt. A választás éjszakáján kiderül, jól döntöttél-e.",
+      "description": "A Kampánykörútban egy magyar választási kampányt vezetsz. Körzetről körzetre járod az országot, kérdésekre válaszolsz, és a végén a valódi választási szabályok szerint derül ki, hány mandátumot hoztak a döntéseid.",
+      "facts": "Ingyenes, regisztráció nélkül játszható, böngészőben és telefonon is.",
+      "caption": "Körzetválasztás a 2026-os kampányban: becsült állás hibahatárral, még a látogatás előtt."
+    },
+    "how": {
+      "heading": "Így zajlik egy kampány",
+      "steps": [
+        "Kiválasztasz egy kampányt, egy pártot és a jelöltjét. Minden oldal játszható.",
+        "Fordulónként kijelölsz egy körzetet a térképen, és megnézed, hogy állsz ott.",
+        "Ellátogatsz oda, és egy kérdésre válaszolsz: interjú, vita, botrány vagy stratégiai döntés.",
+        "A válaszod hat a szavazatarányokra, a szavazók lelkesedésére és a kampány lendületére. A tanácsadóid elmondják, mit gondolnak róla.",
+        "A választás éjszakáján a játék kiszámolja az eredményt: egyéni, listás és kompenzációs mandátumokat."
+      ],
+      "caption": "Egy kérdés a 2026-os kampányból, Hódmezővásárhelyen."
+    },
+    "modes": {
+      "heading": "Két játékmód",
+      "description": "A kampányok klasszikus vagy stratégiai módban játszhatók. Hogy egy kampányt milyen módban indíthatsz, azt a kampányválasztóban a neve mellett látod.",
+      "classic": {
+        "summary": "Kérdés-válasz kampány. Interjúkon, vitákon és kampányeseményeken dől el, hogyan alakul a választás.",
+        "features": [
+          "Fordulónként egy körzetlátogatás és egy kérdés, négy válaszlehetőséggel",
+          "Körzeti és országos becslés hibahatárral",
+          "Tanácsadói visszajelzés a döntéseid után",
+          "Kampányesemények, amelyek a korábbi válaszaidtól függenek"
+        ],
+        "where": "Klasszikus kampányok: 2022, 2024 (Budapest) és 2026. Telefonon is végigjátszhatók."
+      },
+      "strategic": {
+        "summary": "A kérdések mellett hosszabb távon is építed a pártodat: irányt választasz, ügyekben foglalsz állást, és az sem mindegy, hogyan állsz a többi párttal.",
+        "features": [
+          "Fókuszfa: elágazásonként egy irányt követsz, és ez új lehetőségeket nyit vagy zár le",
+          "Ügyek a térségben: régiónként más kérdések számítanak, és a válaszaid alakítják, hol állsz bennük",
+          "Politikai helyzet oldal: itt követed a pártok közti viszonyokat és a kampány eddigi eseményeit",
+          "Hírlap, amely lapszámonként beszámol a kampány fejleményeiről",
+          "Koalíciós ajánlat, ha a választás után nincs meg a többséged"
+        ],
+        "where": "Stratégiai kampány: A forradalom öröksége (1957), három játszható párttal."
+      }
+    },
+    "night": {
+      "heading": "A választás éjszakája",
+      "description": "A kampány végén a játék a magyar választási rendszer szerint kiszámolja az eredményt, és megmutatja, mi vezetett hozzá.",
+      "features": [
+        "Összefoglaló a parlament mandátumeloszlásával",
+        "Választási térkép körzetenkénti eredménnyel",
+        "Statisztikák: egyéni és listás mandátumok, legszorosabb körzetek, részvétel",
+        "Előzmények: minden forduló döntése visszanézhető",
+        "Egyes kampányokban jelvényeket is szerezhetsz",
+        "Megosztható eredménykártya és újrajátszás egy kattintással"
+      ],
+      "resultsCaption": "Országgyűlési eredmény a 2022-es kampány végén.",
+      "mayoralCaption": "A 2024-es budapesti kampány főpolgármester-választással és kerületi eredményekkel zárul."
+    },
+    "campaigns": {
+      "heading": "Elérhető kampányok",
+      "description": "Valódi választások és alternatív történelmi helyzetek. Kattints egy kampányra, és megnézheted a hátterét meg a játszható oldalakat."
+    },
+    "cta": {
+      "heading": "Indulhat a kampány",
+      "description": "Válassz kampányt és oldalt, vagy indíts egy véletlen kampányt. A játék automatikusan ment, később folytathatod."
+    },
+    "shots": {
+      "classicMap": "Magyarország választókerületi térképe a játékban, kijelölt körzettel és becsült állással",
+      "classicQuestion": "Kampánykérdés négy válaszlehetőséggel a 2026-os kampányban",
+      "mobileQuestion": "Kampánykérdés telefonos nézetben",
+      "strategicFocus": "A Politikai helyzet oldal Fókuszok füle az 1957-es kampányban",
+      "strategicIssues": "Régiós térkép az ügyek erősségével az 1957-es kampányban",
+      "coalition": "Koalíciós ajánlat a választás után az 1957-es kampányban",
+      "results": "Választási összefoglaló a parlament mandátumeloszlásával",
+      "mayoral": "Főpolgármester-választási eredmény a 2024-es budapesti kampányban"
+    }
+  },
+  "contact": {
+    "label": "Kapcsolat",
+    "email": "E-mail",
+    "emailHint": "Írj nekünk: {{email}}",
+    "github": "GitHub",
+    "githubHint": "A játék nyílt forráskódú: nézd meg a GitHubon",
+    "bug": "Hibajelentés",
+    "bugHint": "Hibát találtál? Jelentsd be a GitHubon",
+    "privacy": "Adatvédelem",
+    "privacyHint": "Adatkezelési tájékoztató"
   }
 }

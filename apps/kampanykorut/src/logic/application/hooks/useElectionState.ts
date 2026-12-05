@@ -4,6 +4,11 @@ import {
   getRunProperties,
 } from "@logic/infra/posthog/events";
 import { track, trackOnce } from "@logic/infra/posthog/track";
+import { markIntroSeen } from "@logic/view/CampaignIntro";
+import {
+  markNewspaperRead,
+  publishNewspaperEdition,
+} from "@logic/view/Newspaper";
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
@@ -12,25 +17,24 @@ import {
   getParliamentaryConfig,
   getPlayerVoteKey,
   getVisibleParties,
-  markIntroSeen,
-  markNewspaperRead,
-  publishNewspaperEdition,
+  needsCoalitionOffer,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
-import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import {
   Answer,
   CampaignState,
   Decision,
   District,
   ElectionConfig,
+  HistoryItem,
   PendingTurn,
 } from "@shared/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { container } from "tsyringe";
 import { useNavigation } from "../../../hooks/navigationHook";
 import { ConfigEngine } from "../ConfigEngine";
 import { createCampaignEngine } from "../createCampaignEngine";
+import { useSecondRoundPlan } from "./useSecondRoundPlan";
 import { useSettings } from "./useSettings";
 import { useStateEngine } from "./useStateEngine";
 
@@ -38,8 +42,13 @@ const log = createLogger("useElectionState");
 
 export function useElectionState(campaignId: string) {
   const config = container.resolve(ConfigEngine).getCampaignConfig(campaignId);
-  const { saveSession, currentState, currentHistory, sessionId } =
-    useStateEngine();
+  const {
+    saveSession,
+    commitTurn: persistTurn,
+    currentState,
+    currentHistory,
+    sessionId,
+  } = useStateEngine();
   const playerSideId = currentState?.playerSide?.partyId;
   const playerCandidateId = currentState?.playerSide?.candidateId;
   const { campaignEngine } = useMemo(
@@ -90,8 +99,11 @@ export function useElectionState(campaignId: string) {
   const { settings } = useSettings();
   const { goToFinalResults } = useNavigation();
 
+  const saveInitialState = useEffectEvent(() =>
+    saveSession("campaignState", gameState),
+  );
   useEffect(() => {
-    saveSession("campaignState", gameState);
+    saveInitialState();
   }, [campaignEngine.createInitialState]);
 
   const processAnswer = (
@@ -169,20 +181,13 @@ export function useElectionState(campaignId: string) {
     rawAnswer,
     decision,
   }: PendingTurn): CampaignState => {
-    let persisted = true;
-    const stopListening = container.resolve(StorageEngine).onWriteError(() => {
-      persisted = false;
-    });
-    try {
-      preserveState(rawAnswer, newGameState, decision);
-    } finally {
-      stopListening();
-    }
-    track("turn_committed", {
-      ...runProperties,
-      turn: newGameState.turn,
-      persisted,
-    });
+    void preserveState(rawAnswer, newGameState, decision).then((persisted) =>
+      track("turn_committed", {
+        ...runProperties,
+        turn: newGameState.turn,
+        persisted,
+      }),
+    );
     return newGameState;
   };
 
@@ -199,11 +204,44 @@ export function useElectionState(campaignId: string) {
             finalResults?.winnerParty?.party,
             Boolean(finalResults?.winnerParty?.hasMajority),
             playerSideId,
+            needsCoalitionOffer(
+              gameState,
+              forPlayerSide(config, gameState.playerSide),
+            ),
           ),
       majority_type: finalResults?.winnerParty?.majorityType ?? null,
       turns: gameState.turn,
     });
     goToFinalResults(campaignId, sessionId);
+  };
+
+  const commitState = (next: CampaignState) => {
+    if (next === gameState) return;
+    setGameState(next);
+    saveSession("campaignState", next);
+  };
+
+  const secondRoundPlan = useSecondRoundPlan({
+    state: gameState,
+    electionConfig: config.electionConfig,
+    engine: campaignEngine,
+    commit: commitState,
+  });
+
+  const startSecondRound = (): CampaignState => {
+    const next = campaignEngine.startSecondRound(
+      gameState,
+      secondRoundPlan.withdrawals,
+      currentHistory ?? [],
+      config.electionConfig,
+      playerSideId && playerCandidateId
+        ? config.playableSides?.[playerSideId]?.[playerCandidateId]
+            ?.campaignStrategies
+        : undefined,
+    );
+    setGameState(next);
+    saveSession("campaignState", next);
+    return next;
   };
 
   const acknowledgeAnnouncement = (eventId: string) => {
@@ -281,7 +319,7 @@ export function useElectionState(campaignId: string) {
   ) => {
     const visitedDistrict = {
       oevk: decision.selectedDistrict?.oevk,
-      megykod: decision.selectedDistrict?.megyekod,
+      megyekod: decision.selectedDistrict?.megyekod,
     };
     const historyEntry = {
       questionId: gameState.currentQuestion?.id ?? "",
@@ -289,10 +327,10 @@ export function useElectionState(campaignId: string) {
       visitedDistrict,
       turn: newGameState.turn,
       results: newGameState.results,
-    };
-    saveSession("turnHistory", historyEntry);
-    saveSession("campaignState", newGameState);
+    } as HistoryItem;
+    const persisted = persistTurn(historyEntry, newGameState);
     setGameState(newGameState);
+    return persisted;
   };
 
   const candidates = gameState?.candidates;
@@ -316,10 +354,14 @@ export function useElectionState(campaignId: string) {
     processAnswer,
     commitTurn,
     finishCampaign,
+    secondRoundPlan,
+    startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
     markNewspaperRead: markNewspaperAsRead,
     markIntroSeen: markIntroAsSeen,
     getMapDataByPolls: getListDataByPollProjection,
+    getAggregateProjection: (state: CampaignState) =>
+      campaignEngine.getAggregatePollProjection(state, config.electionConfig),
   };
 }

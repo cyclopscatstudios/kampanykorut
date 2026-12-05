@@ -9,12 +9,12 @@ import { container } from "tsyringe";
 import { CommonWrapper } from "../../../CommonWrapper";
 import { FocusResult } from "./FocusResult";
 
-interface AchievmentsProps {
+interface AchievementsProps {
   state: CampaignState | null;
   config: CampaignConfig;
 }
 
-export function Achievements({ config, state }: AchievmentsProps) {
+export function Achievements({ config, state }: AchievementsProps) {
   const configEngine = container.resolve(ConfigEngine);
   const stateEngine = container.resolve(StateEngine);
   const history = stateEngine.getHistory();

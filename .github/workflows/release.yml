@@ -56,6 +56,25 @@ jobs:
       version-var: KAMPANYKORUT_VERSION
       version: ${{ needs.release-please.outputs.kampanykorut-version }}
 
+  kampanykorut-smoke:
+    name: Kampánykörút production HTTP smoke test
+    needs: kampanykorut-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: "2.4.0"
+
+      - name: Run k6 HTTP smoke test
+        run: k6 run -e BASE_URL=https://kampanykorut.hu -e REPORT_LATENCY_ONLY=true performance/http.js
+
   campaign-api-image:
     needs: release-please
     if: needs.release-please.outputs.campaign-api-released == 'true'

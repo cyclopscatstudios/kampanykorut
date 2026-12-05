@@ -25,7 +25,7 @@ export function Dialog({
   buttons,
 }: DialogProps) {
   useEffect(() => {
-    if (!closeOnEsc) return;
+    if (!open || !closeOnEsc) return;
 
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -35,7 +35,7 @@ export function Dialog({
 
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [onClose, closeOnEsc]);
+  }, [open, onClose, closeOnEsc]);
 
   useEffect(() => {
     if (!open) return;

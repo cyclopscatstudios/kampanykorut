@@ -70,3 +70,35 @@ describe("valasztokerulet_1945.json", () => {
     }
   });
 });
+
+describe("valasztokerulet_1990.json", () => {
+  const districts = read("valasztokerulet_1990");
+  const perCounty = [
+    32, 7, 10, 7, 13, 7, 7, 7, 9, 6, 8, 5, 4, 16, 6, 10, 5, 5, 7, 5,
+  ];
+
+  it("has the 176 districts of 1990, numbered per county", () => {
+    expect(districts.map((d) => [d.maz, d.evk])).toEqual(
+      perCounty.flatMap((count, county) =>
+        Array.from({ length: count }, (_, i) => [
+          String(county + 1).padStart(2, "0"),
+          String(i + 1).padStart(2, "0"),
+        ]),
+      ),
+    );
+  });
+
+  it("has closed polygons of valid coordinates inside Hungary", () => {
+    for (const district of districts) {
+      const ring = points(district.poligon);
+      expect(ring.length).toBeGreaterThan(3);
+      expect(ring[0]).toEqual(ring[ring.length - 1]);
+      for (const [lat, lon] of ring) {
+        expect(lat).toBeGreaterThan(45.7);
+        expect(lat).toBeLessThan(48.6);
+        expect(lon).toBeGreaterThan(16.1);
+        expect(lon).toBeLessThan(22.9);
+      }
+    }
+  });
+});

@@ -57,6 +57,10 @@ export interface Relation extends RelationStanding {
   groupId: string;
   icon?: IconName;
   labels?: Partial<Record<RelationTone, string>>;
+  // The party this relation stands for in second-round bargaining.
+  partyId?: string;
+  // Added to the party's transfer affinity towards the player, by tone.
+  bargaining?: Partial<Record<RelationTone, number>>;
 }
 
 export interface PoliticalConfig {
@@ -77,6 +81,8 @@ export interface CoalitionPartner {
   rejectReason: string;
   // An ideologically distant partner counts as more than one.
   weight?: number;
+  // The first matching entry overrides the weight.
+  weightWhen?: { when: Condition; weight: number }[];
 }
 
 export interface CoalitionConfig {
@@ -112,6 +118,7 @@ export interface Epilogue {
 export interface CoalitionResponse {
   partyId: string;
   accepted: boolean;
+  weight?: number;
 }
 
 export interface CoalitionState {

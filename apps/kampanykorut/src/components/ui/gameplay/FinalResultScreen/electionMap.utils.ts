@@ -2,6 +2,7 @@ import {
   CalculateResults,
   CampaignConfig,
   CandidateListData,
+  DistrictWithdrawal,
   RegionSeatResult,
 } from "@shared/types";
 
@@ -49,6 +50,7 @@ export interface Candidate {
   percentage: number;
   isWinner: boolean;
   seats?: number;
+  withdrawn?: boolean;
 }
 
 export function getCandidates(
@@ -123,4 +125,54 @@ export function getResultTitle(
 export function getPartyById(id: string, config: CampaignConfig) {
   const parties = config.electionConfig.parties;
   return parties.find((party) => party.id === id);
+}
+
+export interface TwoRoundPanel {
+  rounds: { round: 1 | 2; candidates: Candidate[] }[];
+  decidingRound: 1 | 2;
+  vacant: boolean;
+}
+
+export function getTwoRoundPanel(
+  district: Pick<CandidateListData, "megyekod" | "oevk"> | null,
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  withdrawals: DistrictWithdrawal[] | undefined,
+  config: CampaignConfig,
+): TwoRoundPanel | undefined {
+  const row = district
+    ? results?.twoRound?.districts.find(
+        (d) => d.megyekod === district.megyekod && d.oevk === district.oevk,
+      )
+    : undefined;
+  if (!row) return undefined;
+  const withdrawn = new Set(
+    (withdrawals ?? [])
+      .filter((w) => w.megyekod === row.megyekod && w.oevk === row.oevk)
+      .map((w) => w.party),
+  );
+  const decidingRound = row.secondRound ? 2 : 1;
+  const candidates = (
+    votes: Record<string, number>,
+    round: 1 | 2,
+  ): Candidate[] =>
+    getPartyRows(calculateVotePercentages(votes), config).map((c) => ({
+      ...c,
+      isWinner: round === decidingRound && c.party === row.winner,
+      withdrawn: round === 1 && withdrawn.has(c.party),
+    }));
+  return {
+    rounds: [
+      { round: 1, candidates: candidates(row.firstRound.votes, 1) },
+      ...(row.secondRound
+        ? [
+            {
+              round: 2 as const,
+              candidates: candidates(row.secondRound.votes, 2),
+            },
+          ]
+        : []),
+    ],
+    decidingRound,
+    vacant: !row.winner,
+  };
 }

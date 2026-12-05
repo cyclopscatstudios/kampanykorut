@@ -399,6 +399,8 @@ The score runs from -6 to 6, and the tone comes from it: `good` from 3, `calm` f
 
 A `set-relation` (`tone`, `label`, `description`) replaces the standing outright and resets the score to that tone. Use it only for strong turning points, such as a split.
 
+In a two-round election a relation can also move second-round bargaining. `partyId` names the party the relation stands for, and `bargaining` maps tones to a change of that party's transfer affinity towards the player (`"bargaining": { "good": 35, "tense": -10, "bad": -30 }`, in transfer percentage points, kept within 0–100). The current tone decides it, so the deal chance, the deal partners (affinity of 30 or more) and the automatic withdrawals all follow the relation. The actual vote transfers in the run-off stay as `transfers` sets them.
+
 ##### Conditions
 
 A `Condition` ([shared/types/condition.ts](shared/types/condition.ts)) is either a logical combination or a single check; combinations can be nested freely.
@@ -423,7 +425,7 @@ The campaign validator reports unknown questions, answers, candidates, events, f
 
 `political_config.json` holds the strategic mode: `gameMode`, `focuses`, `focusBranches`, `relationGroups`/`relations`, `coalition` and `epilogues`. It can be campaign-wide (`files.politicalConfig`) or belong to one playable candidate (`files.playableSides.<partyId>.<candidateId>.politicalConfig`). A candidate's own file replaces the campaign-wide one while that side is played, so another side never sees its focuses.
 
-The coalition phase opens only when the player's party has the most seats but no majority. Every accepted partner shares power: with one partner the outcome is `"coalition"`, with two or more it is `"weak-coalition"`, which the end screen shows as a weak government. `coalition.maxStrongPartners` (a whole number, default 1) raises that limit for one side: with `2`, a government of two partners is still `"coalition"` and only three or more make it weak. Epilogues can target either outcome.
+The coalition phase opens only when the player's party has the most seats but no majority. Every accepted partner shares power: with one partner the outcome is `"coalition"`, with two or more it is `"weak-coalition"`, which the end screen shows as a weak government. `coalition.maxStrongPartners` (a whole number, default 1) raises that limit for one side: with `2`, a government of two partners is still `"coalition"` and only three or more make it weak. Each partner counts as `weight` partners (default 1), so an ideologically distant one can weaken the government alone. `weightWhen` overrides it: the first entry whose `when` condition holds gives the weight (`"weightWhen": [{ "when": { "type": "focus-selected", "focusId": "kozos_program" }, "weight": 1 }]`). The weight is fixed when the offer is made. Epilogues can target either outcome.
 
 `focusBranches` makes the focuses a tree. Each branch is a fork: the player picks one of its focuses. The choice can still be changed until the next turn is played, then it is final. Every chosen focus stays, so the player's path is the list of choices. Branches open one at a time in the listed order; the next one opens at the earliest in the turn after the previous choice. Turns count from 1 (the first question is turn 1).
 
