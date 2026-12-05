@@ -36,7 +36,7 @@ describe.each(files)("winning paths $name", ({ file }) => {
     it.skipIf(update).each(lines)(
       "$name",
       (line) => {
-        const side = loadSide(fixture.campaign, sideId);
+        const side = loadSide(fixture.campaign, sideId, fixture.gameMode);
         const result = side.playLine(line);
 
         expect(result.missingAnswers).toEqual([]);
@@ -58,7 +58,7 @@ describe.each(files)("winning paths $name", ({ file }) => {
     it.runIf(update)(
       "refreshes the fixture",
       async () => {
-        const side = loadSide(fixture.campaign, sideId);
+        const side = loadSide(fixture.campaign, sideId, fixture.gameMode);
         const lost: string[] = [];
         for (const line of lines) {
           const strategy = line.strategy

@@ -17,6 +17,10 @@
         "mdf": 60,
         "szdsz": 10
       },
+      "szdsz": {
+        "mdf": 25,
+        "fidesz": 25
+      },
       "fidesz": {
         "szdsz": 50,
         "mdf": 15
@@ -49,6 +53,10 @@
       "_other": {
         "mdf": 20,
         "szdsz": 20
+      },
+      "magyar_ut": {
+        "mdf": 35,
+        "fkgp": 15
       }
     }
   },
@@ -217,6 +225,13 @@
       "name": "Független jelölt",
       "color": "#bdbdbd",
       "independent": true
+    },
+    {
+      "id": "magyar_ut",
+      "name": "Magyar Út",
+      "leader": "Csurka István",
+      "color": "#6d4c41",
+      "dormant": true
     }
   ],
   "partyListVotes": {

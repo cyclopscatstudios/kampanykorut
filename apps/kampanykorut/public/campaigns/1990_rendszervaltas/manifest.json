@@ -28,10 +28,10 @@
           "advisorFeedback": "mdf/antall_jozsef/advisor_feedback.json",
           "advisorFeedbackAssets": "mdf/antall_jozsef/advisor_feedback_assets.json",
           "campaignEvents": "mdf/antall_jozsef/campaign_events.json",
-          "endResults": "mdf/antall_jozsef/end_results.json"
+          "endResults": "mdf/antall_jozsef/end_results.json",
+          "politicalConfig": "mdf/antall_jozsef/political_config.json"
         }
       }
-    },
-    "politicalConfig": "political_config.json"
+    }
   }
 }
