@@ -968,6 +968,7 @@ exports[`createCampaignEngine > should create a new campaign engine instance 1`]
       "getPrefixedKey": [Function],
       "onWriteError": [Function],
       "prefix": "kampanykorut",
+      "reportWriteError": [Function],
       "setItem": [Function],
       "unsavedValues": {
         "localStorage": Map {},

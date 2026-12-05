@@ -1,9 +1,9 @@
 {
   "playerSideDefeat": {
-    "title": "Az ellenzék kormányoz",
-    "subtitle": "Nagy Imre pártja ellenzékbe szorul",
-    "description": "Vereséget szenvedett Nagy Imre Magyar Szocialista Munkáspártja az 1957-es országgyűlési választáson. A forradalom utáni első szabad választáson a szavazók többsége más pártra bízta az ország vezetését, amely egyedül is képes kormányt alakítani. Az MSZMP-nek ellenzékből kell megvédenie a forradalom vívmányait, és újra kell gondolnia, miért fordultak el tőle a munkások és a parasztok. Nagy Imre előtt most az a kérdés áll, hogy a megújult szocializmus eszméje túléli-e a vereséget, és képes lesz-e pártja a következő választáson visszaszerezni a bizalmat.",
-    "imageUri": "/images/1957_forradalom-oroksege/mszmp_vereseg.webp"
+    "title": "Az SZDSZ nyert",
+    "subtitle": "Az MDF ellenzékbe szorul",
+    "description": "Az első szabad országgyűlési választáson a Szabad Demokraták Szövetsége lett a legerősebb párt. A Duna-gate után megszerzett előnyt az SZDSZ a második fordulóig megtartotta, a városok és a fiatal szavazók a gyors rendszerváltást választották. Az MDF ellenzékből figyeli az átmenetet, és Antall Józsefnek újra kell gondolnia, hogyan szólíthatja meg a következő választáson azokat, akik most nem a nyugodt erőre szavaztak.",
+    "imageUri": "/images/1990_rendszervaltas/antall_jozsef.webp"
   },
   "playerSideVictory": {
     "title": "A nyugodt erő győzelme",
@@ -13,8 +13,8 @@
   },
   "deadlock": {
     "title": "Elmaradt a többség",
-    "subtitle": "Bizonytalan jövő előtt Nagy Imre",
-    "description": "Nem sikerült megszereznie a parlamenti többséget Nagy Imre Magyar Szocialista Munkáspártjának az 1957-es országgyűlési választáson. A forradalom utáni első szabad választáson a magyar társadalom megosztottnak bizonyult, és egyik politikai irányzat sem kapott egyértelmű felhatalmazást az önálló kormányzásra. Az MSZMP előtt most nehéz koalíciós tárgyalások állnak, amelyek kimenetele korántsem biztos. A szociáldemokraták, a kisgazdák és a többi parlamenti párt eltérően képzelik el az ország jövőjét, miközben a forradalom egykori szövetségeseit egyre mélyebb politikai ellentétek választják el egymástól. Nagy Imrének most kompromisszumokat kell kötnie, ha meg akarja őrizni vezető szerepét, és tovább kívánja vinni a szocializmus megújítására épülő programját.",
-    "imageUri": "/images/1957_forradalom-oroksege/mszmp_vereseg.webp"
+    "subtitle": "Bizonytalan kormányalakítás",
+    "description": "Az MDF lett a legnagyobb párt, de nem tudott többséget építeni: a lehetséges partnerek nemet mondtak. A rendszerváltás első parlamentjében egyik oldal sem kormányozhat biztosan. Antall Józsefnek újra le kell ülnie a kisgazdákkal és a kereszténydemokratákkal, különben kisebbségi kormány vagy új választás jöhet.",
+    "imageUri": "/images/1990_rendszervaltas/antall_jozsef.webp"
   }
 }

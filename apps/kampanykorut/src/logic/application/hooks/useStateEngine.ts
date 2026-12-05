@@ -9,5 +9,6 @@ export function useStateEngine() {
     currentState: stateEngine.getCampaignState(),
     currentHistory: stateEngine.getHistory(),
     saveSession: stateEngine.saveState,
+    commitTurn: stateEngine.commitTurn,
   };
 }
