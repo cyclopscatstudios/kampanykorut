@@ -1,5 +1,5 @@
 import { StateEngine } from "@logic/application";
-import { buildSeatCountView } from "@logic/view/SeatCountView";
+import { getSeatCountView } from "@logic/view/SeatCountView";
 import {
   getParliamentaryConfig,
   getSecondRoundCampaignView,
@@ -7,7 +7,6 @@ import {
   isCityDistrictMap,
   isDecidedInFirstRound,
   isFocusRequired,
-  isProportionalElection,
   isStrategicMode,
 } from "@shared/domain";
 import {
@@ -64,21 +63,14 @@ export function GameView({
 }: GameViewProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const followedLine = useFollowedLine(state);
-  const proportional = getParliamentaryConfig(config.electionConfig);
+  const parliamentary = getParliamentaryConfig(config.electionConfig);
   const seatCountView = useMemo(
-    () =>
-      isProportionalElection(proportional) && state.results
-        ? buildSeatCountView(
-            state.results,
-            proportional.allSeats,
-            proportional.listSeats,
-          )
-        : undefined,
-    [proportional, state.results],
+    () => getSeatCountView(parliamentary, state.results),
+    [parliamentary, state.results],
   );
 
-  // The seat count is the reveal of a proportional election, so unlike the
-  // generic counting animation it is shown on mobile too.
+  // The seat count is the reveal of the election night, so unlike the generic
+  // counting animation it is shown on mobile too.
   const skipVoteCounting =
     currentView === "VoteCountingView" && !isDesktop && !seatCountView;
   const completeVoteCounting = useEffectEvent(onVoteCountingComplete);
