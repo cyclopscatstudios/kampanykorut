@@ -66,7 +66,8 @@
       "id": "mszp",
       "name": "Magyar Szocialista Párt",
       "shortName": "MSZP",
-      "color": "#d32f2f"
+      "color": "#d32f2f",
+      "leader": "Gyurcsány Ferenc"
     },
     {
       "id": "jobbik_miep",
@@ -86,7 +87,8 @@
       "id": "szdsz",
       "name": "Szabad Demokraták Szövetsége",
       "shortName": "SZDSZ",
-      "color": "#1565c0"
+      "color": "#1565c0",
+      "leader": "Fodor Gábor"
     },
     {
       "id": "lmp",
@@ -94,24 +96,6 @@
       "shortName": "LMP",
       "leader": "Schiffer András",
       "color": "#7cb342"
-    },
-    {
-      "id": "mszp_szdsz",
-      "name": "MSZP–SZDSZ közös jelölt",
-      "color": "#9e9e9e",
-      "jointOf": {
-        "mszp": 50,
-        "szdsz": 50
-      }
-    },
-    {
-      "id": "mdf_fidesz",
-      "name": "MDF–Fidesz–KDNP közös jelölt",
-      "color": "#9e9e9e",
-      "jointOf": {
-        "mdf": 50,
-        "fidesz": 50
-      }
     },
     {
       "id": "somogyert",

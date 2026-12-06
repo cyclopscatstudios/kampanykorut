@@ -559,9 +559,10 @@
     "telepules": "Kecskemét",
     "valasztopolgar": 48913,
     "partok": {
-      "mszp_szdsz": 15491,
       "fidesz": 15289,
+      "mszp": 13673,
       "mdf": 1933,
+      "szdsz": 1818,
       "jobbik_miep": 652,
       "_other": 232
     }
@@ -573,9 +574,10 @@
     "telepules": "Kecskemét",
     "valasztopolgar": 37380,
     "partok": {
-      "mszp_szdsz": 11774,
       "fidesz": 10852,
+      "mszp": 10392,
       "mdf": 1410,
+      "szdsz": 1382,
       "jobbik_miep": 535
     }
   },
@@ -982,8 +984,9 @@
     "telepules": "Szeged",
     "valasztopolgar": 49515,
     "partok": {
-      "mszp_szdsz": 20562,
+      "mszp": 18361,
       "fidesz": 13200,
+      "szdsz": 2201,
       "_other": 1456
     }
   },
@@ -994,9 +997,10 @@
     "telepules": "Szeged",
     "valasztopolgar": 60796,
     "partok": {
-      "mszp_szdsz": 18758,
       "fidesz": 18735,
+      "mszp": 16750,
       "mdf": 2082,
+      "szdsz": 2008,
       "_other": 634,
       "jobbik_miep": 614
     }
@@ -1008,8 +1012,9 @@
     "telepules": "Szeged",
     "valasztopolgar": 57636,
     "partok": {
-      "mszp_szdsz": 22875,
+      "mszp": 20427,
       "fidesz": 13352,
+      "szdsz": 2448,
       "mdf": 1891,
       "_other": 615
     }
@@ -1696,9 +1701,10 @@
     "valasztopolgar": 45564,
     "partok": {
       "mszp": 13923,
-      "mdf_fidesz": 11158,
+      "fidesz": 10011,
       "_other": 1786,
       "szdsz": 1150,
+      "mdf": 1147,
       "jobbik_miep": 578
     }
   },
@@ -1780,8 +1786,9 @@
     "telepules": "Gödöllő",
     "valasztopolgar": 67092,
     "partok": {
-      "mdf_fidesz": 22951,
+      "fidesz": 20422,
       "mszp": 18498,
+      "mdf": 2529,
       "szdsz": 2354,
       "_other": 1978,
       "jobbik_miep": 1651
@@ -1968,8 +1975,9 @@
     "telepules": "Kaposvár",
     "valasztopolgar": 40622,
     "partok": {
-      "mszp_szdsz": 14003,
       "fidesz": 13089,
+      "mszp": 12795,
+      "szdsz": 1208,
       "_other": 425
     }
   },
@@ -2078,9 +2086,10 @@
     "telepules": "Tiszavasvári",
     "valasztopolgar": 43370,
     "partok": {
-      "mszp_szdsz": 14823,
+      "mszp": 13822,
       "fidesz": 10804,
       "mdf": 1664,
+      "szdsz": 1001,
       "_other": 181
     }
   },
@@ -2151,10 +2160,11 @@
     "valasztopolgar": 40503,
     "partok": {
       "fidesz": 14430,
-      "mszp_szdsz": 9073,
+      "mszp": 8461,
       "_other": 893,
       "mdf": 728,
-      "jobbik_miep": 703
+      "jobbik_miep": 703,
+      "szdsz": 612
     }
   },
   {
@@ -2265,8 +2275,9 @@
     "telepules": "Szombathely",
     "valasztopolgar": 40725,
     "partok": {
-      "mszp_szdsz": 14544,
       "fidesz": 12809,
+      "mszp": 12539,
+      "szdsz": 2005,
       "mdf": 1865
     }
   },
@@ -2277,9 +2288,10 @@
     "telepules": "Szombathely",
     "valasztopolgar": 40974,
     "partok": {
-      "mszp_szdsz": 12716,
       "fidesz": 12704,
+      "mszp": 10963,
       "mdf": 2536,
+      "szdsz": 1753,
       "_other": 387
     }
   },

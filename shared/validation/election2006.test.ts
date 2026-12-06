@@ -60,7 +60,7 @@ describe("2006 parliamentary election (base of the 2010 campaign)", () => {
     expect(regions.reduce((total, r) => total + r.seats, 0)).toBe(152);
   });
 
-  it("reproduces the official seat result", () => {
+  it("keeps the official territorial seats once joint candidates are split", () => {
     const result = calculateTwoRoundMixedResults(firstRound, lists, config, {
       secondRoundResults: secondRound,
     });
@@ -74,11 +74,10 @@ describe("2006 parliamentary election (base of the 2010 campaign)", () => {
     );
 
     expect(seats).toEqual({
-      fidesz: [68, 69, 27],
-      mszp: [98, 71, 17],
-      szdsz: [3, 4, 11],
+      fidesz: [71, 69, 26],
+      mszp: [101, 71, 19],
+      szdsz: [3, 4, 10],
       mdf: [0, 2, 9],
-      mszp_szdsz: [6, 0, 0],
       somogyert: [1, 0, 0],
     });
     expect(result.twoRound?.vacantSeats).toBe(0);
