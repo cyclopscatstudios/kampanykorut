@@ -2,9 +2,9 @@
 
 A 2010-es alternatív kampány (`2010_az-orban-faktor`) alapja a 2006-os valós országgyűlési választás: az alternatív történet csak utána (Őszöd) tér el. A körzethatárok 1990 és 2010 között nem változtak, ezért a kampány az 1990-es térképet (`districtMap: "1990"`) és a kétfordulós motort használja.
 
-A `fetch.sh` letölti a static.valasztas.hu `parval2006` archívumából az egyéni körzetek két fordulóját (`ejkMMOO.htm`) és a területi listákat (`ljkMM.htm`), a `build_results.py` ezekből írja:
+A `fetch.sh` letölti a static.valasztas.hu `parval2006` archívumából az egyéni körzetek két fordulóját (`ejkMMOO.htm`) és a területi listákat (`ljkMM.htm`), a 2010-es archívumból az első forduló körzeti lapjait, a `build_results.py` ezekből írja:
 
-- `oevk_constituency_results.json`: az 1. forduló körzetenként, jelöltnevek nélkül (az alternatív 2010-ben mások indulnak). A székhely a `valasztokerulet-1990/districts.json`-ból jön.
+- `oevk_constituency_results.json`: az 1. forduló körzetenként. A székhely a `valasztokerulet-1990/districts.json`-ból jön. A jelöltnevek a valós 2010-es első fordulóból (`dyn/pv10`, ugyanazok a körzetek) jönnek; ahol egy párt 2010-ben nem indított jelöltet (az SZDSZ sehol), ott a 2006-os jelöltje marad.
 - `oevk_list_results.json`: területi listás szavazatok megyénként.
 - `shared/validation/fixtures/2006_second_round.json`: a valós 2. forduló, csak az arany teszthez.
 
