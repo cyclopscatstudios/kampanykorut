@@ -1,0 +1,20 @@
+{
+  "playerSideVictory": {
+    "title": "Kormányváltás",
+    "subtitle": "A Fidesz nyeri a 2010-es választást",
+    "description": "A szocialisták nyolc év után ellenzékbe kerülnek. A jobboldal megszerezte, amire 2002 óta várt: a kormányrudat. Hogy kinek a jobboldala lett, azt a kampány döntötte el.",
+    "imageUri": "/images/2010_az-orban-faktor/default-banner.webp"
+  },
+  "playerSideDefeat": {
+    "title": "Az MSZP marad",
+    "subtitle": "Gyurcsány Ferenc újabb négy évet kap",
+    "description": "A jobboldali szavazók együtt többségben voltak, mégis az MSZP alakít kormányt. A választók nem egy tábort láttak, hanem egymással harcoló vezéreket.",
+    "imageUri": "/images/2010_az-orban-faktor/default-banner.webp"
+  },
+  "deadlock": {
+    "title": "Nincs többség",
+    "subtitle": "Bizonytalan kormányalakítás",
+    "description": "A Fidesz lett a legnagyobb párt, de nem tudott többséget építeni. A jobboldal megosztottsága a választás után is megmaradt.",
+    "imageUri": "/images/2010_az-orban-faktor/default-banner.webp"
+  }
+}

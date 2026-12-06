@@ -363,5 +363,167 @@
         "bad": "Szakítás előtt"
       }
     }
+  ],
+  "coalition": {
+    "partners": [
+      {
+        "partyId": "mdf",
+        "acceptWhen": {
+          "and": [
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "orban_fidesz"
+              }
+            },
+            {
+              "type": "relation",
+              "relationId": "mdf_bizalom",
+              "tone": ["good", "calm"]
+            },
+            {
+              "or": [
+                {
+                  "type": "event-triggered",
+                  "eventId": "kdnp_kizaras"
+                },
+                {
+                  "type": "event-triggered",
+                  "eventId": "polgari_mozgalom_alakul"
+                }
+              ]
+            }
+          ]
+        },
+        "acceptReason": "Dávid Ibolya elhiszi, hogy a Fidesz végleg szakított Orbán Viktorral. Az MDF beáll a kormány mögé.",
+        "rejectReason": "Az MDF nem hiszi el, hogy a Fidesz szakított Orbánnal és a szövetségeseivel, ezért ellenzékben marad."
+      },
+      {
+        "partyId": "kdnp",
+        "acceptWhen": {
+          "not": {
+            "type": "turn",
+            "min": 0
+          }
+        },
+        "acceptReason": "Elfogadja az ajánlatot.",
+        "rejectReason": "Semjén Zsolt nem lép koalícióra azzal, aki kizárta a KDNP-t."
+      },
+      {
+        "partyId": "nemzeti_blokk",
+        "acceptWhen": {
+          "not": {
+            "type": "turn",
+            "min": 0
+          }
+        },
+        "acceptReason": "Elfogadja az ajánlatot.",
+        "rejectReason": "Orbán Viktor nem kormányoz alattad. Azt üzeni: a következő választáson találkoztok."
+      },
+      {
+        "partyId": "polgari_mozgalom",
+        "acceptWhen": {
+          "not": {
+            "type": "turn",
+            "min": 0
+          }
+        },
+        "acceptReason": "Elfogadja az ajánlatot.",
+        "rejectReason": "A Polgári Mozgalom nem tárgyal a Fidesszel: Orbán Viktor a jobboldal egészét akarja, nem a felét."
+      }
+    ]
+  },
+  "epilogues": [
+    {
+      "id": "a_kiraly_visszater",
+      "title": "A király visszatér",
+      "icon": "award-fill",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "type": "event-triggered",
+        "eventId": "orban_fidesz"
+      },
+      "body": "A Fidesz Orbán Viktorral megnyerte a választást. A jobboldal újra egy táborban van, a KDNP és a régi gárda a kormány gerince lesz. Kósa Lajos képviselő marad, de a közös rendezvényeken ritkán látni; a debreceni hálózat hűvösen figyeli az új kormányt. Az Orbán nélküli Fidesz terve ezzel véget ért."
+    },
+    {
+      "id": "kosa_gyozelme",
+      "title": "Kósa győzelme",
+      "icon": "trophy-fill",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "type": "event-triggered",
+        "eventId": "orban_blokk"
+      },
+      "body": "Kósa Lajos lesz a miniszterelnök. A Fidesz Orbán Viktor nélkül, a KDNP-vel való szakítás árán és az MDF támogatásával nyert. A Nemzeti Egység erős ellenzékként ül a parlamentben, Orbán a padsorokból figyeli, meddig tart a mérsékelt jobboldal kormánya. Ez volt a legnehezebb út, és végigmentél rajta."
+    },
+    {
+      "id": "a_fidesz_vege",
+      "title": "A Fidesz vége",
+      "icon": "x-octagon",
+      "when": {
+        "and": [
+          {
+            "type": "event-triggered",
+            "eventId": "polgari_mozgalom_alakul"
+          },
+          {
+            "type": "candidate-rank",
+            "candidateId": "fidesz",
+            "min": 3
+          }
+        ]
+      },
+      "body": "Az MSZP újra kormányt alakít. A Polgári Mozgalom a jobboldal legnagyobb ereje lett, a Fidesz a Mozgalom és az MDF közé szorult. Kósa Lajos megtartja a pártot, de az már nem a jobboldal gyűjtőpártja. Orbán Viktor azt mondja: „Négy év múlva a nemzet egyben lesz.”"
+    },
+    {
+      "id": "a_nagy_szetforgacsolodas",
+      "title": "A nagy szétforgácsolódás",
+      "icon": "diagram-3",
+      "when": {
+        "type": "event-triggered",
+        "eventId": "polgari_mozgalom_alakul"
+      },
+      "body": "A jobboldal négy listára szakadt, és egymást verte meg. Az MSZP a megosztott ellenzék ellen is kormányt alakíthat. A Fidesz második lett, de a következő ciklus már arról szól, mikor tér vissza Orbán Viktor a jobboldal élére."
+    },
+    {
+      "id": "keskeny_ut",
+      "title": "Keskeny út",
+      "icon": "signpost-split",
+      "outcomes": ["failed", "opposition"],
+      "when": {
+        "and": [
+          {
+            "type": "event-triggered",
+            "eventId": "orban_blokk"
+          },
+          {
+            "type": "candidate-rank",
+            "candidateId": "fidesz",
+            "max": 2
+          }
+        ]
+      },
+      "body": "A Fidesz Orbán Viktor nélkül sem esett szét, de a győzelemhez kevés volt. A párt ott maradt, ahol a jobboldal újraépítése elkezdődhet: erős ellenzéki frakcióval, az MDF-fel működő kapcsolattal. Orbán Nemzeti Egysége a radikális szélen maradt."
+    },
+    {
+      "id": "orban_sem_eleg",
+      "title": "Orbán sem volt elég",
+      "icon": "hourglass-bottom",
+      "when": {
+        "type": "event-triggered",
+        "eventId": "orban_fidesz"
+      },
+      "body": "A Fidesz visszahívta Orbán Viktort, a győzelem mégis elmaradt. Kósa Lajos Debrecenből figyeli, ahogy a párt két vezér között őrlődik. Az MSZP újabb négy évet kapott."
+    },
+    {
+      "id": "orban_arnyekaban",
+      "title": "Orbán árnyékában",
+      "icon": "cloud",
+      "when": {
+        "type": "event-triggered",
+        "eventId": "orban_blokk"
+      },
+      "body": "A Fidesz Kósa Lajossal megőrizte a függetlenségét, de a jobboldal két táborra szakadt, és az MSZP nyert. Orbán Viktor Nemzeti Egysége azt hirdeti: nélküle nincs jobboldali győzelem."
+    }
   ]
 }

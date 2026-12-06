@@ -406,7 +406,7 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
     `# ${electionConfig.title ?? fixture.campaign}: győztes utak`,
     "",
     (strategic
-      ? "Minden fókuszúthoz egy válaszsor, amellyel mind a 4 fókusz teljesül, és létrejön a kormány. "
+      ? `Minden fókuszúthoz egy válaszsor, amellyel mind a ${fixture.lines[0]?.focuses.length ?? 0} fókusz teljesül, és létrejön a kormány. `
       : mayoral
         ? "Minden kampánystratégiához egy válaszsor, amellyel a stratégia teljes jutalma teljesül, és a jelölt megnyeri a választást. "
         : "Minden útvonalhoz egy válaszsor, amellyel a párt önálló többséget szerez. ") +
