@@ -9,6 +9,11 @@ while read -r page; do
   curl -s --retry 3 -o "$OUT/round1/$page" "$BASE/vdin1/hu/$page"
   curl -s -f --retry 3 -o "$OUT/round2/$page" "$BASE/vdin2/hu/$page" || rm -f "$OUT/round2/$page"
 done < "$OUT/districts.txt"
+# Candidate names: the 2010 first round, in the same districts.
+mkdir -p "$OUT/2010"
+while read -r page; do
+  curl -s --retry 3 -o "$OUT/2010/$page" "https://static.valasztas.hu/dyn/pv10/outroot/vdin1/hu/$page"
+done < "$OUT/districts.txt"
 for n in $(seq -w 1 20); do
   curl -s --retry 3 -o "$OUT/round1/ljk$n.htm" "$BASE/vdin1/hu/ljk$n.htm"
 done

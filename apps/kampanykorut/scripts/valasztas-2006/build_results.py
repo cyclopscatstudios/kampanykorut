@@ -1,6 +1,6 @@
 """Builds the 2006 parliamentary election results from the static.valasztas.hu pages.
 
-Usage: python3 build_results.py <folder with round1/ejkMMOO.htm, round1/ljkMM.htm, round2/ejkMMOO.htm>
+Usage: python3 build_results.py <folder with round1/ejkMMOO.htm, round1/ljkMM.htm, round2/ejkMMOO.htm, 2010/ejkMMOO.htm>
 """
 
 import html
@@ -57,6 +57,20 @@ JOINT_CANDIDATES = {
     "MDF-FIDESZ-KDNP": ["mdf", "fidesz"],
 }
 
+# Candidate names come from 2010 (same districts); a party without a 2010
+# candidate keeps its 2006 one (SZDSZ did not run in 2010).
+CANDIDATES_2010 = {
+    "FIDESZ-KDNP": "fidesz",
+    "MSZP": "mszp",
+    "Jobbik": "jobbik_miep",
+    "MDF": "mdf",
+    "LEHET MÁS A POLITIKA": "lmp",
+}
+JOINT_LEADS = {
+    "MSZP-SZDSZ-A MAGYAR LIBERÁLIS PÁRT": "mszp",
+    "SZDSZ-A MAGYAR LIBERÁLIS PÁRT-MSZP": "szdsz",
+    "MDF-FIDESZ-KDNP": "mdf",
+}
 LIST_PARTIES = [
     ("FIDESZ", "fidesz"),
     ("MSZP", "mszp"),
@@ -115,7 +129,18 @@ def split_joint(votes, parties, list_votes):
     return zip(parties, shares)
 
 
-def districts(folder, county_lists, all_parties=True):
+def candidate_names(path, organisations):
+    names = {}
+    if not path.exists():
+        return names
+    for name, support, _, _ in results(rows(path), ["Jelölt neve", "Jelölő szervezet(ek)", "Kapott érvényes szavazat"]):
+        pid = organisations.get(support)
+        if pid and pid not in names:
+            names[pid] = [name]
+    return names
+
+
+def districts(folder, county_lists, all_parties=True, folder_2010=None):
     out = []
     for path in sorted(folder.glob("ejk*.htm")):
         maz, oevk = int(path.stem[3:5]), int(path.stem[5:7])
@@ -132,16 +157,22 @@ def districts(folder, county_lists, all_parties=True):
             votes[pid] = votes.get(pid, 0) + number(v)
         if all_parties:
             votes = {**dict.fromkeys(CAMPAIGN_PARTIES, 0), **votes}
-        out.append(
-            {
-                "megyekod": maz,
-                "megye": COUNTY_NAMES[maz],
-                "oevk": oevk,
-                "telepules": SEAT[(maz, oevk)],
-                "valasztopolgar": registered(table),
-                "partok": dict(sorted(votes.items(), key=lambda kv: -kv[1])),
+        row = {
+            "megyekod": maz,
+            "megye": COUNTY_NAMES[maz],
+            "oevk": oevk,
+            "telepules": SEAT[(maz, oevk)],
+            "valasztopolgar": registered(table),
+            "partok": dict(sorted(votes.items(), key=lambda kv: -kv[1])),
+        }
+        if folder_2010:
+            names = {
+                **candidate_names(path, {**CANDIDATE_PARTIES, **JOINT_LEADS}),
+                **candidate_names(folder_2010 / path.name, CANDIDATES_2010),
             }
-        )
+            names.pop("somogyert", None)
+            row["jeloltek"] = {pid: names[pid] for pid in row["partok"] if pid in names}
+        out.append(row)
     return out
 
 
@@ -167,7 +198,7 @@ def main():
     folder = Path(sys.argv[1])
     list_rows = lists(folder / "round1")
     county_lists = {row["megyekod"]: row["partok"] for row in list_rows}
-    write(CAMPAIGN / "oevk_constituency_results.json", districts(folder / "round1", county_lists))
+    write(CAMPAIGN / "oevk_constituency_results.json", districts(folder / "round1", county_lists, folder_2010=folder / "2010"))
     write(CAMPAIGN / "oevk_list_results.json", list_rows)
     write(SECOND_ROUND, districts(folder / "round2", county_lists, all_parties=False))
     totals = {}
