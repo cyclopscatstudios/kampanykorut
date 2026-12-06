@@ -1,0 +1,262 @@
+[
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 0,
+    "partok": {
+      "fidesz": 356982,
+      "mszp": 445059,
+      "jobbik_miep": 29506,
+      "_other": 6327,
+      "szdsz": 124887,
+      "mdf": 53908
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 0,
+    "partok": {
+      "szdsz": 12368,
+      "mszp": 104865,
+      "mdf": 11069,
+      "_other": 2794,
+      "fidesz": 83132,
+      "jobbik_miep": 2783
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 0,
+    "partok": {
+      "_other": 3233,
+      "mszp": 101502,
+      "mdf": 14017,
+      "fidesz": 136252,
+      "jobbik_miep": 5142,
+      "szdsz": 13501
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 0,
+    "partok": {
+      "fidesz": 85144,
+      "_other": 4687,
+      "mszp": 86679,
+      "szdsz": 8856,
+      "mdf": 9607,
+      "jobbik_miep": 3236
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 0,
+    "partok": {
+      "jobbik_miep": 8325,
+      "fidesz": 138058,
+      "mszp": 184166,
+      "_other": 3158,
+      "szdsz": 13986,
+      "mdf": 13865
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 0,
+    "partok": {
+      "mszp": 97772,
+      "_other": 4927,
+      "mdf": 10782,
+      "jobbik_miep": 3591,
+      "fidesz": 92628,
+      "szdsz": 11722
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 0,
+    "partok": {
+      "_other": 1780,
+      "mdf": 12465,
+      "szdsz": 13465,
+      "jobbik_miep": 4294,
+      "mszp": 98202,
+      "fidesz": 97199
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 0,
+    "partok": {
+      "jobbik_miep": 4775,
+      "szdsz": 12198,
+      "mdf": 13957,
+      "_other": 2265,
+      "mszp": 93360,
+      "fidesz": 121603
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 0,
+    "partok": {
+      "fidesz": 131592,
+      "_other": 3347,
+      "jobbik_miep": 5628,
+      "mszp": 109561,
+      "szdsz": 10891,
+      "mdf": 14830
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 0,
+    "partok": {
+      "_other": 1856,
+      "szdsz": 8736,
+      "mszp": 83814,
+      "fidesz": 63320,
+      "mdf": 7560,
+      "jobbik_miep": 5115
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 0,
+    "partok": {
+      "fidesz": 80373,
+      "_other": 2864,
+      "mszp": 95042,
+      "mdf": 10003,
+      "szdsz": 9761,
+      "jobbik_miep": 4183
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 0,
+    "partok": {
+      "_other": 1212,
+      "mdf": 7512,
+      "fidesz": 64094,
+      "jobbik_miep": 2526,
+      "szdsz": 10560,
+      "mszp": 82836
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 0,
+    "partok": {
+      "fidesz": 46902,
+      "szdsz": 4900,
+      "_other": 3856,
+      "mdf": 5369,
+      "jobbik_miep": 2466,
+      "mszp": 50732
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 0,
+    "partok": {
+      "_other": 6302,
+      "fidesz": 258007,
+      "mdf": 31937,
+      "szdsz": 45562,
+      "mszp": 253588,
+      "jobbik_miep": 18074
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 0,
+    "partok": {
+      "szdsz": 6929,
+      "mdf": 7168,
+      "jobbik_miep": 2811,
+      "_other": 1166,
+      "mszp": 73388,
+      "fidesz": 80260
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 0,
+    "partok": {
+      "_other": 2806,
+      "jobbik_miep": 4735,
+      "mdf": 11947,
+      "mszp": 130555,
+      "fidesz": 127641,
+      "szdsz": 9455
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 0,
+    "partok": {
+      "_other": 625,
+      "szdsz": 5966,
+      "mszp": 52643,
+      "jobbik_miep": 2383,
+      "mdf": 7751,
+      "fidesz": 60592
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 0,
+    "partok": {
+      "szdsz": 8437,
+      "mszp": 52749,
+      "fidesz": 75239,
+      "mdf": 8554,
+      "jobbik_miep": 2697,
+      "_other": 304
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 0,
+    "partok": {
+      "mszp": 80545,
+      "fidesz": 94437,
+      "szdsz": 11301,
+      "mdf": 11206,
+      "jobbik_miep": 3461,
+      "_other": 1208
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 0,
+    "partok": {
+      "jobbik_miep": 3276,
+      "mdf": 9324,
+      "mszp": 59647,
+      "_other": 199,
+      "szdsz": 8131,
+      "fidesz": 79524
+    }
+  }
+]
