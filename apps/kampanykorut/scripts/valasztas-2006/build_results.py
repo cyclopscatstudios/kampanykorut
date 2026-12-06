@@ -69,6 +69,9 @@ LIST_PARTIES = [
 ]
 
 OTHER = "_other"
+# Every party of the 2010 campaign gets a (zero) entry, so swings reach the
+# districts where it had no candidate in 2006 (and LMP, which did not exist yet).
+CAMPAIGN_PARTIES = ["fidesz", "mszp", "jobbik_miep", "mdf", "szdsz", "lmp"]
 
 
 def rows(path):
@@ -112,7 +115,7 @@ def split_joint(votes, parties, list_votes):
     return zip(parties, shares)
 
 
-def districts(folder, county_lists):
+def districts(folder, county_lists, all_parties=True):
     out = []
     for path in sorted(folder.glob("ejk*.htm")):
         maz, oevk = int(path.stem[3:5]), int(path.stem[5:7])
@@ -127,6 +130,8 @@ def districts(folder, county_lists):
                 continue
             pid = CANDIDATE_PARTIES.get(support, OTHER)
             votes[pid] = votes.get(pid, 0) + number(v)
+        if all_parties:
+            votes = {**dict.fromkeys(CAMPAIGN_PARTIES, 0), **votes}
         out.append(
             {
                 "megyekod": maz,
@@ -148,6 +153,7 @@ def lists(folder):
         for name, v, _ in results(rows(path), ["Lista neve", "Kapott érvényes szavazat"]):
             pid = list_party(name)
             votes[pid] = votes.get(pid, 0) + number(v)
+        votes = {**dict.fromkeys(CAMPAIGN_PARTIES, 0), **votes}
         out.append({"megyekod": maz, "megye": COUNTY_NAMES[maz], "oevk": 0, "partok": votes})
     return out
 
@@ -163,7 +169,7 @@ def main():
     county_lists = {row["megyekod"]: row["partok"] for row in list_rows}
     write(CAMPAIGN / "oevk_constituency_results.json", districts(folder / "round1", county_lists))
     write(CAMPAIGN / "oevk_list_results.json", list_rows)
-    write(SECOND_ROUND, districts(folder / "round2", county_lists))
+    write(SECOND_ROUND, districts(folder / "round2", county_lists, all_parties=False))
     totals = {}
     for row in list_rows:
         for pid, v in row["partok"].items():
