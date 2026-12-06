@@ -1430,6 +1430,34 @@ describe("validateCampaign", () => {
     });
   });
 
+  describe("replace-player-candidate event effect", () => {
+    const issues = (candidateId: string) =>
+      validate((f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          {
+            id: "swap",
+            conditions: [
+              {
+                if: { type: "turn", min: 1 },
+                effects: [{ type: "replace-player-candidate", candidateId }],
+              },
+            ],
+          },
+        ];
+      }).map((d) => `${d.code}@${d.path}`);
+
+    it("accepts a main candidate of a playable side", () => {
+      expect(issues("candidate_a")).toEqual([]);
+    });
+
+    it("rejects an unknown candidate", () => {
+      expect(issues("nobody")).toEqual([
+        "unknown-candidate@/0/conditions/0/effects/0/candidateId",
+      ]);
+    });
+  });
+
   describe("withdraw-candidate event effect", () => {
     const withdraw = (patch: object = {}) => ({
       type: "withdraw-candidate",

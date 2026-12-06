@@ -32,6 +32,11 @@ export interface SplitPartyEffect {
   fromByMegye?: Record<string, Record<string, number>>;
 }
 
+export interface ReplacePlayerCandidateEffect {
+  type: "replace-player-candidate";
+  candidateId: string;
+}
+
 export interface SetRelationEffect extends RelationStanding {
   type: "set-relation";
   relationId: string;
@@ -51,6 +56,7 @@ export type CampaignEventEffect =
   | WithdrawCandidateEffect
   | WithdrawDistrictCandidatesEffect
   | SplitPartyEffect
+  | ReplacePlayerCandidateEffect
   | RelationEffect;
 
 export interface CampaignEventBranch {
