@@ -4,6 +4,7 @@ import {
   CampaignEventState,
   CampaignState,
   CandidateStatus,
+  PlayerSide,
 } from "@shared/types";
 
 export function getCandidateStatus(
@@ -11,6 +12,12 @@ export function getCandidateStatus(
   candidateId: string,
 ): CandidateStatus {
   return state.candidates?.[candidateId]?.status ?? "active";
+}
+
+export function getActiveCandidateId(
+  playerSide: PlayerSide | undefined,
+): string | undefined {
+  return playerSide?.activeCandidateId ?? playerSide?.candidateId;
 }
 
 export function getInactiveCandidateIds(

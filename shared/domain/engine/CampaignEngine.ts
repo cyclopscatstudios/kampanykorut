@@ -945,6 +945,16 @@ export class CampaignEngine {
       } else if (effect.type === "split-party") {
         flush();
         current = this.splitParty(current, effect);
+      } else if (effect.type === "replace-player-candidate") {
+        if (current.playerSide) {
+          current = {
+            ...current,
+            playerSide: {
+              ...current.playerSide,
+              activeCandidateId: effect.candidateId,
+            },
+          };
+        }
       } else if (
         effect.type === "set-relation" ||
         effect.type === "shift-relation"

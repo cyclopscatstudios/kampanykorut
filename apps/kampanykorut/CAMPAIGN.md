@@ -382,6 +382,16 @@ In one step it marks the candidate `inactive` (with `reason`, default `"withdraw
 
 From then on the candidate cannot win, receives no votes from answer effects, strategy rewards or later events (their keys are dropped from those effects), and is left out of the polls. The player's own candidate is never withdrawn: a branch that withdraws a playable candidate must exclude the player with `{ "not": { "type": "player-candidate", "candidateId": … } }` directly in the branch condition or in its top-level `and`, otherwise the validator reports `withdraw-playable-candidate`. The engine also skips such a withdrawal if it would hit the player's candidate. The ratios in the example above are a design placeholder, not historical data.
 
+##### Replacing the player's candidate
+
+A `replace-player-candidate` effect hands the player's campaign to another main candidate of the same side, for example when a party replaces its candidate for prime minister mid-campaign:
+
+```json
+{ "type": "replace-player-candidate", "candidateId": "orban_viktor" }
+```
+
+`candidateId` must be one of the side's `mainCandidates`; it does not need to be in `playableCandidates`, so the new face cannot be picked in the menu. From then on the portrait, the slogan, the campaign badge and the share card show the new candidate (`playerSide.activeCandidateId` in the saved state). The questions, events, advisors and end results keep coming from the originally chosen candidate's files, and the `player-candidate` condition still matches the chosen candidate: branch later content with an `event-triggered` condition on the event that made the swap.
+
 ##### Relation changes
 
 An event branch can change a relation from the political config. Most changes should add up, so a `shift-relation` moves the relation's hidden score by `steps` instead of replacing it:

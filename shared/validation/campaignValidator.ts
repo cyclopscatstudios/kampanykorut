@@ -2153,6 +2153,20 @@ function checkEventEffects(
       checkDistrictWithdrawEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "split-party") {
       checkSplitEffect(ctx, file, effectPath, effect);
+    } else if (isObject(effect) && effect.type === "replace-player-candidate") {
+      if (
+        typeof effect.candidateId !== "string" ||
+        !ctx.playableCandidates.has(effect.candidateId)
+      ) {
+        report(
+          ctx,
+          "error",
+          "unknown-candidate",
+          file,
+          `${effectPath}/candidateId`,
+          `candidateId must be a main candidate of a playable side (got "${String(effect.candidateId)}")`,
+        );
+      }
     } else if (isObject(effect) && effect.type === "shift-relation") {
       checkRelationId(ctx, file, effectPath, effect);
       if (
