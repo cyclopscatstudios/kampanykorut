@@ -1,4 +1,4 @@
-# Az Orbán-faktor: győztes utak
+# Orbán-faktor: győztes utak
 
 Minden fókuszúthoz egy válaszsor, amellyel mind a 3 fókusz teljesül, és létrejön a kormány. A `winningPaths.test.ts` ezeket játssza végig. Hangolás után: `UPDATE_WINNING_PATHS=1 yarn test winningPaths`.
 
