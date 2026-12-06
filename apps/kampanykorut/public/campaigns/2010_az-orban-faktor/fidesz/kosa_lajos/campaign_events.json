@@ -42,7 +42,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa kormányváltó hangja tetszik a megyei elnököknek."
+            "description": "A kormányváltó hangod tetszik a megyei elnököknek."
           }
         ]
       },
@@ -57,7 +57,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Az elnökség egyhangúlag megerősíti Kósát."
+            "description": "Az elnökség egyhangúlag megerősít."
           },
           {
             "type": "shift-relation",
@@ -78,7 +78,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "A megyei elnökök Kósa emberének érzik magukat."
+            "description": "A megyei elnökök a te embereidnek érzik magukat."
           },
           {
             "type": "shift-relation",
@@ -106,7 +106,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 2,
-            "description": "Kósa saját emberei viszik a kampányt."
+            "description": "A saját embereid viszik a kampányt."
           },
           {
             "type": "shift-relation",
@@ -148,7 +148,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -2,
-            "description": "A sajtó szerint a kampányt nem Kósa irányítja."
+            "description": "A sajtó szerint nem te irányítod a kampányt."
           },
           {
             "type": "shift-relation",
@@ -169,7 +169,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa mögött kormányképes program áll."
+            "description": "Kormányképes program áll mögötted."
           },
           {
             "type": "shift-relation",
@@ -203,13 +203,13 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa nem hagyta szó nélkül a kritikát."
+            "description": "Nem hagytad szó nélkül a kritikát."
           },
           {
             "type": "shift-relation",
             "relationId": "orbanista_lojalitas",
             "steps": -1,
-            "description": "Kövér hívei sértőnek tartják a választ."
+            "description": "Kövér hívei sértőnek tartják a válaszodat."
           }
         ]
       },
@@ -251,7 +251,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "Kósa helyett más rendezi az ügyet."
+            "description": "Helyetted más rendezi az ügyet."
           }
         ]
       },
@@ -407,7 +407,7 @@
             "type": "shift-relation",
             "relationId": "orbanista_lojalitas",
             "steps": 2,
-            "description": "A körök tagjai tapsolnak Kósának."
+            "description": "A körök tagjai megtapsolnak."
           }
         ]
       },
@@ -428,7 +428,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "A körök saját vezetőiket követik, nem Kósát."
+            "description": "A körök saját vezetőiket követik, nem téged."
           }
         ]
       },
@@ -449,7 +449,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa a saját pártját építi."
+            "description": "A saját pártodat építed."
           },
           {
             "type": "shift-relation",
@@ -534,7 +534,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "A párt szerint Kósa túl sokat ígér."
+            "description": "A párt szerint túl sokat ígérsz."
           },
           {
             "type": "shift-relation",
@@ -561,7 +561,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa keménynek mutatja magát."
+            "description": "Keménynek mutatod magad."
           },
           {
             "type": "shift-relation",
@@ -654,7 +654,7 @@
   },
   {
     "id": "kosa_orszagjaras_viszonyok",
-    "label": "Kósa országjárása (viszonyok)",
+    "label": "Országjárás (viszonyok)",
     "once": true,
     "conditions": [
       {
@@ -668,7 +668,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa minden megyében személyesen jelen van."
+            "description": "Minden megyében személyesen ott vagy."
           }
         ]
       },
@@ -683,7 +683,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa arca ismertté válik."
+            "description": "Az arcod ismertté válik."
           }
         ]
       },
@@ -725,7 +725,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa polgármesteri eredményei meggyőzőek."
+            "description": "A polgármesteri eredményeid meggyőzőek."
           },
           {
             "type": "shift-relation",
@@ -890,7 +890,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa higgadt, kormányzóképes politikusnak tűnik."
+            "description": "Higgadt, kormányzóképes politikusnak tűnsz."
           }
         ]
       },
@@ -927,7 +927,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa saját útját járja."
+            "description": "A saját utadat járod."
           },
           {
             "type": "shift-relation",
@@ -960,7 +960,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "Kósa Orbán árnyékában marad."
+            "description": "Orbán árnyékában maradsz."
           }
         ]
       },
@@ -981,7 +981,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa nem hátrál."
+            "description": "Nem hátrálsz."
           }
         ]
       },
@@ -1024,7 +1024,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "Kósa nem tudta átvinni az akaratát."
+            "description": "Nem tudtad átvinni az akaratodat."
           },
           {
             "type": "shift-relation",
@@ -1045,7 +1045,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa saját jelöltjei indulnak."
+            "description": "A saját jelöltjeid indulnak."
           },
           {
             "type": "shift-relation",
@@ -1115,7 +1115,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa nem fél az összevetéstől."
+            "description": "Nem félsz az összevetéstől."
           },
           {
             "type": "shift-relation",
@@ -1136,7 +1136,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa a kormányváltásról beszél, nem Orbánról."
+            "description": "A kormányváltásról beszélsz, nem Orbánról."
           }
         ]
       },
@@ -1157,7 +1157,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -2,
-            "description": "A sajtó szerint Kósa átadja a színpadot."
+            "description": "A sajtó szerint átadod a színpadot."
           }
         ]
       },
@@ -1184,7 +1184,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "A kampány Orbánról szól, nem Kósáról."
+            "description": "A kampány Orbánról szól, nem rólad."
           }
         ]
       }
@@ -1308,7 +1308,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": 1,
-            "description": "Kósa egyedül áll a kampány élén."
+            "description": "Egyedül állsz a kampány élén."
           },
           {
             "type": "shift-relation",
@@ -1341,7 +1341,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "Kósa csak egy a sok közül."
+            "description": "Csak egy vagy a sok közül."
           }
         ]
       }
@@ -1507,7 +1507,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "A felmérések szerint Kósával nem lehet nyerni."
+            "description": "A felmérések szerint veled nem lehet nyerni."
           }
         ]
       }
@@ -1573,7 +1573,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -2,
-            "description": "Az orbánisták nyíltan Kósa ellen dolgoznak."
+            "description": "Az orbánisták nyíltan ellened dolgoznak."
           }
         ]
       },
@@ -1596,7 +1596,7 @@
             "type": "shift-relation",
             "relationId": "kosa_tekintely",
             "steps": -1,
-            "description": "Az orbánisták a háttérben gyengítik Kósát."
+            "description": "Az orbánisták a háttérben gyengítenek."
           }
         ]
       }

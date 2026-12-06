@@ -2,23 +2,23 @@
   {
     "id": "vereseg_masnapja",
     "title": "A vereség másnapja",
-    "question": "2009. június 8. Az MSZP 37 százalékkal megnyerte az európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második. A Jobbik–MIÉP 17 százalékot kapott. Az elnökség Kósa Lajost kérte fel miniszterelnök-jelöltnek. Mivel lép először a nyilvánosság elé?",
+    "question": "2009. június 8. Az MSZP 37 százalékkal megnyerte az európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második lett, a Jobbik–MIÉP 17 százalékot kapott. Az elnökség téged kér fel miniszterelnök-jelöltnek. Mivel lépsz először a nyilvánosság elé?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Egyeztetésre hívja a jobboldali pártok vezetőit."
+        "label": "Egyeztetésre hívom a jobboldali pártok vezetőit."
       },
       {
         "id": "B",
-        "label": "Az MSZP válságkezelését támadja, a többi pártról nem beszél."
+        "label": "Az MSZP válságkezelését támadom, a többi pártról nem beszélek."
       },
       {
         "id": "C",
-        "label": "Vállalja a vereség felelősségét, és lemondást ajánl fel az elnökségnek."
+        "label": "Vállalom a vereség felelősségét, és felajánlom a lemondásomat az elnökségnek."
       },
       {
         "id": "D",
-        "label": "Debrecenbe hívja a megyei elnököket, és velük ír új programot."
+        "label": "Debrecenbe hívom a megyei elnököket, és velük írok új programot."
       }
     ]
   },
@@ -29,7 +29,7 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa debreceni csapatára, amely a Lendvay utcába költözik."
+        "label": "A debreceni csapatomra, amely a Lendvay utcába költözik."
       },
       {
         "id": "B",
@@ -37,7 +37,7 @@
       },
       {
         "id": "C",
-        "label": "Kövér Lászlóra, kampányfőnökként."
+        "label": "Kövér Lászlót kérem fel kampányfőnöknek."
       },
       {
         "id": "D",
@@ -52,53 +52,53 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa nyilvánosan válaszol: a párt vezére a választók bizalma."
+        "label": "Nyilvánosan válaszolok: a párt vezére a választók bizalma."
       },
       {
         "id": "B",
-        "label": "Az elnökség fegyelmi eljárást indít Kövér ellen."
+        "label": "Fegyelmi eljárást kezdeményezek Kövér ellen az elnökségben."
       },
       {
         "id": "C",
-        "label": "Pokorni négyszemközti egyeztetésre hívja Kövért."
+        "label": "Megkérem Pokornit, hogy beszéljen négyszemközt Kövérrel."
       },
       {
         "id": "D",
-        "label": "Kósa felajánlja Kövérnek a házelnök-jelöltséget."
+        "label": "Felajánlom Kövérnek a házelnök-jelöltséget."
       }
     ]
   },
   {
     "id": "garda_itelet",
     "title": "A Gárda feloszlatása",
-    "question": "Július 2-án a Fővárosi Ítélőtábla jogerősen feloszlatja a Magyar Gárdát. A Jobbik tüntetést szervez, a kormány a Fidesztől is állásfoglalást vár. Mit mond a Fidesz?",
+    "question": "Július 2-án a Fővárosi Ítélőtábla jogerősen feloszlatja a Magyar Gárdát. A Jobbik tüntetést szervez, a kormány a Fidesztől is állásfoglalást vár. Mit mondasz?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Üdvözli az ítéletet, és a Jobbikot nevezi felelősnek."
+        "label": "Üdvözlöm az ítéletet, és a Jobbikot nevezem felelősnek."
       },
       {
         "id": "B",
-        "label": "Azt mondja, bírósági ítéletet nem kommentál."
+        "label": "Azt mondom, bírósági ítéletet nem kommentálok."
       },
       {
         "id": "C",
-        "label": "Azt mondja, a kormány a Gárdával tereli el a figyelmet a válságról."
+        "label": "Azt mondom, a kormány a Gárdával tereli el a figyelmet a válságról."
       },
       {
         "id": "D",
-        "label": "Kósa Miskolcon az együttélésről és a közbiztonságról tart beszédet."
+        "label": "Miskolcon az együttélésről és a közbiztonságról tartok beszédet."
       }
     ]
   },
   {
     "id": "valsagkezeles",
     "title": "Válságkezelés",
-    "question": "Augusztus. A forint gyengül, a kormány újabb megszorításokat jelent be az IMF-hitel feltételeként. A közvélemény a Fidesz alternatíváját kérdezi. Mit állítasz a középpontba?",
+    "question": "Augusztus. A forint gyengül, Gyurcsány Ferenc kormánya újabb megszorításokat jelent be az IMF-hitel feltételeként. A közvélemény a Fidesz alternatíváját kérdezi. Mit állítasz a középpontba?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Adócsökkentést a kis- és középvállalkozásoknak."
+        "label": "Adócsökkentést ígérek a kis- és középvállalkozásoknak."
       },
       {
         "id": "B",
@@ -106,11 +106,11 @@
       },
       {
         "id": "C",
-        "label": "Elfogadja az IMF-keretet, de más elosztást javasol."
+        "label": "Elfogadom az IMF-keretet, de más elosztást javaslok."
       },
       {
         "id": "D",
-        "label": "Népszavazást kezdeményez a megszorítások ellen."
+        "label": "Népszavazást kezdeményezek a megszorítások ellen."
       }
     ]
   },
@@ -121,19 +121,19 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa elmegy a debreceni találkozóra, és beszédet mond."
+        "label": "Elmegyek a debreceni találkozóra, és beszédet mondok."
       },
       {
         "id": "B",
-        "label": "A párt befogadja a köröket a kampányszervezetbe."
+        "label": "Befogadom a köröket a kampányszervezetbe."
       },
       {
         "id": "C",
-        "label": "A párt elhatárolódik, a tagok ne vegyenek részt."
+        "label": "Elhatárolódom tőlük, és kérem a párttagokat, hogy ne menjenek el."
       },
       {
         "id": "D",
-        "label": "Nem foglalkozik velük."
+        "label": "Nem foglalkozom velük."
       }
     ]
   },
@@ -144,19 +144,19 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Mindkét kérést teljesíti."
+        "label": "Mindkét kérését teljesítem."
       },
       {
         "id": "B",
-        "label": "Több listahelyet ad, külön frakciót nem."
+        "label": "Több listahelyet adok, külön frakciót nem."
       },
       {
         "id": "C",
-        "label": "Semjénnek miniszterelnök-helyettesi posztot ígér."
+        "label": "Miniszterelnök-helyettesi posztot ígérek neki."
       },
       {
         "id": "D",
-        "label": "Elutasítja: a KDNP a közös lista része, többet nem kap."
+        "label": "Elutasítom: a KDNP a közös lista része, többet nem kap."
       }
     ]
   },
@@ -167,26 +167,26 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Elfogadja a feltételeket, közös egyeztető bizottságot hoz létre."
+        "label": "Elfogadom a feltételeit, és közös egyeztető bizottságot hozok létre."
       },
       {
         "id": "B",
-        "label": "Csak a szoros körzetekről tárgyal, feltételek nélkül."
+        "label": "Csak a szoros körzetekről tárgyalok, feltételek nélkül."
       },
       {
         "id": "C",
-        "label": "Azt üzeni, az MDF-szavazók maguktól is a Fideszre szavaznak."
+        "label": "Azt üzenem, hogy az MDF szavazói maguktól is a Fideszre szavaznak."
       },
       {
         "id": "D",
-        "label": "Néhány MDF-es politikusnak helyet ajánl a Fidesz listáján."
+        "label": "Néhány MDF-es politikusnak helyet ajánlok a Fidesz listáján."
       }
     ]
   },
   {
     "id": "kosa_orszagjaras",
-    "title": "Kósa országjárása",
-    "question": "Ősz. A kampánystáb szerint Kósát a választók fele nem ismeri. Hogyan mutatod be az országnak?",
+    "title": "Országjárás",
+    "question": "Ősz. A kampánystáb szerint a választók fele nem ismer. Hogyan mutatkozol be az országnak?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -202,37 +202,37 @@
       },
       {
         "id": "D",
-        "label": "Debreceni modellvárosi bemutatókkal országszerte."
+        "label": "Országszerte bemutatom, mit csináltunk Debrecenben."
       }
     ]
   },
   {
     "id": "csurka_vona",
     "title": "Csurka és Vona",
-    "question": "November. Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a Fidesz véleményét kérdezi. Mit teszel?",
+    "question": "November. Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa Csurkát idős nemzeti politikusként méltatja."
+        "label": "Csurkát idős nemzeti politikusként méltatom."
       },
       {
         "id": "B",
-        "label": "Fideszes szervezők felkeresik a MIÉP helyi vezetőit."
+        "label": "Fideszes szervezőket küldök a MIÉP helyi vezetőihez."
       },
       {
         "id": "C",
-        "label": "Nem szól bele."
+        "label": "Nem szólok bele."
       },
       {
         "id": "D",
-        "label": "Azt mondja, mindkét párt alkalmatlan a kormányzásra."
+        "label": "Azt mondom, mindkét párt alkalmatlan a kormányzásra."
       }
     ]
   },
   {
     "id": "devizahitelek",
     "title": "A devizahitelesek",
-    "question": "A svájci frank árfolyama új csúcson, százezrek törlesztőrészlete nő. A Fidesz-frakció javaslatot készít. Mit nyújt be?",
+    "question": "A svájci frank árfolyama új csúcson, százezrek törlesztőrészlete nő. A Fidesz-frakció javaslatot készít. Mit nyújtatsz be?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -244,7 +244,7 @@
       },
       {
         "id": "C",
-        "label": "Megállapodást ígér a bankszövetséggel."
+        "label": "Megállapodást ígérek a bankszövetséggel."
       },
       {
         "id": "D",
@@ -255,53 +255,53 @@
   {
     "id": "bkv_botrany",
     "title": "A BKV-ügy",
-    "question": "December. Kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használja a kampány?",
+    "question": "December. Kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Parlamenti vizsgálóbizottságot kezdeményez."
+        "label": "Parlamenti vizsgálóbizottságot kezdeményezek."
       },
       {
         "id": "B",
-        "label": "Országos plakátkampányt indít a „lopott milliárdokról”."
+        "label": "Országos plakátkampányt indítok a „lopott milliárdokról”."
       },
       {
         "id": "C",
-        "label": "Feljelentést tesz, és a bíróságra bízza."
+        "label": "Feljelentést teszek, és a bíróságra bízom."
       },
       {
         "id": "D",
-        "label": "Közös sajtótájékoztatót tart az MDF-fel."
+        "label": "Közös sajtótájékoztatót tartok az MDF-fel."
       }
     ]
   },
   {
     "id": "kosa_orban",
     "title": "Kósa vagy Orbán?",
-    "question": "A jobboldali lapok cikksorozatban hasonlítják össze Kósát Orbán Viktorral. Az egyik címlap: „Hol van a vezér?” Hogyan reagál a kampány?",
+    "question": "A jobboldali lapok cikksorozatban hasonlítanak össze Orbán Viktorral. Az egyik címlap: „Hol van a vezér?” Hogyan reagálsz?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa interjút ad: nem akar Orbán Viktor lenni."
+        "label": "Interjút adok: nem akarok Orbán Viktor lenni."
       },
       {
         "id": "B",
-        "label": "Kósa Orbán érdemeit méltatja, és a közös múltjukról beszél."
+        "label": "Orbán érdemeiről és a közös múltunkról beszélek."
       },
       {
         "id": "C",
-        "label": "A kampány leállítja a hirdetéseit ezekben a lapokban."
+        "label": "Leállítom a kampány hirdetéseit ezekben a lapokban."
       },
       {
         "id": "D",
-        "label": "Nem reagál."
+        "label": "Nem reagálok."
       }
     ]
   },
   {
     "id": "jeloltallitas",
     "title": "Jelöltállítás",
-    "question": "December vége. El kell dönteni a 176 egyéni körzet jelöltjeit. A megyei elnökök a régi jelölteket akarják, Kósa új arcokat. Hogyan döntesz?",
+    "question": "December vége. El kell dönteni a 176 egyéni körzet jelöltjeit. A megyei elnökök a régi jelölteket akarják, te új arcokat. Hogyan döntesz?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -309,38 +309,38 @@
       },
       {
         "id": "B",
-        "label": "Minden harmadik körzetben új, fiatal jelöltet indít."
+        "label": "Minden harmadik körzetben új, fiatal jelöltet indítok."
       },
       {
         "id": "C",
-        "label": "Előválasztást tart a vitatott körzetekben."
+        "label": "Előválasztást tartok a vitatott körzetekben."
       },
       {
         "id": "D",
-        "label": "Húsz szoros körzetet az MDF jelöltjeinek hagy."
+        "label": "Húsz szoros körzetet az MDF jelöltjeinek hagyok."
       }
     ]
   },
   {
     "id": "orban_beszede",
     "title": "Orbán beszéde",
-    "question": "2010. január. Orbán Viktor egy polgári köri találkozón a nemzeti egységről beszél: „A jobboldal szétesett, és ennek ára van.” A beszédet a közmédia is közvetíti. Mit tesz a kampány?",
+    "question": "2010. január. Orbán Viktor egy polgári köri találkozón a nemzeti egységről beszél: „A jobboldal szétesett, és ennek ára van.” A beszédet a közmédia is közvetíti. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa nyilvános vitára hívja Orbánt."
+        "label": "Nyilvános vitára hívom Orbánt."
       },
       {
         "id": "B",
-        "label": "Kósa azt mondja, a jobboldal közös ellenfele az MSZP-kormány."
+        "label": "Azt mondom, a jobboldal közös ellenfele az MSZP-kormány."
       },
       {
         "id": "C",
-        "label": "Kósa meghívja Orbánt a kampányzáró nagygyűlésre."
+        "label": "Meghívom Orbánt a kampányzáró nagygyűlésre."
       },
       {
         "id": "D",
-        "label": "Hirdetésekben figyelmeztet Orbán visszatérésére."
+        "label": "Hirdetésekben figyelmeztetek Orbán visszatérésére."
       }
     ]
   }

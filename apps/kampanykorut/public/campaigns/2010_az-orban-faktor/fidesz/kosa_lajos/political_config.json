@@ -6,7 +6,7 @@
       "title": "Mérsékelt gyűjtőpárt",
       "icon": "shield-check",
       "summary": "Kormányváltás nyugodt hangon",
-      "description": "A Fidesz a válságban kormányképes, higgadt alternatíva. A bizonytalan és az MDF-hez húzó szavazóknak szól; a mozgalmi szárny szerint túl óvatos.",
+      "description": "A válságban kormányképes, higgadt alternatívát kínálsz. A bizonytalan és az MDF-hez húzó szavazóknak szól; a mozgalmi szárny szerint túl óvatos.",
       "completeWhen": {
         "and": [
           {
@@ -42,7 +42,7 @@
       "title": "Nemzeti fordulat",
       "icon": "flag-fill",
       "summary": "A radikális szavazók visszahívása",
-      "description": "A Fidesz a nemzeti oldal természetes otthona. A Jobbikhoz pártolt szavazókat hívja vissza, az MDF viszont távolodik.",
+      "description": "A Fideszt a nemzeti oldal természetes otthonaként mutatod be. A Jobbikhoz pártolt szavazókat hívod vissza, az MDF viszont távolodik.",
       "completeWhen": {
         "and": [
           {
@@ -77,7 +77,7 @@
       "title": "Polgári centrum",
       "icon": "bank",
       "summary": "Szövetség a mérsékelt jobboldallal",
-      "description": "A Fidesz az MDF-fel együtt építi újra a polgári oldalt. A második fordulóban ez sokat érhet, a régi gárda azonban idegennek érzi.",
+      "description": "Az MDF-fel együtt építed újra a polgári oldalt. A második fordulóban ez sokat érhet, a régi gárda azonban idegennek érzi.",
       "completeWhen": {
         "and": [
           {
@@ -106,7 +106,7 @@
       "title": "Kósa a vezér",
       "icon": "person-badge",
       "summary": "Egy arc, egy hang",
-      "description": "A kampány Kósa Lajosra épül, a döntéseket ő hozza. Ha megerősödik, a párt kiáll mögötte; a háttérbe szorított régi vezetők figyelnek.",
+      "description": "A kampány rád épül, a döntéseket te hozod. Ha megerősödsz, a párt kiáll mögötted; a háttérbe szorított régi vezetők figyelnek.",
       "completeWhen": {
         "and": [
           {
@@ -170,7 +170,7 @@
       "title": "Nyílt harc",
       "icon": "lightning",
       "summary": "Kemény elhatárolódás a Jobbiktól",
-      "description": "A Fidesz nyíltan szembeszáll a radikálisokkal. Az MDF értékeli, a radikális tábor viszont összezár.",
+      "description": "Nyíltan szembeszállsz a radikálisokkal. Az MDF értékeli, a radikális tábor viszont összezár.",
       "completeWhen": {
         "and": [
           {
@@ -200,7 +200,7 @@
       "title": "Ékverés",
       "icon": "scissors",
       "summary": "Csurka és Vona szétválasztása",
-      "description": "A Fidesz a Jobbik és a MIÉP közötti feszültséget használja ki. Ha a szövetség felbomlik, a radikális tábor meggyengül.",
+      "description": "A Jobbik és a MIÉP közötti feszültséget használod ki. Ha a szövetség felbomlik, a radikális tábor meggyengül.",
       "completeWhen": {
         "type": "event-triggered",
         "eventId": "miep_kivalas"
@@ -220,7 +220,7 @@
       "title": "Csak az MSZP",
       "icon": "bullseye",
       "summary": "A radikálisokról nem beszél",
-      "description": "A kampány egyetlen ellenfele a kormánypárt. A radikálisokkal nem foglalkozik, ők maradnak, ahol vannak.",
+      "description": "A kampány egyetlen ellenfele a kormánypárt. A radikálisokkal nem foglalkozol, ők maradnak, ahol vannak.",
       "completeWhen": {
         "and": [
           {
@@ -284,12 +284,12 @@
   "relations": [
     {
       "id": "kosa_tekintely",
-      "name": "Kósa Lajos tekintélye",
+      "name": "Tekintélyed a pártban",
       "groupId": "fidesz_belul",
       "icon": "person-badge",
       "tone": "calm",
       "label": "Próbaidőn",
-      "description": "A párt elfogadta jelöltnek, de még nem ő a vezér.",
+      "description": "A párt elfogadott jelöltnek, de még nem te vagy a vezér.",
       "labels": {
         "good": "Vitathatatlan vezér",
         "calm": "Próbaidőn",
