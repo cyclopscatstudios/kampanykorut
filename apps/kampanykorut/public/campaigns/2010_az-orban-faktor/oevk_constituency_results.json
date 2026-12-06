@@ -9,7 +9,9 @@
       "fidesz": 16164,
       "szdsz": 14824,
       "mdf": 1571,
-      "jobbik_miep": 899
+      "jobbik_miep": 899,
+      "mszp": 0,
+      "lmp": 0
     }
   },
   {
@@ -23,7 +25,8 @@
       "mszp": 15062,
       "szdsz": 4595,
       "mdf": 1982,
-      "jobbik_miep": 1409
+      "jobbik_miep": 1409,
+      "lmp": 0
     }
   },
   {
@@ -38,7 +41,8 @@
       "szdsz": 3854,
       "mdf": 1686,
       "jobbik_miep": 881,
-      "_other": 300
+      "_other": 300,
+      "lmp": 0
     }
   },
   {
@@ -52,7 +56,8 @@
       "fidesz": 15905,
       "szdsz": 4932,
       "mdf": 2193,
-      "jobbik_miep": 1280
+      "jobbik_miep": 1280,
+      "lmp": 0
     }
   },
   {
@@ -67,7 +72,8 @@
       "mdf": 4151,
       "szdsz": 3702,
       "jobbik_miep": 997,
-      "_other": 290
+      "_other": 290,
+      "lmp": 0
     }
   },
   {
@@ -81,7 +87,8 @@
       "fidesz": 9672,
       "szdsz": 2069,
       "mdf": 1637,
-      "jobbik_miep": 1023
+      "jobbik_miep": 1023,
+      "lmp": 0
     }
   },
   {
@@ -94,7 +101,9 @@
       "fidesz": 9987,
       "mszp": 7915,
       "szdsz": 5760,
-      "jobbik_miep": 868
+      "jobbik_miep": 868,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -109,7 +118,8 @@
       "szdsz": 3299,
       "mdf": 993,
       "jobbik_miep": 641,
-      "_other": 318
+      "_other": 318,
+      "lmp": 0
     }
   },
   {
@@ -123,7 +133,8 @@
       "fidesz": 7969,
       "szdsz": 3721,
       "mdf": 1072,
-      "jobbik_miep": 748
+      "jobbik_miep": 748,
+      "lmp": 0
     }
   },
   {
@@ -136,7 +147,9 @@
       "mszp": 8914,
       "fidesz": 8184,
       "szdsz": 2842,
-      "mdf": 976
+      "mdf": 976,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -151,7 +164,8 @@
       "szdsz": 4946,
       "mdf": 1114,
       "jobbik_miep": 805,
-      "_other": 242
+      "_other": 242,
+      "lmp": 0
     }
   },
   {
@@ -165,7 +179,9 @@
       "mszp": 7514,
       "szdsz": 4859,
       "mdf": 754,
-      "_other": 153
+      "_other": 153,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -179,7 +195,9 @@
       "fidesz": 7627,
       "szdsz": 1780,
       "mdf": 1146,
-      "_other": 241
+      "_other": 241,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -193,7 +211,9 @@
       "fidesz": 10474,
       "szdsz": 1944,
       "mdf": 1067,
-      "_other": 268
+      "_other": 268,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -208,7 +228,8 @@
       "szdsz": 2949,
       "mdf": 2858,
       "jobbik_miep": 643,
-      "_other": 147
+      "_other": 147,
+      "lmp": 0
     }
   },
   {
@@ -222,7 +243,8 @@
       "fidesz": 11044,
       "szdsz": 2421,
       "mdf": 1556,
-      "jobbik_miep": 1114
+      "jobbik_miep": 1114,
+      "lmp": 0
     }
   },
   {
@@ -236,7 +258,8 @@
       "mszp": 11272,
       "szdsz": 2834,
       "mdf": 1397,
-      "jobbik_miep": 996
+      "jobbik_miep": 996,
+      "lmp": 0
     }
   },
   {
@@ -250,7 +273,8 @@
       "mszp": 12572,
       "szdsz": 5316,
       "mdf": 2105,
-      "jobbik_miep": 1205
+      "jobbik_miep": 1205,
+      "lmp": 0
     }
   },
   {
@@ -264,7 +288,8 @@
       "fidesz": 8196,
       "szdsz": 4883,
       "mdf": 1284,
-      "jobbik_miep": 660
+      "jobbik_miep": 660,
+      "lmp": 0
     }
   },
   {
@@ -279,7 +304,8 @@
       "szdsz": 2187,
       "mdf": 1005,
       "jobbik_miep": 844,
-      "_other": 203
+      "_other": 203,
+      "lmp": 0
     }
   },
   {
@@ -292,7 +318,9 @@
       "mszp": 13974,
       "fidesz": 13847,
       "szdsz": 4548,
-      "mdf": 1558
+      "mdf": 1558,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -306,7 +334,8 @@
       "fidesz": 11807,
       "szdsz": 4280,
       "mdf": 1802,
-      "jobbik_miep": 1083
+      "jobbik_miep": 1083,
+      "lmp": 0
     }
   },
   {
@@ -320,7 +349,8 @@
       "fidesz": 9633,
       "szdsz": 1965,
       "mdf": 1387,
-      "jobbik_miep": 864
+      "jobbik_miep": 864,
+      "lmp": 0
     }
   },
   {
@@ -334,7 +364,8 @@
       "fidesz": 16766,
       "szdsz": 3205,
       "mdf": 2608,
-      "jobbik_miep": 1611
+      "jobbik_miep": 1611,
+      "lmp": 0
     }
   },
   {
@@ -349,7 +380,8 @@
       "szdsz": 4133,
       "_other": 2704,
       "mdf": 2029,
-      "jobbik_miep": 1281
+      "jobbik_miep": 1281,
+      "lmp": 0
     }
   },
   {
@@ -364,7 +396,8 @@
       "szdsz": 2220,
       "mdf": 1211,
       "jobbik_miep": 746,
-      "_other": 221
+      "_other": 221,
+      "lmp": 0
     }
   },
   {
@@ -379,7 +412,8 @@
       "szdsz": 2801,
       "mdf": 1772,
       "jobbik_miep": 913,
-      "_other": 336
+      "_other": 336,
+      "lmp": 0
     }
   },
   {
@@ -394,7 +428,8 @@
       "szdsz": 2961,
       "mdf": 1677,
       "jobbik_miep": 792,
-      "_other": 356
+      "_other": 356,
+      "lmp": 0
     }
   },
   {
@@ -408,7 +443,8 @@
       "fidesz": 10711,
       "szdsz": 2055,
       "mdf": 1772,
-      "jobbik_miep": 951
+      "jobbik_miep": 951,
+      "lmp": 0
     }
   },
   {
@@ -422,7 +458,9 @@
       "fidesz": 5811,
       "szdsz": 1653,
       "_other": 1040,
-      "mdf": 965
+      "mdf": 965,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -436,7 +474,9 @@
       "fidesz": 6823,
       "szdsz": 1946,
       "mdf": 1107,
-      "_other": 674
+      "_other": 674,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -449,7 +489,9 @@
       "mszp": 14741,
       "fidesz": 13299,
       "szdsz": 2681,
-      "jobbik_miep": 1113
+      "jobbik_miep": 1113,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -463,7 +505,9 @@
       "fidesz": 13789,
       "mdf": 1769,
       "szdsz": 1769,
-      "_other": 860
+      "_other": 860,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -478,7 +522,8 @@
       "szdsz": 1908,
       "mdf": 1305,
       "jobbik_miep": 432,
-      "_other": 122
+      "_other": 122,
+      "lmp": 0
     }
   },
   {
@@ -492,7 +537,9 @@
       "fidesz": 10047,
       "szdsz": 1884,
       "mdf": 1509,
-      "_other": 609
+      "_other": 609,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -506,7 +553,9 @@
       "fidesz": 10165,
       "szdsz": 1513,
       "mdf": 1054,
-      "_other": 695
+      "_other": 695,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -520,7 +569,9 @@
       "mszp": 11698,
       "szdsz": 3131,
       "mdf": 1841,
-      "_other": 940
+      "_other": 940,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -534,7 +585,9 @@
       "mszp": 11492,
       "mdf": 3923,
       "szdsz": 950,
-      "_other": 433
+      "_other": 433,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -549,7 +602,8 @@
       "szdsz": 995,
       "mdf": 922,
       "jobbik_miep": 428,
-      "_other": 351
+      "_other": 351,
+      "lmp": 0
     }
   },
   {
@@ -564,7 +618,8 @@
       "mdf": 1933,
       "szdsz": 1818,
       "jobbik_miep": 652,
-      "_other": 232
+      "_other": 232,
+      "lmp": 0
     }
   },
   {
@@ -578,7 +633,8 @@
       "mszp": 10392,
       "mdf": 1410,
       "szdsz": 1382,
-      "jobbik_miep": 535
+      "jobbik_miep": 535,
+      "lmp": 0
     }
   },
   {
@@ -591,7 +647,9 @@
       "fidesz": 13994,
       "mszp": 8338,
       "mdf": 1294,
-      "szdsz": 807
+      "szdsz": 807,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -605,7 +663,8 @@
       "mszp": 10335,
       "mdf": 1207,
       "szdsz": 799,
-      "jobbik_miep": 725
+      "jobbik_miep": 725,
+      "lmp": 0
     }
   },
   {
@@ -619,7 +678,9 @@
       "mszp": 10107,
       "szdsz": 2037,
       "mdf": 1457,
-      "_other": 689
+      "_other": 689,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -634,7 +695,8 @@
       "szdsz": 1824,
       "mdf": 693,
       "jobbik_miep": 605,
-      "_other": 350
+      "_other": 350,
+      "lmp": 0
     }
   },
   {
@@ -649,7 +711,8 @@
       "szdsz": 3914,
       "mdf": 1289,
       "jobbik_miep": 471,
-      "_other": 226
+      "_other": 226,
+      "lmp": 0
     }
   },
   {
@@ -664,7 +727,8 @@
       "szdsz": 2913,
       "mdf": 931,
       "jobbik_miep": 649,
-      "_other": 452
+      "_other": 452,
+      "lmp": 0
     }
   },
   {
@@ -679,7 +743,8 @@
       "szdsz": 1753,
       "_other": 1248,
       "mdf": 1133,
-      "jobbik_miep": 691
+      "jobbik_miep": 691,
+      "lmp": 0
     }
   },
   {
@@ -693,7 +758,9 @@
       "mszp": 9377,
       "mdf": 1557,
       "szdsz": 674,
-      "_other": 277
+      "_other": 277,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -708,7 +775,8 @@
       "szdsz": 4365,
       "mdf": 1970,
       "_other": 1162,
-      "jobbik_miep": 791
+      "jobbik_miep": 791,
+      "lmp": 0
     }
   },
   {
@@ -722,7 +790,9 @@
       "mszp": 13837,
       "szdsz": 1772,
       "_other": 975,
-      "mdf": 896
+      "mdf": 896,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -736,7 +806,9 @@
       "mszp": 8966,
       "mdf": 2933,
       "szdsz": 571,
-      "_other": 444
+      "_other": 444,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -751,7 +823,8 @@
       "mdf": 1166,
       "szdsz": 1010,
       "jobbik_miep": 359,
-      "_other": 323
+      "_other": 323,
+      "lmp": 0
     }
   },
   {
@@ -766,7 +839,8 @@
       "szdsz": 1081,
       "mdf": 903,
       "jobbik_miep": 558,
-      "_other": 267
+      "_other": 267,
+      "lmp": 0
     }
   },
   {
@@ -780,7 +854,9 @@
       "fidesz": 13314,
       "mdf": 2802,
       "_other": 1281,
-      "szdsz": 874
+      "szdsz": 874,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -794,7 +870,9 @@
       "fidesz": 9373,
       "szdsz": 3740,
       "_other": 833,
-      "mdf": 590
+      "mdf": 590,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -808,7 +886,9 @@
       "fidesz": 11141,
       "mdf": 1486,
       "szdsz": 860,
-      "_other": 243
+      "_other": 243,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -821,7 +901,9 @@
       "mszp": 15166,
       "fidesz": 11362,
       "szdsz": 1527,
-      "mdf": 1228
+      "mdf": 1228,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -835,7 +917,8 @@
       "fidesz": 9631,
       "mdf": 1135,
       "szdsz": 1023,
-      "jobbik_miep": 628
+      "jobbik_miep": 628,
+      "lmp": 0
     }
   },
   {
@@ -849,7 +932,9 @@
       "fidesz": 9640,
       "mdf": 1273,
       "szdsz": 1005,
-      "_other": 157
+      "_other": 157,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -864,7 +949,8 @@
       "jobbik_miep": 988,
       "szdsz": 938,
       "mdf": 648,
-      "_other": 457
+      "_other": 457,
+      "lmp": 0
     }
   },
   {
@@ -879,7 +965,8 @@
       "szdsz": 875,
       "jobbik_miep": 802,
       "_other": 720,
-      "mdf": 607
+      "mdf": 607,
+      "lmp": 0
     }
   },
   {
@@ -892,7 +979,9 @@
       "mszp": 15908,
       "fidesz": 6759,
       "szdsz": 1563,
-      "mdf": 1398
+      "mdf": 1398,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -905,7 +994,9 @@
       "fidesz": 11084,
       "mszp": 10994,
       "mdf": 633,
-      "szdsz": 453
+      "szdsz": 453,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -918,7 +1009,10 @@
       "fidesz": 16609,
       "mszp": 12993,
       "_other": 689,
-      "szdsz": 431
+      "szdsz": 431,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -932,7 +1026,8 @@
       "mszp": 11191,
       "mdf": 1610,
       "jobbik_miep": 1596,
-      "szdsz": 1207
+      "szdsz": 1207,
+      "lmp": 0
     }
   },
   {
@@ -947,7 +1042,8 @@
       "jobbik_miep": 829,
       "szdsz": 502,
       "mdf": 501,
-      "_other": 156
+      "_other": 156,
+      "lmp": 0
     }
   },
   {
@@ -961,7 +1057,9 @@
       "fidesz": 10568,
       "szdsz": 2036,
       "_other": 1503,
-      "jobbik_miep": 671
+      "jobbik_miep": 671,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -974,7 +1072,9 @@
       "fidesz": 15785,
       "mszp": 11364,
       "szdsz": 1214,
-      "jobbik_miep": 816
+      "jobbik_miep": 816,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -987,7 +1087,10 @@
       "mszp": 18361,
       "fidesz": 13200,
       "szdsz": 2201,
-      "_other": 1456
+      "_other": 1456,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1002,7 +1105,8 @@
       "mdf": 2082,
       "szdsz": 2008,
       "_other": 634,
-      "jobbik_miep": 614
+      "jobbik_miep": 614,
+      "lmp": 0
     }
   },
   {
@@ -1016,7 +1120,9 @@
       "fidesz": 13352,
       "szdsz": 2448,
       "mdf": 1891,
-      "_other": 615
+      "_other": 615,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1029,7 +1135,9 @@
       "fidesz": 14230,
       "mszp": 11769,
       "mdf": 1474,
-      "szdsz": 832
+      "szdsz": 832,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1042,7 +1150,10 @@
       "mszp": 11452,
       "fidesz": 9639,
       "szdsz": 1376,
-      "_other": 325
+      "_other": 325,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1057,7 +1168,8 @@
       "mszp": 5334,
       "mdf": 1116,
       "szdsz": 881,
-      "jobbik_miep": 593
+      "jobbik_miep": 593,
+      "lmp": 0
     }
   },
   {
@@ -1070,7 +1182,10 @@
       "mszp": 11878,
       "fidesz": 9979,
       "_other": 1035,
-      "szdsz": 603
+      "szdsz": 603,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1085,7 +1200,8 @@
       "szdsz": 1465,
       "mdf": 1394,
       "jobbik_miep": 547,
-      "_other": 31
+      "_other": 31,
+      "lmp": 0
     }
   },
   {
@@ -1100,7 +1216,8 @@
       "szdsz": 2830,
       "mdf": 2164,
       "_other": 922,
-      "jobbik_miep": 639
+      "jobbik_miep": 639,
+      "lmp": 0
     }
   },
   {
@@ -1113,7 +1230,9 @@
       "mszp": 13320,
       "fidesz": 9150,
       "szdsz": 4080,
-      "mdf": 1763
+      "mdf": 1763,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1127,7 +1246,9 @@
       "fidesz": 14517,
       "mdf": 1898,
       "szdsz": 1817,
-      "_other": 960
+      "_other": 960,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1142,7 +1263,8 @@
       "mdf": 2014,
       "szdsz": 1435,
       "jobbik_miep": 683,
-      "_other": 277
+      "_other": 277,
+      "lmp": 0
     }
   },
   {
@@ -1156,7 +1278,8 @@
       "mszp": 11854,
       "mdf": 1427,
       "szdsz": 1144,
-      "jobbik_miep": 559
+      "jobbik_miep": 559,
+      "lmp": 0
     }
   },
   {
@@ -1171,7 +1294,8 @@
       "mdf": 1305,
       "szdsz": 1175,
       "jobbik_miep": 692,
-      "_other": 123
+      "_other": 123,
+      "lmp": 0
     }
   },
   {
@@ -1184,7 +1308,9 @@
       "fidesz": 22730,
       "mszp": 13004,
       "mdf": 2735,
-      "szdsz": 1519
+      "szdsz": 1519,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1199,7 +1325,8 @@
       "mdf": 1828,
       "szdsz": 1727,
       "jobbik_miep": 689,
-      "_other": 210
+      "_other": 210,
+      "lmp": 0
     }
   },
   {
@@ -1213,7 +1340,9 @@
       "mszp": 16571,
       "mdf": 1945,
       "szdsz": 1509,
-      "_other": 154
+      "_other": 154,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1228,7 +1357,8 @@
       "mdf": 2870,
       "szdsz": 1318,
       "jobbik_miep": 477,
-      "_other": 285
+      "_other": 285,
+      "lmp": 0
     }
   },
   {
@@ -1243,7 +1373,8 @@
       "mdf": 1623,
       "szdsz": 1477,
       "_other": 505,
-      "jobbik_miep": 463
+      "jobbik_miep": 463,
+      "lmp": 0
     }
   },
   {
@@ -1257,7 +1388,8 @@
       "mszp": 9703,
       "mdf": 1449,
       "szdsz": 1152,
-      "jobbik_miep": 840
+      "jobbik_miep": 840,
+      "lmp": 0
     }
   },
   {
@@ -1272,7 +1404,8 @@
       "szdsz": 2142,
       "mdf": 2021,
       "jobbik_miep": 1011,
-      "_other": 391
+      "_other": 391,
+      "lmp": 0
     }
   },
   {
@@ -1287,7 +1420,8 @@
       "mdf": 2067,
       "szdsz": 1286,
       "jobbik_miep": 675,
-      "_other": 530
+      "_other": 530,
+      "lmp": 0
     }
   },
   {
@@ -1301,7 +1435,9 @@
       "mszp": 11716,
       "mdf": 1948,
       "szdsz": 1408,
-      "_other": 422
+      "_other": 422,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1315,7 +1451,9 @@
       "mszp": 11506,
       "mdf": 1716,
       "szdsz": 1620,
-      "_other": 483
+      "_other": 483,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1330,7 +1468,8 @@
       "mdf": 1055,
       "szdsz": 618,
       "jobbik_miep": 259,
-      "_other": 246
+      "_other": 246,
+      "lmp": 0
     }
   },
   {
@@ -1345,7 +1484,8 @@
       "mdf": 1128,
       "szdsz": 968,
       "jobbik_miep": 454,
-      "_other": 280
+      "_other": 280,
+      "lmp": 0
     }
   },
   {
@@ -1360,7 +1500,8 @@
       "mdf": 1137,
       "jobbik_miep": 1107,
       "szdsz": 465,
-      "_other": 130
+      "_other": 130,
+      "lmp": 0
     }
   },
   {
@@ -1375,7 +1516,8 @@
       "mdf": 1851,
       "szdsz": 973,
       "jobbik_miep": 518,
-      "_other": 213
+      "_other": 213,
+      "lmp": 0
     }
   },
   {
@@ -1390,7 +1532,8 @@
       "szdsz": 3181,
       "mdf": 989,
       "jobbik_miep": 409,
-      "_other": 310
+      "_other": 310,
+      "lmp": 0
     }
   },
   {
@@ -1405,7 +1548,8 @@
       "mdf": 2010,
       "szdsz": 923,
       "jobbik_miep": 605,
-      "_other": 282
+      "_other": 282,
+      "lmp": 0
     }
   },
   {
@@ -1420,7 +1564,8 @@
       "szdsz": 1958,
       "mdf": 1724,
       "jobbik_miep": 1312,
-      "_other": 382
+      "_other": 382,
+      "lmp": 0
     }
   },
   {
@@ -1435,7 +1580,8 @@
       "mdf": 987,
       "_other": 702,
       "jobbik_miep": 641,
-      "szdsz": 562
+      "szdsz": 562,
+      "lmp": 0
     }
   },
   {
@@ -1450,7 +1596,8 @@
       "szdsz": 3615,
       "mdf": 1158,
       "jobbik_miep": 1088,
-      "_other": 426
+      "_other": 426,
+      "lmp": 0
     }
   },
   {
@@ -1465,7 +1612,8 @@
       "mdf": 977,
       "szdsz": 919,
       "jobbik_miep": 869,
-      "_other": 158
+      "_other": 158,
+      "lmp": 0
     }
   },
   {
@@ -1480,7 +1628,8 @@
       "mdf": 1062,
       "szdsz": 905,
       "jobbik_miep": 835,
-      "_other": 201
+      "_other": 201,
+      "lmp": 0
     }
   },
   {
@@ -1495,7 +1644,8 @@
       "jobbik_miep": 839,
       "mdf": 811,
       "szdsz": 616,
-      "_other": 358
+      "_other": 358,
+      "lmp": 0
     }
   },
   {
@@ -1509,7 +1659,9 @@
       "fidesz": 8843,
       "szdsz": 2173,
       "mdf": 1031,
-      "_other": 104
+      "_other": 104,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1522,7 +1674,9 @@
       "mszp": 8807,
       "fidesz": 7760,
       "mdf": 1874,
-      "jobbik_miep": 656
+      "jobbik_miep": 656,
+      "szdsz": 0,
+      "lmp": 0
     }
   },
   {
@@ -1536,7 +1690,9 @@
       "fidesz": 13316,
       "szdsz": 1782,
       "mdf": 1322,
-      "_other": 594
+      "_other": 594,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1551,7 +1707,8 @@
       "szdsz": 1812,
       "mdf": 1515,
       "jobbik_miep": 702,
-      "_other": 434
+      "_other": 434,
+      "lmp": 0
     }
   },
   {
@@ -1564,7 +1721,9 @@
       "mszp": 11068,
       "fidesz": 7156,
       "szdsz": 2473,
-      "mdf": 1125
+      "mdf": 1125,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1579,7 +1738,8 @@
       "mdf": 924,
       "szdsz": 817,
       "jobbik_miep": 416,
-      "_other": 408
+      "_other": 408,
+      "lmp": 0
     }
   },
   {
@@ -1593,7 +1753,9 @@
       "fidesz": 10975,
       "mdf": 1358,
       "szdsz": 1018,
-      "_other": 674
+      "_other": 674,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1607,7 +1769,9 @@
       "mszp": 11230,
       "mdf": 724,
       "szdsz": 633,
-      "_other": 568
+      "_other": 568,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1621,7 +1785,9 @@
       "fidesz": 14302,
       "szdsz": 2789,
       "mdf": 952,
-      "_other": 366
+      "_other": 366,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1635,7 +1801,9 @@
       "mszp": 15034,
       "szdsz": 2492,
       "jobbik_miep": 624,
-      "_other": 321
+      "_other": 321,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1649,7 +1817,9 @@
       "fidesz": 11525,
       "szdsz": 1679,
       "mdf": 1077,
-      "_other": 531
+      "_other": 531,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1663,7 +1833,8 @@
       "fidesz": 13731,
       "mdf": 1389,
       "szdsz": 1377,
-      "jobbik_miep": 587
+      "jobbik_miep": 587,
+      "lmp": 0
     }
   },
   {
@@ -1676,7 +1847,9 @@
       "mszp": 15211,
       "fidesz": 14550,
       "szdsz": 2129,
-      "mdf": 1833
+      "mdf": 1833,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1690,7 +1863,9 @@
       "fidesz": 10307,
       "szdsz": 2740,
       "_other": 1622,
-      "mdf": 1606
+      "mdf": 1606,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -1705,7 +1880,8 @@
       "_other": 1786,
       "szdsz": 1150,
       "mdf": 1147,
-      "jobbik_miep": 578
+      "jobbik_miep": 578,
+      "lmp": 0
     }
   },
   {
@@ -1720,7 +1896,8 @@
       "_other": 1078,
       "mdf": 962,
       "jobbik_miep": 696,
-      "szdsz": 502
+      "szdsz": 502,
+      "lmp": 0
     }
   },
   {
@@ -1733,9 +1910,10 @@
       "fidesz": 15607,
       "mszp": 11600,
       "mdf": 1159,
-      "_other": 1146,
       "szdsz": 1146,
-      "jobbik_miep": 746
+      "_other": 1146,
+      "jobbik_miep": 746,
+      "lmp": 0
     }
   },
   {
@@ -1750,7 +1928,8 @@
       "szdsz": 1826,
       "mdf": 1435,
       "jobbik_miep": 1346,
-      "_other": 678
+      "_other": 678,
+      "lmp": 0
     }
   },
   {
@@ -1763,7 +1942,9 @@
       "mszp": 14828,
       "fidesz": 13541,
       "szdsz": 2091,
-      "jobbik_miep": 1328
+      "jobbik_miep": 1328,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1776,7 +1957,9 @@
       "mszp": 17002,
       "fidesz": 16329,
       "szdsz": 3680,
-      "jobbik_miep": 1400
+      "jobbik_miep": 1400,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1791,7 +1974,8 @@
       "mdf": 2529,
       "szdsz": 2354,
       "_other": 1978,
-      "jobbik_miep": 1651
+      "jobbik_miep": 1651,
+      "lmp": 0
     }
   },
   {
@@ -1806,7 +1990,8 @@
       "mdf": 1303,
       "jobbik_miep": 1030,
       "szdsz": 849,
-      "_other": 432
+      "_other": 432,
+      "lmp": 0
     }
   },
   {
@@ -1821,7 +2006,8 @@
       "szdsz": 1645,
       "mdf": 1238,
       "jobbik_miep": 862,
-      "_other": 456
+      "_other": 456,
+      "lmp": 0
     }
   },
   {
@@ -1836,7 +2022,8 @@
       "szdsz": 2756,
       "mdf": 1993,
       "jobbik_miep": 1019,
-      "_other": 726
+      "_other": 726,
+      "lmp": 0
     }
   },
   {
@@ -1851,7 +2038,8 @@
       "szdsz": 5348,
       "mdf": 2055,
       "jobbik_miep": 1005,
-      "_other": 291
+      "_other": 291,
+      "lmp": 0
     }
   },
   {
@@ -1865,7 +2053,8 @@
       "mszp": 14978,
       "szdsz": 5174,
       "mdf": 2430,
-      "jobbik_miep": 1137
+      "jobbik_miep": 1137,
+      "lmp": 0
     }
   },
   {
@@ -1879,7 +2068,8 @@
       "mszp": 16311,
       "szdsz": 5219,
       "mdf": 2808,
-      "jobbik_miep": 1150
+      "jobbik_miep": 1150,
+      "lmp": 0
     }
   },
   {
@@ -1893,7 +2083,8 @@
       "mszp": 14797,
       "szdsz": 4112,
       "mdf": 2820,
-      "jobbik_miep": 1652
+      "jobbik_miep": 1652,
+      "lmp": 0
     }
   },
   {
@@ -1908,7 +2099,8 @@
       "szdsz": 8692,
       "mdf": 1710,
       "jobbik_miep": 1129,
-      "_other": 750
+      "_other": 750,
+      "lmp": 0
     }
   },
   {
@@ -1922,7 +2114,8 @@
       "fidesz": 16941,
       "szdsz": 2482,
       "mdf": 2242,
-      "jobbik_miep": 1164
+      "jobbik_miep": 1164,
+      "lmp": 0
     }
   },
   {
@@ -1936,7 +2129,9 @@
       "mszp": 14286,
       "szdsz": 1119,
       "jobbik_miep": 967,
-      "_other": 263
+      "_other": 263,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1950,7 +2145,8 @@
       "fidesz": 13970,
       "mdf": 3166,
       "szdsz": 1475,
-      "jobbik_miep": 1260
+      "jobbik_miep": 1260,
+      "lmp": 0
     }
   },
   {
@@ -1965,7 +2161,8 @@
       "mdf": 1422,
       "jobbik_miep": 1048,
       "szdsz": 937,
-      "_other": 350
+      "_other": 350,
+      "lmp": 0
     }
   },
   {
@@ -1978,7 +2175,10 @@
       "fidesz": 13089,
       "mszp": 12795,
       "szdsz": 1208,
-      "_other": 425
+      "_other": 425,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -1993,7 +2193,8 @@
       "mdf": 1045,
       "szdsz": 889,
       "jobbik_miep": 472,
-      "_other": 271
+      "_other": 271,
+      "lmp": 0
     }
   },
   {
@@ -2007,7 +2208,8 @@
       "mszp": 12767,
       "mdf": 1488,
       "szdsz": 1239,
-      "jobbik_miep": 682
+      "jobbik_miep": 682,
+      "lmp": 0
     }
   },
   {
@@ -2020,7 +2222,9 @@
       "fidesz": 13858,
       "mszp": 11016,
       "mdf": 3032,
-      "szdsz": 1199
+      "szdsz": 1199,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2033,7 +2237,9 @@
       "fidesz": 13343,
       "mszp": 10878,
       "mdf": 554,
-      "szdsz": 507
+      "szdsz": 507,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2046,7 +2252,10 @@
       "somogyert": 9457,
       "fidesz": 8749,
       "mszp": 6585,
-      "szdsz": 999
+      "szdsz": 999,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
     }
   },
   {
@@ -2061,7 +2270,8 @@
       "szdsz": 2082,
       "mdf": 1663,
       "jobbik_miep": 648,
-      "_other": 140
+      "_other": 140,
+      "lmp": 0
     }
   },
   {
@@ -2076,7 +2286,8 @@
       "mdf": 1778,
       "szdsz": 1536,
       "jobbik_miep": 519,
-      "_other": 359
+      "_other": 359,
+      "lmp": 0
     }
   },
   {
@@ -2090,7 +2301,9 @@
       "fidesz": 10804,
       "mdf": 1664,
       "szdsz": 1001,
-      "_other": 181
+      "_other": 181,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2105,7 +2318,8 @@
       "mdf": 6396,
       "szdsz": 351,
       "jobbik_miep": 288,
-      "_other": 158
+      "_other": 158,
+      "lmp": 0
     }
   },
   {
@@ -2119,7 +2333,9 @@
       "fidesz": 13177,
       "szdsz": 1029,
       "mdf": 917,
-      "_other": 116
+      "_other": 116,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2134,7 +2350,8 @@
       "jobbik_miep": 548,
       "mdf": 418,
       "szdsz": 385,
-      "_other": 112
+      "_other": 112,
+      "lmp": 0
     }
   },
   {
@@ -2149,7 +2366,8 @@
       "szdsz": 1728,
       "mdf": 1718,
       "jobbik_miep": 922,
-      "_other": 679
+      "_other": 679,
+      "lmp": 0
     }
   },
   {
@@ -2164,7 +2382,8 @@
       "_other": 893,
       "mdf": 728,
       "jobbik_miep": 703,
-      "szdsz": 612
+      "szdsz": 612,
+      "lmp": 0
     }
   },
   {
@@ -2179,7 +2398,8 @@
       "mdf": 1287,
       "jobbik_miep": 590,
       "szdsz": 546,
-      "_other": 321
+      "_other": 321,
+      "lmp": 0
     }
   },
   {
@@ -2194,7 +2414,8 @@
       "mdf": 2189,
       "szdsz": 1491,
       "jobbik_miep": 397,
-      "_other": 206
+      "_other": 206,
+      "lmp": 0
     }
   },
   {
@@ -2209,7 +2430,8 @@
       "szdsz": 2524,
       "mdf": 1637,
       "jobbik_miep": 734,
-      "_other": 192
+      "_other": 192,
+      "lmp": 0
     }
   },
   {
@@ -2224,7 +2446,8 @@
       "mdf": 1487,
       "szdsz": 1257,
       "_other": 735,
-      "jobbik_miep": 641
+      "jobbik_miep": 641,
+      "lmp": 0
     }
   },
   {
@@ -2237,7 +2460,9 @@
       "fidesz": 13546,
       "mszp": 8720,
       "szdsz": 2013,
-      "mdf": 1101
+      "mdf": 1101,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2251,7 +2476,9 @@
       "fidesz": 7348,
       "mdf": 1047,
       "szdsz": 407,
-      "_other": 229
+      "_other": 229,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2265,7 +2492,9 @@
       "mszp": 7976,
       "mdf": 2687,
       "_other": 474,
-      "szdsz": 399
+      "szdsz": 399,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2278,7 +2507,9 @@
       "fidesz": 12809,
       "mszp": 12539,
       "szdsz": 2005,
-      "mdf": 1865
+      "mdf": 1865,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2292,7 +2523,9 @@
       "mszp": 10963,
       "mdf": 2536,
       "szdsz": 1753,
-      "_other": 387
+      "_other": 387,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2306,7 +2539,9 @@
       "mszp": 8455,
       "mdf": 1585,
       "szdsz": 1532,
-      "_other": 1450
+      "_other": 1450,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2321,7 +2556,8 @@
       "mdf": 1157,
       "jobbik_miep": 973,
       "szdsz": 873,
-      "_other": 62
+      "_other": 62,
+      "lmp": 0
     }
   },
   {
@@ -2335,7 +2571,8 @@
       "mszp": 8838,
       "mdf": 1488,
       "jobbik_miep": 902,
-      "szdsz": 876
+      "szdsz": 876,
+      "lmp": 0
     }
   },
   {
@@ -2348,7 +2585,9 @@
       "mszp": 13852,
       "fidesz": 13133,
       "mdf": 1814,
-      "szdsz": 1417
+      "szdsz": 1417,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2362,7 +2601,8 @@
       "mszp": 9629,
       "szdsz": 1462,
       "mdf": 1056,
-      "jobbik_miep": 512
+      "jobbik_miep": 512,
+      "lmp": 0
     }
   },
   {
@@ -2377,7 +2617,8 @@
       "mdf": 999,
       "jobbik_miep": 709,
       "szdsz": 567,
-      "_other": 186
+      "_other": 186,
+      "lmp": 0
     }
   },
   {
@@ -2392,7 +2633,8 @@
       "mdf": 1136,
       "szdsz": 654,
       "jobbik_miep": 641,
-      "_other": 295
+      "_other": 295,
+      "lmp": 0
     }
   },
   {
@@ -2405,7 +2647,9 @@
       "mszp": 13502,
       "fidesz": 13260,
       "szdsz": 2940,
-      "mdf": 1844
+      "mdf": 1844,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2418,7 +2662,9 @@
       "fidesz": 9605,
       "mszp": 6863,
       "mdf": 1559,
-      "szdsz": 1325
+      "szdsz": 1325,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2432,7 +2678,9 @@
       "fidesz": 11361,
       "mdf": 1764,
       "szdsz": 1676,
-      "_other": 267
+      "_other": 267,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2445,7 +2693,9 @@
       "fidesz": 17633,
       "mszp": 13396,
       "mdf": 2325,
-      "szdsz": 1973
+      "szdsz": 1973,
+      "jobbik_miep": 0,
+      "lmp": 0
     }
   },
   {
@@ -2460,7 +2710,8 @@
       "szdsz": 2341,
       "mdf": 1258,
       "jobbik_miep": 781,
-      "_other": 149
+      "_other": 149,
+      "lmp": 0
     }
   },
   {
@@ -2474,7 +2725,8 @@
       "mszp": 10355,
       "szdsz": 2429,
       "mdf": 1498,
-      "jobbik_miep": 950
+      "jobbik_miep": 950,
+      "lmp": 0
     }
   },
   {
@@ -2489,7 +2741,8 @@
       "mdf": 2632,
       "szdsz": 1610,
       "jobbik_miep": 560,
-      "_other": 198
+      "_other": 198,
+      "lmp": 0
     }
   },
   {
@@ -2504,7 +2757,8 @@
       "_other": 4059,
       "mdf": 1519,
       "szdsz": 1437,
-      "jobbik_miep": 462
+      "jobbik_miep": 462,
+      "lmp": 0
     }
   }
 ]
