@@ -272,7 +272,8 @@
     "valasztopolgar": 48913,
     "partok": {
       "fidesz": 15769,
-      "mszp_szdsz": 14922,
+      "mszp": 13171,
+      "szdsz": 1751,
       "mdf": 918
     }
   },
@@ -284,7 +285,8 @@
     "valasztopolgar": 37379,
     "partok": {
       "fidesz": 11356,
-      "mszp_szdsz": 11162,
+      "mszp": 9852,
+      "szdsz": 1310,
       "mdf": 647
     }
   },
@@ -453,8 +455,9 @@
     "telepules": "Szeged",
     "valasztopolgar": 60818,
     "partok": {
-      "mszp_szdsz": 19460,
-      "fidesz": 18736
+      "fidesz": 18736,
+      "mszp": 17377,
+      "szdsz": 2083
     }
   },
   {
@@ -780,7 +783,8 @@
     "valasztopolgar": 45606,
     "partok": {
       "mszp": 15803,
-      "mdf_fidesz": 11503
+      "fidesz": 10321,
+      "mdf": 1182
     }
   },
   {
@@ -846,7 +850,8 @@
     "valasztopolgar": 67070,
     "partok": {
       "mszp": 21753,
-      "mdf_fidesz": 21526
+      "fidesz": 19154,
+      "mdf": 2372
     }
   },
   {
@@ -1139,8 +1144,9 @@
     "telepules": "Szombathely",
     "valasztopolgar": 40684,
     "partok": {
-      "mszp_szdsz": 14195,
-      "fidesz": 12698
+      "fidesz": 12698,
+      "mszp": 12238,
+      "szdsz": 1957
     }
   },
   {
@@ -1151,7 +1157,8 @@
     "valasztopolgar": 40980,
     "partok": {
       "fidesz": 13460,
-      "mszp_szdsz": 13063
+      "mszp": 11262,
+      "szdsz": 1801
     }
   },
   {

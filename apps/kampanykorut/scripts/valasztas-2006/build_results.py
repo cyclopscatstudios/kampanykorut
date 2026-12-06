@@ -46,10 +46,15 @@ CANDIDATE_PARTIES = {
     "MDF-ÖSSZEFOGÁS MEGYÉNKÉRT": "mdf",
     "MDF-M NY P": "mdf",
     "MIÉP-Jobbik": "jobbik_miep",
-    "MSZP-SZDSZ-A MAGYAR LIBERÁLIS PÁRT": "mszp_szdsz",
-    "SZDSZ-A MAGYAR LIBERÁLIS PÁRT-MSZP": "mszp_szdsz",
-    "MDF-FIDESZ-KDNP": "mdf_fidesz",
     "SOMOGYÉRT": "somogyert",
+}
+
+# Joint candidates are split between their parties by the county's list votes:
+# in this campaign the alliances come from play, not from 2006.
+JOINT_CANDIDATES = {
+    "MSZP-SZDSZ-A MAGYAR LIBERÁLIS PÁRT": ["mszp", "szdsz"],
+    "SZDSZ-A MAGYAR LIBERÁLIS PÁRT-MSZP": ["mszp", "szdsz"],
+    "MDF-FIDESZ-KDNP": ["mdf", "fidesz"],
 }
 
 LIST_PARTIES = [
@@ -100,7 +105,14 @@ def list_party(name):
     return next((pid for prefix, pid in LIST_PARTIES if upper.startswith(prefix)), OTHER)
 
 
-def districts(folder):
+def split_joint(votes, parties, list_votes):
+    weights = [list_votes.get(pid, 0) for pid in parties]
+    shares = [votes * w // sum(weights) for w in weights]
+    shares[0] += votes - sum(shares)
+    return zip(parties, shares)
+
+
+def districts(folder, county_lists):
     out = []
     for path in sorted(folder.glob("ejk*.htm")):
         maz, oevk = int(path.stem[3:5]), int(path.stem[5:7])
@@ -109,6 +121,10 @@ def districts(folder):
         if not any(r[1:3] == ["Jelölt neve", "Jelölő szervezet(ek)"] for r in table):
             continue
         for _, support, v, _ in results(table, ["Jelölt neve", "Jelölő szervezet(ek)", "Kapott érvényes szavazat"]):
+            if support in JOINT_CANDIDATES:
+                for pid, share in split_joint(number(v), JOINT_CANDIDATES[support], county_lists[maz]):
+                    votes[pid] = votes.get(pid, 0) + share
+                continue
             pid = CANDIDATE_PARTIES.get(support, OTHER)
             votes[pid] = votes.get(pid, 0) + number(v)
         out.append(
@@ -143,10 +159,11 @@ def write(path, data):
 
 def main():
     folder = Path(sys.argv[1])
-    write(CAMPAIGN / "oevk_constituency_results.json", districts(folder / "round1"))
     list_rows = lists(folder / "round1")
+    county_lists = {row["megyekod"]: row["partok"] for row in list_rows}
+    write(CAMPAIGN / "oevk_constituency_results.json", districts(folder / "round1", county_lists))
     write(CAMPAIGN / "oevk_list_results.json", list_rows)
-    write(SECOND_ROUND, districts(folder / "round2"))
+    write(SECOND_ROUND, districts(folder / "round2", county_lists))
     totals = {}
     for row in list_rows:
         for pid, v in row["partok"].items():
