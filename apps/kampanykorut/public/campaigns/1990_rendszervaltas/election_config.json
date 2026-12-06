@@ -8,6 +8,7 @@
   },
   "election": {
     "type": "two-round-mixed",
+    "rules": { "secondRoundTurnoutFactor": 0.85 },
     "transfers": {
       "fkgp": {
         "mdf": 55,
