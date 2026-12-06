@@ -34,6 +34,10 @@
       "_other": {
         "fidesz": 20,
         "mszp": 20
+      },
+      "miep": {
+        "jobbik_miep": 30,
+        "fidesz": 30
       }
     }
   },
@@ -66,7 +70,8 @@
       "id": "mszp",
       "name": "Magyar Szocialista Párt",
       "shortName": "MSZP",
-      "color": "#d32f2f"
+      "color": "#d32f2f",
+      "leader": "Gyurcsány Ferenc"
     },
     {
       "id": "jobbik_miep",
@@ -94,6 +99,14 @@
       "shortName": "LMP",
       "leader": "Schiffer András",
       "color": "#7cb342"
+    },
+    {
+      "id": "miep",
+      "name": "Magyar Igazság és Élet Pártja",
+      "shortName": "MIÉP",
+      "leader": "Csurka István",
+      "color": "#8d6e63",
+      "dormant": true
     },
     {
       "id": "mszp_szdsz",

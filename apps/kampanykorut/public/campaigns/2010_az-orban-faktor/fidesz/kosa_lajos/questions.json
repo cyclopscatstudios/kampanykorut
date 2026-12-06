@@ -1,47 +1,346 @@
 [
   {
-    "id": "q1",
+    "id": "vereseg_masnapja",
     "title": "A vereség másnapja",
-    "question": "Teszt kérdés: mit mond Kósa az EP-választás után?",
+    "question": "2009. június 8. Az MSZP 37 százalékkal megnyerte az európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második. A Jobbik–MIÉP 17 százalékot kapott. Az elnökség Kósa Lajost kérte fel miniszterelnök-jelöltnek. Mivel lép először a nyilvánosság elé?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "A jobboldal egységéről beszél"
+        "label": "Egyeztetésre hívja a jobboldali pártok vezetőit."
       },
       {
         "id": "B",
-        "label": "Az MSZP-t támadja"
+        "label": "Az MSZP válságkezelését támadja, a többi pártról nem beszél."
       },
       {
         "id": "C",
-        "label": "Megnevezi a felelősöket"
+        "label": "Vállalja a vereség felelősségét, és lemondást ajánl fel az elnökségnek."
       },
       {
         "id": "D",
-        "label": "Új programot ígér"
+        "label": "Debrecenbe hívja a megyei elnököket, és velük ír új programot."
       }
     ]
   },
   {
-    "id": "q2",
-    "title": "Kampányvezetés",
-    "question": "Teszt kérdés: ki vezeti a kampányt?",
+    "id": "kampanyvezetes",
+    "title": "Ki vezeti a kampányt?",
+    "question": "Az elnökség rád bízza, ki irányítsa a tíz hónapos kampányt. Pokorni Zoltán pártelnök egyensúlyt kér, Kövér László a régi gárdát ajánlja. Kire bízod a kampánystábot?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kósa saját stábja"
+        "label": "Kósa debreceni csapatára, amely a Lendvay utcába költözik."
       },
       {
         "id": "B",
-        "label": "Pokorni és Áder"
+        "label": "Áder Jánosra és a megyei hálózatra."
       },
       {
         "id": "C",
-        "label": "Kövér bevonásával"
+        "label": "Kövér Lászlóra, kampányfőnökként."
       },
       {
         "id": "D",
-        "label": "Navracsics programirodája"
+        "label": "Navracsics Tibor programirodájára, szakpolitikai kampánnyal."
+      }
+    ]
+  },
+  {
+    "id": "kover_biralat",
+    "title": "Kövér üzenete",
+    "question": "Kövér László egy vidéki fórumon azt mondja: „A pártnak programja van, vezére nincs.” A mondatot másnap minden újság idézi. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kósa nyilvánosan válaszol: a párt vezére a választók bizalma."
+      },
+      {
+        "id": "B",
+        "label": "Az elnökség fegyelmi eljárást indít Kövér ellen."
+      },
+      {
+        "id": "C",
+        "label": "Pokorni négyszemközti egyeztetésre hívja Kövért."
+      },
+      {
+        "id": "D",
+        "label": "Kósa felajánlja Kövérnek a házelnök-jelöltséget."
+      }
+    ]
+  },
+  {
+    "id": "garda_itelet",
+    "title": "A Gárda feloszlatása",
+    "question": "Július 2-án a Fővárosi Ítélőtábla jogerősen feloszlatja a Magyar Gárdát. A Jobbik tüntetést szervez, a kormány a Fidesztől is állásfoglalást vár. Mit mond a Fidesz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Üdvözli az ítéletet, és a Jobbikot nevezi felelősnek."
+      },
+      {
+        "id": "B",
+        "label": "Azt mondja, bírósági ítéletet nem kommentál."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondja, a kormány a Gárdával tereli el a figyelmet a válságról."
+      },
+      {
+        "id": "D",
+        "label": "Kósa Miskolcon az együttélésről és a közbiztonságról tart beszédet."
+      }
+    ]
+  },
+  {
+    "id": "valsagkezeles",
+    "title": "Válságkezelés",
+    "question": "Augusztus. A forint gyengül, a kormány újabb megszorításokat jelent be az IMF-hitel feltételeként. A közvélemény a Fidesz alternatíváját kérdezi. Mit állítasz a középpontba?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Adócsökkentést a kis- és középvállalkozásoknak."
+      },
+      {
+        "id": "B",
+        "label": "A devizahitelesek megsegítését."
+      },
+      {
+        "id": "C",
+        "label": "Elfogadja az IMF-keretet, de más elosztást javasol."
+      },
+      {
+        "id": "D",
+        "label": "Népszavazást kezdeményez a megszorítások ellen."
+      }
+    ]
+  },
+  {
+    "id": "polgari_korok",
+    "title": "A polgári körök",
+    "question": "Szeptember. Az egykori polgári körök országszerte kulturális találkozókat tartanak. A meghívókon nincs pártlogó, a vendégek között régi fideszes polgármesterek ülnek. Mit kezdesz velük?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kósa elmegy a debreceni találkozóra, és beszédet mond."
+      },
+      {
+        "id": "B",
+        "label": "A párt befogadja a köröket a kampányszervezetbe."
+      },
+      {
+        "id": "C",
+        "label": "A párt elhatárolódik, a tagok ne vegyenek részt."
+      },
+      {
+        "id": "D",
+        "label": "Nem foglalkozik velük."
+      }
+    ]
+  },
+  {
+    "id": "kdnp_igenyek",
+    "title": "A KDNP feltételei",
+    "question": "Semjén Zsolt levélben kér több befutó helyet a közös listán és külön KDNP-frakciót a választás után. Mit válaszolsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Mindkét kérést teljesíti."
+      },
+      {
+        "id": "B",
+        "label": "Több listahelyet ad, külön frakciót nem."
+      },
+      {
+        "id": "C",
+        "label": "Semjénnek miniszterelnök-helyettesi posztot ígér."
+      },
+      {
+        "id": "D",
+        "label": "Elutasítja: a KDNP a közös lista része, többet nem kap."
+      }
+    ]
+  },
+  {
+    "id": "mdf_ajanlat",
+    "title": "Dávid Ibolya ajánlata",
+    "question": "Október. Dávid Ibolya körzeti egyeztetést ajánl a Fidesznek. Feltétele: a közös jelöltek között nem lehet orbánista keményvonalas, és a Fidesz nem tárgyal a radikálisokkal. Mit válaszolsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Elfogadja a feltételeket, közös egyeztető bizottságot hoz létre."
+      },
+      {
+        "id": "B",
+        "label": "Csak a szoros körzetekről tárgyal, feltételek nélkül."
+      },
+      {
+        "id": "C",
+        "label": "Azt üzeni, az MDF-szavazók maguktól is a Fideszre szavaznak."
+      },
+      {
+        "id": "D",
+        "label": "Néhány MDF-es politikusnak helyet ajánl a Fidesz listáján."
+      }
+    ]
+  },
+  {
+    "id": "kosa_orszagjaras",
+    "title": "Kósa országjárása",
+    "question": "Ősz. A kampánystáb szerint Kósát a választók fele nem ismeri. Hogyan mutatod be az országnak?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kétszáz településes országjárással, falugyűlésekkel."
+      },
+      {
+        "id": "B",
+        "label": "Televíziós interjúsorozattal."
+      },
+      {
+        "id": "C",
+        "label": "Közös turnéval Pokornival, Áderrel és Navracsiccsal."
+      },
+      {
+        "id": "D",
+        "label": "Debreceni modellvárosi bemutatókkal országszerte."
+      }
+    ]
+  },
+  {
+    "id": "csurka_vona",
+    "title": "Csurka és Vona",
+    "question": "November. Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a Fidesz véleményét kérdezi. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kósa Csurkát idős nemzeti politikusként méltatja."
+      },
+      {
+        "id": "B",
+        "label": "Fideszes szervezők felkeresik a MIÉP helyi vezetőit."
+      },
+      {
+        "id": "C",
+        "label": "Nem szól bele."
+      },
+      {
+        "id": "D",
+        "label": "Azt mondja, mindkét párt alkalmatlan a kormányzásra."
+      }
+    ]
+  },
+  {
+    "id": "devizahitelek",
+    "title": "A devizahitelesek",
+    "question": "A svájci frank árfolyama új csúcson, százezrek törlesztőrészlete nő. A Fidesz-frakció javaslatot készít. Mit nyújt be?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Rögzített árfolyamú végtörlesztést."
+      },
+      {
+        "id": "B",
+        "label": "Különadót a bankokra."
+      },
+      {
+        "id": "C",
+        "label": "Megállapodást ígér a bankszövetséggel."
+      },
+      {
+        "id": "D",
+        "label": "Kilakoltatási moratóriumot."
+      }
+    ]
+  },
+  {
+    "id": "bkv_botrany",
+    "title": "A BKV-ügy",
+    "question": "December. Kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használja a kampány?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Parlamenti vizsgálóbizottságot kezdeményez."
+      },
+      {
+        "id": "B",
+        "label": "Országos plakátkampányt indít a „lopott milliárdokról”."
+      },
+      {
+        "id": "C",
+        "label": "Feljelentést tesz, és a bíróságra bízza."
+      },
+      {
+        "id": "D",
+        "label": "Közös sajtótájékoztatót tart az MDF-fel."
+      }
+    ]
+  },
+  {
+    "id": "kosa_orban",
+    "title": "Kósa vagy Orbán?",
+    "question": "A jobboldali lapok cikksorozatban hasonlítják össze Kósát Orbán Viktorral. Az egyik címlap: „Hol van a vezér?” Hogyan reagál a kampány?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kósa interjút ad: nem akar Orbán Viktor lenni."
+      },
+      {
+        "id": "B",
+        "label": "Kósa Orbán érdemeit méltatja, és a közös múltjukról beszél."
+      },
+      {
+        "id": "C",
+        "label": "A kampány leállítja a hirdetéseit ezekben a lapokban."
+      },
+      {
+        "id": "D",
+        "label": "Nem reagál."
+      }
+    ]
+  },
+  {
+    "id": "jeloltallitas",
+    "title": "Jelöltállítás",
+    "question": "December vége. El kell dönteni a 176 egyéni körzet jelöltjeit. A megyei elnökök a régi jelölteket akarják, Kósa új arcokat. Hogyan döntesz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A régi körzetelnökök maradnak a jelöltek."
+      },
+      {
+        "id": "B",
+        "label": "Minden harmadik körzetben új, fiatal jelöltet indít."
+      },
+      {
+        "id": "C",
+        "label": "Előválasztást tart a vitatott körzetekben."
+      },
+      {
+        "id": "D",
+        "label": "Húsz szoros körzetet az MDF jelöltjeinek hagy."
+      }
+    ]
+  },
+  {
+    "id": "orban_beszede",
+    "title": "Orbán beszéde",
+    "question": "2010. január. Orbán Viktor egy polgári köri találkozón a nemzeti egységről beszél: „A jobboldal szétesett, és ennek ára van.” A beszédet a közmédia is közvetíti. Mit tesz a kampány?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kósa nyilvános vitára hívja Orbánt."
+      },
+      {
+        "id": "B",
+        "label": "Kósa azt mondja, a jobboldal közös ellenfele az MSZP-kormány."
+      },
+      {
+        "id": "C",
+        "label": "Kósa meghívja Orbánt a kampányzáró nagygyűlésre."
+      },
+      {
+        "id": "D",
+        "label": "Hirdetésekben figyelmeztet Orbán visszatérésére."
       }
     ]
   }

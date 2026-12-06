@@ -1,0 +1,367 @@
+{
+  "gameMode": "strategic",
+  "focuses": [
+    {
+      "id": "merseklet",
+      "title": "Mérsékelt gyűjtőpárt",
+      "icon": "shield-check",
+      "summary": "Kormányváltás nyugodt hangon",
+      "description": "A Fidesz a válságban kormányképes, higgadt alternatíva. A bizonytalan és az MDF-hez húzó szavazóknak szól; a mozgalmi szárny szerint túl óvatos.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 12
+          },
+          {
+            "type": "relation",
+            "relationId": "mdf_bizalom",
+            "tone": ["good", "calm"]
+          },
+          {
+            "type": "candidate-support",
+            "candidateId": "fidesz",
+            "operator": ">=",
+            "value": 0.34
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1.5,
+            "mszp": 1,
+            "jobbik_miep": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "nemzeti_fordulat",
+      "title": "Nemzeti fordulat",
+      "icon": "flag-fill",
+      "summary": "A radikális szavazók visszahívása",
+      "description": "A Fidesz a nemzeti oldal természetes otthona. A Jobbikhoz pártolt szavazókat hívja vissza, az MDF viszont távolodik.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 12
+          },
+          {
+            "type": "relation",
+            "relationId": "orbanista_lojalitas",
+            "tone": ["good", "calm"]
+          },
+          {
+            "type": "candidate-support",
+            "candidateId": "jobbik_miep",
+            "operator": "<=",
+            "value": 0.15
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1.5,
+            "jobbik_miep": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "polgari_centrum",
+      "title": "Polgári centrum",
+      "icon": "bank",
+      "summary": "Szövetség a mérsékelt jobboldallal",
+      "description": "A Fidesz az MDF-fel együtt építi újra a polgári oldalt. A második fordulóban ez sokat érhet, a régi gárda azonban idegennek érzi.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 12
+          },
+          {
+            "type": "relation",
+            "relationId": "mdf_bizalom",
+            "tone": ["good"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "mdf": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kosa_a_vezer",
+      "title": "Kósa a vezér",
+      "icon": "person-badge",
+      "summary": "Egy arc, egy hang",
+      "description": "A kampány Kósa Lajosra épül, a döntéseket ő hozza. Ha megerősödik, a párt kiáll mögötte; a háttérbe szorított régi vezetők figyelnek.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 14
+          },
+          {
+            "type": "relation",
+            "relationId": "kosa_tekintely",
+            "tone": ["good"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1.5,
+            "mszp": 1,
+            "jobbik_miep": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kollektiv_vezetes",
+      "title": "Kollektív vezetés",
+      "icon": "people",
+      "summary": "Pokorni, Áder, Navracsics, Kövér együtt",
+      "description": "A párt nagyjai közösen viszik a kampányt. A belső béke megmarad, de a választók nem látnak egyértelmű vezetőt.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 14
+          },
+          {
+            "type": "relation",
+            "relationId": "orbanista_lojalitas",
+            "tone": ["good", "calm"]
+          },
+          {
+            "type": "relation",
+            "relationId": "kosa_tekintely",
+            "tone": ["good", "calm"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "mszp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyilt_harc",
+      "title": "Nyílt harc",
+      "icon": "lightning",
+      "summary": "Kemény elhatárolódás a Jobbiktól",
+      "description": "A Fidesz nyíltan szembeszáll a radikálisokkal. Az MDF értékeli, a radikális tábor viszont összezár.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 14
+          },
+          {
+            "type": "candidate-support",
+            "candidateId": "jobbik_miep",
+            "operator": "<=",
+            "value": 0.15
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "jobbik_miep": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ekveres",
+      "title": "Ékverés",
+      "icon": "scissors",
+      "summary": "Csurka és Vona szétválasztása",
+      "description": "A Fidesz a Jobbik és a MIÉP közötti feszültséget használja ki. Ha a szövetség felbomlik, a radikális tábor meggyengül.",
+      "completeWhen": {
+        "type": "event-triggered",
+        "eventId": "miep_kivalas"
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "jobbik_miep": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hallgatas",
+      "title": "Csak az MSZP",
+      "icon": "bullseye",
+      "summary": "A radikálisokról nem beszél",
+      "description": "A kampány egyetlen ellenfele a kormánypárt. A radikálisokkal nem foglalkozik, ők maradnak, ahol vannak.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 14
+          },
+          {
+            "type": "candidate-support",
+            "candidateId": "mszp",
+            "operator": "<=",
+            "value": 0.35
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "mszp": 1
+          }
+        }
+      ]
+    }
+  ],
+  "focusBranches": [
+    {
+      "id": "irany",
+      "title": "Merre tovább?",
+      "focuses": ["merseklet", "nemzeti_fordulat", "polgari_centrum"],
+      "availableFromTurn": 1,
+      "requiredBeforeTurn": 1
+    },
+    {
+      "id": "jelolt",
+      "title": "Ki a vezető?",
+      "focuses": ["kosa_a_vezer", "kollektiv_vezetes"],
+      "availableFromTurn": 3,
+      "requiredBeforeTurn": 5
+    },
+    {
+      "id": "radikalisok",
+      "title": "Mit kezdesz a radikálisokkal?",
+      "focuses": ["nyilt_harc", "ekveres", "hallgatas"],
+      "availableFromTurn": 7,
+      "requiredBeforeTurn": 9
+    }
+  ],
+  "relationGroups": [
+    {
+      "id": "fidesz_belul",
+      "title": "A párton belül",
+      "icon": "house-door-fill"
+    },
+    {
+      "id": "jobboldal",
+      "title": "A jobboldal",
+      "icon": "flag-fill"
+    }
+  ],
+  "relations": [
+    {
+      "id": "kosa_tekintely",
+      "name": "Kósa Lajos tekintélye",
+      "groupId": "fidesz_belul",
+      "icon": "person-badge",
+      "tone": "calm",
+      "label": "Próbaidőn",
+      "description": "A párt elfogadta jelöltnek, de még nem ő a vezér.",
+      "labels": {
+        "good": "Vitathatatlan vezér",
+        "calm": "Próbaidőn",
+        "tense": "Megkérdőjelezett",
+        "bad": "Bukott jelölt"
+      }
+    },
+    {
+      "id": "orbanista_lojalitas",
+      "name": "Az orbánisták",
+      "groupId": "fidesz_belul",
+      "icon": "hourglass-split",
+      "tone": "tense",
+      "label": "Kivárnak",
+      "description": "Orbán régi hívei a pártban maradtak, de a vezetésnek nem hisznek.",
+      "labels": {
+        "good": "Beálltak",
+        "calm": "Fegyelmezettek",
+        "tense": "Kivárnak",
+        "bad": "Orbánt várják"
+      }
+    },
+    {
+      "id": "kdnp_huseg",
+      "name": "KDNP (Semjén Zsolt)",
+      "groupId": "fidesz_belul",
+      "icon": "book",
+      "tone": "calm",
+      "label": "Szövetséges",
+      "description": "A közös lista része, de Semjén Zsolt személyesen Orbánhoz kötődik.",
+      "labels": {
+        "good": "Hű szövetséges",
+        "calm": "Szövetséges",
+        "tense": "Kétkulacsos",
+        "bad": "Orbánhoz húz"
+      }
+    },
+    {
+      "id": "mdf_bizalom",
+      "name": "MDF (Dávid Ibolya)",
+      "groupId": "jobboldal",
+      "icon": "tree",
+      "tone": "tense",
+      "label": "Gyanakszik",
+      "description": "Az MDF túlélte a Fidesz nyomását. Nem hiszi el, hogy a Fidesz szakított Orbánnal.",
+      "labels": {
+        "good": "Partner",
+        "calm": "Tárgyal",
+        "tense": "Gyanakszik",
+        "bad": "Elzárkózik"
+      },
+      "partyId": "mdf",
+      "bargaining": {
+        "good": 30,
+        "tense": -10,
+        "bad": -25
+      }
+    },
+    {
+      "id": "radikalis_egyseg",
+      "name": "Jobbik–MIÉP szövetség",
+      "groupId": "jobboldal",
+      "icon": "link-45deg",
+      "tone": "calm",
+      "label": "Együtt",
+      "description": "Vona Gábor fiatal mozgalma és Csurka István régi pártja közös listán indul.",
+      "labels": {
+        "good": "Egységes",
+        "calm": "Együtt",
+        "tense": "Repedezik",
+        "bad": "Szakítás előtt"
+      }
+    }
+  ]
+}
