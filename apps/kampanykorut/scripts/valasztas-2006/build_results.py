@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CAMPAIGN = ROOT / "public" / "campaigns" / "2010_orban-nelkul"
+CAMPAIGN = ROOT / "public" / "campaigns" / "2010_az-orban-faktor"
 SECOND_ROUND = ROOT.parents[1] / "shared" / "validation" / "fixtures" / "2006_second_round.json"
 SEATS = json.loads((ROOT / "scripts" / "valasztokerulet-1990" / "districts.json").read_text(encoding="utf-8"))
 SEAT = {(int(d["maz"]), int(d["evk"])): d["seat"] for d in SEATS}

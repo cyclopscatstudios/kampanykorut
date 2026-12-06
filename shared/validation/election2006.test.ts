@@ -22,7 +22,7 @@ const publicDir = resolve(
 const read = <T>(path: string): T =>
   JSON.parse(readFileSync(join(publicDir, path), "utf8"));
 
-const campaign = "campaigns/2010_orban-nelkul";
+const campaign = "campaigns/2010_az-orban-faktor";
 const firstRound = read<CandidateListData[]>(
   `${campaign}/oevk_constituency_results.json`,
 );
