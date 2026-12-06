@@ -4,6 +4,7 @@ import {
   buildSeatCountView,
   getCountySeatUnits,
   getMajorityStatus,
+  getSeatCountView,
   getTwoRoundSeatUnits,
   tallyRevealedSeats,
 } from "./SeatCountView";
@@ -121,5 +122,32 @@ describe("mixed SeatCountView", () => {
       { id: "1", name: "X", districts: ["a", null] },
       { id: "2", name: "Y", districts: ["b"] },
     ]);
+  });
+});
+
+describe("getSeatCountView", () => {
+  it("groups a classic mixed election by county", () => {
+    const view = getSeatCountView(
+      { allSeats: 5, listSeats: 2 } as never,
+      {
+        mandates: [
+          { party: "a", constituencySeats: 2, listSeats: 1, totalSeats: 3 },
+          { party: "b", constituencySeats: 1, listSeats: 1, totalSeats: 2 },
+        ],
+      } as never,
+      [
+        { megyekod: 1, megye: "X", partok: { a: 5, b: 3 } },
+        { megyekod: 1, megye: "X", partok: { a: 2, b: 4 } },
+        { megyekod: 2, megye: "Y", partok: { a: 9, b: 1 } },
+      ] as never,
+    );
+    expect(view).toMatchObject({
+      kind: "mixed",
+      nationalSeats: 2,
+      regions: [
+        { name: "X", seats: 2, districtDots: ["a", "b"] },
+        { name: "Y", seats: 1, districtDots: ["a"] },
+      ],
+    });
   });
 });

@@ -222,8 +222,9 @@ export function getMajorityStatus(
 export function getSeatCountView(
   config: ParliamentaryElectionConfig | undefined,
   results: CalculateResults | undefined,
+  rows: CandidateListData[] | undefined,
 ): SeatCountView | undefined {
-  if (!results) return undefined;
+  if (!config || !results) return undefined;
   if (isProportionalElection(config)) {
     return buildSeatCountView(results, config.allSeats, config.listSeats);
   }
@@ -234,5 +235,10 @@ export function getSeatCountView(
       config.allSeats,
     );
   }
-  return undefined;
+  if (!rows?.length || !config.allSeats) return undefined;
+  return buildMixedSeatCountView(
+    getCountySeatUnits(rows),
+    results.mandates,
+    config.allSeats,
+  );
 }

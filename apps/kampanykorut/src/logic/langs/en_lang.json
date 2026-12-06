@@ -519,6 +519,7 @@
     }
   },
   "seatCount": {
+    "hintDistricts": "Each dot is a seat: a filled dot is a constituency, a dashed one stayed vacant. The list seats come at the end of the count.",
     "progressAreas": "{{done}} / {{total}} areas",
     "hintMixed": "Each dot is a seat: a filled dot is a constituency, a ring is a territorial list seat, a dashed one stayed vacant.",
     "live": "Live",

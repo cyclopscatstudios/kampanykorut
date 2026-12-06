@@ -65,8 +65,9 @@ export function GameView({
   const followedLine = useFollowedLine(state);
   const parliamentary = getParliamentaryConfig(config.electionConfig);
   const seatCountView = useMemo(
-    () => getSeatCountView(parliamentary, state.results),
-    [parliamentary, state.results],
+    () =>
+      getSeatCountView(parliamentary, state.results, state.candidateListData),
+    [parliamentary, state.results, state.candidateListData],
   );
 
   // The seat count is the reveal of the election night, so unlike the generic
