@@ -1,5 +1,6 @@
 import { CandidateListData, RawParty } from "@shared/types";
 import { SwingFactorId } from "../../../types/utils";
+import { adjustLightness } from "../color.utils";
 import { getWinnerResultByCandidateList } from "../map.utils";
 import { getSwingFactorByDistrict, SwingFactor } from "./swingFactor.utils";
 
@@ -69,4 +70,26 @@ export function getDistrictName(
   isCityMap: boolean,
 ): string {
   return isCityMap ? district.telepules : `${district.oevk}. OEVK`;
+}
+
+const DECIDED_DIM = -0.6;
+const DECIDED_FALLBACK = "#1e293b";
+
+export function getDecidedFills(
+  rows: CandidateListData[],
+  decided: Set<string> | undefined,
+  parties: RawParty[],
+): Record<string, string> | undefined {
+  if (!decided?.size) return undefined;
+  return Object.fromEntries(
+    rows
+      .filter((row) => decided.has(`${row.megyekod}-${row.oevk}`))
+      .map((row) => {
+        const color = getDistrictInsight(row, parties).leadingParty?.color;
+        return [
+          `${row.megyekod}-${row.oevk}`,
+          color ? adjustLightness(color, DECIDED_DIM) : DECIDED_FALLBACK,
+        ];
+      }),
+  );
 }

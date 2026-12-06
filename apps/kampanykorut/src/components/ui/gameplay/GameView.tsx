@@ -2,6 +2,7 @@ import { StateEngine } from "@logic/application";
 import { buildSeatCountView } from "@logic/view/SeatCountView";
 import {
   getParliamentaryConfig,
+  getSecondRoundCampaignView,
   hasCapitalInset,
   isCityDistrictMap,
   isDecidedInFirstRound,
@@ -153,8 +154,14 @@ export function GameView({
   const capitalCity = hasCapitalInset(config.electionConfig)
     ? getCapitalCity(config.districts)
     : [];
-  const candidateListData =
+  const campaignRows =
     pollsData?.candidateListData ?? state.candidateListData ?? [];
+  const secondRound = getSecondRoundCampaignView(
+    campaignRows,
+    state,
+    config.electionConfig,
+  );
+  const candidateListData = secondRound?.rows ?? campaignRows;
   const percentages = pollsData?.percentages ?? state.results?.percentages;
   const nationalPercentages = isCityMap
     ? percentages?.candidateListResults
@@ -172,6 +179,7 @@ export function GameView({
       electionConfig={electionConfig}
       visitBlocked={visitBlocked}
       decided={decided}
+      decidedDistricts={secondRound?.decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
@@ -189,6 +197,7 @@ export function GameView({
       onSetView={onSetView}
       visitBlocked={visitBlocked}
       decided={decided}
+      decidedDistricts={secondRound?.decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
