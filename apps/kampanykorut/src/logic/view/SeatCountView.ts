@@ -5,6 +5,7 @@ import {
 } from "@shared/domain";
 import {
   CalculateResults,
+  CandidateListData,
   Mandate,
   ParliamentaryElectionConfig,
   ProportionalRegion,
@@ -182,6 +183,27 @@ export function getTwoRoundSeatUnits(
       listSeats: list ? list.seats - (list.unfilled ?? 0) : 0,
     };
   });
+}
+
+export function getCountySeatUnits(rows: CandidateListData[]): SeatCountUnit[] {
+  const units = new Map<string, SeatCountUnit>();
+  for (const row of rows) {
+    const id = String(row.megyekod);
+    const unit = units.get(id) ?? { id, name: row.megye, districts: [] };
+    unit.districts.push(pluralityWinner(row.partok));
+    units.set(id, unit);
+  }
+  return [...units.values()];
+}
+
+function pluralityWinner(votes: Record<string, number | undefined>) {
+  const [first, second] = Object.entries(votes)
+    .flatMap(([party, v]) =>
+      !party.startsWith("_") && v && v > 0 ? [[party, v] as const] : [],
+    )
+    .sort((a, b) => b[1] - a[1]);
+  if (!first || (second && second[1] === first[1])) return null;
+  return first[0];
 }
 
 export function getMajorityStatus(
