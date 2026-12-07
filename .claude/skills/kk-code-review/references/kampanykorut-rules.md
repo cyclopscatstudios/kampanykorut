@@ -1,6 +1,6 @@
 # Kampánykörút Code Review Rules & Checklists
 
-Used by the `code-review` skill. Paste only the sections matching the diff into the Standards sub-agent prompt.
+Used by the `kk-code-review` skill. Paste only the sections matching the diff into the Standards sub-agent prompt.
 
 ---
 
@@ -11,7 +11,7 @@ Do **not** report findings that CI (`github-ci.yml`, `campaign-api.yml`) or ESLi
 - Prettier formatting (`yarn format:check`)
 - Import sorting and duplicate imports (`simple-import-sort`, `import/no-duplicates`, `import/first`)
 - Explicit `any` (`@typescript-eslint/no-explicit-any`)
-- Direct `shared/{domain,logic,types,ui}` imports from `apps/` (`import/no-restricted-paths`)
+- `shared/{domain,logic,types,ui}` importing from `apps/` (`import/no-restricted-paths`)
 - Basic TypeScript type errors (`tsc -b`, `typecheck`)
 - Standard campaign JSON schema checks caught by `yarn validate:campaigns`
 
@@ -19,7 +19,8 @@ Do **not** report findings that CI (`github-ci.yml`, `campaign-api.yml`) or ESLi
 
 ## General Rules (always include)
 
-- **Comments:** Only explain non-obvious _why_. Flag comments that restate what code does or narrate the current task/fix.
+- **Comments:** Keep comments rare. Only explain non-obvious _why_. Flag comments that restate what code does or narrate the current task/fix.
+- **Import aliases (`Should fix`):** In `apps/kampanykorut` use `@shared/*` and `@logic/*` aliases; relative imports only within the same folder or its subfolders (no `../` climbing across modules).
 - **Error handling:** Validate at system boundaries (user input, network, storage, external APIs); avoid defensive guards for impossible internal states.
 - **No dead code or shims:** Delete unused code rather than commenting it out or prefixing with `_`. Do not add feature flags or backwards-compatibility shims when direct changes suffice (unless migrating persisted player data).
 - **Non-partisanship (`PRODUCT.md`):** Code, UI, copy, and balancing must treat all playable sides even-handedly.
@@ -45,6 +46,7 @@ Do **not** report findings that CI (`github-ci.yml`, `campaign-api.yml`) or ESLi
   - Any bare fixed pixel width (e.g. `w-[650px]`) without a responsive guard (`w-full md:w-[650px]` or `hidden md:flex`) risks horizontal overflow (`scrollWidth > innerWidth`) on mobile viewports.
   - `h-full` chains across plain intermediate `<div>`s break on mobile; prefer `flex flex-col` ancestors with `flex-1 min-h-0` and inner `overflow-y-auto` (resetting with `md:flex-none` when desktop uses fixed height).
 - **React performance (`Should fix`):** Wrap heavy components in `React.memo`; avoid allocating new objects/arrays/callbacks inline during render when passed to memoized children; use stable list keys (not array index for dynamic lists).
+- **Buttons (`Should fix`):** Build every button with `@shared/ui/Button` and one of its existing variants; do not hand-roll button styles or add new variants without need.
 - **i18n (`Should fix`):** No hardcoded user-facing Hungarian or English strings in components; add matching keys for both `hu` and `en` under `apps/kampanykorut/src/logic/langs/`.
 - **Design consistency (`Nit` or `Should fix`):** Use tokens and patterns from `apps/kampanykorut/DESIGN.md` rather than ad-hoc hex colors or typography styles; preserve OpenStreetMap ODbL attribution on map surfaces.
 
@@ -72,6 +74,7 @@ Do **not** report findings that CI (`github-ci.yml`, `campaign-api.yml`) or ESLi
 - **Branch parity (`Blocker`):** Every conditional branch (`requires`, `blocks`, `visibleIf`) must yield the exact same number of player decisions; non-static branches need a playthrough test.
 - **ID vs. route (`Should fix`):** Do not confuse campaign `listing.id` (from `manifest.json` / `campaigns.json`) with folder `route` name.
 - **Schema changes (`Should fix`):** Any new/changed campaign JSON field must update `shared/types/`, `shared/validation/campaignValidator.ts`, `apps/kampanykorut/CAMPAIGN.md`, and `apps/kampanykorut/schema-changelog.md`.
+- **Answer labels (`Should fix`):** An answer label describes the action the candidate takes, not its effect or a value judgement (e.g. "Bejárja a falvakat", not "Népszerűbb lesz vidéken").
 - **Balance & neutrality (`Should fix`):** Balance claims should be backed by reproducible simulation (`campaign-mcp` / `window.kampanykorut.simulateCampaign`), not intuition. Content must stay non-partisan and distinguish historical fact from alternate history.
 
 ---

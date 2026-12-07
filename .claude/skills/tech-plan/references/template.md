@@ -53,7 +53,7 @@ Csak az érintett pontokat tartsd meg:
 
 ## 4. Elfogadási kritériumok
 
-Objektíven ellenőrizhető pontok (a `code-review` skill ezek ellen ellenőrzi a diffet):
+Objektíven ellenőrizhető pontok (a `kk-code-review` skill ezek ellen ellenőrzi a diffet):
 
 - [ ] **AC-1:** ...
 - [ ] **AC-2:** ...

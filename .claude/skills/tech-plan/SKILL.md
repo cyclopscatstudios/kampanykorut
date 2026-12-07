@@ -69,11 +69,11 @@ Read [references/template.md](./references/template.md) and write the plan to `t
 
 Key quality rules:
 
-- **Traceable acceptance criteria:** Write concrete, testable criteria numbered `AC-1`, `AC-2`, ... so the `code-review` skill can verify the implementation 1:1 against the plan.
+- **Traceable acceptance criteria:** Write concrete, testable criteria numbered `AC-1`, `AC-2`, ... so the `kk-code-review` skill can verify the implementation 1:1 against the plan.
 - **Small, shippable phases:** Split multi-part work into phases (`A`, `B`, `C`, ...) with explicit risk and verification commands (`yarn test`, `yarn validate:campaigns`, `yarn test:api`, `yarn test-ct`, `yarn playwright`, Playwright viewport measurements).
 - **Exact paths and symbols:** Cite real files, types, and functions verified in step 1.
 - **No filler:** Omit template subsections that do not apply rather than writing "nem releváns" boilerplate everywhere.
-- **Living document rule:** When updating an existing plan after implementation diverged, add or update an `Eltérések a tervtől` callout near the top (matching `tech-plan/indexeddb-migracio.md`) instead of silently leaving stale assumptions.
+- **Living document rule:** When updating an existing plan after implementation diverged, add or update an `Eltérések a tervtől` callout near the top instead of silently leaving stale assumptions.
 
 ### 5. Self-check before finishing
 
