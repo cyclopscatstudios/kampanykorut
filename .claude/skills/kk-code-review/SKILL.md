@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: kk-code-review
 description: >-
   Review Kampánykörút changes since a fixed point (defaults to `dev...HEAD`, or
   a user-supplied commit, branch, tag, or working tree) along two separate axes:
@@ -52,7 +52,7 @@ Read [references/kampanykorut-rules.md](./references/kampanykorut-rules.md) and 
 Search in this order:
 
 1. A path, PR, or issue reference passed by the user.
-2. Matching file in `tech-plan/*.md` or `docs/*.md` (match by branch name, feature keywords, or touched files).
+2. Matching file in `tech-plan/*.md` or `docs/*.md` (both are gitignored and exist only locally; match by branch name, feature keywords, or touched files).
 3. Issue/PR references in `git log <base>..HEAD --oneline` (fetch with `gh issue view` / `gh pr view` if `gh` is available and authenticated).
 4. If nothing is found, ask the user once if there is a spec/plan. If there is none (or the user asked for an autonomous review), skip the Spec sub-agent and note `Spec: N/A (no spec provided)` in the final report.
 
