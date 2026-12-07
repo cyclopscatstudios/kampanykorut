@@ -102,7 +102,8 @@ function readGameModes(campaignDir: string, relativePath: unknown): GameMode[] {
   if (!isRecord(config)) return ["classic"];
   const listed = config.gameModes;
   if (Array.isArray(listed) && listed.length > 0) {
-    return MODE_ORDER.filter((mode) => listed.includes(mode));
+    const valid = MODE_ORDER.filter((mode) => listed.includes(mode));
+    if (valid.length > 0) return valid;
   }
   return [config.gameMode === "strategic" ? "strategic" : "classic"];
 }

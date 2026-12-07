@@ -70,6 +70,15 @@ export function GameView({
     [parliamentary, state.results, state.candidateListData],
   );
 
+  const strategicMode = isStrategicMode(config, state);
+  const electionConfig = useMemo(
+    () =>
+      strategicMode || !config.electionConfig.issues
+        ? config.electionConfig
+        : { ...config.electionConfig, issues: undefined },
+    [strategicMode, config.electionConfig],
+  );
+
   // The seat count is the reveal of the election night, so unlike the generic
   // counting animation it is shown on mobile too.
   const skipVoteCounting =
@@ -138,10 +147,6 @@ export function GameView({
   }
 
   const visitBlocked = isFocusRequired(state, config);
-  const electionConfig =
-    isStrategicMode(config, state) || !config.electionConfig.issues
-      ? config.electionConfig
-      : { ...config.electionConfig, issues: undefined };
   const decided = isDecidedInFirstRound(state, selectedDistrict);
   const isCityMap = isCityDistrictMap(config.electionConfig);
   const capitalCity = hasCapitalInset(config.electionConfig)

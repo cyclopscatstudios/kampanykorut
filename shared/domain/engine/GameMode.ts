@@ -60,7 +60,10 @@ export function getAvailableGameModes(
 ): GameMode[] {
   const listed = politicalConfig?.gameModes;
   if (listed?.length) {
-    return GAME_MODES.filter((mode) => listed.includes(mode));
+    const valid = GAME_MODES.filter((mode) => listed.includes(mode));
+    if (valid.length) {
+      return valid;
+    }
   }
   return [politicalConfig?.gameMode ?? "classic"];
 }

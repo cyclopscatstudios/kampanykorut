@@ -9,6 +9,7 @@ import {
   CampaignState,
   ConditionContext,
   ElectionConfig,
+  GameMode,
   HistoryItem,
   Relation,
 } from "@shared/types";
@@ -18,6 +19,7 @@ export function createConditionContext(
   answers: Pick<HistoryItem, "questionId" | "answerId">[],
   electionConfig: ElectionConfig,
   relations: Pick<Relation, "id" | "tone">[] = [],
+  gameMode?: GameMode,
 ): ConditionContext {
   const ballotIds = new Set(electionConfig.parties.map((p) => p.id));
   const shares = isMayoralElection(electionConfig)
@@ -60,7 +62,7 @@ export function createConditionContext(
     coalitionPartnerIds: state.coalition?.responses
       .filter((r) => r.accepted)
       .map((r) => r.partyId),
-    gameMode: state.gameMode,
+    gameMode: gameMode ?? state.gameMode,
     getIssuePosition: (issueId, party = state.playerSide?.partyId) => {
       const issue = getIssues(electionConfig).find((i) => i.id === issueId);
       return issue && party

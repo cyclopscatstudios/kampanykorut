@@ -234,6 +234,8 @@ describe("PoliticalFocus", () => {
       },
     } as typeof config;
     expect(autoSelectCompletedFocus(classic, dual, [])).toBe(classic);
+    expect(canSelectFocus(classic, dual, "with_kadar")).toBe(false);
+    expect(selectFocus(classic, dual, "with_kadar")).toBe(classic);
   });
 
   it("rules out a focus that already failed and picks its pair", () => {

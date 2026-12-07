@@ -1,3 +1,5 @@
+import { GAME_MODES, GameMode } from "@shared/types";
+
 export interface ConditionReferences {
   questions?: Map<string, Set<string>>;
   candidateIds?: Set<string>;
@@ -16,7 +18,6 @@ export interface ConditionIssue {
 const OPERATORS = ["<", "<=", ">", ">="];
 const STATUSES = ["active", "inactive", "dormant"];
 const TONES = ["good", "calm", "tense", "bad"];
-const GAME_MODES = ["classic", "strategic"];
 const COMBINATORS = ["and", "or", "not"] as const;
 
 type Json = Record<string, unknown>;
@@ -340,7 +341,7 @@ function check(
     case "game-mode":
       if (
         typeof condition.mode !== "string" ||
-        !GAME_MODES.includes(condition.mode)
+        !GAME_MODES.includes(condition.mode as GameMode)
       ) {
         issue(
           "condition-invalid",

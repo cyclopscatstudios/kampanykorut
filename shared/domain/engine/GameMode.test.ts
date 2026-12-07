@@ -16,6 +16,11 @@ describe("GameMode", () => {
     expect(
       getAvailableGameModes({ gameModes: ["strategic", "classic"] }),
     ).toEqual(["classic", "strategic"]);
+    expect(
+      getAvailableGameModes({
+        gameModes: ["unknown" as never],
+      }),
+    ).toEqual(["classic"]);
   });
 
   it("defaults to classic when both modes are available", () => {
