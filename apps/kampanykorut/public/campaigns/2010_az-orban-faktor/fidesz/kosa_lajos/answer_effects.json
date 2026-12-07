@@ -10,7 +10,8 @@
             "params": {
               "fidesz": 0.4,
               "jobbik_miep": -0.2,
-              "mdf": -0.2
+              "mdf": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -79,7 +80,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.4,
-              "jobbik_miep": -0.4
+              "jobbik_miep": -0.4,
+              "jobbik": -0.4
             }
           }
         ]
@@ -112,7 +114,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": -0.3,
-              "jobbik_miep": 0.3
+              "jobbik_miep": 0.3,
+              "jobbik": 0.3
             }
           }
         ]
@@ -138,7 +141,8 @@
             "params": {
               "fidesz": 0.2,
               "jobbik_miep": 0.2,
-              "mszp": -0.4
+              "mszp": -0.4,
+              "jobbik": 0.2
             }
           }
         ]
@@ -155,7 +159,8 @@
             "params": {
               "fidesz": 0.4,
               "mszp": -0.2,
-              "jobbik_miep": -0.2
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -167,7 +172,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.3,
-              "jobbik_miep": -0.3
+              "jobbik_miep": -0.3,
+              "jobbik": -0.3
             }
           }
         ]
@@ -198,7 +204,8 @@
             "params": {
               "fidesz": 0.6,
               "jobbik_miep": -0.4,
-              "mszp": -0.2
+              "mszp": -0.2,
+              "jobbik": -0.4
             }
           }
         ]
@@ -223,7 +230,8 @@
             "params": {
               "fidesz": 0.7,
               "mszp": -0.5,
-              "jobbik_miep": -0.2
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -240,7 +248,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.2,
-              "jobbik_miep": -0.2
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -264,7 +273,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": -0.3,
-              "jobbik_miep": 0.3
+              "jobbik_miep": 0.3,
+              "jobbik": 0.3
             }
           }
         ]
@@ -305,7 +315,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": -0.3,
-              "jobbik_miep": 0.3
+              "jobbik_miep": 0.3,
+              "jobbik": 0.3
             }
           }
         ]
@@ -368,7 +379,8 @@
             "params": {
               "fidesz": 0.4,
               "jobbik_miep": -0.2,
-              "mszp": -0.2
+              "mszp": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -421,7 +433,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.3,
-              "jobbik_miep": -0.3
+              "jobbik_miep": -0.3,
+              "jobbik": -0.3
             }
           }
         ]
@@ -433,7 +446,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.2,
-              "jobbik_miep": -0.2
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -449,7 +463,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.2,
-              "jobbik_miep": -0.2
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -467,7 +482,8 @@
             "params": {
               "fidesz": 0.6,
               "jobbik_miep": -0.4,
-              "mszp": -0.2
+              "mszp": -0.2,
+              "jobbik": -0.4
             }
           }
         ]
@@ -505,7 +521,8 @@
             "params": {
               "fidesz": 0.4,
               "jobbik_miep": -0.3,
-              "mszp": -0.1
+              "mszp": -0.1,
+              "jobbik": -0.3
             }
           }
         ]
@@ -535,7 +552,8 @@
             "params": {
               "fidesz": 0.6,
               "mszp": -0.8,
-              "jobbik_miep": 0.2
+              "jobbik_miep": 0.2,
+              "jobbik": 0.2
             }
           }
         ]
@@ -581,7 +599,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.2,
-              "jobbik_miep": -0.2
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]
@@ -683,7 +702,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.4,
-              "jobbik_miep": -0.4
+              "jobbik_miep": -0.4,
+              "jobbik": -0.4
             }
           }
         ]
@@ -1233,7 +1253,8 @@
               "fidesz": 0.3,
               "jobbik_miep": -0.3,
               "mdf": 0.1,
-              "mszp": -0.1
+              "mszp": -0.1,
+              "jobbik": -0.3
             }
           }
         ]

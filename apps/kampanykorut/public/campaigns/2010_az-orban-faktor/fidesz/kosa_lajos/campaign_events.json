@@ -1239,7 +1239,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.8,
-              "jobbik_miep": -0.8
+              "jobbik_miep": -0.8,
+              "jobbik": -0.8
             }
           },
           {
@@ -1362,7 +1363,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.5,
-              "jobbik_miep": -0.5
+              "jobbik_miep": -0.5,
+              "jobbik": -0.5
             }
           },
           {
@@ -1664,6 +1666,13 @@
             "from": {
               "jobbik_miep": 0.18
             }
+          },
+          {
+            "type": "split-party",
+            "partyId": "jobbik",
+            "from": {
+              "jobbik_miep": 1
+            }
           }
         ]
       }
@@ -1672,7 +1681,7 @@
       "title": "Szétvált a Jobbik–MIÉP",
       "icon": "scissors",
       "major": true,
-      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A radikális tábor kettészakad, a sajtó a Fidesz sikeréről ír."
+      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A Jobbik ezentúl önállóan indul, a radikális tábor kettészakad. A sajtó a Fidesz sikeréről ír."
     }
   },
   {
@@ -1798,7 +1807,8 @@
               "fidesz": 6,
               "jobbik_miep": -3.5,
               "mdf": -1,
-              "mszp": -1
+              "mszp": -1,
+              "jobbik": -3.5
             }
           },
           {
@@ -1870,7 +1880,7 @@
             "partyId": "polgari_mozgalom",
             "from": {
               "fidesz": 0.15,
-              "jobbik_miep": 0.4,
+              "jobbik": 0.4,
               "mdf": 0.25
             }
           },

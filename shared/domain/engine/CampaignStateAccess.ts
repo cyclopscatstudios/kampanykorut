@@ -45,9 +45,12 @@ export function getVisibleParties<T extends { id: string }>(
   parties: T[],
   state: Pick<CampaignState, "candidates"> | undefined,
 ): T[] {
-  return parties.filter(
-    (party) => state?.candidates?.[party.id]?.status !== "dormant",
-  );
+  return parties.filter((party) => {
+    const candidate = state?.candidates?.[party.id];
+    return (
+      candidate?.status !== "dormant" && candidate?.inactiveReason !== "merged"
+    );
+  });
 }
 
 export function getCampaignEventState(

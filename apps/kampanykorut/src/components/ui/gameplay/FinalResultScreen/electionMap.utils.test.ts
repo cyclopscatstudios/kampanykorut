@@ -4,6 +4,7 @@ import {
   getDistrictRegion,
   getPartyRows,
   getResultTitle,
+  getTwoRoundPanel,
 } from "./electionMap.utils";
 
 const config = {
@@ -54,5 +55,39 @@ describe("electionMap.utils", () => {
     expect(getResultTitle({ megye: "Pest", oevk: 2, telepules: "Vác" })).toBe(
       "Pest 2",
     );
+  });
+
+  it("names the district candidates in both rounds of a two-round election", () => {
+    const panel = getTwoRoundPanel(
+      { megyekod: 1, oevk: 2, jeloltek: { b: ["Jelölt Béla"] } },
+      {
+        twoRound: {
+          districts: [
+            {
+              megyekod: 1,
+              oevk: 2,
+              firstRound: {
+                votes: { a: 40, b: 50 },
+                turnout: 0.6,
+                valid: true,
+              },
+              finalists: ["a", "b"],
+              secondRound: {
+                votes: { a: 45, b: 55 },
+                turnout: 0.5,
+                valid: true,
+              },
+              winner: "b",
+            },
+          ],
+        },
+      } as never,
+      undefined,
+      config,
+    );
+    expect(panel?.rounds.map((r) => r.candidates.map((c) => c.name))).toEqual([
+      ["Jelölt Béla", "Vezér Anna"],
+      ["Jelölt Béla", "Vezér Anna"],
+    ]);
   });
 });

@@ -1183,11 +1183,19 @@ export class CampaignEngine {
 
     log.info("Party splits", { partyId, sources, turn: state.turn });
 
+    const overridden = new Set(
+      Object.values(effect.fromByMegye ?? {}).flatMap(Object.keys),
+    );
+    const merged = Object.keys(effect.from).filter(
+      (source) => effect.from[source] === 1 && !overridden.has(source),
+    );
+
     return {
       ...state,
-      candidateListData: splitCandidateListData(
-        state.candidateListData ?? [],
-        effect,
+      candidateListData: withMergedCandidateNames(
+        splitCandidateListData(state.candidateListData ?? [], effect),
+        partyId,
+        merged,
       ),
       ...(state.partyListData && {
         partyListData: splitPartyListData(state.partyListData, effect),
@@ -1197,6 +1205,16 @@ export class CampaignEngine {
       }),
       candidates: {
         ...state.candidates,
+        ...Object.fromEntries(
+          merged.map((source) => [
+            source,
+            {
+              status: "inactive" as const,
+              inactiveReason: "merged" as const,
+              changedAtTurn: state.turn,
+            },
+          ]),
+        ),
         [partyId]: {
           status: "active",
           splitFromIds: Object.keys(effect.from).sort(),
@@ -1500,5 +1518,21 @@ function withoutWithdrawnVotes(
     const partok = { ...district.partok };
     parties.forEach((partyId) => (partok[partyId] = 0));
     return { ...district, partok };
+  });
+}
+
+// A party that takes every vote of another also takes over its district
+// candidates.
+function withMergedCandidateNames(
+  rows: CandidateListData[],
+  partyId: string,
+  merged: string[],
+): CandidateListData[] {
+  if (!merged.length) return rows;
+  return rows.map((row) => {
+    const names = merged.flatMap((source) => row.jeloltek?.[source] ?? []);
+    return names.length && !row.jeloltek?.[partyId]
+      ? { ...row, jeloltek: { ...row.jeloltek, [partyId]: names } }
+      : row;
   });
 }

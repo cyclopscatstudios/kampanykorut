@@ -76,6 +76,8 @@ export type CandidateStatus = "active" | "inactive" | "dormant";
 export type CandidateInactiveReason =
   | "withdrawal"
   | "disqualification"
+  // Every vote went to a party split from it (split-party with share 1).
+  | "merged"
   | "other";
 
 export interface CandidateCampaignState {

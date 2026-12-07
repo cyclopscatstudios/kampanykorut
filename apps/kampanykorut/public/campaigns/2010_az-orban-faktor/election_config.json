@@ -30,10 +30,11 @@
         "lmp": 10
       },
       "fidesz": {
-        "mdf": 30,
+        "mdf": 25,
         "polgari_mozgalom": 20,
-        "kdnp": 20,
-        "jobbik_miep": 15,
+        "kdnp": 15,
+        "jobbik_miep": 10,
+        "jobbik": 10,
         "nemzeti_blokk": 10
       },
       "_other": {
@@ -41,7 +42,7 @@
         "mszp": 20
       },
       "miep": {
-        "jobbik_miep": 30,
+        "jobbik": 30,
         "fidesz": 30,
         "polgari_mozgalom": 20
       },
@@ -57,6 +58,11 @@
         "fidesz": 45,
         "nemzeti_blokk": 20,
         "polgari_mozgalom": 20
+      },
+      "jobbik": {
+        "fidesz": 35,
+        "polgari_mozgalom": 20,
+        "mdf": 5
       }
     }
   },
@@ -68,12 +74,12 @@
   "randomAnswerOrder": true,
   "baseResults": {
     "fidesz": {
-      "mszp": -6.21,
-      "fidesz": -10.03,
+      "mszp": -8.21,
+      "fidesz": -10.53,
       "szdsz": -1.5,
       "mdf": 0.96,
-      "jobbik_miep": 14.8,
-      "lmp": 3,
+      "jobbik_miep": 14.3,
+      "lmp": 6,
       "_other": -1.02
     }
   },
@@ -126,6 +132,14 @@
       "shortName": "MIÉP",
       "leader": "Csurka István",
       "color": "#8d6e63",
+      "dormant": true
+    },
+    {
+      "id": "jobbik",
+      "name": "Jobbik Magyarországért Mozgalom",
+      "shortName": "Jobbik",
+      "leader": "Vona Gábor",
+      "color": "#37474f",
       "dormant": true
     },
     {
