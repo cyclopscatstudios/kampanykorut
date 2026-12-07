@@ -443,7 +443,11 @@ export class StateEngine extends Emitter<CampaignState> {
       this.startNewSession();
       this.saveState("campaignState", {
         activeCampaignId: state?.activeCampaignId,
-        playerSide: state?.playerSide,
+        // activeCandidateId is per-run state; a replay starts with the chosen candidate
+        playerSide: state?.playerSide && {
+          partyId: state.playerSide.partyId,
+          candidateId: state.playerSide.candidateId,
+        },
       } as CampaignState);
       const route = `/game/${state?.activeCampaignId}?sessionId=${this.getSessionId()}`;
       void this.store.flush().then(() => window.location.assign(route));

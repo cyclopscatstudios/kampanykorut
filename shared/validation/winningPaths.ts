@@ -151,7 +151,7 @@ export function loadSide(campaign: string, side: string) {
     container.resolve(MayoralResultCalculator),
     container.resolve(CampaignEventEngine),
     container.resolve(CandidateWithdrawalTransformer),
-    undefined,
+    files.partyListData ? read(files.partyListData) : undefined,
     undefined,
     events,
     politicalConfig?.relations,

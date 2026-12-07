@@ -1183,11 +1183,14 @@ export class CampaignEngine {
 
     log.info("Party splits", { partyId, sources, turn: state.turn });
 
-    const overridden = new Set(
-      Object.values(effect.fromByMegye ?? {}).flatMap(Object.keys),
-    );
+    // Only a full take-over everywhere merges a party; a county override
+    // that keeps part of its votes leaves it alive.
     const merged = Object.keys(effect.from).filter(
-      (source) => effect.from[source] === 1 && !overridden.has(source),
+      (source) =>
+        effect.from[source] === 1 &&
+        Object.values(effect.fromByMegye ?? {}).every(
+          (shares) => !(source in shares) || shares[source] === 1,
+        ),
     );
 
     return {
@@ -1531,8 +1534,9 @@ function withMergedCandidateNames(
   if (!merged.length) return rows;
   return rows.map((row) => {
     const names = merged.flatMap((source) => row.jeloltek?.[source] ?? []);
-    return names.length && !row.jeloltek?.[partyId]
-      ? { ...row, jeloltek: { ...row.jeloltek, [partyId]: names } }
-      : row;
+    if (!names.length || row.jeloltek?.[partyId]) return row;
+    const jeloltek = { ...row.jeloltek, [partyId]: names };
+    for (const source of merged) delete jeloltek[source];
+    return { ...row, jeloltek };
   });
 }
