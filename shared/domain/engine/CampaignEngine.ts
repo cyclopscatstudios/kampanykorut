@@ -137,7 +137,10 @@ export class CampaignEngine {
     ) {
       log.info("initial state created from saved data");
       this.warnOnConfigVersionChange(savedState, campaignConfigVersion);
-      return this.restorePollingOpinions(savedState, electionConfig);
+      const restored = this.restorePollingOpinions(savedState, electionConfig);
+      return restored.gameMode
+        ? restored
+        : { ...restored, gameMode: this.getGameMode(restored) };
     }
 
     const { candidateListData: candidateData, partyListData: partyData } =
@@ -171,7 +174,16 @@ export class CampaignEngine {
     }
 
     const dormantParties = getDormantPartyStates(electionConfig?.parties);
-    const questionVariants = pickQuestionVariants(this.questions, random);
+    const requestedMode =
+      !savedState?.activeCampaignId ||
+      savedState.activeCampaignId === campaignId
+        ? savedState?.gameMode
+        : undefined;
+    const gameMode = resolveGameMode(requestedMode, this.politicalConfig);
+    const questionVariants = pickQuestionVariants(
+      filterByGameMode(this.questions, gameMode),
+      random,
+    );
     const twoRound = getInitialTwoRoundState(electionConfig);
     const startState = {
       activeCampaignId: campaignId,
@@ -180,7 +192,7 @@ export class CampaignEngine {
       partyListData,
       partyListVotes,
       playerSide: savedState?.playerSide,
-      gameMode: resolveGameMode(savedState?.gameMode, this.politicalConfig),
+      gameMode,
       ...(dormantParties && { candidates: dormantParties }),
       ...this.calculateResults(
         candidateListData,
@@ -324,6 +336,7 @@ export class CampaignEngine {
       (current, effects) =>
         this.applyEventEffects(current, effects, electionConfig),
       this.relations,
+      mode,
     );
 
     const position = this.getQuestionPosition(
@@ -406,7 +419,9 @@ export class CampaignEngine {
     return getBargainingTransfers(
       getSecondRoundTransfers(electionConfig),
       state,
-      this.politicalConfig?.relations,
+      this.getGameMode(state) === "strategic"
+        ? this.politicalConfig?.relations
+        : undefined,
     );
   }
 
@@ -660,6 +675,7 @@ export class CampaignEngine {
     | "decisionCount"
     | "isEnded"
   > {
+    const mode = this.getGameMode(state);
     let context: ConditionContext | undefined;
     const getContext = () => {
       if (!electionConfig) {
@@ -670,11 +686,11 @@ export class CampaignEngine {
         answers,
         electionConfig,
         this.relations,
+        mode,
       );
       return context;
     };
 
-    const mode = this.getGameMode(state);
     const index = findNextQuestionIndex(
       this.questions,
       fromIndex,

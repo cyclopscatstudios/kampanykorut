@@ -2,7 +2,10 @@ import {
   type Answers,
   createConditionCheck,
 } from "@shared/domain/conditions/ConditionCheck";
-import { isStrategicMode } from "@shared/domain/engine/GameMode";
+import {
+  getStateGameMode,
+  isStrategicMode,
+} from "@shared/domain/engine/GameMode";
 import { getParliamentaryConfig } from "@shared/domain/results/ElectionType";
 import { getMajorityThresholds } from "@shared/domain/results/Majority";
 import { isProportionalElection } from "@shared/domain/results/ProportionalSeatCalculator";
@@ -138,6 +141,7 @@ function createHolds(
     answers,
     config.electionConfig,
     config.politicalConfig?.relations,
+    getStateGameMode(state, config.politicalConfig),
   );
 }
 

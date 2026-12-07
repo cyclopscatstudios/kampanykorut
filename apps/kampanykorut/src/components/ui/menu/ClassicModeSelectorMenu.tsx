@@ -75,6 +75,7 @@ export function CampaignSelectorMenuList({
   const selected = sorted.find((c) => c.id === selectedId) ?? null;
 
   const select = (campaign: CampaignHeader) => {
+    if (campaign.id === selectedId) return;
     setSelectedId(campaign.id);
     setStrategic(false);
     saveSession("campaignState", {

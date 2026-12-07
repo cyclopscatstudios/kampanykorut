@@ -84,7 +84,7 @@ export function ModeSwitch({
         <span
           tabIndex={0}
           aria-label={t("campaignSelector.mode.switchHint")}
-          className="flex size-8 cursor-help items-center justify-center rounded-full text-slate-400 hover:bg-purple-500/12 hover:text-purple-200"
+          className="flex size-8 cursor-help items-center justify-center rounded-full text-slate-400 hover:bg-purple-500/12 hover:text-purple-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue"
         >
           <Icon name="info-circle" color="currentColor" />
         </span>
@@ -97,7 +97,7 @@ export function ModeSwitch({
         data-testid="strategicModeSwitch"
         onClick={() => onChange(!strategic)}
         className={classNames(
-          "relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300",
+          "relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue",
           strategic ? "bg-purple-500" : "bg-slate-600",
         )}
       >

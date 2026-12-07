@@ -2,6 +2,7 @@ import {
   CampaignState,
   Condition,
   ElectionConfig,
+  GameMode,
   HistoryItem,
   Relation,
 } from "@shared/types";
@@ -18,6 +19,7 @@ export function createConditionCheck(
   answers: Answers,
   electionConfig: ElectionConfig,
   relations?: Pick<Relation, "id" | "tone">[],
+  gameMode?: GameMode,
 ): (condition?: Condition) => boolean {
   let context: ReturnType<typeof createConditionContext> | undefined;
   return (condition) => {
@@ -29,6 +31,7 @@ export function createConditionCheck(
       answers,
       electionConfig,
       relations,
+      gameMode,
     );
     try {
       return evaluateCondition(condition, context);
