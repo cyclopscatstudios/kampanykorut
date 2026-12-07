@@ -50,7 +50,7 @@ Check every applicable dimension and address the relevant ones explicitly in the
    - Orchestration/persistence/DI goes in `apps/kampanykorut/src/logic/application/`, derived UI state in `logic/view/`, and `components/` holds presentation only.
 4. **State, persistence & hydration**
    - Respect the memory-first sync read + background IndexedDB (Dexie) write architecture (`logic/infra/db.ts`, `logic/infra/sessionStore.ts`, `StateEngine`, `StateHandler`).
-   - Account for `ensureHydrated()` in route loaders, `flush()` before full page reloads, `localStorage` vs. IDB split, and backwards-compatible migration of existing player saves without data loss on error.
+   - Account for `afterHydration()` / `SessionStore.ready()` in route loaders, `flush()` before full page reloads, `localStorage` vs. IDB split, and backwards-compatible migration of existing player saves without data loss on error.
 5. **DI, React & mobile UX**
    - Note any new or modified `tsyringe` `@singleton()` services and `apps/kampanykorut/src/di/container.ts` wiring.
    - For UI changes: check mobile (`< md`) layout constraints (no unguarded fixed pixel widths `w-[Npx]` or broken `h-full` flex chains), `React.memo` / render stability, and `DESIGN.md` tokens.

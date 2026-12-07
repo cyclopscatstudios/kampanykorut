@@ -57,7 +57,7 @@ Do **not** report findings that CI (`github-ci.yml`, `campaign-api.yml`) or ESLi
 - **IndexedDB / StateEngine safety (`Blocker`):**
   - Read paths (`getCampaignState`, `getHistory`, `StateHandler`) must stay synchronous from memory — never reintroduce per-render `localStorage` `JSON.parse`.
   - Any full page reload or session switch that follows a state write must `await` pending IDB writes (`flush()`) first.
-  - Route loaders reading session state must `await ensureHydrated()`.
+  - Route loaders reading session state must be wrapped in `afterHydration()` (`router.tsx`, awaits `SessionStore.ready()`).
   - Migrations from legacy `localStorage` data must never delete old keys before IDB writes succeed, and corrupted legacy entries must not block database open/hydration.
 - **DI singletons (`Should fix`):** Register new services in `apps/kampanykorut/src/di/container.ts`; do not break `reflect-metadata` load order (`main.tsx`, `testing/setup.ts`).
 - **Test hygiene (`Should fix`):**
