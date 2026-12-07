@@ -1,8 +1,9 @@
 # campaign-api
 
-Backend service for Kampánykörút: stores, validates, reviews and serves
-campaign bundles for the game (`apps/kampanykorut`) and the campaign maker
-(`apps/campaign-maker`).
+Backend service for Kampánykörút (`apps/kampanykorut`): syncs and serves
+news from GitHub Discussions, handles in-game bug reports and notification
+emails, and tracks anonymous play time (with campaign bundle support planned
+for `apps/campaign-maker`).
 
 Stack: Node.js 24, TypeScript, Fastify 5, TypeBox route schemas, Zod-validated
 configuration, OpenAPI via `@fastify/swagger`.
@@ -79,7 +80,8 @@ node ID never has to be copied by hand.
 
 ### News sync
 
-Authoring rules for the news discussions (in Hungarian): [docs/hirek-irasa.md](../../docs/hirek-irasa.md).
+News discussions follow the parsing rules below (authoring notes live in the
+local gitignored `docs/` folder when present).
 
 - `POST /webhooks/github` verifies `X-Hub-Signature-256` and dispatches events
   to the registered handlers. For `discussion` events in the news category (or

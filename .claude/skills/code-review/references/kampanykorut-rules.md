@@ -59,10 +59,10 @@ Do **not** report findings that CI (`github-ci.yml`, `campaign-api.yml`) or ESLi
   - Migrations from legacy `localStorage` data must never delete old keys before IDB writes succeed, and corrupted legacy entries must not block database open/hydration.
 - **DI singletons (`Should fix`):** Register new services in `apps/kampanykorut/src/di/container.ts`; do not break `reflect-metadata` load order (`main.tsx`, `testing/setup.ts`).
 - **Test hygiene (`Should fix`):**
-  - Test files must end in `.test.ts` (never `.test.tsx`), except Playwright CT specs where configured.
-  - Do not import `reflect-metadata` manually in Vitest tests (`testing/setup.ts` handles it).
+  - Prefer `.test.ts` for pure domain/application logic; `.test.tsx` is only for tests that render React JSX (`vite.config.ts` supports both).
+  - Do not import `reflect-metadata` manually in Vitest tests (`testing/setup.ts` already imports `fake-indexeddb/auto`, `reflect-metadata`, container, and i18n).
   - Do not import Vitest globals (`describe`, `it`, `expect`, `beforeEach`, `afterEach`); do explicitly `import { vi } from "vitest"`.
-  - Clean up singleton state and spies in `afterEach`/`afterAll`: `vi.restoreAllMocks()`, `localStorage.clear()`, and `configEngine.configure(null, undefined, true)` when seeding `ConfigEngine`.
+  - Clean up singleton state, spies, and storage in `afterEach`/`afterAll`: `vi.restoreAllMocks()`, `localStorage.clear()`, Dexie/IndexedDB reset (`await db.delete(); await db.open()`) when touching `SessionStore`/`StateEngine`, and `configEngine.configure(null, undefined, true)` when seeding `ConfigEngine`.
   - Do not assert TypeScript-only structure or private implementation details.
 
 ---
