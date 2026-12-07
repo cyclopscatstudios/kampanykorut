@@ -35,7 +35,7 @@ A playable model of real Hungarian elections: real district results and boundari
 
 - Domain invariants must hold: vote shares sum to 1.0, effects preserve electoral mass, redistribution deltas balance, `/domain` stays free of React and side effects.
 - Results are deterministic for a given set of decisions.
-- Privacy: no answer text, political preference tied to a person, or localStorage contents leave the device through analytics.
+- Privacy: no answer text, political preference tied to a person, or locally saved game data (`localStorage` / IndexedDB) leaves the device through analytics.
 - Map attribution: maps drawn from OpenStreetMap-derived data must show the ODbL attribution.
 - Licence: all rights reserved; source is public for portfolio/demonstration.
 - Open: Campaign Maker's sharing/publishing model for community campaigns is not yet decided.
@@ -49,7 +49,7 @@ A playable model of real Hungarian elections: real district results and boundari
 ## Evidence on Hand
 
 - Gameplay demo: `apps/kampanykorut/public/kampanykorut-demo.gif`.
-- Real campaigns shipped under `apps/kampanykorut/public/campaigns/` (e.g. 1957, 2022, 2024, 2024 Budapest, 2026).
+- Real campaigns shipped under `apps/kampanykorut/public/campaigns/` (e.g. 1957, 1990, 2022, 2024 Budapest, 2026).
 - Archival photography (e.g. Fortepan) under `apps/kampanykorut/public/`; credit as required by the source.
 - No testimonials, player counts, press, or reviews on hand; do not fabricate any.
 
