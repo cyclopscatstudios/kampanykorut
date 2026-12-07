@@ -119,7 +119,7 @@ function isInsideBundle(relativePath: string) {
   return (
     !relativePath.startsWith("/") &&
     !/^[a-zA-Z]:/.test(relativePath) &&
-        !segments.includes("..")
+    !segments.includes("..")
   );
 }
 

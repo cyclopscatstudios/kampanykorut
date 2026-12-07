@@ -9,11 +9,11 @@ import {
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
 import {
-    type ReactNode,
-    type RefObject,
-    useMemo,
-    useRef,
-    useState,
+  type ReactNode,
+  type RefObject,
+  useMemo,
+  useRef,
+  useState,
 } from "react";
 import { useResizeObserver } from "usehooks-ts";
 import { getWinnerResultByCandidateList } from "../map.utils";
@@ -89,14 +89,14 @@ export function MapCreator({
   const changes = visitChange
     ? getMapChanges(visitChange.change, visitChange.partyId)
     : undefined;
-    const decidedFills = useMemo(
-        () =>
-            getDecidedFills(
-                candidateListData,
-                decidedDistricts,
-                electionConfig.parties,
-            ),
-        [candidateListData, decidedDistricts, electionConfig.parties],
+  const decidedFills = useMemo(
+    () =>
+      getDecidedFills(
+        candidateListData,
+        decidedDistricts,
+        electionConfig.parties,
+      ),
+    [candidateListData, decidedDistricts, electionConfig.parties],
   );
   const listChanges = visitChange
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)

@@ -84,11 +84,11 @@ export function getDecidedFills(
   if (!decided?.size) return undefined;
   return Object.fromEntries(
     rows
-            .filter((row) => decided.has(districtKey(row)))
+      .filter((row) => decided.has(districtKey(row)))
       .map((row) => {
         const color = getDistrictInsight(row, parties).leadingParty?.color;
         return [
-                    districtKey(row),
+          districtKey(row),
           color ? adjustLightness(color, DECIDED_DIM) : DECIDED_FALLBACK,
         ];
       }),

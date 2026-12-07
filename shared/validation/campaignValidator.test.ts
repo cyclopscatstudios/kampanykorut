@@ -220,7 +220,7 @@ describe("validateCampaign", () => {
     const result = validate((f) => {
       file(f, "manifest.json").files.customGroups = "../other/groups.json";
     });
-        expect(codes(result)).toContain("error:manifest-path-outside-bundle");
+    expect(codes(result)).toContain("error:manifest-path-outside-bundle");
   });
 
   it("rejects an unsupported schema version", () => {
