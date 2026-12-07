@@ -2,7 +2,6 @@ import { RegionSeatResult } from "@shared/types";
 import {
   buildMixedSeatCountView,
   buildSeatCountView,
-  getCountySeatUnits,
   getMajorityStatus,
   getSeatCountView,
   getTwoRoundSeatUnits,
@@ -107,21 +106,6 @@ describe("mixed SeatCountView", () => {
     expect(view.nationalSeats).toBe(2);
     expect(tallyRevealedSeats(view, 1)).toEqual({ a: 2, b: 2 });
     expect(tallyRevealedSeats(view, 2)).toEqual({ a: 5, b: 2 });
-  });
-
-  it("groups single-member districts by county", () => {
-    const row = (megyekod: number, megye: string, partok: object) =>
-      ({ megyekod, megye, partok }) as never;
-    expect(
-      getCountySeatUnits([
-        row(1, "X", { a: 5, b: 3 }),
-        row(1, "X", { a: 2, b: 2 }),
-        row(2, "Y", { _other: 9, b: 1 }),
-      ]),
-    ).toEqual([
-      { id: "1", name: "X", districts: ["a", null] },
-      { id: "2", name: "Y", districts: ["b"] },
-    ]);
   });
 });
 

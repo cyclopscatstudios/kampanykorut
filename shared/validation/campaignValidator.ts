@@ -114,17 +114,12 @@ function report(
   ctx.diagnostics.push({ severity, code, file, path, message });
 }
 
-// A campaign may share a file of a sibling campaign ("../<campaign>/file").
 function isInsideBundle(relativePath: string) {
   const segments = relativePath.split(/[\\/]/);
-  const own =
-    segments[0] === ".." && segments.length > 2 && /^\w/.test(segments[1])
-      ? segments.slice(2)
-      : segments;
   return (
     !relativePath.startsWith("/") &&
     !/^[a-zA-Z]:/.test(relativePath) &&
-    !own.includes("..")
+    !segments.includes("..")
   );
 }
 

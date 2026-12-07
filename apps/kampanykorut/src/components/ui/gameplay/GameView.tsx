@@ -78,6 +78,19 @@ export function GameView({
         : { ...config.electionConfig, issues: undefined },
     [strategicMode, config.electionConfig],
   );
+  const campaignRows = useMemo(
+    () => pollsData?.candidateListData ?? state.candidateListData ?? [],
+    [pollsData?.candidateListData, state.candidateListData],
+  );
+  const secondRound = useMemo(
+    () =>
+      getSecondRoundCampaignView(
+        campaignRows,
+        { twoRound: state.twoRound, results: state.results },
+        config.electionConfig,
+      ),
+    [campaignRows, state.twoRound, state.results, config.electionConfig],
+  );
 
   // The seat count is the reveal of the election night, so unlike the generic
   // counting animation it is shown on mobile too.
@@ -152,13 +165,6 @@ export function GameView({
   const capitalCity = hasCapitalInset(config.electionConfig)
     ? getCapitalCity(config.districts)
     : [];
-  const campaignRows =
-    pollsData?.candidateListData ?? state.candidateListData ?? [];
-  const secondRound = getSecondRoundCampaignView(
-    campaignRows,
-    state,
-    config.electionConfig,
-  );
   const candidateListData = secondRound?.rows ?? campaignRows;
   const percentages = pollsData?.percentages ?? state.results?.percentages;
   const nationalPercentages = isCityMap

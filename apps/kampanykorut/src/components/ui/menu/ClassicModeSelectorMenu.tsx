@@ -17,6 +17,7 @@ import { useNavigation } from "../../../hooks/navigationHook";
 import { CampaignPreview } from "./campaignSelector/CampaignPreview";
 import { CampaignRow } from "./campaignSelector/CampaignRow";
 import {
+  CAMPAIGN_SORTS,
   campaignImageUrl,
   type CampaignSort,
   getCampaignGameModes,
@@ -53,8 +54,12 @@ export function CampaignSelectorMenuList({
   const { saveSession } = useStateEngine();
   const storage = container.resolve(StorageEngine);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const sortedBy = storage.getItem("sortBy") as CampaignSort;
-  const [sort, setSort] = useState<CampaignSort>(sortedBy ?? "year");
+  const [sort, setSort] = useState<CampaignSort>(() => {
+    const stored = storage.getItem("sortBy");
+    return CAMPAIGN_SORTS.includes(stored as CampaignSort)
+      ? (stored as CampaignSort)
+      : "year";
+  });
   const [strategic, setStrategic] = useState(false);
   const { goToMainMenu, goToSideSelector } = useNavigation();
   const isDesktop = useMediaQuery("(min-width: 768px)");
