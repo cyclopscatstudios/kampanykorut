@@ -1,6 +1,11 @@
 import { StateEngine } from "@logic/application";
 import { useGetCampaigns } from "@logic/application/hooks/useGetCampaigns";
-import { buildFocusOverview, FocusView, getFocuses } from "@shared/domain";
+import {
+  buildFocusOverview,
+  FocusView,
+  getFocuses,
+  isStrategicMode,
+} from "@shared/domain";
 import { CampaignConfig, CampaignState } from "@shared/types";
 import { Icon } from "@shared/ui/Icon";
 import { Text } from "@shared/ui/Text";
@@ -33,7 +38,11 @@ export function CampaignBadge({
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const focuses =
-    open && state && config && getFocuses(config).length > 0
+    open &&
+    state &&
+    config &&
+    isStrategicMode(config, state) &&
+    getFocuses(config).length > 0
       ? buildFocusOverview(
           state,
           config,

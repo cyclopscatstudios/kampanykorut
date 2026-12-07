@@ -444,6 +444,7 @@ export class StateEngine extends Emitter<CampaignState> {
       this.saveState("campaignState", {
         activeCampaignId: state?.activeCampaignId,
         playerSide: state?.playerSide,
+        gameMode: state?.gameMode,
       } as CampaignState);
       const route = `/game/${state?.activeCampaignId}?sessionId=${this.getSessionId()}`;
       void this.store.flush().then(() => window.location.assign(route));

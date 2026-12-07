@@ -1,3 +1,5 @@
+import { GAME_MODES, GameMode } from "@shared/types";
+
 export interface ConditionReferences {
   questions?: Map<string, Set<string>>;
   candidateIds?: Set<string>;
@@ -335,6 +337,18 @@ function check(
       return;
     case "coalition-partner":
       checkCandidate(condition.partyId, refs, `${path}/partyId`, issue);
+      return;
+    case "game-mode":
+      if (
+        typeof condition.mode !== "string" ||
+        !GAME_MODES.includes(condition.mode as GameMode)
+      ) {
+        issue(
+          "condition-invalid",
+          `${path}/mode`,
+          `mode must be one of ${GAME_MODES.join(", ")}`,
+        );
+      }
       return;
     default:
       issue(

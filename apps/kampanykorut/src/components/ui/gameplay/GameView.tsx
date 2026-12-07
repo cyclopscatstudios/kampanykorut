@@ -7,6 +7,7 @@ import {
   isDecidedInFirstRound,
   isFocusRequired,
   isProportionalElection,
+  isStrategicMode,
 } from "@shared/domain";
 import {
   CampaignConfig,
@@ -73,6 +74,15 @@ export function GameView({
           )
         : undefined,
     [proportional, state.results],
+  );
+
+  const strategicMode = isStrategicMode(config, state);
+  const electionConfig = useMemo(
+    () =>
+      strategicMode || !config.electionConfig.issues
+        ? config.electionConfig
+        : { ...config.electionConfig, issues: undefined },
+    [strategicMode, config.electionConfig],
   );
 
   // The seat count is the reveal of a proportional election, so unlike the
@@ -164,7 +174,7 @@ export function GameView({
       districts={config.districts}
       selectedDistrict={selectedDistrict}
       setSelectedDistrict={onSetDistrict}
-      electionConfig={config.electionConfig}
+      electionConfig={electionConfig}
       visitBlocked={visitBlocked}
       decided={decided}
       isReturning={isReturning}
@@ -177,7 +187,7 @@ export function GameView({
       districts={config.districts}
       capitalCity={capitalCity}
       candidateListData={candidateListData}
-      electionConfig={config.electionConfig}
+      electionConfig={electionConfig}
       nationalPercentages={nationalPercentages}
       selectedDistrict={selectedDistrict}
       onSetDistrict={onSetDistrict}

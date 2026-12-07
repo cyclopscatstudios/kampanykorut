@@ -1,5 +1,5 @@
 import { CandidateStatus } from "./campaign";
-import type { RelationTone } from "./political";
+import type { GameMode, RelationTone } from "./political";
 
 export type ComparisonOperator = "<" | "<=" | ">" | ">=";
 
@@ -73,6 +73,11 @@ export type CoalitionPartnerCondition = {
   partyId: string;
 };
 
+export type GameModeCondition = {
+  type: "game-mode";
+  mode: GameMode;
+};
+
 export type LeafCondition =
   | TurnCondition
   | CandidateSupportCondition
@@ -84,7 +89,8 @@ export type LeafCondition =
   | FocusSelectedCondition
   | RelationCondition
   | CoalitionPartnerCondition
-  | IssuePositionCondition;
+  | IssuePositionCondition
+  | GameModeCondition;
 
 export type Condition =
   | AndCondition
@@ -104,4 +110,5 @@ export interface ConditionContext {
   getRelationTone?(relationId: string): RelationTone | undefined;
   getIssuePosition?(issueId: string, party?: string): number | undefined;
   coalitionPartnerIds?: string[];
+  gameMode?: GameMode;
 }

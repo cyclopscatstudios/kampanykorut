@@ -172,6 +172,13 @@ describe("validateCondition", () => {
     ]);
   });
 
+  it("checks the mode of a game-mode condition", () => {
+    expect(codes({ type: "game-mode", mode: "strategic" })).toEqual([]);
+    expect(codes({ type: "game-mode", mode: "arcade" })).toEqual([
+      "condition-invalid@/if/mode",
+    ]);
+  });
+
   it("checks the relation and tones of a relation condition", () => {
     expect(
       codes({ type: "relation", relationId: "moszkva", tone: ["bad"] }),
