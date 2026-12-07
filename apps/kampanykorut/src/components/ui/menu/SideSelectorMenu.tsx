@@ -40,8 +40,9 @@ export function SideSelectorMenu() {
   const bannerImg = useCampaignBanner(id, true);
   const campaigns = useGetCampaigns();
   const currentCampaign = campaigns.find((c) => c.id === id) ?? null;
+  const savedState = container.resolve(StateEngine).getCampaignState();
   const strategicRequested =
-    container.resolve(StateEngine).getCampaignState()?.gameMode === "strategic";
+    savedState?.activeCampaignId === id && savedState?.gameMode === "strategic";
   const isClassicOnly = (partyId: string) =>
     strategicRequested && !supportsStrategicMode(currentCampaign, partyId);
   const isCandidateClassicOnly = (candidateId: string) =>
@@ -616,7 +617,7 @@ function ClassicOnlyNote() {
         <span
           tabIndex={0}
           aria-label={t("sideSelector.classicOnlyHint")}
-          className="inline-flex h-[26px] cursor-help items-center gap-1.5 rounded-full border border-slate-600 pr-2.5 pl-2 text-xs font-semibold text-slate-300"
+          className="inline-flex h-[26px] cursor-help items-center gap-1.5 rounded-full border border-slate-600 pr-2.5 pl-2 text-xs font-semibold text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue"
         >
           <ClassicIcon />
           {t("sideSelector.classicOnly")}

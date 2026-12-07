@@ -119,7 +119,11 @@ export function canSelectFocus(
   config: BranchConfig,
   focusId: string,
 ): boolean {
-  if (state.isEnded || !isKnownFocus(config, focusId)) {
+  if (
+    state.isEnded ||
+    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    !isKnownFocus(config, focusId)
+  ) {
     return false;
   }
   const revisable = getRevisableBranch(state, config);
@@ -244,6 +248,7 @@ export function autoSelectCompletedFocus(
     answers,
     config.electionConfig,
     config.politicalConfig?.relations,
+    getStateGameMode(state, config.politicalConfig),
   );
   const find = (id: string) => getFocuses(config).find((f) => f.id === id);
   const completes = (id: string) => {
@@ -315,6 +320,7 @@ export function buildFocusOverview(
     answers,
     config.electionConfig,
     config.politicalConfig?.relations,
+    getStateGameMode(state, config.politicalConfig),
   );
   const focuses = new Map(getFocuses(config).map((f) => [f.id, f]));
   const current = getCurrentBranch(state, config);

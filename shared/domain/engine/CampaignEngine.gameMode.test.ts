@@ -7,11 +7,13 @@ import {
   CandidateListData,
   Decision,
   EffectType,
+  ElectionConfig,
   GameMode,
   MayoralElectionConfig,
   PoliticalConfig,
   RawAnsweEffectProps,
   RawQuestion,
+  Strategy,
 } from "@shared/types";
 import { container } from "tsyringe";
 import { CampaignEngine } from "./CampaignEngine";
@@ -112,11 +114,16 @@ const strategicOnlyEvent: CampaignEvent = {
 
 const dual: PoliticalConfig = { gameModes: ["classic", "strategic"] };
 
-function createEngine(politicalConfig?: PoliticalConfig) {
+function createEngine(
+  politicalConfig?: PoliticalConfig,
+  customQuestions: RawQuestion[] = questions,
+  customAnswers: RawAnsweEffectProps[] = answers,
+  customEvents: CampaignEvent[] = [studentsEvent, strategicOnlyEvent],
+) {
   return new CampaignEngine(
     districts,
-    questions,
-    answers,
+    customQuestions,
+    customAnswers,
     container.resolve(ResultModifier),
     container.resolve(EffectApplier),
     container.resolve(MandateCalculator),
@@ -126,8 +133,8 @@ function createEngine(politicalConfig?: PoliticalConfig) {
     container.resolve(CandidateWithdrawalTransformer),
     undefined,
     undefined,
-    [studentsEvent, strategicOnlyEvent],
-    undefined,
+    customEvents,
+    politicalConfig?.relations,
     politicalConfig,
   );
 }
@@ -219,5 +226,213 @@ describe("CampaignEngine game modes", () => {
       "students",
       "strategic_only",
     ]);
+  });
+
+  it("ignores stale gameMode from a different campaign on fresh start", () => {
+    const engine = createEngine(dual);
+    const state = engine.createInitialState(
+      "budapest",
+      {
+        activeCampaignId: "other_campaign",
+        gameMode: "strategic",
+        turn: 0,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      },
+      config,
+    );
+    expect(state.gameMode).toBe("classic");
+  });
+
+  it("backfills gameMode on legacy saves of strategic-only campaigns for game-mode conditions", () => {
+    const strategicEvent: CampaignEvent = {
+      id: "mode_check",
+      conditions: [
+        {
+          if: { type: "game-mode", mode: "strategic" },
+          effects: [],
+        },
+      ],
+    };
+    const engine = createEngine(
+      { gameMode: "strategic" },
+      [question("both"), question("last")],
+      answers,
+      [strategicEvent],
+    );
+    const resumed = engine.createInitialState(
+      "budapest",
+      {
+        activeCampaignId: "budapest",
+        turn: 0,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+        candidateListData: districts,
+        currentQuestion: question("both"),
+        answerEffects: answers[0].answers,
+      },
+      config,
+    );
+    expect(resumed.gameMode).toBe("strategic");
+
+    const next = engine.processTurn(
+      resumed,
+      decide("both", []),
+      [],
+      settings,
+      config,
+    );
+    expect(next.campaignEvents?.triggeredEventIds).toContain("mode_check");
+  });
+
+  it("does not pick an alternative question from another game mode", () => {
+    const modeQuestions: RawQuestion[] = [
+      question("main"),
+      { ...question("alt_strategic", ["strategic"]), alternativeTo: "main" },
+    ];
+    const engine = createEngine(dual, modeQuestions, [], []);
+    const classicState = engine.createInitialState(
+      "budapest",
+      {
+        activeCampaignId: "budapest",
+        gameMode: "classic",
+        turn: 0,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      },
+      config,
+      undefined,
+      undefined,
+      () => 0.99,
+    );
+    expect(classicState.currentQuestion?.id).toBe("main");
+    expect(classicState.decisionCount).toBe(1);
+  });
+
+  it("applies relation bargaining bonuses only in strategic mode", () => {
+    const politicalWithRelations: PoliticalConfig = {
+      gameModes: ["classic", "strategic"],
+      relations: [
+        {
+          id: "ally_rel",
+          name: "Ally",
+          groupId: "parties",
+          tone: "good",
+          label: "Good",
+          description: "Friendly",
+          partyId: "karacsony",
+          bargaining: { good: 30 },
+        },
+      ],
+    };
+    const twoRoundConfig = {
+      ...config,
+      listSeats: 58,
+      allSeats: 386,
+      thresholdPercent: 4,
+      election: {
+        type: "two-round-mixed",
+        regions: [],
+        transfers: { karacsony: { vitezy: 20 } },
+      },
+    } as unknown as ElectionConfig;
+    const engine = createEngine(politicalWithRelations);
+    const baseState = {
+      playerSide: { partyId: "vitezy", candidateId: "vitezy" },
+      turn: 1,
+      activeCampaignId: "budapest",
+      isEnded: false,
+      isBaseResultsAlreadyApplied: false,
+    };
+
+    expect(
+      engine.getSecondRoundTransfers(
+        { ...baseState, gameMode: "classic" },
+        twoRoundConfig,
+      )?.karacsony?.vitezy,
+    ).toBe(20);
+    expect(
+      engine.getSecondRoundTransfers(
+        { ...baseState, gameMode: "strategic" },
+        twoRoundConfig,
+      )?.karacsony?.vitezy,
+    ).toBe(50);
+  });
+
+  it("filters strategy reward effects by mode and skips focus fail penalties in classic", () => {
+    const politicalWithFocus: PoliticalConfig = {
+      gameModes: ["classic", "strategic"],
+      focuses: [
+        {
+          id: "plan",
+          title: "Plan",
+          summary: "Summary",
+          description: "Description",
+          completeWhen: { type: "event-triggered", eventId: "never" },
+          failEffects: [
+            { type: EffectType.UniformSwing, params: { vitezy: -5 } },
+          ],
+        },
+      ],
+    };
+    const strategies: Strategy[] = [
+      {
+        id: "strat",
+        label: "Strat",
+        target: { party: "lmp", candidate: "vitezy" },
+        conditions: [{ questionId: "only", answerId: "A" }],
+        rewards: [
+          {
+            minMatches: 1,
+            effects: [
+              {
+                type: EffectType.UniformSwing,
+                params: { vitezy: 4 },
+                gameModes: ["strategic"],
+              },
+            ],
+          },
+        ],
+      },
+    ];
+    const runSingle = (gameMode: GameMode) => {
+      const engine = createEngine(
+        politicalWithFocus,
+        [question("only")],
+        [],
+        [],
+      );
+      const initial = {
+        ...engine.createInitialState(
+          "budapest",
+          {
+            activeCampaignId: "budapest",
+            gameMode,
+            turn: 0,
+            isEnded: false,
+            isBaseResultsAlreadyApplied: false,
+          },
+          config,
+        ),
+        politicalDashboard: {
+          seenEventIds: [],
+          selectedFocusIds: ["plan"],
+        },
+      };
+      return engine.processTurn(
+        initial,
+        decide("only", []),
+        [],
+        settings,
+        config,
+        strategies,
+      );
+    };
+
+    const classic = runSingle("classic");
+    const strategic = runSingle("strategic");
+    // Classic skips both the strategic-only reward (+4) and focus fail penalty (-5).
+    expect(classic.candidateListData?.[0].partok.vitezy).toBe(8000);
+    expect(strategic.candidateListData?.[0].partok.vitezy).not.toBe(8000);
   });
 });

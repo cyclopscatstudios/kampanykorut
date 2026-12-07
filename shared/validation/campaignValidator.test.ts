@@ -838,6 +838,61 @@ describe("validateCampaign", () => {
       expect(
         codes(validate(withPolitical({ gameModes: ["classic", "grand"] }))),
       ).toEqual(["error:game-mode-invalid"]);
+      expect(
+        codes(
+          validate(
+            withPolitical({
+              gameModes: ["classic", "strategic"],
+              gameMode: "grand",
+            }),
+          ),
+        ),
+      ).toEqual(["error:game-mode-invalid"]);
+    });
+
+    it("checks gameModes on questions, effects, conditionalEffects and campaign events", () => {
+      expect(
+        codes(
+          validate((f) => {
+            file(f, "side/questions.json")[0].gameModes = ["arcade"];
+            file(f, "side/effects.json")[0].answers[0].effects[0].gameModes =
+              [];
+            file(f, "side/effects.json")[1].answers[0].conditionalEffects = [
+              {
+                if: [{ questionId: "q1", answerId: "A" }],
+                mode: "merge",
+                effects: [],
+                gameModes: ["arcade"],
+              },
+            ];
+            file(f, "manifest.json").files.campaignEvents = "events.json";
+            f["events.json"] = [
+              {
+                id: "ev1",
+                gameModes: ["arcade"],
+                conditions: [
+                  {
+                    if: { type: "turn", min: 1 },
+                    effects: [
+                      {
+                        type: "unknown-event-effect",
+                        gameModes: ["arcade"],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ];
+          }),
+        ),
+      ).toEqual([
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:effect-type-unknown",
+      ]);
     });
 
     const focus = (id: string, extra: object = {}) => ({
@@ -1654,6 +1709,42 @@ describe("validateCampaign", () => {
       expect(result[0].message).toContain(
         "4 (all active), 3 (party_b inactive)",
       );
+    });
+
+    it("checks branch question counts separately per game mode", () => {
+      expect(
+        validate((f) => {
+          mayoral(f);
+          addQuestions(
+            f,
+            { ...branch("q3_classic", "active"), gameModes: ["classic"] },
+            {
+              ...branch("q3_classic_after", "inactive"),
+              gameModes: ["classic"],
+            },
+            { ...branch("q3_strategic", "active"), gameModes: ["strategic"] },
+            {
+              ...branch("q3_strategic_after", "inactive"),
+              gameModes: ["strategic"],
+            },
+          );
+        }),
+      ).toEqual([]);
+
+      const imbalanced = validate((f) => {
+        mayoral(f);
+        addQuestions(
+          f,
+          { ...branch("q3_classic", "active"), gameModes: ["classic"] },
+          {
+            ...branch("q3_strategic_after", "inactive"),
+            gameModes: ["strategic"],
+          },
+        );
+      });
+      expect(
+        imbalanced.filter((d) => d.code === "question-count-differs"),
+      ).toHaveLength(2);
     });
 
     it("skips the count check when branches depend on answers", () => {
