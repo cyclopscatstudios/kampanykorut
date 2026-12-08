@@ -1,0 +1,131 @@
+{
+  "title": "Az Orbán-faktor",
+  "year": "2010",
+  "election": {
+    "type": "two-round-mixed",
+    "transfers": {
+      "jobbik_miep": {
+        "fidesz": 35,
+        "mdf": 5
+      },
+      "mdf": {
+        "fidesz": 45,
+        "szdsz": 10,
+        "mszp": 10
+      },
+      "szdsz": {
+        "mszp": 55,
+        "mdf": 10,
+        "fidesz": 5
+      },
+      "lmp": {
+        "mszp": 25,
+        "szdsz": 15,
+        "fidesz": 15
+      },
+      "mszp": {
+        "szdsz": 40,
+        "lmp": 10
+      },
+      "fidesz": {
+        "mdf": 30,
+        "jobbik_miep": 15
+      },
+      "_other": {
+        "fidesz": 20,
+        "mszp": 20
+      }
+    }
+  },
+  "listSeats": 58,
+  "allSeats": 386,
+  "thresholdPercent": 5,
+  "districtMap": "1990",
+  "districtBoost": true,
+  "randomAnswerOrder": true,
+  "baseResults": {
+    "fidesz": {
+      "mszp": -6.21,
+      "fidesz": -10.03,
+      "szdsz": -1.5,
+      "mdf": 0.96,
+      "jobbik_miep": 14.8,
+      "lmp": 3,
+      "_other": -1.02
+    }
+  },
+  "parties": [
+    {
+      "id": "fidesz",
+      "name": "Fidesz–KDNP",
+      "shortName": "Fidesz",
+      "leader": "Kósa Lajos",
+      "color": "#ef6c00"
+    },
+    {
+      "id": "mszp",
+      "name": "Magyar Szocialista Párt",
+      "shortName": "MSZP",
+      "color": "#d32f2f",
+      "leader": "Gyurcsány Ferenc"
+    },
+    {
+      "id": "jobbik_miep",
+      "name": "Jobbik–MIÉP",
+      "shortName": "Jobbik–MIÉP",
+      "leader": "Vona Gábor",
+      "color": "#37474f"
+    },
+    {
+      "id": "mdf",
+      "name": "Magyar Demokrata Fórum",
+      "shortName": "MDF",
+      "leader": "Dávid Ibolya",
+      "color": "#2e7d32"
+    },
+    {
+      "id": "szdsz",
+      "name": "Szabad Demokraták Szövetsége",
+      "shortName": "SZDSZ",
+      "color": "#1565c0",
+      "leader": "Fodor Gábor"
+    },
+    {
+      "id": "lmp",
+      "name": "Lehet Más a Politika",
+      "shortName": "LMP",
+      "leader": "Schiffer András",
+      "color": "#7cb342"
+    },
+    {
+      "id": "somogyert",
+      "name": "Somogyért",
+      "color": "#bdbdbd",
+      "independent": true
+    }
+  ],
+  "partyListVotes": {
+    "mszp": 2336705,
+    "fidesz": 2272979,
+    "szdsz": 351612,
+    "mdf": 272831,
+    "jobbik_miep": 119007,
+    "_other": 54916
+  },
+  "playableSides": [
+    {
+      "id": "fidesz",
+      "label": "Fidesz–KDNP",
+      "description": "Teszt: a 2006-os valós adatokon futó vázlatkampány, a végleges tartalom még hiányzik.",
+      "mainCandidates": [
+        {
+          "id": "kosa_lajos",
+          "label": "Kósa Lajos",
+          "description": "Teszt: Debrecen polgármestere, a Fidesz miniszterelnök-jelöltje."
+        }
+      ],
+      "playableCandidates": ["kosa_lajos"]
+    }
+  ],
+  "electionAssets": []
+}

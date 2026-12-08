@@ -1,0 +1,1244 @@
+[
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 1,
+    "telepules": "Budapest I. kerület",
+    "valasztopolgar": 42501,
+    "partok": {
+      "fidesz": 16880,
+      "szdsz": 15379,
+      "mdf": 762
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 2,
+    "telepules": "Budapest II. kerület",
+    "valasztopolgar": 50813,
+    "partok": {
+      "fidesz": 20986,
+      "mszp": 19178
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 3,
+    "telepules": "Budapest III. kerület",
+    "valasztopolgar": 44931,
+    "partok": {
+      "mszp": 19390,
+      "fidesz": 12633
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 4,
+    "telepules": "Budapest III. kerület",
+    "valasztopolgar": 57855,
+    "partok": {
+      "mszp": 23760,
+      "fidesz": 16806
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 7,
+    "telepules": "Budapest V. kerület",
+    "valasztopolgar": 32019,
+    "partok": {
+      "szdsz": 12828,
+      "fidesz": 10470
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 8,
+    "telepules": "Budapest VI. kerület",
+    "valasztopolgar": 32664,
+    "partok": {
+      "mszp": 11772,
+      "fidesz": 9546
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 9,
+    "telepules": "Budapest VII. kerület",
+    "valasztopolgar": 34806,
+    "partok": {
+      "mszp": 12650,
+      "fidesz": 8600
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 10,
+    "telepules": "Budapest VIII. kerület",
+    "valasztopolgar": 30555,
+    "partok": {
+      "mszp": 10924,
+      "fidesz": 8153
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 11,
+    "telepules": "Budapest VIII. kerület",
+    "valasztopolgar": 41298,
+    "partok": {
+      "mszp": 13368,
+      "fidesz": 9053
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 12,
+    "telepules": "Budapest IX. kerület",
+    "valasztopolgar": 31665,
+    "partok": {
+      "szdsz": 10981,
+      "fidesz": 8592
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 15,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 32811,
+    "partok": {
+      "fidesz": 13066,
+      "mszp": 11883
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 16,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 41562,
+    "partok": {
+      "mszp": 17565,
+      "fidesz": 12391
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 17,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 34382,
+    "partok": {
+      "mszp": 14019,
+      "fidesz": 12786
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 18,
+    "telepules": "Budapest XII. kerület",
+    "valasztopolgar": 49494,
+    "partok": {
+      "fidesz": 20971,
+      "mszp": 17384
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 19,
+    "telepules": "Budapest XIII. kerület",
+    "valasztopolgar": 39570,
+    "partok": {
+      "mszp": 17766,
+      "fidesz": 8283
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 21,
+    "telepules": "Budapest XIV. kerület",
+    "valasztopolgar": 45288,
+    "partok": {
+      "mszp": 18192,
+      "fidesz": 13768
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 22,
+    "telepules": "Budapest XIV. kerület",
+    "valasztopolgar": 47320,
+    "partok": {
+      "mszp": 21417,
+      "fidesz": 12517
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 24,
+    "telepules": "Budapest XVI. kerület",
+    "valasztopolgar": 56878,
+    "partok": {
+      "mszp": 22520,
+      "fidesz": 18770
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 25,
+    "telepules": "Budapest XVII. kerület",
+    "valasztopolgar": 65264,
+    "partok": {
+      "mszp": 26048,
+      "fidesz": 18641
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 32,
+    "telepules": "Budapest XXII. kerület",
+    "valasztopolgar": 41997,
+    "partok": {
+      "mszp": 16600,
+      "fidesz": 13622
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 1,
+    "telepules": "Pécs",
+    "valasztopolgar": 53186,
+    "partok": {
+      "mszp": 18690,
+      "fidesz": 13650
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 5,
+    "telepules": "Mohács",
+    "valasztopolgar": 51990,
+    "partok": {
+      "fidesz": 18003,
+      "mszp": 14251
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 6,
+    "telepules": "Siklós",
+    "valasztopolgar": 43952,
+    "partok": {
+      "mszp": 14369,
+      "fidesz": 13545
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 7,
+    "telepules": "Szigetvár",
+    "valasztopolgar": 35343,
+    "partok": {
+      "mszp": 12767,
+      "fidesz": 9712
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 1,
+    "telepules": "Kecskemét",
+    "valasztopolgar": 48913,
+    "partok": {
+      "fidesz": 15769,
+      "mszp": 13171,
+      "szdsz": 1751,
+      "mdf": 918
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 2,
+    "telepules": "Kecskemét",
+    "valasztopolgar": 37379,
+    "partok": {
+      "fidesz": 11356,
+      "mszp": 9852,
+      "szdsz": 1310,
+      "mdf": 647
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 5,
+    "telepules": "Kiskunfélegyháza",
+    "valasztopolgar": 40972,
+    "partok": {
+      "mszp": 11996,
+      "fidesz": 11922
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 7,
+    "telepules": "Kalocsa",
+    "valasztopolgar": 44023,
+    "partok": {
+      "fidesz": 14887,
+      "mszp": 13531
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 8,
+    "telepules": "Kiskunhalas",
+    "valasztopolgar": 40401,
+    "partok": {
+      "fidesz": 12357,
+      "mszp": 11652
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 9,
+    "telepules": "Baja",
+    "valasztopolgar": 49112,
+    "partok": {
+      "fidesz": 16184,
+      "mszp": 14322
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 10,
+    "telepules": "Bácsalmás",
+    "valasztopolgar": 38207,
+    "partok": {
+      "fidesz": 11733,
+      "mszp": 10385,
+      "mdf": 653
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 1,
+    "telepules": "Békéscsaba",
+    "valasztopolgar": 52435,
+    "partok": {
+      "mszp": 17258,
+      "fidesz": 16572
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 2,
+    "telepules": "Gyula",
+    "valasztopolgar": 49916,
+    "partok": {
+      "mszp": 15975,
+      "fidesz": 14685
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 3,
+    "telepules": "Békés",
+    "valasztopolgar": 38590,
+    "partok": {
+      "fidesz": 12072,
+      "mszp": 9869,
+      "mdf": 1371
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 4,
+    "telepules": "Szeghalom",
+    "valasztopolgar": 38614,
+    "partok": {
+      "mszp": 11974,
+      "fidesz": 10899
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 6,
+    "telepules": "Orosháza",
+    "valasztopolgar": 51464,
+    "partok": {
+      "mszp": 16663,
+      "fidesz": 14835
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 7,
+    "telepules": "Mezőkovácsháza",
+    "valasztopolgar": 42435,
+    "partok": {
+      "mszp": 12918,
+      "fidesz": 10287
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 8,
+    "telepules": "Edelény",
+    "valasztopolgar": 36707,
+    "partok": {
+      "mszp": 11871,
+      "fidesz": 11868,
+      "mdf": 287
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 10,
+    "telepules": "Sátoraljaújhely",
+    "valasztopolgar": 48090,
+    "partok": {
+      "fidesz": 14763,
+      "mszp": 12801,
+      "mdf": 541
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 11,
+    "telepules": "Szerencs",
+    "valasztopolgar": 47872,
+    "partok": {
+      "mszp": 15840,
+      "fidesz": 13355
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 2,
+    "telepules": "Szeged",
+    "valasztopolgar": 60818,
+    "partok": {
+      "fidesz": 18736,
+      "mszp": 17377,
+      "szdsz": 2083
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 6,
+    "telepules": "Hódmezővásárhely",
+    "valasztopolgar": 46985,
+    "partok": {
+      "fidesz": 16366,
+      "_other": 13598
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 2,
+    "telepules": "Székesfehérvár",
+    "valasztopolgar": 53460,
+    "partok": {
+      "fidesz": 17568,
+      "mszp": 16646
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 3,
+    "telepules": "Dunaújváros",
+    "valasztopolgar": 42256,
+    "partok": {
+      "mszp": 16400,
+      "fidesz": 8828
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 4,
+    "telepules": "Gárdony",
+    "valasztopolgar": 56805,
+    "partok": {
+      "mszp": 18679,
+      "fidesz": 14492,
+      "mdf": 973
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 6,
+    "telepules": "Sárbogárd",
+    "valasztopolgar": 48621,
+    "partok": {
+      "fidesz": 13988,
+      "mszp": 12620,
+      "mdf": 645
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 7,
+    "telepules": "Bicske",
+    "valasztopolgar": 47532,
+    "partok": {
+      "fidesz": 15701,
+      "mszp": 13510,
+      "mdf": 731
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 2,
+    "telepules": "Győr",
+    "valasztopolgar": 51506,
+    "partok": {
+      "fidesz": 17512,
+      "mszp": 17099
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 3,
+    "telepules": "Győr",
+    "valasztopolgar": 51025,
+    "partok": {
+      "mszp": 16832,
+      "fidesz": 16705,
+      "mdf": 826
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 4,
+    "telepules": "Mosonmagyaróvár",
+    "valasztopolgar": 48345,
+    "partok": {
+      "mszp": 17108,
+      "fidesz": 14828
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 7,
+    "telepules": "Sopron",
+    "valasztopolgar": 51849,
+    "partok": {
+      "fidesz": 18039,
+      "mszp": 16217
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 4,
+    "telepules": "Hajdúhadház",
+    "valasztopolgar": 47869,
+    "partok": {
+      "fidesz": 15486,
+      "mszp": 13384,
+      "mdf": 477
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 5,
+    "telepules": "Berettyóújfalu",
+    "valasztopolgar": 42981,
+    "partok": {
+      "mszp": 14165,
+      "fidesz": 12856
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 6,
+    "telepules": "Püspökladány",
+    "valasztopolgar": 40898,
+    "partok": {
+      "mszp": 12776,
+      "fidesz": 12391
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 8,
+    "telepules": "Balmazújváros",
+    "valasztopolgar": 37839,
+    "partok": {
+      "mszp": 11873,
+      "fidesz": 11342
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 9,
+    "telepules": "Hajdúböszörmény",
+    "valasztopolgar": 46344,
+    "partok": {
+      "fidesz": 14069,
+      "mszp": 13748
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 1,
+    "telepules": "Eger",
+    "valasztopolgar": 50048,
+    "partok": {
+      "mszp": 18330,
+      "fidesz": 15898
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 2,
+    "telepules": "Pétervására",
+    "valasztopolgar": 37039,
+    "partok": {
+      "mszp": 12380,
+      "fidesz": 10038,
+      "mdf": 524
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 3,
+    "telepules": "Gyöngyös",
+    "valasztopolgar": 49638,
+    "partok": {
+      "mszp": 19218,
+      "fidesz": 13170
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 6,
+    "telepules": "Füzesabony",
+    "valasztopolgar": 36335,
+    "partok": {
+      "mszp": 12294,
+      "fidesz": 9947
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 1,
+    "telepules": "Jászberény",
+    "valasztopolgar": 37654,
+    "partok": {
+      "mszp": 12239,
+      "fidesz": 9145
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 2,
+    "telepules": "Jászapáti",
+    "valasztopolgar": 32766,
+    "partok": {
+      "mszp": 9707,
+      "fidesz": 8976
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 3,
+    "telepules": "Szolnok",
+    "valasztopolgar": 46984,
+    "partok": {
+      "mszp": 16442,
+      "fidesz": 13102
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 4,
+    "telepules": "Szolnok",
+    "valasztopolgar": 46716,
+    "partok": {
+      "mszp": 17532,
+      "fidesz": 11864
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 7,
+    "telepules": "Kunhegyes",
+    "valasztopolgar": 45635,
+    "partok": {
+      "mszp": 12918,
+      "fidesz": 11265,
+      "mdf": 750
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 2,
+    "telepules": "Tata",
+    "valasztopolgar": 48835,
+    "partok": {
+      "mszp": 16419,
+      "fidesz": 15660
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 4,
+    "telepules": "Komárom",
+    "valasztopolgar": 50064,
+    "partok": {
+      "mszp": 18143,
+      "fidesz": 14126
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 5,
+    "telepules": "Esztergom",
+    "valasztopolgar": 49323,
+    "partok": {
+      "mszp": 17056,
+      "fidesz": 15084
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 1,
+    "telepules": "Salgótarján",
+    "valasztopolgar": 43463,
+    "partok": {
+      "mszp": 15982,
+      "fidesz": 11166
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 2,
+    "telepules": "Pásztó",
+    "valasztopolgar": 45606,
+    "partok": {
+      "mszp": 15803,
+      "fidesz": 10321,
+      "mdf": 1182
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 3,
+    "telepules": "Szécsény",
+    "valasztopolgar": 38134,
+    "partok": {
+      "fidesz": 13053,
+      "mszp": 11013
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 4,
+    "telepules": "Balassagyarmat",
+    "valasztopolgar": 45097,
+    "partok": {
+      "fidesz": 15910,
+      "mszp": 13192
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 1,
+    "telepules": "Szob",
+    "valasztopolgar": 49459,
+    "partok": {
+      "fidesz": 17037,
+      "mszp": 14357
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 2,
+    "telepules": "Vác",
+    "valasztopolgar": 43502,
+    "partok": {
+      "mszp": 16081,
+      "fidesz": 13914
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 3,
+    "telepules": "Dunakeszi",
+    "valasztopolgar": 53587,
+    "partok": {
+      "mszp": 19476,
+      "fidesz": 16080
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 4,
+    "telepules": "Gödöllő",
+    "valasztopolgar": 67070,
+    "partok": {
+      "mszp": 21753,
+      "fidesz": 19154,
+      "mdf": 2372
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 5,
+    "telepules": "Aszód",
+    "valasztopolgar": 42360,
+    "partok": {
+      "fidesz": 12958,
+      "mszp": 12630
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 6,
+    "telepules": "Nagykáta",
+    "valasztopolgar": 59758,
+    "partok": {
+      "fidesz": 17851,
+      "mszp": 15821
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 7,
+    "telepules": "Monor",
+    "valasztopolgar": 64079,
+    "partok": {
+      "mszp": 21430,
+      "fidesz": 18904
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 8,
+    "telepules": "Érd",
+    "valasztopolgar": 67065,
+    "partok": {
+      "mszp": 25510,
+      "fidesz": 19699
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 9,
+    "telepules": "Budaörs",
+    "valasztopolgar": 53327,
+    "partok": {
+      "mszp": 19184,
+      "fidesz": 18209
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 10,
+    "telepules": "Pilisvörösvár",
+    "valasztopolgar": 61820,
+    "partok": {
+      "fidesz": 22853,
+      "mszp": 21120
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 11,
+    "telepules": "Szentendre",
+    "valasztopolgar": 57937,
+    "partok": {
+      "fidesz": 21632,
+      "mszp": 18478
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 12,
+    "telepules": "Szigetszentmiklós",
+    "valasztopolgar": 66784,
+    "partok": {
+      "szdsz": 25313,
+      "fidesz": 16609
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 13,
+    "telepules": "Ráckeve",
+    "valasztopolgar": 64013,
+    "partok": {
+      "mszp": 20277,
+      "fidesz": 17953
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 15,
+    "telepules": "Cegléd",
+    "valasztopolgar": 53569,
+    "partok": {
+      "mszp": 16434,
+      "fidesz": 16335
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 16,
+    "telepules": "Nagykőrös",
+    "valasztopolgar": 41226,
+    "partok": {
+      "fidesz": 12394,
+      "mszp": 11230,
+      "mdf": 792
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 2,
+    "telepules": "Kaposvár",
+    "valasztopolgar": 50336,
+    "partok": {
+      "mszp": 16628,
+      "fidesz": 14397
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 3,
+    "telepules": "Siófok",
+    "valasztopolgar": 47980,
+    "partok": {
+      "fidesz": 15733,
+      "mszp": 13777
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 4,
+    "telepules": "Balatonboglár",
+    "valasztopolgar": 42606,
+    "partok": {
+      "fidesz": 14505,
+      "mszp": 12346,
+      "mdf": 1017
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 6,
+    "telepules": "Nagyatád",
+    "valasztopolgar": 42213,
+    "partok": {
+      "somogyert": 13801,
+      "fidesz": 10058
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 4,
+    "telepules": "Nagykálló",
+    "valasztopolgar": 46523,
+    "partok": {
+      "mszp": 11505,
+      "fidesz": 11112,
+      "mdf": 2984
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 5,
+    "telepules": "Baktalórántháza",
+    "valasztopolgar": 45068,
+    "partok": {
+      "mszp": 15881,
+      "fidesz": 13346
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 6,
+    "telepules": "Nyírbátor",
+    "valasztopolgar": 42124,
+    "partok": {
+      "mszp": 15110,
+      "fidesz": 13656,
+      "jobbik_miep": 231
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 7,
+    "telepules": "Kisvárda",
+    "valasztopolgar": 44867,
+    "partok": {
+      "mszp": 14307,
+      "fidesz": 12715
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 9,
+    "telepules": "Mátészalka",
+    "valasztopolgar": 42905,
+    "partok": {
+      "fidesz": 14203,
+      "mszp": 12193,
+      "mdf": 449
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 10,
+    "telepules": "Fehérgyarmat",
+    "valasztopolgar": 36372,
+    "partok": {
+      "fidesz": 12957,
+      "mszp": 11509,
+      "mdf": 656
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 1,
+    "telepules": "Szekszárd",
+    "valasztopolgar": 52766,
+    "partok": {
+      "fidesz": 17391,
+      "mszp": 16815
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 2,
+    "telepules": "Paks",
+    "valasztopolgar": 46801,
+    "partok": {
+      "fidesz": 15561,
+      "mszp": 12895,
+      "mdf": 795
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 4,
+    "telepules": "Dombóvár",
+    "valasztopolgar": 27773,
+    "partok": {
+      "mszp": 9629,
+      "fidesz": 7910
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 5,
+    "telepules": "Tamási",
+    "valasztopolgar": 33437,
+    "partok": {
+      "fidesz": 10606,
+      "mszp": 8948,
+      "mdf": 982
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 1,
+    "telepules": "Szombathely",
+    "valasztopolgar": 40684,
+    "partok": {
+      "fidesz": 12698,
+      "mszp": 12238,
+      "szdsz": 1957
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 2,
+    "telepules": "Szombathely",
+    "valasztopolgar": 40980,
+    "partok": {
+      "fidesz": 13460,
+      "mszp": 11262,
+      "szdsz": 1801
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 1,
+    "telepules": "Ajka",
+    "valasztopolgar": 46294,
+    "partok": {
+      "mszp": 14906,
+      "fidesz": 13027,
+      "mdf": 744
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 5,
+    "telepules": "Várpalota",
+    "valasztopolgar": 48234,
+    "partok": {
+      "mszp": 15702,
+      "fidesz": 14195
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 6,
+    "telepules": "Veszprém",
+    "valasztopolgar": 27036,
+    "partok": {
+      "fidesz": 9670,
+      "mszp": 7497,
+      "mdf": 636
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 7,
+    "telepules": "Veszprém",
+    "valasztopolgar": 39456,
+    "partok": {
+      "mszp": 14173,
+      "fidesz": 11403,
+      "mdf": 844
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 1,
+    "telepules": "Zalaegerszeg",
+    "valasztopolgar": 49342,
+    "partok": {
+      "fidesz": 16952,
+      "mszp": 14441
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 2,
+    "telepules": "Nagykanizsa",
+    "valasztopolgar": 48192,
+    "partok": {
+      "mszp": 16345,
+      "fidesz": 13598
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 5,
+    "telepules": "Zalaszentgrót",
+    "valasztopolgar": 49713,
+    "partok": {
+      "fidesz": 17546,
+      "mszp": 10679
+    }
+  }
+]
