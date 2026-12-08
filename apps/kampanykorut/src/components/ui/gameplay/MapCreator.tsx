@@ -8,10 +8,17 @@ import {
 } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
-import { type ReactNode, type RefObject, useRef, useState } from "react";
+import {
+  type ReactNode,
+  type RefObject,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useResizeObserver } from "usehooks-ts";
 import { getWinnerResultByCandidateList } from "../map.utils";
 import { BottomBar } from "./BottomBar";
+import { getDecidedFills } from "./districtInsight.utils";
 import { DistrictList } from "./DistrictList";
 import { MapSidePanel } from "./MapSidePanel";
 import { MapWrapper } from "./MapWrapper";
@@ -42,6 +49,7 @@ interface MapCreatorProps {
   electionConfig: ElectionConfig;
   visitBlocked?: boolean;
   decided?: boolean;
+  decidedDistricts?: Set<string>;
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
@@ -58,6 +66,7 @@ export function MapCreator({
   electionConfig,
   visitBlocked,
   decided,
+  decidedDistricts,
   isReturning,
   mapOverlay,
   visitChange,
@@ -80,6 +89,15 @@ export function MapCreator({
   const changes = visitChange
     ? getMapChanges(visitChange.change, visitChange.partyId)
     : undefined;
+  const decidedFills = useMemo(
+    () =>
+      getDecidedFills(
+        candidateListData,
+        decidedDistricts,
+        electionConfig.parties,
+      ),
+    [candidateListData, decidedDistricts, electionConfig.parties],
+  );
   const listChanges = visitChange
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)
     : undefined;
@@ -125,6 +143,7 @@ export function MapCreator({
             className="w-full"
             overlay={mapOverlay}
             changes={changes}
+            fills={decidedFills}
           />
         ) : (
           <div
@@ -138,6 +157,7 @@ export function MapCreator({
               parties={electionConfig.parties}
               selectedDistrict={selectedDistrict ?? null}
               changes={listChanges}
+              decidedDistricts={decidedDistricts}
               onSelect={(district) =>
                 setSelectedDistrict(getWinnerResultByCandidateList(district))
               }
@@ -157,6 +177,7 @@ export function MapCreator({
             electionConfig={electionConfig}
             isCityMap={isCityMap}
             changes={changes}
+            fills={decidedFills}
             visitChange={visitChange?.change}
           />
         )}

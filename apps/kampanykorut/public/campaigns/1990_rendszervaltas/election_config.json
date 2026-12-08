@@ -8,6 +8,7 @@
   },
   "election": {
     "type": "two-round-mixed",
+    "rules": { "secondRoundTurnoutFactor": 0.85 },
     "transfers": {
       "fkgp": {
         "mdf": 55,
@@ -16,6 +17,10 @@
       "kdnp": {
         "mdf": 60,
         "szdsz": 10
+      },
+      "szdsz": {
+        "mdf": 25,
+        "fidesz": 25
       },
       "fidesz": {
         "szdsz": 50,
@@ -49,6 +54,10 @@
       "_other": {
         "mdf": 20,
         "szdsz": 20
+      },
+      "magyar_ut": {
+        "mdf": 35,
+        "fkgp": 15
       }
     }
   },
@@ -217,6 +226,13 @@
       "name": "Független jelölt",
       "color": "#bdbdbd",
       "independent": true
+    },
+    {
+      "id": "magyar_ut",
+      "name": "Nemzeti Út",
+      "leader": "Csurka István",
+      "color": "#6d4c41",
+      "dormant": true
     }
   ],
   "partyListVotes": {

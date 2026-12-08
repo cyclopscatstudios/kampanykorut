@@ -1,0 +1,48 @@
+[
+  {
+    "id": "q1",
+    "title": "A vereség másnapja",
+    "question": "Teszt kérdés: mit mond Kósa az EP-választás után?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A jobboldal egységéről beszél"
+      },
+      {
+        "id": "B",
+        "label": "Az MSZP-t támadja"
+      },
+      {
+        "id": "C",
+        "label": "Megnevezi a felelősöket"
+      },
+      {
+        "id": "D",
+        "label": "Új programot ígér"
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "title": "Kampányvezetés",
+    "question": "Teszt kérdés: ki vezeti a kampányt?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kósa saját stábja"
+      },
+      {
+        "id": "B",
+        "label": "Pokorni és Áder"
+      },
+      {
+        "id": "C",
+        "label": "Kövér bevonásával"
+      },
+      {
+        "id": "D",
+        "label": "Navracsics programirodája"
+      }
+    ]
+  }
+]

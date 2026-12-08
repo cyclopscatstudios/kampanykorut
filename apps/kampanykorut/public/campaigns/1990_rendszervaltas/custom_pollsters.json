@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mki",
+    "label": "Magyar Közvélemény-kutató Intézet",
+    "errorMargin": {
+      "min": 2,
+      "max": 5
+    },
+    "bias": [
+      {
+        "type": "result"
+      }
+    ]
+  },
+  {
+    "id": "gallup",
+    "label": "Gallup-Budapest",
+    "errorMargin": {
+      "min": 2,
+      "max": 5
+    },
+    "bias": [
+      {
+        "type": "result"
+      }
+    ]
+  },
+  {
+    "id": "nezopont",
+    "exclude": true
+  },
+  {
+    "id": "publicus",
+    "exclude": true
+  },
+  {
+    "id": "zavecz",
+    "exclude": true
+  },
+  {
+    "id": "alapjogokert",
+    "exclude": true
+  }
+]

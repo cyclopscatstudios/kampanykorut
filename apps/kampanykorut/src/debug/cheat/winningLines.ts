@@ -1,4 +1,4 @@
-import type { CampaignState } from "@shared/types";
+import type { CampaignState, GameMode } from "@shared/types";
 import { useEffect, useState } from "react";
 import { useCheatSettings } from "./cheatStore";
 
@@ -13,6 +13,7 @@ export interface WinningLine {
 
 interface WinningPathsFile {
   campaign: string;
+  gameMode?: GameMode;
   lines: WinningLine[];
 }
 
@@ -21,23 +22,37 @@ const files = import.meta.glob<WinningPathsFile>(
   { import: "default" },
 );
 
-const cache = new Map<string, Promise<WinningLine[]>>();
+const cache = new Map<string, Promise<WinningPathsFile[]>>();
 
-function loadLines(campaignId: string): Promise<WinningLine[]> {
-  const loader = Object.entries(files).find(
-    ([path]) =>
-      toFileKey(path.split("/").pop()!) === toFileKey(`${campaignId}.json`),
-  )?.[1];
-  if (!loader) {
-    return Promise.resolve([]);
-  }
-  if (!cache.has(campaignId)) {
+// A campaign may have one file per mode: `<id>.json` and `<id>_<mode>.json`.
+function loadFiles(campaignId: string): Promise<WinningPathsFile[]> {
+  const id = toFileKey(campaignId);
+  const loaders = Object.entries(files)
+    .filter(([path]) => {
+      const name = toFileKey(path.split("/").pop()!).replace(/\.json$/, "");
+      return name === id || name.startsWith(`${id}_`);
+    })
+    .map(([, loader]) => loader);
+  if (!cache.has(id)) {
     cache.set(
-      campaignId,
-      loader().then((file) => file.lines),
+      id,
+      Promise.all(loaders.map((load) => load())).then((all) =>
+        all.filter((file) => toFileKey(file.campaign) === id),
+      ),
     );
   }
-  return cache.get(campaignId)!;
+  return cache.get(id)!;
+}
+
+function loadLines(
+  campaignId: string,
+  mode: GameMode | undefined,
+): Promise<WinningLine[]> {
+  return loadFiles(campaignId).then((all) =>
+    all
+      .filter((file) => !file.gameMode || !mode || file.gameMode === mode)
+      .flatMap((file) => file.lines),
+  );
 }
 
 function toFileKey(name: string) {
@@ -49,7 +64,7 @@ export function getSideKey(state?: CampaignState) {
   if (!state || !side) {
     return undefined;
   }
-  return `${state.activeCampaignId}|${side.partyId}/${side.candidateId ?? ""}`;
+  return `${state.activeCampaignId}|${side.partyId}/${side.candidateId ?? ""}${state.gameMode ? `|${state.gameMode}` : ""}`;
 }
 
 export function useSideLines(state?: CampaignState) {
@@ -58,14 +73,15 @@ export function useSideLines(state?: CampaignState) {
   const side = state?.playerSide
     ? `${state.playerSide.partyId}/${state.playerSide.candidateId ?? ""}`
     : undefined;
-  const key = campaignId && side ? `${campaignId}|${side}` : undefined;
+  const mode = state?.gameMode;
+  const key = getSideKey(state);
 
   useEffect(() => {
     if (!campaignId || !side || !key) {
       return;
     }
     let active = true;
-    loadLines(campaignId).then((all) => {
+    loadLines(campaignId, mode).then((all) => {
       if (active) {
         setLoaded({ key, lines: all.filter((line) => line.side === side) });
       }
@@ -73,7 +89,7 @@ export function useSideLines(state?: CampaignState) {
     return () => {
       active = false;
     };
-  }, [campaignId, side, key]);
+  }, [campaignId, side, mode, key]);
 
   return loaded && loaded.key === key ? loaded.lines : [];
 }
