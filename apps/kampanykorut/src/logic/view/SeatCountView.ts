@@ -5,6 +5,7 @@ import {
 } from "@shared/domain";
 import {
   CalculateResults,
+  CandidateListData,
   Mandate,
   ParliamentaryElectionConfig,
   ProportionalRegion,
@@ -184,6 +185,27 @@ export function getTwoRoundSeatUnits(
   });
 }
 
+export function getCountySeatUnits(rows: CandidateListData[]): SeatCountUnit[] {
+  const units = new Map<string, SeatCountUnit>();
+  for (const row of rows) {
+    const id = String(row.megyekod);
+    const unit = units.get(id) ?? { id, name: row.megye, districts: [] };
+    unit.districts.push(pluralityWinner(row.partok));
+    units.set(id, unit);
+  }
+  return [...units.values()];
+}
+
+function pluralityWinner(votes: Record<string, number | undefined>) {
+  const [first, second] = Object.entries(votes)
+    .flatMap(([party, v]) =>
+      !party.startsWith("_") && v && v > 0 ? [[party, v] as const] : [],
+    )
+    .sort((a, b) => b[1] - a[1]);
+  if (!first || (second && second[1] === first[1])) return null;
+  return first[0];
+}
+
 export function getMajorityStatus(
   mandates: Mandate[],
   allSeats: number,
@@ -200,8 +222,9 @@ export function getMajorityStatus(
 export function getSeatCountView(
   config: ParliamentaryElectionConfig | undefined,
   results: CalculateResults | undefined,
+  rows: CandidateListData[] | undefined,
 ): SeatCountView | undefined {
-  if (!results) return undefined;
+  if (!config || !results) return undefined;
   if (isProportionalElection(config)) {
     return buildSeatCountView(results, config.allSeats, config.listSeats);
   }
@@ -212,5 +235,10 @@ export function getSeatCountView(
       config.allSeats,
     );
   }
-  return undefined;
+  if (!rows?.length || !config.allSeats) return undefined;
+  return buildMixedSeatCountView(
+    getCountySeatUnits(rows),
+    results.mandates,
+    config.allSeats,
+  );
 }

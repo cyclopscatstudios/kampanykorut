@@ -514,6 +514,7 @@
     }
   },
   "seatCount": {
+    "hintDistricts": "Minden pötty egy mandátum: a teli pötty egyéni körzet, a szaggatott betöltetlen. A listás helyek a számlálás végén jönnek.",
     "progressAreas": "{{done}} / {{total}} terület",
     "hintMixed": "Minden pötty egy mandátum: a teli pötty egyéni körzet, a gyűrű területi listás hely, a szaggatott betöltetlen.",
     "live": "Élő",

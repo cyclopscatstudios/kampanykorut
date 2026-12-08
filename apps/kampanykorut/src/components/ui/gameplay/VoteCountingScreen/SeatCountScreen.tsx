@@ -41,6 +41,7 @@ export function SeatCountScreen({
     [view, revealed],
   );
   const mixed = view.kind === "mixed";
+  const hasListRings = mixed && view.regions.some((r) => r.dots.length > 0);
   const colorOf = (party: string) =>
     parties.find((p) => p.id === party)?.color ?? "#64748b";
   const nameOf = (party: string) =>
@@ -179,7 +180,13 @@ export function SeatCountScreen({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm text-slate-400">
-            {t(mixed ? "seatCount.hintMixed" : "seatCount.hint")}
+            {t(
+              hasListRings
+                ? "seatCount.hintMixed"
+                : mixed
+                  ? "seatCount.hintDistricts"
+                  : "seatCount.hint",
+            )}
           </span>
           <Button
             onClick={done ? onComplete : () => setRevealed(view.regions.length)}
