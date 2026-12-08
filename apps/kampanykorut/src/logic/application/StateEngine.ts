@@ -1,8 +1,8 @@
 import type { SessionStore } from "@logic/infra/sessionStore";
 import {
-    DistrictGroupEngine,
-    resetActiveCandidate,
-    VoterEnvironment,
+  DistrictGroupEngine,
+  resetActiveCandidate,
+  VoterEnvironment,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger/logger";
 import type { StorageEngine } from "@shared/logic/application/StorageEngine";
@@ -447,7 +447,7 @@ export class StateEngine extends Emitter<CampaignState> {
       this.startNewSession();
       this.saveState("campaignState", {
         activeCampaignId: state?.activeCampaignId,
-                playerSide: resetActiveCandidate(state?.playerSide),
+        playerSide: resetActiveCandidate(state?.playerSide),
         gameMode: state?.gameMode,
       } as CampaignState);
       const route = `/game/${state?.activeCampaignId}?sessionId=${this.getSessionId()}`;

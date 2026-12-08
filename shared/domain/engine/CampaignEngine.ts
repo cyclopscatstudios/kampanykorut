@@ -81,7 +81,7 @@ import {
   getCandidateStatus,
   getDormantPartyStates,
   getInactiveCandidateIds,
-    resetActiveCandidate,
+  resetActiveCandidate,
 } from "./CampaignStateAccess";
 import type { EffectApplier } from "./EffectApplier";
 import {
@@ -192,7 +192,7 @@ export class CampaignEngine {
       candidateListData,
       partyListData,
       partyListVotes,
-            playerSide: resetActiveCandidate(savedState?.playerSide),
+      playerSide: resetActiveCandidate(savedState?.playerSide),
       gameMode,
       ...(dormantParties && { candidates: dormantParties }),
       ...this.calculateResults(

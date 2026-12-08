@@ -21,17 +21,17 @@ export function getActiveCandidateId(
 }
 
 export function resetActiveCandidate(
-    playerSide: PlayerSide | undefined,
+  playerSide: PlayerSide | undefined,
 ): PlayerSide | undefined {
-    if (!playerSide) {
-        return undefined;
-    }
-    return {
-        partyId: playerSide.partyId,
-        ...(playerSide.candidateId !== undefined && {
-            candidateId: playerSide.candidateId,
-        }),
-    };
+  if (!playerSide) {
+    return undefined;
+  }
+  return {
+    partyId: playerSide.partyId,
+    ...(playerSide.candidateId !== undefined && {
+      candidateId: playerSide.candidateId,
+    }),
+  };
 }
 
 export function getInactiveCandidateIds(

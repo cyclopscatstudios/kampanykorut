@@ -2197,7 +2197,7 @@ function checkEventEffects(
   path: string,
   effects: unknown,
   guard?: unknown,
-    sideCandidates?: Set<string>,
+  sideCandidates?: Set<string>,
 ) {
   if (!Array.isArray(effects)) {
     checkEffects(ctx, file, path, effects);
@@ -2222,10 +2222,10 @@ function checkEventEffects(
     } else if (isObject(effect) && effect.type === "split-party") {
       checkSplitEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "replace-player-candidate") {
-            const allowedCandidates = sideCandidates ?? ctx.playableCandidates;
+      const allowedCandidates = sideCandidates ?? ctx.playableCandidates;
       if (
         typeof effect.candidateId !== "string" ||
-                !allowedCandidates.has(effect.candidateId)
+        !allowedCandidates.has(effect.candidateId)
       ) {
         report(
           ctx,
@@ -2233,9 +2233,9 @@ function checkEventEffects(
           "unknown-candidate",
           file,
           `${effectPath}/candidateId`,
-                    sideCandidates
-                        ? `candidateId must be a main candidate of this side (got "${String(effect.candidateId)}")`
-                        : `candidateId must be a main candidate of a playable side (got "${String(effect.candidateId)}")`,
+          sideCandidates
+            ? `candidateId must be a main candidate of this side (got "${String(effect.candidateId)}")`
+            : `candidateId must be a main candidate of a playable side (got "${String(effect.candidateId)}")`,
         );
       }
     } else if (isObject(effect) && effect.type === "shift-relation") {
@@ -2552,7 +2552,7 @@ function checkCampaignEvents(
   file: string,
   data: unknown,
   questions: Map<string, Set<string>>,
-    sideCandidates?: Set<string>,
+  sideCandidates?: Set<string>,
 ) {
   if (data === undefined) {
     return;
@@ -2655,7 +2655,7 @@ function checkCampaignEvents(
           `${branchPath}/effects`,
           branch.effects,
           branch.if,
-                    sideCandidates,
+          sideCandidates,
         );
       });
     }
@@ -3481,7 +3481,7 @@ function readSideFiles(
             ? [
                 {
                   side: `${partyId}/${candidateId}`,
-                            partyId,
+                  partyId,
                   file: String(paths[key]),
                   data: readFile(
                     ctx,
@@ -3636,12 +3636,12 @@ export function validateCampaign(
   ];
   politicalFiles.forEach(({ data }) => collectPoliticalIds(ctx, data));
 
-    const eventFiles: {
-        file: string;
-        data: unknown;
-        side?: string;
-        partyId?: string;
-    }[] = [
+  const eventFiles: {
+    file: string;
+    data: unknown;
+    side?: string;
+    partyId?: string;
+  }[] = [
     ...(files.campaignEvents === undefined
       ? []
       : [
@@ -3690,14 +3690,14 @@ export function validateCampaign(
     );
   }
 
-    eventFiles.forEach(({ file, data, partyId }) =>
-        checkCampaignEvents(
-            ctx,
-            file,
-            data,
-            allQuestions,
-            partyId ? sides?.get(partyId)?.candidates : undefined,
-        ),
+  eventFiles.forEach(({ file, data, partyId }) =>
+    checkCampaignEvents(
+      ctx,
+      file,
+      data,
+      allQuestions,
+      partyId ? sides?.get(partyId)?.candidates : undefined,
+    ),
   );
 
   // The campaign-wide political config is used by every side without its own,
