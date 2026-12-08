@@ -1948,7 +1948,7 @@
             "type": "split-party",
             "partyId": "nemzeti_blokk",
             "from": {
-              "jobbik_miep": 0.85,
+              "jobbik_miep": 1,
               "fidesz": 0.04
             }
           },
@@ -1974,7 +1974,7 @@
       "title": "Orbán a radikálisok élén",
       "icon": "fire",
       "major": true,
-      "body": "Február 1-jén Orbán Viktor Csurka István és a jobbikos megyei vezetők között áll a pódiumon. A radikális tábor nagy része Nemzeti Egység néven, az ő vezetésével indul. Vona Gábor nem áll be mögé: a Jobbik maradéka önálló listát állít. A Fideszbe nem tudott visszatérni, ezért a radikális tábornak adott vezért. Az MDF-ben aggódnak, a KDNP hallgat."
+      "body": "Február 1-jén Orbán Viktor Csurka István és a jobbikos megyei vezetők között áll a pódiumon. A Jobbik és a MIÉP közös listája Nemzeti Egység néven, az ő vezetésével indul, Vona Gábor a második helyre kerül. A Fideszbe nem tudott visszatérni, ezért a radikális tábornak adott vezért. Az MDF-ben aggódnak, a KDNP hallgat."
     }
   },
   {
