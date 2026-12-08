@@ -13,7 +13,7 @@ Minden fókuszúthoz egy válaszsor, amellyel mind a 4 fókusz teljesül, és l�
 | Nyugodt erő → Kerekasztal útja → Nagykoalíció → Közös program            | Tölgyessy Péter                                                                            | `BBAAA AABCA AAAAB AAAAD BAAA` |
 | Nyugodt erő → Kerekasztal útja → Nagykoalíció → Nyitott ajtó             | Tölgyessy Péter vagy Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `ABAAA AABCA AAAAB AAAAC BAAA` |
 | Nyugodt erő → Elszámoltatás → Polgári blokk → Jobbközép kormány          | Vörös Vince vagy Vörös Vince + Keresztes Sándor                                            | `DBCAC AABCA AAABB ACAAA BAAA` |
-| Nyugodt erő → Elszámoltatás → Polgári blokk → Nemzeti egység             | Vörös Vince vagy Vörös Vince + Keresztes Sándor                                            | `DBCAC AABCA AAABB ACAAA BAAA` |
+| Nyugodt erő → Elszámoltatás → Polgári blokk → Nemzeti egység             | Vörös Vince + Keresztes Sándor                                                             | `DBCAC AABCA AAABB ACAAA BAAA` |
 | Nyugodt erő → Elszámoltatás → Nagykoalíció → Közös program               | Tölgyessy Péter                                                                            | `BBAAA AABCA AAAAB AAAAB BAAA` |
 | Nyugodt erő → Elszámoltatás → Nagykoalíció → Nyitott ajtó                | Tölgyessy Péter vagy Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `ABAAA AABCA AAAAB AAAAC BAAA` |
 | Nemzeti megújulás → Kerekasztal útja → Polgári blokk → Jobbközép kormány | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor                      | `BBAAA AABCB AAAAB AAAAA BAAA` |

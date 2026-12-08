@@ -4,6 +4,7 @@ import { format } from "prettier";
 import { describe, expect, it } from "vitest";
 import {
   describeGovernments,
+  expectedFocusStatus,
   improveLine,
   isWinning,
   loadSide,
@@ -41,11 +42,17 @@ describe.each(files)("winning paths $name", ({ file }) => {
 
         expect(result.missingAnswers).toEqual([]);
         expect(result.focuses).toEqual(
-          line.focuses.map((id) => ({ id, status: "completed" })),
+          line.focuses.map((id) => ({
+            id,
+            status: expectedFocusStatus(id, line),
+          })),
         );
         expect(describeGovernments(result.governments)).toEqual(
           describeGovernments(line.governments),
         );
+        if (line.event) {
+          expect(result.events).toContain(line.event);
+        }
         if (line.strategy) {
           expect(result.strategyMatches[line.strategy]).toBeGreaterThanOrEqual(
             side.strategyTarget(line.strategy),
@@ -65,10 +72,17 @@ describe.each(files)("winning paths $name", ({ file }) => {
             ? { id: line.strategy, target: side.strategyTarget(line.strategy) }
             : undefined;
           const current = side.playLine(line);
-          const result = isWinning(current, line.focuses, strategy)
+          const result = isWinning(current, line.focuses, strategy, line)
             ? current
-            : improveLine(side, line.focuses, line.answers, 6, line.strategy);
-          if (!isWinning(result, line.focuses, strategy)) {
+            : improveLine(
+                side,
+                line.focuses,
+                line.answers,
+                6,
+                line.strategy,
+                line,
+              );
+          if (!isWinning(result, line.focuses, strategy, line)) {
             lost.push(line.name);
             continue;
           }

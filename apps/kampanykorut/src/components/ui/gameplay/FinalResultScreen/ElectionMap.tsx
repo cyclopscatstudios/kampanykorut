@@ -35,7 +35,15 @@ export function ElectionMap({
     const row = decidingRows.find(
       (r) => r.megyekod === picked.megyekod && r.oevk === picked.oevk,
     );
-    setDistrict(row ? { ...picked, partok: row.partok } : picked);
+    setDistrict(
+      row
+        ? {
+            ...picked,
+            partok: row.partok,
+            jeloltek: row.jeloltek ?? picked.jeloltek,
+          }
+        : picked,
+    );
   };
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const closeDistrict = () => setDistrict(null);

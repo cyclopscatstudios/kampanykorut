@@ -2317,15 +2317,11 @@ function checkSplitEffect(
       return;
     }
     for (const [source, share] of Object.entries(shares)) {
-      if (
-        !ctx.parties.has(source) ||
-        source === partyId ||
-        ctx.dormantParties.has(source)
-      ) {
+      if (!ctx.parties.has(source) || source === partyId) {
         error(
           "unknown-candidate",
           `${at}/${source}`,
-          `"${source}" is not another active party in parties`,
+          `"${source}" is not another party in parties`,
         );
       }
       if (!isFiniteNumber(share) || share < 0 || share > 1) {

@@ -1,17 +1,19 @@
 {
-  "title": "Az Orbán-faktor",
+  "title": "Orbán-faktor",
   "year": "2010",
   "election": {
     "type": "two-round-mixed",
     "transfers": {
       "jobbik_miep": {
         "fidesz": 35,
+        "polgari_mozgalom": 20,
         "mdf": 5
       },
       "mdf": {
         "fidesz": 45,
         "szdsz": 10,
-        "mszp": 10
+        "mszp": 10,
+        "polgari_mozgalom": 10
       },
       "szdsz": {
         "mszp": 55,
@@ -28,16 +30,39 @@
         "lmp": 10
       },
       "fidesz": {
-        "mdf": 30,
-        "jobbik_miep": 15
+        "mdf": 25,
+        "polgari_mozgalom": 20,
+        "kdnp": 15,
+        "jobbik_miep": 10,
+        "jobbik": 10,
+        "nemzeti_blokk": 10
       },
       "_other": {
         "fidesz": 20,
         "mszp": 20
       },
       "miep": {
-        "jobbik_miep": 30,
-        "fidesz": 30
+        "jobbik": 30,
+        "fidesz": 30,
+        "polgari_mozgalom": 20
+      },
+      "nemzeti_blokk": {
+        "fidesz": 25,
+        "mdf": 3
+      },
+      "polgari_mozgalom": {
+        "fidesz": 10,
+        "mdf": 15
+      },
+      "kdnp": {
+        "fidesz": 45,
+        "nemzeti_blokk": 20,
+        "polgari_mozgalom": 20
+      },
+      "jobbik": {
+        "fidesz": 35,
+        "polgari_mozgalom": 20,
+        "mdf": 5
       }
     }
   },
@@ -49,12 +74,12 @@
   "randomAnswerOrder": true,
   "baseResults": {
     "fidesz": {
-      "mszp": -6.21,
-      "fidesz": -10.03,
+      "mszp": -8.21,
+      "fidesz": -10.53,
       "szdsz": -1.5,
       "mdf": 0.96,
-      "jobbik_miep": 14.8,
-      "lmp": 3,
+      "jobbik_miep": 14.3,
+      "lmp": 6,
       "_other": -1.02
     }
   },
@@ -110,6 +135,38 @@
       "dormant": true
     },
     {
+      "id": "jobbik",
+      "name": "Jobbik Magyarországért Mozgalom",
+      "shortName": "Jobbik",
+      "leader": "Vona Gábor",
+      "color": "#37474f",
+      "dormant": true
+    },
+    {
+      "id": "nemzeti_blokk",
+      "name": "Nemzeti Egység (Jobbik–MIÉP)",
+      "shortName": "Nemzeti Egység",
+      "leader": "Orbán Viktor",
+      "color": "#263238",
+      "dormant": true
+    },
+    {
+      "id": "polgari_mozgalom",
+      "name": "Polgári Mozgalom",
+      "shortName": "Polgári Mozgalom",
+      "leader": "Orbán Viktor",
+      "color": "#f9a825",
+      "dormant": true
+    },
+    {
+      "id": "kdnp",
+      "name": "Kereszténydemokrata Néppárt",
+      "shortName": "KDNP",
+      "leader": "Semjén Zsolt",
+      "color": "#3949ab",
+      "dormant": true
+    },
+    {
       "id": "somogyert",
       "name": "Somogyért",
       "color": "#bdbdbd",
@@ -128,16 +185,33 @@
     {
       "id": "fidesz",
       "label": "Fidesz–KDNP",
-      "description": "Teszt: a 2006-os valós adatokon futó vázlatkampány, a végleges tartalom még hiányzik.",
+      "description": "Kósa Lajos Orbán Viktor nélkül vezeti a jobboldalt. Orbán a kampány közepén visszatér: a döntéseid szabják meg, hová.",
       "mainCandidates": [
         {
           "id": "kosa_lajos",
           "label": "Kósa Lajos",
-          "description": "Teszt: Debrecen polgármestere, a Fidesz miniszterelnök-jelöltje."
+          "description": "Debrecen polgármestere, a Fidesz miniszterelnök-jelöltje."
+        },
+        {
+          "id": "orban_viktor",
+          "label": "Orbán Viktor",
+          "description": "A Fidesz egykori elnöke, akit 2006-ban félreállítottak."
         }
       ],
       "playableCandidates": ["kosa_lajos"]
     }
   ],
-  "electionAssets": []
+  "electionAssets": [
+    {
+      "id": "fidesz",
+      "candidateAssets": [
+        {
+          "id": "kosa_lajos",
+          "portrait": "/images/2010_az-orban-faktor/kosa_lajos.png",
+          "slogan": "/images/2010_az-orban-faktor/fidesz_kosa_szlogen.png"
+        }
+      ],
+      "party_logo": "/images/2010_az-orban-faktor/fidesz_kdnp.png"
+    }
+  ]
 }

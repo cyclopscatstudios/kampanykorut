@@ -210,10 +210,7 @@
         "polgari_blokk",
         "nemzeti_egyseg"
       ],
-      "governments": [
-        { "partners": ["fkgp"], "outcome": "coalition" },
-        { "partners": ["fkgp", "kdnp"], "outcome": "coalition" }
-      ],
+      "governments": [{ "partners": ["fkgp", "kdnp"], "outcome": "coalition" }],
       "answers": {
         "duna_gate": "D",
         "atmenet": "B",

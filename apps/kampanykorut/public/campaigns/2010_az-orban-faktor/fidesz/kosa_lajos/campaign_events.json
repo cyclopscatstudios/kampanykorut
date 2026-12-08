@@ -1239,7 +1239,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.8,
-              "jobbik_miep": -0.8
+              "jobbik_miep": -0.8,
+              "jobbik": -0.8
             }
           },
           {
@@ -1362,7 +1363,8 @@
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.5,
-              "jobbik_miep": -0.5
+              "jobbik_miep": -0.5,
+              "jobbik": -0.5
             }
           },
           {
@@ -1664,6 +1666,13 @@
             "from": {
               "jobbik_miep": 0.18
             }
+          },
+          {
+            "type": "split-party",
+            "partyId": "jobbik",
+            "from": {
+              "jobbik_miep": 1
+            }
           }
         ]
       }
@@ -1672,7 +1681,7 @@
       "title": "Szétvált a Jobbik–MIÉP",
       "icon": "scissors",
       "major": true,
-      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A radikális tábor kettészakad, a sajtó a Fidesz sikeréről ír."
+      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A Jobbik ezentúl önállóan indul, a radikális tábor kettészakad. A sajtó a Fidesz sikeréről ír."
     }
   },
   {
@@ -1747,5 +1756,1415 @@
       "major": true,
       "body": "Három év hallgatás után Orbán Viktor nyilvánosan beszél egy polgári köri találkozón. Pártot nem említ, csak annyit mond: „Eljön az idő, amikor újra együtt kell lennünk.” A teremben ülők felállva tapsolnak."
     }
+  },
+  {
+    "id": "orban_fidesz",
+    "label": "Orbán visszaveszi a Fideszt",
+    "once": true,
+    "priority": -2,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "or": [
+                {
+                  "type": "relation",
+                  "relationId": "kosa_tekintely",
+                  "tone": ["tense", "bad"]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "relation",
+                      "relationId": "kosa_tekintely",
+                      "tone": ["calm"]
+                    },
+                    {
+                      "type": "candidate-rank",
+                      "candidateId": "fidesz",
+                      "min": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "replace-player-candidate",
+            "candidateId": "orban_viktor"
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 6,
+              "jobbik_miep": -3.5,
+              "mdf": -1,
+              "mszp": -1,
+              "jobbik": -3.5
+            }
+          },
+          {
+            "type": "set-relation",
+            "relationId": "kosa_tekintely",
+            "tone": "bad",
+            "label": "Félreállították",
+            "description": "Kósa Lajost a saját pártja állította félre."
+          },
+          {
+            "type": "set-relation",
+            "relationId": "orbanista_lojalitas",
+            "tone": "good",
+            "label": "Megjött a vezér",
+            "description": "A régi gárda visszakapta a vezérét."
+          },
+          {
+            "type": "set-relation",
+            "relationId": "kdnp_huseg",
+            "tone": "good",
+            "label": "Felsorakozott",
+            "description": "A KDNP azonnal Orbán Viktor mögé állt."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -3,
+            "description": "Dávid Ibolya: Orbán Viktorral nincs közös út."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A király visszatér",
+      "icon": "award-fill",
+      "major": true,
+      "body": "Február 1-jén a Fidesz rendkívüli kongresszusa Orbán Viktort választja miniszterelnök-jelöltnek. Kósa Lajos a jobboldal egységére hivatkozva elsőként szavaz rá. A KDNP még aznap este csatlakozik. Mostantól te vagy Orbán Viktor, és a kampányt neked kell befejezned."
+    }
+  },
+  {
+    "id": "polgari_mozgalom_alakul",
+    "label": "Orbán megalapítja a Polgári Mozgalmat",
+    "once": true,
+    "priority": -2,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "orban_fidesz"
+              }
+            },
+            {
+              "type": "event-triggered",
+              "eventId": "miep_kivalas"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "polgari_mozgalom",
+            "from": {
+              "fidesz": 0.15,
+              "jobbik": 0.4,
+              "mdf": 0.25
+            }
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "polgari_mozgalom": 3.5,
+              "miep": -1.5,
+              "fidesz": -2
+            }
+          },
+          {
+            "type": "set-relation",
+            "relationId": "kdnp_huseg",
+            "tone": "bad",
+            "label": "Orbánnal tart",
+            "description": "A KDNP a Polgári Mozgalomhoz csatlakozott."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -3,
+            "description": "A régi gárda egy része a Mozgalomhoz igazol."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Megalakul a Polgári Mozgalom",
+      "icon": "stars",
+      "major": true,
+      "body": "Február 1-jén Orbán Viktor egy sportcsarnokban, tízezer ember előtt jelenti be: „Nem pártot alapítunk, hanem a nemzet mozgalmát.” A Polgári Mozgalom a polgári körökre, a szétszakadt radikális táborra és a csalódott fideszesekre épít. Semjén Zsolt a színpadon áll, a KDNP vele tart."
+    }
+  },
+  {
+    "id": "orban_blokk",
+    "label": "Orbán a radikális blokk élén",
+    "once": true,
+    "priority": -2,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "orban_fidesz"
+              }
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "polgari_mozgalom_alakul"
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "nemzeti_blokk",
+            "from": {
+              "jobbik_miep": 0.85,
+              "fidesz": 0.04
+            }
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "nemzeti_blokk": 3,
+              "mszp": -1.5,
+              "fidesz": -1,
+              "lmp": -0.5
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF-et megijeszti Orbán új szövetsége."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Orbán a radikálisok élén",
+      "icon": "fire",
+      "major": true,
+      "body": "Február 1-jén Orbán Viktor Csurka István és a jobbikos megyei vezetők között áll a pódiumon. A radikális tábor nagy része Nemzeti Egység néven, az ő vezetésével indul. Vona Gábor nem áll be mögé: a Jobbik maradéka önálló listát állít. A Fideszbe nem tudott visszatérni, ezért a radikális tábornak adott vezért. Az MDF-ben aggódnak, a KDNP hallgat."
+    }
+  },
+  {
+    "id": "orbanistak_atallnak",
+    "label": "Az orbánisták átállnak",
+    "once": true,
+    "priority": -3,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "event-triggered",
+              "eventId": "orban_blokk"
+            },
+            {
+              "type": "relation",
+              "relationId": "orbanista_lojalitas",
+              "tone": ["tense", "bad"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": -2.5,
+              "nemzeti_blokk": 2.5
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "event-triggered",
+              "eventId": "polgari_mozgalom_alakul"
+            },
+            {
+              "type": "relation",
+              "relationId": "orbanista_lojalitas",
+              "tone": ["tense", "bad"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": -2.5,
+              "polgari_mozgalom": 2.5
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Üres irodák",
+      "icon": "door-open",
+      "body": "Több megyében a fideszes irodák fele bezár: a körzetelnökök és az aktivisták Orbán után mennek. Akik maradnak, azt mondják, régóta érezték, hogy ez lesz."
+    }
+  },
+  {
+    "id": "miep_hazater",
+    "label": "A MIÉP hazatér",
+    "once": true,
+    "priority": -3,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "event-triggered",
+              "eventId": "orban_fidesz"
+            },
+            {
+              "type": "event-triggered",
+              "eventId": "miep_kivalas"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "miep": -2,
+              "fidesz": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visszateres_viszonyok",
+    "label": "A visszatérés (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszateres",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A keménymag szerint Kósának nincs helye a stábban."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszateres",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "A régi gárda elégedett."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszateres",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 2,
+            "description": "A teremben ülők értik az üzenetet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orban_blokk_valasz_viszonyok",
+    "label": "Orbán a radikálisok élén (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_blokk_valasz",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "Nem hagytad, hogy Orbán írja a napirendet."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_blokk_valasz",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF egyetért."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A párt orbánistái kínosan hallgatnak."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_blokk_valasz",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 2,
+            "description": "Az orbánisták szerint jó irányba mész."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -3,
+            "description": "Dávid Ibolya: a Fidesz kezet nyújtott a szélsőjobbnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": -1,
+            "description": "A sajtó szerint Orbán diktál."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_blokk_valasz",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "A bizonytalan tagok maradnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mozgalom_valasz_viszonyok",
+    "label": "A Polgári Mozgalom (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mozgalom_valasz",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -2,
+            "description": "A régi gárda szerint tisztogatás kezdődött."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "Világos, ki vezeti a Fideszt."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mozgalom_valasz",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "A megyei elnökök többsége marad."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mozgalom_valasz",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": -2,
+            "description": "Orbán nyilvánosan visszautasít."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -2,
+            "description": "Az MDF szerint a Fidesz Orbán felé hátrál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semjen_feltetelei_viszonyok",
+    "label": "Semjén Zsolt feltételei (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "semjen_feltetelei",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp_huseg",
+            "steps": 2,
+            "description": "A KDNP hálásan sorakozik fel."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A fideszes képviselők a saját helyüket féltik."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "semjen_feltetelei",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp_huseg",
+            "steps": -1,
+            "description": "Semjén Zsolt sértetten fogadja el."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "semjen_feltetelei",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp_huseg",
+            "steps": -1,
+            "description": "A KDNP biztosítékot akart."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "semjen_feltetelei",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp_huseg",
+            "steps": -2,
+            "description": "A KDNP úgy érzi, csak eszköz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kdnp_sorsa_viszonyok",
+    "label": "A KDNP sorsa (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kdnp_sorsa",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "Megmutattad, hogy nem félsz a szakítástól."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kdnp_sorsa",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp_huseg",
+            "steps": -1,
+            "description": "Semjén Zsolt ultimátumnak érzi."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF félmegoldásnak tartja."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kdnp_sorsa",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -3,
+            "description": "Az MDF szerint a Fidesz nem szakított Orbánnal."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kdnp_sorsa",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp_huseg",
+            "steps": 2,
+            "description": "A KDNP marad."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -3,
+            "description": "Az MDF szerint a Fidesz Orbán szövetségeseit jutalmazza."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "Az orbánisták örülnek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atallok_viszonyok",
+    "label": "Átállók (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atallok",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "A maradók jutalmat kapnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": -1,
+            "description": "A sajtó szerint vásárolod a hűséget."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atallok",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -2,
+            "description": "A régi gárda ezt nem bocsátja meg."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "david_ibolya_uzenete_viszonyok",
+    "label": "Dávid Ibolya üzenete (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "david_ibolya_uzenete",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -2,
+            "description": "Az MDF-ben mindenki erről beszél."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "david_ibolya_uzenete",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF-ben néhányan elgondolkodnak."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "david_ibolya_uzenete",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Dávid Ibolya szerint a feje fölött szólítod meg a tagjait."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mdf_targyalas_viszonyok",
+    "label": "Tárgyalás az MDF-fel (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mdf_targyalas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Komoly ajánlatot tettél."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mdf_targyalas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF nem akar beolvadni."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mdf_targyalas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF elfogadja a szűk megállapodást."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mdf_targyalas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -2,
+            "description": "Az MDF kudarcnak érzi a tárgyalást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "szorongatott_mdf_viszonyok",
+    "label": "A szorongatott MDF (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szorongatott_mdf",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF nem akar beolvadni."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szorongatott_mdf",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Komoly ajánlatot tettél."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szorongatott_mdf",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -2,
+            "description": "Az MDF kudarcnak érzi a tárgyalást."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szorongatott_mdf",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 2,
+            "description": "Az MDF és a Fidesz együtt lép fel."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A maradék orbánisták nem értik, ki az ellenfél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valsagprogram_viszonyok",
+    "label": "Válságprogram (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "valsagprogram",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF gazdasági szakértői egyetértenek."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "valsagprogram",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF felelőtlennek tartja."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gyurcsany_tamadasa_viszonyok",
+    "label": "Gyurcsány támadása (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyurcsany_tamadasa",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A régi gárda szerint felesleges a bocsánatkérés."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyurcsany_tamadasa",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF szerint a Fidesz utcára viszi a politikát."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orban_tamadasa_viszonyok",
+    "label": "Orbán támadása (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_tamadasa",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "Nem engedted, hogy Orbán körül forogjon a kampány."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_tamadasa",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "Az orbánisták izgatottan várják a vitát."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_tamadasa",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -2,
+            "description": "A régi gárda ezt nem bocsátja meg."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_tamadasa",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF egyetért."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orban_ajanlata_viszonyok",
+    "label": "Orbán ajánlata (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_ajanlata",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "Világos, ki vezeti a Fideszt."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_ajanlata",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 2,
+            "description": "A maradék orbánisták reménykednek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -2,
+            "description": "Az MDF megtudja."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "orban_ajanlata",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A régi gárda árulásnak tartja."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kdnp_kizaras",
+    "label": "A KDNP kizárása",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kdnp_sorsa",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "kdnp",
+            "from": {
+              "fidesz": 0.08
+            }
+          },
+          {
+            "type": "set-relation",
+            "relationId": "kdnp_huseg",
+            "tone": "bad",
+            "label": "Kizárva",
+            "description": "A Fidesz felbontotta a szövetséget a KDNP-vel."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 4,
+            "description": "Az MDF elhiszi, hogy a Fidesz szakított Orbánnal."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Vége a szövetségnek",
+      "icon": "scissors",
+      "body": "A Fidesz elnöksége felbontja a szövetséget a KDNP-vel. Semjén Zsolt önálló listát jelent be, a kereszténydemokrata szavazók egy része vele megy. Dávid Ibolya aznap este azt mondja: „Most már van miről beszélnünk.”"
+    }
+  },
+  {
+    "id": "mdf_korzeti_megallapodas",
+    "label": "Körzeti megállapodás az MDF-fel",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "mdf_targyalas",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "event-triggered",
+                      "eventId": "kdnp_kizaras"
+                    }
+                  ]
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "szorongatott_mdf",
+                  "answerId": "B"
+                }
+              ]
+            },
+            {
+              "type": "relation",
+              "relationId": "mdf_bizalom",
+              "tone": ["good", "calm"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "withdraw-district-candidates",
+            "partyId": "mdf",
+            "closeRace": {
+              "between": ["fidesz", "mszp"],
+              "maxGapPercent": 8
+            },
+            "redistribution": {
+              "fidesz": 0.6,
+              "mszp": 0.1,
+              "_abstain": 0.3
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Megállapodás az MDF-fel",
+      "icon": "people-fill",
+      "body": "Az MDF a szoros körzetekben visszaléptet jelöltjeinek egy részét a fideszes jelölt javára. Dávid Ibolya szerint „ez nem szövetség, hanem felelősség”."
+    }
+  },
+  {
+    "id": "mdf_elutasitja",
+    "label": "Az MDF elutasítja",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "mdf_korzeti_megallapodas"
+              }
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "mdf_targyalas",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "szorongatott_mdf",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF szerint még nincs bizalom a megállapodáshoz."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Nincs megállapodás",
+      "icon": "x-circle",
+      "body": "Dávid Ibolya visszautasítja a körzeti megállapodást. Az MDF szerint a Fidesz még nem bizonyította, hogy végleg szakított Orbán Viktor szövetségeseivel."
+    }
+  },
+  {
+    "id": "kdnp_ketkulacsos",
+    "label": "A KDNP kettős játéka",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "event-triggered",
+              "eventId": "orban_blokk"
+            },
+            {
+              "type": "turn",
+              "min": 19
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "kdnp_kizaras"
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": -2.5,
+              "nemzeti_blokk": 2.5
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF szerint a Fidesz szövetségese Orbánnal paktál."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Közös fotó",
+      "icon": "camera",
+      "body": "A Magyar Nemzet címlapján Semjén Zsolt és Orbán Viktor egy falusi búcsún koccint. A KDNP szerint magánprogram volt. A kereszténydemokrata szavazók egy része már a Nemzeti Egység gyűlésein van."
+    }
+  },
+  {
+    "id": "elso_fordulo_utan_viszonyok",
+    "label": "Az első forduló után (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elso_fordulo_utan",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF szerint higgadt maradtál."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elso_fordulo_utan",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF szerint a szavazóit csábítod."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visszalepesek_viszonyok",
+    "label": "Visszalépések (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 2,
+            "description": "Az MDF komolyan veszi az ajánlatot."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF szerint a Fidesz a szélsőjobbal alkudozik."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF ezt elutasításnak veszi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mozgositas_viszonyok",
+    "label": "Mozgósítás (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mozgositas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF örül a közös plakátoknak."
+          }
+        ]
+      }
+    ]
   }
 ]

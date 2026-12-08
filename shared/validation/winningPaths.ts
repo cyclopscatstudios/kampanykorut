@@ -58,6 +58,12 @@ export interface WinningLine {
   side: string;
   focuses: string[];
   strategy?: string;
+  // A campaign event the line must trigger, e.g. the branch of a turning point.
+  event?: string;
+  // The branch cannot win: the line is its best path, without a government.
+  noGovernment?: boolean;
+  // Focuses the branch cannot complete.
+  unfinished?: string[];
   governments: Government[];
   answers: Record<string, string>;
 }
@@ -75,6 +81,7 @@ export interface LineResult {
   strategyMatches: Record<string, number>;
   answers: Record<string, string>;
   missingAnswers: string[];
+  events: string[];
 }
 
 const STRONG: GovernmentOutcome[] = ["single-majority", "coalition"];
@@ -146,7 +153,7 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
     container.resolve(MayoralResultCalculator),
     container.resolve(CampaignEventEngine),
     container.resolve(CandidateWithdrawalTransformer),
-    undefined,
+    files.partyListData ? read(files.partyListData) : undefined,
     undefined,
     events,
     politicalConfig?.relations,
@@ -276,6 +283,7 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
         history.map((h) => [h.questionId, h.answerId]),
       ),
       missingAnswers,
+      events: state.campaignEvents?.triggeredEventIds ?? [],
     };
   }
 
@@ -311,18 +319,28 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
 
 const govKey = (g: Government) => `${g.outcome}:${g.partners.join("+")}`;
 
+export type LineGoal = Pick<
+  WinningLine,
+  "event" | "noGovernment" | "unfinished"
+>;
+
+export const expectedFocusStatus = (id: string, goal: LineGoal = {}) =>
+  goal.unfinished?.includes(id) ? "selected" : "completed";
+
 export function isWinning(
   result: LineResult,
   focuses: string[],
   strategy?: { id: string; target: number },
+  goal: LineGoal = {},
 ): boolean {
   return (
     result.missingAnswers.length === 0 &&
     (!strategy ||
       (result.strategyMatches[strategy.id] ?? 0) >= strategy.target) &&
     result.focuses.map((f) => f.id).join("/") === focuses.join("/") &&
-    result.focuses.every((f) => f.status === "completed") &&
-    result.governments.length > 0
+    result.focuses.every((f) => f.status === expectedFocusStatus(f.id, goal)) &&
+    (!goal.event || result.events.includes(goal.event)) &&
+    (goal.noGovernment ? true : result.governments.length > 0)
   );
 }
 
@@ -336,6 +354,7 @@ export function improveLine(
   start: Record<string, string>,
   rounds = 6,
   strategyId?: string,
+  goal: LineGoal = {},
 ): LineResult {
   const strategy = strategyId
     ? { id: strategyId, target: side.strategyTarget(strategyId) }
@@ -344,16 +363,20 @@ export function improveLine(
     const matches = strategy
       ? Math.min(r.strategyMatches[strategy.id] ?? 0, strategy.target)
       : 0;
-    const completed = r.focuses.filter((f) => f.status === "completed").length;
+    const completed = r.focuses.filter(
+      (f) => f.status === expectedFocusStatus(f.id, goal),
+    ).length;
     const onPath = r.focuses.map((f) => f.id).join("/") === focuses.join("/");
     const best = r.governments.some((g) => g.outcome === "single-majority")
       ? 3
       : r.governments.length > 0
         ? 2
         : 0;
+    const onBranch = !goal.event || r.events.includes(goal.event);
     return (
+      (onBranch ? 1e7 : 0) +
       (onPath ? 1 : 0) * 1e6 +
-      (isWinning(r, focuses, strategy) ? 1e5 : 0) +
+      (isWinning(r, focuses, strategy, goal) ? 1e5 : 0) +
       matches * 5000 +
       completed * 2000 +
       best * 1000 +
@@ -416,7 +439,7 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
     `# ${electionConfig.title ?? fixture.campaign}${fixture.gameMode === "strategic" ? " (stratégiai)" : ""}: győztes utak`,
     "",
     (strategic
-      ? "Minden fókuszúthoz egy válaszsor, amellyel mind a 4 fókusz teljesül, és létrejön a kormány. "
+      ? `Minden fókuszúthoz egy válaszsor, amellyel mind a ${fixture.lines[0]?.focuses.length ?? 0} fókusz teljesül, és létrejön a kormány. `
       : mayoral
         ? "Minden kampánystratégiához egy válaszsor, amellyel a stratégia teljes jutalma teljesül, és a jelölt megnyeri a választást. "
         : fixture.lines.every((line) =>
@@ -426,6 +449,12 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
           : "Minden útvonalhoz egy válaszsor, amellyel a párt kormányt alakít. ") +
       "A `winningPaths.test.ts` ezeket játssza végig. Hangolás után: `UPDATE_WINNING_PATHS=1 yarn test winningPaths`.",
   );
+  if (fixture.lines.some((l) => l.event)) {
+    out.push(
+      "",
+      "Az út neve az ág, amelyre a játék a fordulóponton fut. A `*` jelű fókusz abban az ágban nem teljesülhet, a „nincs kormány” sor pedig egy nem nyerhető ág legjobb útja.",
+    );
+  }
 
   for (const sideId of sides) {
     const { read, sideFiles, party } = campaignFiles(fixture.campaign, sideId);
@@ -473,26 +502,33 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
       );
       for (const line of lines) {
         const path = line.focuses.length
-          ? line.focuses.map((f) => focuses.get(f) ?? f).join(" → ")
+          ? line.focuses
+              .map(
+                (f) =>
+                  `${focuses.get(f) ?? f}${line.unfinished?.includes(f) ? "*" : ""}`,
+              )
+              .join(" → ")
           : line.strategy
             ? (strategies.get(line.strategy) ?? line.name)
             : line.name;
-        const government = line.governments
-          .map((g) =>
-            g.partners.length
-              ? g.partners
-                  .map((id) => parties.get(id)?.leader ?? partyName(id))
-                  .join(" + ")
-              : mayoral
-                ? "győzelem"
-                : "önálló többség",
-          )
-          .join(" vagy ");
+        const government =
+          line.governments
+            .map((g) =>
+              g.partners.length
+                ? g.partners
+                    .map((id) => parties.get(id)?.leader ?? partyName(id))
+                    .join(" + ")
+                : mayoral
+                  ? "győzelem"
+                  : "önálló többség",
+            )
+            .join(" vagy ") || "nincs kormány";
         const answers = order
           .map((q) => line.answers[q])
           .join("")
           .replace(/(.{5})(?=.)/g, "$1 ");
-        out.push(`| ${path} | ${government} | \`${answers}\` |`);
+        const label = line.event ? `${line.name}: ${path}` : path;
+        out.push(`| ${label} | ${government} | \`${answers}\` |`);
       }
     }
   }

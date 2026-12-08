@@ -5,8 +5,8 @@
   },
   "listing": {
     "id": "2010_az-orban-faktor",
-    "label": "2010: Az Orbán-faktor (vázlat)",
-    "description": "Alternatív 2010: az őszödi beszéd nem kerül nyilvánosságra, Orbán Viktort 2006 után félreállítják. A Fidesz Kósa Lajossal indul az MSZP ellen, a 2006-os valós eredményekből. Vázlat, a kampánytartalom még hiányzik.",
+    "label": "2010: Orbán-faktor",
+    "description": "Alternatív 2010: az őszödi beszéd nem kerül nyilvánosságra, Orbán Viktort 2006 után félreállítják. Kósa Lajosként kell egyben tartanod a jobboldalt, miközben Orbán a kampány közepén visszatér. Hogy hová, azt a döntéseid szabják meg.",
     "year": 2010,
     "tags": ["test"],
     "campaignBanner": "default-banner.webp",
@@ -25,7 +25,8 @@
           "questions": "fidesz/kosa_lajos/questions.json",
           "answerEffect": "fidesz/kosa_lajos/answer_effects.json",
           "politicalConfig": "fidesz/kosa_lajos/political_config.json",
-          "campaignEvents": "fidesz/kosa_lajos/campaign_events.json"
+          "campaignEvents": "fidesz/kosa_lajos/campaign_events.json",
+          "endResults": "fidesz/kosa_lajos/end_results.json"
         }
       }
     }

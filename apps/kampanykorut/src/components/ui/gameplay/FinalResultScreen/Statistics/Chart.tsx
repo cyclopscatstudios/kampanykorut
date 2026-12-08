@@ -37,7 +37,9 @@ export function SupportChart({
     return null;
   }
   const data = createChartData(turnHistory);
-  const parties = Object.keys(data[0] ?? {}).filter((key) => key !== "turn");
+  const parties = [...new Set(data.flatMap((row) => Object.keys(row)))].filter(
+    (key) => key !== "turn",
+  );
 
   return (
     <CommonWrapper block>
