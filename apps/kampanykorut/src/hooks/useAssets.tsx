@@ -1,5 +1,6 @@
 import { ConfigEngine, StateEngine } from "@logic/application";
 import { AssetService } from "@logic/application/AssetService";
+import { getActiveCandidateId } from "@shared/domain";
 import { container } from "tsyringe";
 
 export function useAssets() {
@@ -16,7 +17,7 @@ export function useAssets() {
     };
   }
   const partyId = campaignState?.playerSide?.partyId;
-  const candidateId = campaignState?.playerSide?.candidateId;
+  const candidateId = getActiveCandidateId(campaignState?.playerSide);
 
   if (!partyId || !candidateId) {
     return {

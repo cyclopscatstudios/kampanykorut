@@ -1500,6 +1500,87 @@ describe("validateCampaign", () => {
     });
   });
 
+  describe("replace-player-candidate event effect", () => {
+    const issues = (
+      candidateId: string,
+      extra?: Partial<{
+        perSide: boolean;
+        gameModes: unknown;
+      }>,
+    ) =>
+      validate((f: Files) => {
+        const election = file(f, "election_config.json");
+        election.playableSides[0].mainCandidates.push({
+          id: "candidate_a_alt",
+          label: "A Alt",
+        });
+        election.playableSides.push({
+          id: "party_b",
+          label: "B",
+          mainCandidates: [{ id: "candidate_b", label: "B" }],
+          playableCandidates: ["candidate_b"],
+        });
+        election.electionAssets.push({
+          id: "party_b",
+          party_logo: "/images/logo.png",
+        });
+        file(f, "manifest.json").files.playableSides.party_b = {
+          candidate_b: {
+            questions: "side/questions.json",
+            answerEffect: "side/effects.json",
+            campaignStrategies: "side/strategies.json",
+            advisorFeedback: "side/feedback.json",
+            endResults: "side/end.json",
+          },
+        };
+        const effect = {
+          type: "replace-player-candidate",
+          candidateId,
+          ...(extra?.gameModes !== undefined && { gameModes: extra.gameModes }),
+        };
+        const events = [
+          {
+            id: "swap",
+            conditions: [{ if: { type: "turn", min: 1 }, effects: [effect] }],
+          },
+        ];
+        if (extra?.perSide) {
+          file(
+            f,
+            "manifest.json",
+          ).files.playableSides.party_a.candidate_a.campaignEvents =
+            "side/events.json";
+          f["side/events.json"] = events;
+        } else {
+          file(f, "manifest.json").files.campaignEvents = "events.json";
+          f["events.json"] = events;
+        }
+      }).map((d) => `${d.code}@${d.path}`);
+
+    it("accepts a non-playable main candidate of a playable side", () => {
+      expect(issues("candidate_a_alt")).toEqual([]);
+      expect(issues("candidate_a_alt", { perSide: true })).toEqual([]);
+    });
+
+    it("rejects another side's main candidate in a per-side event file", () => {
+      expect(issues("candidate_b", { perSide: true })).toEqual([
+        "unknown-candidate@/0/conditions/0/effects/0/candidateId",
+      ]);
+    });
+
+    it("rejects an unknown candidate", () => {
+      expect(issues("nobody")).toEqual([
+        "unknown-candidate@/0/conditions/0/effects/0/candidateId",
+      ]);
+    });
+
+    it("rejects invalid gameModes on replace-player-candidate", () => {
+      expect(issues("candidate_a_alt", { gameModes: ["invalid"] })).toEqual([
+        "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
+      ]);
+    });
+  });
+
   describe("withdraw-candidate event effect", () => {
     const withdraw = (patch: object = {}) => ({
       type: "withdraw-candidate",

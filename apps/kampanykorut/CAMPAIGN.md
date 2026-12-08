@@ -413,6 +413,16 @@ Event branches also support two parliamentary/mixed event-only effects:
 - **`withdraw-district-candidates`**: `{ type: "withdraw-district-candidates", partyId, closeRace: { between: [partyA, partyB], maxGapPercent }, redistribution }` — withdraws `partyId`'s individual candidate only in districts where `partyA` and `partyB` are within `maxGapPercent` points of each other, redistributing their district votes according to `redistribution` while keeping the party's list in the race.
 - **`split-party`**: `{ type: "split-party", partyId, from: Record<sourcePartyId, number>, fromByMegye?: Record<megyekod, Record<sourcePartyId, number>> }` — activates a `dormant: true` party from `election_config.json` and splits off the specified share (`0..1`) of each source party's votes in every district (with optional per-county overrides in `fromByMegye`).
 
+##### Replacing the player's candidate
+
+A `replace-player-candidate` effect hands the player's campaign to another main candidate of the same side, for example when a party replaces its candidate for prime minister mid-campaign:
+
+```json
+{ "type": "replace-player-candidate", "candidateId": "orban_viktor" }
+```
+
+`candidateId` must be one of the side's `mainCandidates`; it does not need to be in `playableCandidates`, so the new face cannot be picked in the menu. From then on the portrait, the slogan, the campaign badge and the share card show the new candidate (`playerSide.activeCandidateId` in the saved state). The questions, events, advisors and end results keep coming from the originally chosen candidate's files, and the `player-candidate` condition still matches the chosen candidate: branch later content with an `event-triggered` condition on the event that made the swap.
+
 ##### Relation changes
 
 An event branch can change a relation from the political config. Most changes should add up, so a `shift-relation` moves the relation's hidden score by `steps` instead of replacing it:

@@ -113,6 +113,9 @@ export interface PollingOpinions {
 export type PlayerSide = {
   partyId: string;
   candidateId?: string;
+  // The candidate who fronts the campaign after a replace-player-candidate
+  // event; candidateId keeps naming the chosen side and its files.
+  activeCandidateId?: string;
 };
 
 export interface CandidateListData {
