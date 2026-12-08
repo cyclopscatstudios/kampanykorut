@@ -1629,16 +1629,18 @@
             "description": "Közeledtek egymáshoz."
           },
           {
-            "type": "shift-relation",
+            "type": "set-relation",
             "relationId": "fkgp",
-            "steps": -2,
-            "description": "A kisgazdák árulást emlegetnek."
+            "tone": "bad",
+            "label": "Szakítás",
+            "description": "A kisgazdák árulásnak tartják, és szakítanak."
           },
           {
-            "type": "shift-relation",
+            "type": "set-relation",
             "relationId": "kdnp",
-            "steps": -2,
-            "description": "A KDNP nem érti, miért a liberálisok."
+            "tone": "bad",
+            "label": "Elfordult",
+            "description": "A KDNP nem érti, miért a liberálisok, és elfordul."
           },
           {
             "type": "shift-relation",
@@ -1657,7 +1659,7 @@
             "params": {
               "mdf": 0.4,
               "szdsz": -0.2,
-              "mszp": -0.3,
+              "mszp": -2,
               "fkgp": 0.2,
               "kdnp": 0.1
             }
@@ -1791,13 +1793,13 @@
           {
             "type": "shift-relation",
             "relationId": "fkgp",
-            "steps": 1,
+            "steps": 3,
             "description": "A kisgazdák újra számítanak rá."
           },
           {
             "type": "shift-relation",
             "relationId": "kdnp",
-            "steps": 1,
+            "steps": 3,
             "description": "A KDNP újra számít rá."
           },
           {
@@ -1891,7 +1893,7 @@
             "params": {
               "mdf": 0.6,
               "szdsz": 0.2,
-              "mszp": -0.6
+              "mszp": -3.5
             }
           },
           {
@@ -2278,6 +2280,53 @@
       "title": "Közös program a rendszerváltásért",
       "body": "Antall József és Kis János együtt mutatja be a két párt közös kormányprogramját. A szavazók szerint így a régi rendszer végleg eltűnik.",
       "icon": "file-earmark-text",
+      "major": true
+    }
+  },
+  {
+    "id": "mszp_kiesik",
+    "gameModes": ["strategic"],
+    "label": "Az MSZP a küszöb alatt",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            {
+              "type": "list-threshold",
+              "partyId": "mszp",
+              "passed": false
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Együtt szorítottátok ki az állampárt utódját."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -2,
+            "description": "Az MSZP listája nem jutott be."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Az MSZP a küszöb alatt",
+      "body": "Az MSZP országos listája nem érte el a 4 százalékot. Ha az MDF és az SZDSZ a második fordulóban is kitart egymás mellett, az állampárt utódja kiszorul a parlamentből.",
+      "icon": "door-closed-fill",
       "major": true
     }
   }

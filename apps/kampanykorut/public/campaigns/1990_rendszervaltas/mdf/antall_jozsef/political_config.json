@@ -398,6 +398,22 @@
       "partyId": "szdsz",
       "bargaining": {
         "good": 25
+      },
+      "pact": {
+        "against": "mszp",
+        "when": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            {
+              "type": "relation",
+              "relationId": "szdsz",
+              "tone": ["good", "calm", "tense"]
+            }
+          ]
+        }
       }
     },
     {
@@ -733,6 +749,30 @@
           {
             "type": "event-triggered",
             "eventId": "csurka_kivalik"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mszp_kivul",
+      "title": "Az állampárt nélkül",
+      "icon": "door-closed-fill",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "Az MDF és az SZDSZ közös visszalépései kiszorították az MSZP-t a parlamentből. Az első szabad Országgyűlésben nem ül az állampárt utódja, a kisgazdák és a KDNP viszont nem bocsátják meg a szövetséget.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "szdsz"
+          },
+          {
+            "type": "list-threshold",
+            "partyId": "mszp",
+            "passed": false
           }
         ]
       }

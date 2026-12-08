@@ -128,12 +128,7 @@
         "nagykoalicio",
         "nyitott_ajto"
       ],
-      "governments": [
-        { "partners": ["szdsz"], "outcome": "coalition" },
-        { "partners": ["fkgp"], "outcome": "coalition" },
-        { "partners": ["fkgp", "kdnp"], "outcome": "coalition" },
-        { "partners": ["kdnp"], "outcome": "coalition" }
-      ],
+      "governments": [{ "partners": ["szdsz"], "outcome": "coalition" }],
       "answers": {
         "duna_gate": "A",
         "atmenet": "B",
@@ -284,12 +279,7 @@
         "nagykoalicio",
         "nyitott_ajto"
       ],
-      "governments": [
-        { "partners": ["szdsz"], "outcome": "coalition" },
-        { "partners": ["fkgp"], "outcome": "coalition" },
-        { "partners": ["fkgp", "kdnp"], "outcome": "coalition" },
-        { "partners": ["kdnp"], "outcome": "coalition" }
-      ],
+      "governments": [{ "partners": ["szdsz"], "outcome": "coalition" }],
       "answers": {
         "duna_gate": "A",
         "atmenet": "B",
@@ -445,36 +435,32 @@
         "nagykoalicio",
         "nyitott_ajto"
       ],
-      "governments": [
-        { "partners": ["fkgp"], "outcome": "coalition" },
-        { "partners": ["fkgp", "kdnp"], "outcome": "coalition" },
-        { "partners": ["kdnp"], "outcome": "coalition" }
-      ],
+      "governments": [{ "partners": ["fkgp"], "outcome": "coalition" }],
       "answers": {
         "duna_gate": "A",
         "atmenet": "B",
         "allambiztonsag": "A",
-        "partidentitas": "C",
+        "partidentitas": "A",
         "belso_hangok": "A",
         "gazdasag": "A",
         "jelszo": "A",
         "televizio": "B",
         "jeloltallitas": "C",
-        "helyi_szervezetek": "A",
+        "helyi_szervezetek": "C",
         "jeloltek_multja": "A",
         "media": "A",
         "mszp_orokseg": "A",
         "nemzetpolitika": "A",
-        "elso_fordulo": "B",
+        "elso_fordulo": "D",
         "eredmeny_utan": "A",
         "eldurvulo_kampany": "A",
         "szovetsegesek": "A",
         "visszalepesek": "A",
         "egyuttmukodes_hatarai": "C",
-        "tabor_egyben": "B",
+        "tabor_egyben": "A",
         "tevevita": "A",
-        "reszvetel": "A",
-        "valasztas_napja": "A"
+        "reszvetel": "B",
+        "valasztas_napja": "B"
       }
     },
     {
@@ -605,11 +591,7 @@
         "nagykoalicio",
         "nyitott_ajto"
       ],
-      "governments": [
-        { "partners": ["fkgp"], "outcome": "coalition" },
-        { "partners": ["fkgp", "kdnp"], "outcome": "coalition" },
-        { "partners": ["kdnp"], "outcome": "coalition" }
-      ],
+      "governments": [{ "partners": ["szdsz"], "outcome": "coalition" }],
       "answers": {
         "duna_gate": "A",
         "atmenet": "B",
@@ -625,17 +607,93 @@
         "media": "A",
         "mszp_orokseg": "A",
         "nemzetpolitika": "A",
-        "elso_fordulo": "B",
+        "elso_fordulo": "C",
         "eredmeny_utan": "A",
-        "eldurvulo_kampany": "C",
+        "eldurvulo_kampany": "A",
         "szovetsegesek": "A",
         "visszalepesek": "A",
         "egyuttmukodes_hatarai": "C",
+        "tabor_egyben": "A",
+        "tevevita": "A",
+        "reszvetel": "B",
+        "valasztas_napja": "A"
+      }
+    },
+    {
+      "name": "Az MSZP a küszöb alatt",
+      "side": "mdf/antall_jozsef",
+      "focuses": [
+        "nyugodt_ero",
+        "elszamoltatas",
+        "nagykoalicio",
+        "kozos_program"
+      ],
+      "governments": [{ "partners": ["szdsz"], "outcome": "coalition" }],
+      "answers": {
+        "duna_gate": "B",
+        "atmenet": "C",
+        "allambiztonsag": "D",
+        "partidentitas": "A",
+        "belso_hangok": "A",
+        "gazdasag": "D",
+        "jelszo": "C",
+        "televizio": "B",
+        "jeloltallitas": "C",
+        "helyi_szervezetek": "A",
+        "jeloltek_multja": "A",
+        "media": "A",
+        "mszp_orokseg": "C",
+        "nemzetpolitika": "A",
+        "elso_fordulo": "B",
+        "eredmeny_utan": "A",
+        "eldurvulo_kampany": "A",
+        "szovetsegesek": "A",
+        "visszalepesek": "A",
+        "egyuttmukodes_hatarai": "B",
         "tabor_egyben": "B",
         "tevevita": "A",
         "reszvetel": "A",
         "valasztas_napja": "A"
-      }
+      },
+      "event": "mszp_kiesik"
+    },
+    {
+      "name": "Az MSZP a küszöb alatt",
+      "side": "mdf/antall_jozsef",
+      "focuses": [
+        "nemzeti_megujulas",
+        "elszamoltatas",
+        "nagykoalicio",
+        "kozos_program"
+      ],
+      "governments": [{ "partners": ["szdsz"], "outcome": "coalition" }],
+      "answers": {
+        "duna_gate": "B",
+        "atmenet": "C",
+        "allambiztonsag": "D",
+        "partidentitas": "A",
+        "belso_hangok": "A",
+        "gazdasag": "D",
+        "jelszo": "C",
+        "televizio": "B",
+        "jeloltallitas": "C",
+        "helyi_szervezetek": "A",
+        "jeloltek_multja": "A",
+        "media": "A",
+        "mszp_orokseg": "C",
+        "nemzetpolitika": "A",
+        "elso_fordulo": "B",
+        "eredmeny_utan": "A",
+        "eldurvulo_kampany": "A",
+        "szovetsegesek": "A",
+        "visszalepesek": "A",
+        "egyuttmukodes_hatarai": "B",
+        "tabor_egyben": "B",
+        "tevevita": "A",
+        "reszvetel": "A",
+        "valasztas_napja": "A"
+      },
+      "event": "mszp_kiesik"
     }
   ]
 }

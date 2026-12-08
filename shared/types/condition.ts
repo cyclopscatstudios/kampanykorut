@@ -78,6 +78,12 @@ export type GameModeCondition = {
   mode: GameMode;
 };
 
+export type ListThresholdCondition = {
+  type: "list-threshold";
+  partyId: string;
+  passed: boolean;
+};
+
 export type LeafCondition =
   | TurnCondition
   | CandidateSupportCondition
@@ -90,7 +96,8 @@ export type LeafCondition =
   | RelationCondition
   | CoalitionPartnerCondition
   | IssuePositionCondition
-  | GameModeCondition;
+  | GameModeCondition
+  | ListThresholdCondition;
 
 export type Condition =
   | AndCondition
@@ -111,4 +118,5 @@ export interface ConditionContext {
   getIssuePosition?(issueId: string, party?: string): number | undefined;
   coalitionPartnerIds?: string[];
   gameMode?: GameMode;
+  passesListThreshold?(partyId: string): boolean | undefined;
 }

@@ -16,6 +16,7 @@ const DIM = "#1e293b";
 const HAND_SIZE = 4;
 
 type Line =
+  | "pact"
   | "accepted"
   | "rejected"
   | "empty"
@@ -26,6 +27,7 @@ type Line =
   | "refuses";
 
 function lineOf(partner: DealPartnerView): Line {
+  if (partner.deal?.pact) return "pact";
   if (partner.deal) return partner.deal.accepted ? "accepted" : "rejected";
   if (!partner.offer.theirs.length) return "empty";
   const id = mood(partner.chance).id;
@@ -204,9 +206,11 @@ export function NegotiationTable({
               data-testid="tableStamp"
             >
               {t(
-                partner.deal.accepted
-                  ? "roundBreak.table.stampAccepted"
-                  : "roundBreak.table.stampRejected",
+                partner.deal.pact
+                  ? "roundBreak.table.stampPact"
+                  : partner.deal.accepted
+                    ? "roundBreak.table.stampAccepted"
+                    : "roundBreak.table.stampRejected",
               )}
             </span>
           </div>
