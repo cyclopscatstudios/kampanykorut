@@ -1668,11 +1668,9 @@
             }
           },
           {
-            "type": "split-party",
-            "partyId": "jobbik",
-            "from": {
-              "jobbik_miep": 1
-            }
+            "type": "merge-party",
+            "partyId": "jobbik_miep",
+            "into": "jobbik"
           }
         ]
       }
@@ -1948,9 +1946,13 @@
             "type": "split-party",
             "partyId": "nemzeti_blokk",
             "from": {
-              "jobbik_miep": 1,
               "fidesz": 0.04
             }
+          },
+          {
+            "type": "merge-party",
+            "partyId": "jobbik_miep",
+            "into": "nemzeti_blokk"
           },
           {
             "type": "uniform-swing",

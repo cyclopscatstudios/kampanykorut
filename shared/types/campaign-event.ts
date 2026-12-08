@@ -32,6 +32,14 @@ export interface SplitPartyEffect {
   fromByMegye?: Record<string, Record<string, number>>;
 }
 
+// Every vote and district candidate of `partyId` moves to `into`, and
+// `partyId` leaves the race. `into` may be a dormant party.
+export interface MergePartyEffect {
+  type: "merge-party";
+  partyId: string;
+  into: string;
+}
+
 export interface ReplacePlayerCandidateEffect {
   type: "replace-player-candidate";
   candidateId: string;
@@ -57,6 +65,7 @@ export type CampaignEventEffect =
       | WithdrawCandidateEffect
       | WithdrawDistrictCandidatesEffect
       | SplitPartyEffect
+      | MergePartyEffect
       | ReplacePlayerCandidateEffect
       | RelationEffect
     ) &

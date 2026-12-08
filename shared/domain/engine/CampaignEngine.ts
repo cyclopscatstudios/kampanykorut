@@ -59,6 +59,7 @@ import {
   GameSettings,
   HistoryItem,
   IssueStanceParams,
+  MergePartyEffect,
   PartyListData,
   PartyListVotes,
   PoliticalConfig,
@@ -984,6 +985,9 @@ export class CampaignEngine {
       } else if (effect.type === "split-party") {
         flush();
         current = this.splitParty(current, effect);
+      } else if (effect.type === "merge-party") {
+        flush();
+        current = this.mergeParty(current, effect);
       } else if (effect.type === "replace-player-candidate") {
         if (current.playerSide) {
           current = {
@@ -1222,46 +1226,61 @@ export class CampaignEngine {
 
     log.info("Party splits", { partyId, sources, turn: state.turn });
 
-    // Only a full take-over everywhere merges a party; a county override
-    // that keeps part of its votes leaves it alive.
-    const merged = Object.keys(effect.from).filter(
-      (source) =>
-        effect.from[source] === 1 &&
-        Object.values(effect.fromByMegye ?? {}).every(
-          (shares) => !(source in shares) || shares[source] === 1,
-        ),
-    );
-
     return {
       ...state,
-      candidateListData: withMergedCandidateNames(
-        splitCandidateListData(state.candidateListData ?? [], effect),
-        partyId,
-        merged,
-      ),
-      ...(state.partyListData && {
-        partyListData: splitPartyListData(state.partyListData, effect),
-      }),
-      ...(state.partyListVotes && {
-        partyListVotes: splitPartyListVotes(state.partyListVotes, effect),
-      }),
+      ...moveVotes(state, effect),
       candidates: {
         ...state.candidates,
-        ...Object.fromEntries(
-          merged.map((source) => [
-            source,
-            {
-              status: "inactive" as const,
-              inactiveReason: "merged" as const,
-              changedAtTurn: state.turn,
-            },
-          ]),
-        ),
         [partyId]: {
           status: "active",
           splitFromIds: Object.keys(effect.from).sort(),
           changedAtTurn: state.turn,
         },
+      },
+    };
+  }
+
+  private mergeParty(
+    state: CampaignState,
+    effect: MergePartyEffect,
+  ): CampaignState {
+    const { partyId, into } = effect;
+    const target = getCandidateStatus(state, into);
+    if (
+      partyId === into ||
+      getCandidateStatus(state, partyId) !== "active" ||
+      target === "inactive"
+    ) {
+      throw new Error(`cannot merge "${partyId}" into "${into}"`);
+    }
+
+    log.info("Party merges", { partyId, into, turn: state.turn });
+
+    const moved = moveVotes(state, {
+      type: "split-party",
+      partyId: into,
+      from: { [partyId]: 1 },
+    });
+    return {
+      ...state,
+      ...moved,
+      candidateListData: moved.candidateListData?.map((row) =>
+        withCandidatesOf(row, partyId, into),
+      ),
+      candidates: {
+        ...state.candidates,
+        [partyId]: {
+          status: "inactive",
+          inactiveReason: "merged",
+          changedAtTurn: state.turn,
+        },
+        ...(target === "dormant" && {
+          [into]: {
+            status: "active" as const,
+            splitFromIds: [partyId],
+            changedAtTurn: state.turn,
+          },
+        }),
       },
     };
   }
@@ -1570,19 +1589,37 @@ function withoutWithdrawnVotes(
   });
 }
 
-// A party that takes every vote of another also takes over its district
-// candidates.
-function withMergedCandidateNames(
-  rows: CandidateListData[],
-  partyId: string,
-  merged: string[],
-): CandidateListData[] {
-  if (!merged.length) return rows;
-  return rows.map((row) => {
-    const names = merged.flatMap((source) => row.jeloltek?.[source] ?? []);
-    if (!names.length || row.jeloltek?.[partyId]) return row;
-    const jeloltek = { ...row.jeloltek, [partyId]: names };
-    for (const source of merged) delete jeloltek[source];
-    return { ...row, jeloltek };
-  });
+function moveVotes(
+  state: CampaignState,
+  effect: SplitPartyEffect,
+): Pick<
+  CampaignState,
+  "candidateListData" | "partyListData" | "partyListVotes"
+> {
+  return {
+    candidateListData: splitCandidateListData(
+      state.candidateListData ?? [],
+      effect,
+    ),
+    ...(state.partyListData && {
+      partyListData: splitPartyListData(state.partyListData, effect),
+    }),
+    ...(state.partyListVotes && {
+      partyListVotes: splitPartyListVotes(state.partyListVotes, effect),
+    }),
+  };
+}
+
+// The target keeps its own district candidate where it already has one.
+function withCandidatesOf(
+  row: CandidateListData,
+  source: string,
+  target: string,
+): CandidateListData {
+  const names = row.jeloltek?.[source];
+  if (!names?.length) return row;
+  const jeloltek = { ...row.jeloltek };
+  delete jeloltek[source];
+  jeloltek[target] ??= names;
+  return { ...row, jeloltek };
 }

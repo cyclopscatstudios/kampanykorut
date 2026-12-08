@@ -1498,6 +1498,30 @@ describe("validateCampaign", () => {
         "split-party-invalid@/0/conditions/0/effects/0/partyId",
       ]);
     });
+
+    it("points a split that takes every vote to merge-party", () => {
+      expect(
+        issues(split({ from: { party_a: 1 }, fromByMegye: undefined })),
+      ).toEqual(["split-party-invalid@/0/conditions/0/effects/0/from/party_a"]);
+    });
+
+    it("accepts a merge into a dormant or an active party", () => {
+      expect(
+        issues({ type: "merge-party", partyId: "party_a", into: "splinter" }),
+      ).toEqual([]);
+      expect(
+        issues({ type: "merge-party", partyId: "party_a", into: "party_b" }),
+      ).toEqual([]);
+    });
+
+    it("checks the parties of a merge", () => {
+      expect(
+        issues({ type: "merge-party", partyId: "party_a", into: "party_a" }),
+      ).toEqual(["effect-invalid@/0/conditions/0/effects/0/into"]);
+      expect(
+        issues({ type: "merge-party", partyId: "nobody", into: "splinter" }),
+      ).toEqual(["unknown-candidate@/0/conditions/0/effects/0/partyId"]);
+    });
   });
 
   describe("replace-player-candidate event effect", () => {
