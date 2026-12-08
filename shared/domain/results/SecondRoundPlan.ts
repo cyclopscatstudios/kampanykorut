@@ -20,9 +20,11 @@ import {
   runoffs,
 } from "./TwoRound";
 import {
+  cleanVotes,
   DEFAULT_TWO_ROUND_RULES,
   getTwoRoundRules,
   isTwoRoundMixedElection,
+  projectSecondRound,
 } from "./TwoRoundMixedCalculator";
 
 const RECOMMENDED_CHANCE = 60;
@@ -392,6 +394,44 @@ export function isDecidedInFirstRound(
     (d) => d.megyekod === district.megyekod && d.oevk === district.oevk,
   );
   return Boolean(row && !row.secondRound);
+}
+
+export interface SecondRoundCampaignView {
+  rows: CandidateListData[];
+  decided: Set<string>;
+}
+
+export function getSecondRoundCampaignView(
+  rows: CandidateListData[],
+  state: Pick<CampaignState, "twoRound" | "results">,
+  electionConfig: ElectionConfig | undefined,
+): SecondRoundCampaignView | undefined {
+  const config = getParliamentaryConfig(electionConfig);
+  const districts = state.results?.twoRound?.districts;
+  if (state.twoRound?.round !== 2 || !districts) return undefined;
+  if (!isTwoRoundMixedElection(config)) return undefined;
+  const rules = getTwoRoundRules(config.election);
+  const transfers = config.election.transfers ?? {};
+  const index = new Map(districts.map((d) => [districtKey(d), d]));
+  const decided = new Set(
+    districts.filter((d) => !d.secondRound).map(districtKey),
+  );
+  return {
+    decided,
+    rows: rows.map((row) => {
+      const district = index.get(districtKey(row));
+      if (!district) return row;
+      const partok = district.secondRound
+        ? projectSecondRound(
+            cleanVotes(row.partok),
+            district.finalists,
+            transfers,
+            rules.secondRoundTurnoutFactor,
+          )
+        : district.firstRound.votes;
+      return { ...row, partok: { ...partok } };
+    }),
+  };
 }
 
 export interface FirstRoundOverview {

@@ -514,6 +514,8 @@
     }
   },
   "seatCount": {
+    "progressAreas": "{{done}} / {{total}} terület",
+    "hintMixed": "Minden pötty egy mandátum: a teli pötty egyéni körzet, a gyűrű területi listás hely, a szaggatott betöltetlen.",
     "live": "Élő",
     "final": "Végeredmény",
     "title": "Választási éjszaka · {{year}}",

@@ -31,6 +31,7 @@ interface MapSidePanelProps {
   electionConfig: ElectionConfig;
   isCityMap: boolean;
   changes?: Record<string, MapChange>;
+  fills?: Record<string, string>;
   visitChange?: VisitChange;
 }
 
@@ -46,6 +47,7 @@ export function MapSidePanel({
   electionConfig,
   isCityMap,
   changes,
+  fills,
   visitChange,
 }: MapSidePanelProps) {
   const hasCapital = capitalCity.length > 0;
@@ -111,6 +113,7 @@ export function MapSidePanel({
               selectedDistrict={selectedDistrict}
               electionConfig={electionConfig}
               changes={changes}
+              fills={fills}
             />
           </div>
         ) : (

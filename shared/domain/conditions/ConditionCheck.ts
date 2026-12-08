@@ -14,9 +14,6 @@ import {
 
 export type Answers = Pick<HistoryItem, "questionId" | "answerId">[];
 
-// Returns a lazy checker for config conditions: a missing condition never
-// holds, and one that cannot be decided yet (e.g. no results before the first
-// poll) does not hold either.
 export function createConditionCheck(
   state: CampaignState,
   answers: Answers,

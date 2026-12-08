@@ -1,5 +1,16 @@
-import { getMajorityThresholds } from "@shared/domain";
-import { CalculateResults, Mandate } from "@shared/types";
+import {
+  getMajorityThresholds,
+  isProportionalElection,
+  isTwoRoundMixedElection,
+} from "@shared/domain";
+import {
+  CalculateResults,
+  Mandate,
+  ParliamentaryElectionConfig,
+  ProportionalRegion,
+} from "@shared/types";
+
+export const VACANT_SEAT = "_vacant";
 
 export interface SeatCountRegion {
   id: string;
@@ -7,6 +18,7 @@ export interface SeatCountRegion {
   seats: number;
   // One entry per seat, grouped by party in the overall seat order.
   dots: string[];
+  districtDots?: string[];
 }
 
 export interface SeatCountParty {
@@ -17,6 +29,7 @@ export interface SeatCountParty {
 }
 
 export interface SeatCountView {
+  kind: "proportional" | "mixed";
   regions: SeatCountRegion[];
   parties: SeatCountParty[];
   allSeats: number;
@@ -50,6 +63,7 @@ export function buildSeatCountView(
   const ranked = results.mandates.filter(isBallotParty).sort(bySeats);
   const order = ranked.map((m) => m.party);
   return {
+    kind: "proportional",
     regions: (results.regions ?? []).map((region) => ({
       id: region.id,
       name: region.name,
@@ -80,8 +94,8 @@ export function tallyRevealedSeats(
     view.parties.map((p) => [p.party, 0]),
   );
   for (const region of view.regions.slice(0, revealedRegions)) {
-    for (const party of region.dots) {
-      tally[party] = (tally[party] ?? 0) + 1;
+    for (const party of [...(region.districtDots ?? []), ...region.dots]) {
+      if (party in tally) tally[party] += 1;
     }
   }
   if (revealedRegions >= view.regions.length) {
@@ -90,6 +104,84 @@ export function tallyRevealedSeats(
     }
   }
   return tally;
+}
+
+export interface SeatCountUnit {
+  id: string;
+  name: string;
+  districts: (string | null)[];
+  list?: Record<string, number>;
+  listSeats?: number;
+}
+
+export function buildMixedSeatCountView(
+  units: SeatCountUnit[],
+  mandates: Mandate[],
+  allSeats: number,
+): SeatCountView {
+  const ranked = mandates.filter(isBallotParty).sort(bySeats);
+  const order = ranked.map((m) => m.party);
+  const inOrder = (parties: string[]) =>
+    [...parties].sort(
+      (a, b) =>
+        (order.indexOf(a) + 1 || Infinity) - (order.indexOf(b) + 1 || Infinity),
+    );
+  const counted: Record<string, number> = {};
+  const regions = units.map((unit) => {
+    const districtDots = inOrder(
+      unit.districts.map((winner) => winner ?? VACANT_SEAT),
+    );
+    const dots = order.flatMap((party) =>
+      Array.from({ length: unit.list?.[party] ?? 0 }, () => party),
+    );
+    for (const party of [...districtDots, ...dots]) {
+      counted[party] = (counted[party] ?? 0) + 1;
+    }
+    return {
+      id: unit.id,
+      name: unit.name,
+      seats: unit.districts.length + (unit.listSeats ?? dots.length),
+      dots,
+      districtDots,
+    };
+  });
+  const parties = ranked.map((m) => {
+    const regional = Math.min(m.totalSeats, counted[m.party] ?? 0);
+    return {
+      party: m.party,
+      regional,
+      national: m.totalSeats - regional,
+      total: m.totalSeats,
+    };
+  });
+  return {
+    kind: "mixed",
+    regions,
+    parties,
+    allSeats,
+    nationalSeats: parties.reduce((sum, p) => sum + p.national, 0),
+    majority: getMajorityThresholds(allSeats).simple,
+  };
+}
+
+export function getTwoRoundSeatUnits(
+  results: Pick<CalculateResults, "regions" | "twoRound">,
+  regions: ProportionalRegion[],
+): SeatCountUnit[] {
+  const territorial = new Map((results.regions ?? []).map((r) => [r.id, r]));
+  const districts = results.twoRound?.districts ?? [];
+  return regions.map((region) => {
+    const list = territorial.get(region.id);
+    return {
+      id: region.id,
+      name: region.name,
+      districts: districts
+        .filter((d) => region.megyekods.includes(d.megyekod))
+        .map((d) => d.winner),
+      list: list?.allocation,
+      listSeats: list ? list.seats - (list.unfilled ?? 0) : 0,
+    };
+  });
 }
 
 export function getMajorityStatus(
@@ -103,4 +195,22 @@ export function getMajorityStatus(
     majority,
     missing: Math.max(0, majority - (leader?.totalSeats ?? 0)),
   };
+}
+
+export function getSeatCountView(
+  config: ParliamentaryElectionConfig | undefined,
+  results: CalculateResults | undefined,
+): SeatCountView | undefined {
+  if (!results) return undefined;
+  if (isProportionalElection(config)) {
+    return buildSeatCountView(results, config.allSeats, config.listSeats);
+  }
+  if (isTwoRoundMixedElection(config)) {
+    return buildMixedSeatCountView(
+      getTwoRoundSeatUnits(results, config.election.regions),
+      results.mandates,
+      config.allSeats,
+    );
+  }
+  return undefined;
 }

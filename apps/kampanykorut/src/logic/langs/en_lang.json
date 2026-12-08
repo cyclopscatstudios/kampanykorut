@@ -519,6 +519,8 @@
     }
   },
   "seatCount": {
+    "progressAreas": "{{done}} / {{total}} areas",
+    "hintMixed": "Each dot is a seat: a filled dot is a constituency, a ring is a territorial list seat, a dashed one stayed vacant.",
     "live": "Live",
     "final": "Final result",
     "title": "Election night · {{year}}",

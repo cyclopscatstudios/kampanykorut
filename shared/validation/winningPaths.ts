@@ -30,6 +30,7 @@ import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTra
 import type {
   CampaignState,
   Decision,
+  GameMode,
   GovernmentOutcome,
   HistoryItem,
   RawAnsweEffectProps,
@@ -63,6 +64,7 @@ export interface WinningLine {
 
 export interface WinningPathsFile {
   campaign: string;
+  gameMode?: GameMode;
   lines: WinningLine[];
 }
 
@@ -105,7 +107,7 @@ function campaignFiles(campaign: string, side: string) {
   };
 }
 
-export function loadSide(campaign: string, side: string) {
+export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
   const { read, files, party, candidate, sideFiles } = campaignFiles(
     campaign,
     side,
@@ -159,7 +161,12 @@ export function loadSide(campaign: string, side: string) {
     pick: (questionId: string, options: string[]) => string | undefined,
   ): LineResult {
     let state: CampaignState = {
-      ...engine.createInitialState(campaign, null, electionConfig, party),
+      ...engine.createInitialState(
+        campaign,
+        (gameMode ? { gameMode } : null) as CampaignState | null,
+        electionConfig,
+        party,
+      ),
       playerSide,
     };
     const history: HistoryItem[] = [];
@@ -398,18 +405,25 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
   const partyName = (id: string) =>
     parties.get(id)?.shortName ?? parties.get(id)?.name ?? id;
 
-  const strategic = sides.some(
-    (side) => campaignFiles(fixture.campaign, side).sideFiles.politicalConfig,
-  );
+  const strategic = fixture.gameMode
+    ? fixture.gameMode === "strategic"
+    : sides.some(
+        (side) =>
+          campaignFiles(fixture.campaign, side).sideFiles.politicalConfig,
+      );
   const mayoral = electionConfig.election?.type === "mayoral";
   out.push(
-    `# ${electionConfig.title ?? fixture.campaign}: győztes utak`,
+    `# ${electionConfig.title ?? fixture.campaign}${fixture.gameMode === "strategic" ? " (stratégiai)" : ""}: győztes utak`,
     "",
     (strategic
       ? "Minden fókuszúthoz egy válaszsor, amellyel mind a 4 fókusz teljesül, és létrejön a kormány. "
       : mayoral
         ? "Minden kampánystratégiához egy válaszsor, amellyel a stratégia teljes jutalma teljesül, és a jelölt megnyeri a választást. "
-        : "Minden útvonalhoz egy válaszsor, amellyel a párt önálló többséget szerez. ") +
+        : fixture.lines.every((line) =>
+              line.governments.some((g) => g.outcome === "single-majority"),
+            )
+          ? "Minden útvonalhoz egy válaszsor, amellyel a párt önálló többséget szerez. "
+          : "Minden útvonalhoz egy válaszsor, amellyel a párt kormányt alakít. ") +
       "A `winningPaths.test.ts` ezeket játssza végig. Hangolás után: `UPDATE_WINNING_PATHS=1 yarn test winningPaths`.",
   );
 

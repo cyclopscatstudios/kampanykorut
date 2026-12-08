@@ -1,12 +1,12 @@
 import { StateEngine } from "@logic/application";
-import { buildSeatCountView } from "@logic/view/SeatCountView";
+import { getSeatCountView } from "@logic/view/SeatCountView";
 import {
   getParliamentaryConfig,
+  getSecondRoundCampaignView,
   hasCapitalInset,
   isCityDistrictMap,
   isDecidedInFirstRound,
   isFocusRequired,
-  isProportionalElection,
   isStrategicMode,
 } from "@shared/domain";
 import {
@@ -63,17 +63,10 @@ export function GameView({
 }: GameViewProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const followedLine = useFollowedLine(state);
-  const proportional = getParliamentaryConfig(config.electionConfig);
+  const parliamentary = getParliamentaryConfig(config.electionConfig);
   const seatCountView = useMemo(
-    () =>
-      isProportionalElection(proportional) && state.results
-        ? buildSeatCountView(
-            state.results,
-            proportional.allSeats,
-            proportional.listSeats,
-          )
-        : undefined,
-    [proportional, state.results],
+    () => getSeatCountView(parliamentary, state.results),
+    [parliamentary, state.results],
   );
 
   const strategicMode = isStrategicMode(config, state);
@@ -84,9 +77,22 @@ export function GameView({
         : { ...config.electionConfig, issues: undefined },
     [strategicMode, config.electionConfig],
   );
+  const campaignRows = useMemo(
+    () => pollsData?.candidateListData ?? state.candidateListData ?? [],
+    [pollsData?.candidateListData, state.candidateListData],
+  );
+  const secondRound = useMemo(
+    () =>
+      getSecondRoundCampaignView(
+        campaignRows,
+        { twoRound: state.twoRound, results: state.results },
+        config.electionConfig,
+      ),
+    [campaignRows, state.twoRound, state.results, config.electionConfig],
+  );
 
-  // The seat count is the reveal of a proportional election, so unlike the
-  // generic counting animation it is shown on mobile too.
+  // The seat count is the reveal of the election night, so unlike the generic
+  // counting animation it is shown on mobile too.
   const skipVoteCounting =
     currentView === "VoteCountingView" && !isDesktop && !seatCountView;
   const completeVoteCounting = useEffectEvent(onVoteCountingComplete);
@@ -158,8 +164,7 @@ export function GameView({
   const capitalCity = hasCapitalInset(config.electionConfig)
     ? getCapitalCity(config.districts)
     : [];
-  const candidateListData =
-    pollsData?.candidateListData ?? state.candidateListData ?? [];
+  const candidateListData = secondRound?.rows ?? campaignRows;
   const percentages = pollsData?.percentages ?? state.results?.percentages;
   const nationalPercentages = isCityMap
     ? percentages?.candidateListResults
@@ -177,6 +182,7 @@ export function GameView({
       electionConfig={electionConfig}
       visitBlocked={visitBlocked}
       decided={decided}
+      decidedDistricts={secondRound?.decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
@@ -194,6 +200,7 @@ export function GameView({
       onSetView={onSetView}
       visitBlocked={visitBlocked}
       decided={decided}
+      decidedDistricts={secondRound?.decided}
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
