@@ -371,7 +371,7 @@
   {
     "id": "eldurvulo_kampany",
     "title": "Eldurvuló kampány",
-    "question": "A Magyar Fórum újraközölte az „Apák és fiúk” című írást, amely SZDSZ-es vezetőket és családi hátterüket támadja. Az SZDSZ szerint az írás uszító, és az MDF elnökétől várja a választ. Mit teszel?",
+    "question": "A Magyar Fórum közölte az „Apák és fiúk” című írást, amely SZDSZ-es vezetőket és családi hátterüket támadja. Az SZDSZ szerint az írás uszító, és az MDF elnökétől várja a választ. Mit teszel?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -491,7 +491,7 @@
   {
     "id": "tevevita",
     "title": "Antall–Kis vita",
-    "question": "Április 4-én Antall József és Kis János a televízióban vitázik. A nézők Európáról, az elszegényedés veszélyéről és arról kérdeznek, milyen erős legyen a kormány. Mire építed a vitát?",
+    "question": "A második forduló előtt Antall József és Kis János a televízióban vitázik. A nézők Európáról, az elszegényedés veszélyéről és arról kérdeznek, milyen erős legyen a kormány. Mire építed a vitát?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -515,7 +515,7 @@
   {
     "id": "reszvetel",
     "title": "Utolsó napok, részvétel",
-    "question": "A második fordulóban sokan otthon maradhatnak, mert úgy érzik, az első már mindent eldöntött. Hogyan viszed el újra a szavazóidat?",
+    "question": "A második fordulóban sokan otthon maradhatnak, mert úgy érzik, az első már mindent eldöntött. Hogyan mozgósítod újra a szavazóidat?",
     "possibleAnswers": [
       {
         "id": "A",

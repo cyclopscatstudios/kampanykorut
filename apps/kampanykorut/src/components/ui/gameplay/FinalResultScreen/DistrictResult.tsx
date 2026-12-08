@@ -87,7 +87,7 @@ export function DistrictResult({
               const party = getPartyById(candidate.party, config);
               return (
                 <CandidateResult
-                  key={candidate.name}
+                  key={`${candidate.party}-${candidate.name}`}
                   candidate={candidate}
                   party={party}
                 />
@@ -108,7 +108,7 @@ function CandidateResult({
   party?: RawParty;
 }) {
   return (
-    <div key={candidate.name} className="flex justify-between gap-2 m-1.5">
+    <div className="flex justify-between gap-2 m-1.5">
       <div>
         <div className="flex justify-center items-center">
           <div

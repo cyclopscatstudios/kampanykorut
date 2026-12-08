@@ -8,12 +8,16 @@ describe("pickRandomCampaign", () => {
   const campaigns = [
     { id: "strategic", gameMode: "strategic" as const },
     { id: "a", gameMode: "classic" as const },
-    { id: "b", gameMode: "classic" as const },
+    {
+      id: "dual",
+      gameMode: "strategic" as const,
+      gameModes: ["classic" as const, "strategic" as const],
+    },
   ];
 
-  it("only picks classic campaigns", () => {
+  it("picks classic and dual-mode campaigns, skipping strategic-only ones", () => {
     expect(pickRandomCampaign(campaigns, () => 0)).toBe("a");
-    expect(pickRandomCampaign(campaigns, () => 0.99)).toBe("b");
+    expect(pickRandomCampaign(campaigns, () => 0.99)).toBe("dual");
   });
 
   it("returns undefined without a classic campaign", () => {
@@ -26,6 +30,18 @@ describe("pickRandomSide", () => {
     const sides = [side("empty", []), side("none"), side("p", ["c1", "c2"])];
     expect(pickRandomSide(sides, () => 0.99)).toEqual({
       partyId: "p",
+      candidateId: "c2",
+    });
+  });
+
+  it("skips strategic-only sides when sideGameModes is given", () => {
+    const sides = [side("strat_only", ["c1"]), side("dual", ["c2"])];
+    const sideGameModes = {
+      strat_only: { c1: ["strategic" as const] },
+      dual: { c2: ["classic" as const, "strategic" as const] },
+    };
+    expect(pickRandomSide(sides, () => 0, sideGameModes)).toEqual({
+      partyId: "dual",
       candidateId: "c2",
     });
   });

@@ -1347,6 +1347,33 @@ describe("StateEngine", () => {
     });
   });
 
+  describe("clearGameState", () => {
+    it("strips activeCandidateId from playerSide on restart", async () => {
+      const { engine } = makeEngine();
+      engine.updateCampaignState({
+        activeCampaignId: "c-1",
+        playerSide: {
+          partyId: "fidesz",
+          candidateId: "kosa_lajos",
+          activeCandidateId: "orban_viktor",
+        },
+        gameMode: "strategic",
+        turn: 3,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: true,
+      });
+
+      engine.clearGameState("restart");
+      await store.flush();
+
+      expect(engine.getCampaignState()).toEqual({
+        activeCampaignId: "c-1",
+        playerSide: { partyId: "fidesz", candidateId: "kosa_lajos" },
+        gameMode: "strategic",
+      });
+    });
+  });
+
   describe("when IndexedDB writes fail", () => {
     const quota = new DOMException("exceeded the quota", "QuotaExceededError");
 

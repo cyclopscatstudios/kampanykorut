@@ -19,6 +19,12 @@ import { ChangeCountBadges, DeltaBadge } from "./VisitChangeSummary";
 export type DistrictSort = "none" | "swing";
 
 const SORT_OPTIONS: DistrictSort[] = ["none", "swing"];
+const DECIDED_COLOR = "#6ee7b7";
+
+const isDecidedIn = (
+  decided: Set<string> | undefined,
+  insight: DistrictInsight,
+) => decided?.has(districtKey(insight.district)) ?? false;
 
 interface DistrictListProps {
   isCityMap: boolean;
@@ -27,6 +33,7 @@ interface DistrictListProps {
   selectedDistrict: District | null;
   onSelect: (district: CandidateListData) => void;
   changes?: Record<string, number>;
+  decidedDistricts?: Set<string>;
   scrollToSelected?: boolean;
 }
 
@@ -37,6 +44,7 @@ export function DistrictList({
   selectedDistrict,
   onSelect,
   changes,
+  decidedDistricts,
   scrollToSelected = true,
 }: DistrictListProps) {
   const [sortBy, setSortBy] = useState<DistrictSort>("none");
@@ -73,6 +81,7 @@ export function DistrictList({
                 isCityMap
                 isSelected={isSameDistrict(insight.district, selectedDistrict)}
                 delta={changes?.[districtKey(insight.district)]}
+                isDecided={decidedDistricts?.has(districtKey(insight.district))}
                 scrollToSelected={scrollToSelected}
                 onSelect={onSelect}
               />
@@ -92,11 +101,17 @@ export function DistrictList({
                   selectedDistrict={selectedDistrict}
                   onSelect={onSelect}
                   changes={changes}
+                  decidedDistricts={decidedDistricts}
                   scrollToSelected={scrollToSelected}
                 />
               ))
             : [...insights]
-                .sort(compareBySwing)
+                .sort(
+                  (a, b) =>
+                    Number(isDecidedIn(decidedDistricts, a)) -
+                      Number(isDecidedIn(decidedDistricts, b)) ||
+                    compareBySwing(a, b),
+                )
                 .map((insight) => (
                   <DistrictCard
                     key={`${insight.district.megyekod}-${insight.district.oevk}`}
@@ -108,6 +123,9 @@ export function DistrictList({
                       selectedDistrict,
                     )}
                     delta={changes?.[districtKey(insight.district)]}
+                    isDecided={decidedDistricts?.has(
+                      districtKey(insight.district),
+                    )}
                     scrollToSelected={scrollToSelected}
                     onSelect={onSelect}
                   />
@@ -125,6 +143,7 @@ function CountyGroup({
   selectedDistrict,
   onSelect,
   changes,
+  decidedDistricts,
   scrollToSelected,
 }: {
   county: string;
@@ -134,6 +153,7 @@ function CountyGroup({
   selectedDistrict: District | null;
   onSelect: (district: CandidateListData) => void;
   changes?: Record<string, number>;
+  decidedDistricts?: Set<string>;
   scrollToSelected?: boolean;
 }) {
   const voters = insights.reduce(
@@ -189,6 +209,7 @@ function CountyGroup({
               isCityMap={false}
               isSelected={isSameDistrict(insight.district, selectedDistrict)}
               delta={changes?.[districtKey(insight.district)]}
+              isDecided={decidedDistricts?.has(districtKey(insight.district))}
               scrollToSelected={scrollToSelected}
               onSelect={onSelect}
             />
@@ -206,6 +227,7 @@ function DistrictCard({
   showCounty,
   onSelect,
   delta,
+  isDecided,
   scrollToSelected,
 }: {
   insight: DistrictInsight;
@@ -214,6 +236,7 @@ function DistrictCard({
   showCounty?: boolean;
   onSelect: (district: CandidateListData) => void;
   delta?: number;
+  isDecided?: boolean;
   scrollToSelected?: boolean;
 }) {
   const { district, leadingParty, swingFactor } = insight;
@@ -231,8 +254,11 @@ function DistrictCard({
       type="button"
       onClick={() => onSelect(district)}
       data-frost
-      className={cardClassName(isSelected)}
+      className={classNames(cardClassName(isSelected), {
+        "opacity-60": isDecided && !isSelected,
+      })}
       aria-pressed={isSelected}
+      data-decided={isDecided || undefined}
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="flex items-center gap-2 text-[15px] font-bold tracking-[-0.2px] text-slate-100">
@@ -255,10 +281,14 @@ function DistrictCard({
         {t("bottomBar.k")} {t("districtList.voters")}
       </span>
       <div className="mt-0.5 flex flex-wrap gap-2">
-        <InsightBadge
-          color={getSwingColor(swingFactor)}
-          label={`${t("districtList.swing")}: ${swingFactor.label}`}
-        />
+        {isDecided ? (
+          <InsightBadge color={DECIDED_COLOR} label={t("bottomBar.decided")} />
+        ) : (
+          <InsightBadge
+            color={getSwingColor(swingFactor)}
+            label={`${t("districtList.swing")}: ${swingFactor.label}`}
+          />
+        )}
         {leadingParty && (
           <InsightBadge color={leadingParty.color} label={leadingParty.name} />
         )}

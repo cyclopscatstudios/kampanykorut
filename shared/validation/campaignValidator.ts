@@ -1,6 +1,10 @@
 import { evaluateCondition } from "@shared/domain/conditions/ConditionEvaluator";
 import { getQuestionCondition } from "@shared/domain/conditions/QuestionEligibility";
 import { defaultGroups } from "@shared/domain/defaults/DefaultGroups";
+import {
+  filterByGameMode,
+  getAvailableGameModes,
+} from "@shared/domain/engine/GameMode";
 import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
   CandidateStatus,
@@ -9,6 +13,7 @@ import {
   GameMode,
   GOVERNMENT_OUTCOMES,
   GovernmentOutcome,
+  PoliticalConfig,
   RawQuestion,
   RELATION_TONES,
   RelationTone,
@@ -369,6 +374,27 @@ function checkDistrictTransfer(
   });
 }
 
+function checkGameModes(ctx: Context, file: string, path: string, item: Json) {
+  const modes = item.gameModes;
+  if (modes === undefined) {
+    return;
+  }
+  if (
+    !Array.isArray(modes) ||
+    modes.length === 0 ||
+    !modes.every((mode) => GAME_MODES.includes(mode as GameMode))
+  ) {
+    report(
+      ctx,
+      "error",
+      "game-mode-invalid",
+      file,
+      `${path}/gameModes`,
+      `gameModes must be a non-empty array of ${GAME_MODES.join(", ")}`,
+    );
+  }
+}
+
 function checkEffect(
   ctx: Context,
   file: string,
@@ -386,6 +412,7 @@ function checkEffect(
     );
     return;
   }
+  checkGameModes(ctx, file, path, effect);
   if (typeof effect.type !== "string" || !EFFECT_TYPES.includes(effect.type)) {
     report(
       ctx,
@@ -733,6 +760,7 @@ function checkQuestions(
         answers.add(answer.id);
       });
     }
+    checkGameModes(ctx, file, path, question);
     questions.set(question.id, { index, answers });
   });
   checkQuestionAlternatives(ctx, file, data);
@@ -883,6 +911,26 @@ function checkQuestionCountBalance(
   file: string,
   questions: RawQuestion[],
 ) {
+  if (questions.some((q) => q.gameModes !== undefined)) {
+    for (const mode of GAME_MODES) {
+      checkModeQuestionCountBalance(
+        ctx,
+        file,
+        filterByGameMode(questions, mode),
+        mode,
+      );
+    }
+    return;
+  }
+  checkModeQuestionCountBalance(ctx, file, questions);
+}
+
+function checkModeQuestionCountBalance(
+  ctx: Context,
+  file: string,
+  questions: RawQuestion[],
+  mode?: GameMode,
+) {
   const conditions = questions.map(getQuestionCondition);
   const candidates = new Set<string>();
   const verifiable = conditions.every(
@@ -909,6 +957,7 @@ function checkQuestionCountBalance(
       getStandings: () => undefined,
       getCandidateStatus: status,
       triggeredEventIds: [],
+      gameMode: mode,
     };
     const visible = conditions.filter(
       (condition) => !condition || evaluateCondition(condition, context),
@@ -926,13 +975,14 @@ function checkQuestionCountBalance(
       .sort(([a], [b]) => b - a)
       .map(([count, label]) => `${count} (${label})`)
       .join(", ");
+    const scope = mode ? ` in ${mode} mode` : "";
     report(
       ctx,
       "warning",
       "question-count-differs",
       file,
       "",
-      `the number of shown questions depends on candidate status: ${summary}; every branch must replace exactly the questions it skips`,
+      `the number of shown questions${scope} depends on candidate status: ${summary}; every branch must replace exactly the questions it skips`,
     );
   }
 }
@@ -1051,6 +1101,7 @@ function checkAnswerEffects(
             );
             return;
           }
+          checkGameModes(ctx, file, condPath, cond);
           if (cond.mode !== "merge" && cond.mode !== "replace") {
             report(
               ctx,
@@ -2131,12 +2182,22 @@ function checkPlayableSides(
   }
 }
 
+const EVENT_ONLY_EFFECT_TYPES = new Set([
+  "withdraw-candidate",
+  "withdraw-district-candidates",
+  "split-party",
+  "replace-player-candidate",
+  "shift-relation",
+  "set-relation",
+]);
+
 function checkEventEffects(
   ctx: Context,
   file: string,
   path: string,
   effects: unknown,
   guard?: unknown,
+  sideCandidates?: Set<string>,
 ) {
   if (!Array.isArray(effects)) {
     checkEffects(ctx, file, path, effects);
@@ -2144,6 +2205,13 @@ function checkEventEffects(
   }
   effects.forEach((effect, i) => {
     const effectPath = `${path}/${i}`;
+    if (
+      isObject(effect) &&
+      typeof effect.type === "string" &&
+      EVENT_ONLY_EFFECT_TYPES.has(effect.type)
+    ) {
+      checkGameModes(ctx, file, effectPath, effect);
+    }
     if (isObject(effect) && effect.type === "withdraw-candidate") {
       checkWithdrawEffect(ctx, file, effectPath, effect, guard);
     } else if (
@@ -2154,9 +2222,10 @@ function checkEventEffects(
     } else if (isObject(effect) && effect.type === "split-party") {
       checkSplitEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "replace-player-candidate") {
+      const allowedCandidates = sideCandidates ?? ctx.playableCandidates;
       if (
         typeof effect.candidateId !== "string" ||
-        !ctx.playableCandidates.has(effect.candidateId)
+        !allowedCandidates.has(effect.candidateId)
       ) {
         report(
           ctx,
@@ -2164,7 +2233,9 @@ function checkEventEffects(
           "unknown-candidate",
           file,
           `${effectPath}/candidateId`,
-          `candidateId must be a main candidate of a playable side (got "${String(effect.candidateId)}")`,
+          sideCandidates
+            ? `candidateId must be a main candidate of this side (got "${String(effect.candidateId)}")`
+            : `candidateId must be a main candidate of a playable side (got "${String(effect.candidateId)}")`,
         );
       }
     } else if (isObject(effect) && effect.type === "shift-relation") {
@@ -2477,6 +2548,7 @@ function checkCampaignEvents(
   file: string,
   data: unknown,
   questions: Map<string, Set<string>>,
+  sideCandidates?: Set<string>,
 ) {
   if (data === undefined) {
     return;
@@ -2525,6 +2597,7 @@ function checkCampaignEvents(
       );
     }
     seen.add(event.id);
+    checkGameModes(ctx, file, path, event);
     if (event.once !== undefined && typeof event.once !== "boolean") {
       report(
         ctx,
@@ -2578,6 +2651,7 @@ function checkCampaignEvents(
           `${branchPath}/effects`,
           branch.effects,
           branch.if,
+          sideCandidates,
         );
       });
     }
@@ -2728,14 +2802,22 @@ function checkPoliticalConfig(
     );
     return;
   }
-  if (!GAME_MODES.includes(data.gameMode as GameMode)) {
+  if (data.gameModes !== undefined) {
+    checkGameModes(ctx, file, "", data);
+  }
+  if (
+    (data.gameMode !== undefined || data.gameModes === undefined) &&
+    !GAME_MODES.includes(data.gameMode as GameMode)
+  ) {
     report(
       ctx,
       "error",
       "game-mode-invalid",
       file,
       "/gameMode",
-      `gameMode must be one of ${GAME_MODES.join(", ")}`,
+      data.gameModes !== undefined
+        ? `gameMode must be one of ${GAME_MODES.join(", ")}`
+        : `gameMode or gameModes must name ${GAME_MODES.join(", ")}`,
     );
   }
   checkRelations(ctx, file, data);
@@ -3395,6 +3477,7 @@ function readSideFiles(
             ? [
                 {
                   side: `${partyId}/${candidateId}`,
+                  partyId,
                   file: String(paths[key]),
                   data: readFile(
                     ctx,
@@ -3549,7 +3632,12 @@ export function validateCampaign(
   ];
   politicalFiles.forEach(({ data }) => collectPoliticalIds(ctx, data));
 
-  const eventFiles: { file: string; data: unknown; side?: string }[] = [
+  const eventFiles: {
+    file: string;
+    data: unknown;
+    side?: string;
+    partyId?: string;
+  }[] = [
     ...(files.campaignEvents === undefined
       ? []
       : [
@@ -3598,8 +3686,14 @@ export function validateCampaign(
     );
   }
 
-  eventFiles.forEach(({ file, data }) =>
-    checkCampaignEvents(ctx, file, data, allQuestions),
+  eventFiles.forEach(({ file, data, partyId }) =>
+    checkCampaignEvents(
+      ctx,
+      file,
+      data,
+      allQuestions,
+      partyId ? sides?.get(partyId)?.candidates : undefined,
+    ),
   );
 
   // The campaign-wide political config is used by every side without its own,
@@ -3639,7 +3733,9 @@ export function validateCampaign(
       String(files.newspaper),
       readFile(ctx, files.newspaper, "manifest.json", "/files/newspaper"),
       politicalFiles.some(
-        ({ data }) => isObject(data) && data.gameMode === "strategic",
+        ({ data }) =>
+          isObject(data) &&
+          getAvailableGameModes(data as PoliticalConfig).includes("strategic"),
       ),
       allQuestions,
     );

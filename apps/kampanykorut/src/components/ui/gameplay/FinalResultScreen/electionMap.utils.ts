@@ -134,7 +134,11 @@ export interface TwoRoundPanel {
 }
 
 export function getTwoRoundPanel(
-  district: Pick<CandidateListData, "megyekod" | "oevk" | "jeloltek"> | null,
+  district:
+    | (Pick<CandidateListData, "megyekod" | "oevk"> & {
+        jeloltek?: Record<string, string[] | undefined>;
+      })
+    | null,
   results: Pick<CalculateResults, "twoRound"> | undefined,
   withdrawals: DistrictWithdrawal[] | undefined,
   config: CampaignConfig,
@@ -157,7 +161,7 @@ export function getTwoRoundPanel(
   ): Candidate[] =>
     getPartyRows(calculateVotePercentages(votes), config).map((c) => ({
       ...c,
-      name: district?.jeloltek?.[c.party]?.[0] ?? c.name,
+      name: district?.jeloltek?.[c.party]?.join(", ") || c.name,
       isWinner: round === decidingRound && c.party === row.winner,
       withdrawn: round === 1 && withdrawn.has(c.party),
     }));

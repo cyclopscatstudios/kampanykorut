@@ -3,6 +3,7 @@ import {
   createConditionCheck,
 } from "@shared/domain/conditions/ConditionCheck";
 import { getSelectedFocusIds } from "@shared/domain/engine/CampaignStateAccess";
+import { getStateGameMode } from "@shared/domain/engine/GameMode";
 import {
   CampaignConfig,
   CampaignState,
@@ -118,7 +119,11 @@ export function canSelectFocus(
   config: BranchConfig,
   focusId: string,
 ): boolean {
-  if (state.isEnded || !isKnownFocus(config, focusId)) {
+  if (
+    state.isEnded ||
+    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    !isKnownFocus(config, focusId)
+  ) {
     return false;
   }
   const revisable = getRevisableBranch(state, config);
@@ -140,6 +145,9 @@ export function isFocusRequired(
   state: CampaignState,
   config: BranchConfig,
 ): boolean {
+  if (getStateGameMode(state, config.politicalConfig) !== "strategic") {
+    return false;
+  }
   const branch = getCurrentBranch(state, config);
   return (
     !state.isEnded &&
@@ -160,7 +168,11 @@ export function hasFocusNews(
   config: FocusConfig,
   answers: Answers,
 ): boolean {
-  if (state.isEnded || getFocuses(config).length === 0) {
+  if (
+    state.isEnded ||
+    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    getFocuses(config).length === 0
+  ) {
     return false;
   }
   const overview = buildFocusOverview(state, config, answers);
@@ -224,7 +236,11 @@ export function autoSelectCompletedFocus(
   config: FocusConfig,
   answers: Answers,
 ): CampaignState {
-  if (state.isEnded || getFocuses(config).length === 0) {
+  if (
+    state.isEnded ||
+    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    getFocuses(config).length === 0
+  ) {
     return state;
   }
   const holds = createConditionCheck(
@@ -232,6 +248,7 @@ export function autoSelectCompletedFocus(
     answers,
     config.electionConfig,
     config.politicalConfig?.relations,
+    getStateGameMode(state, config.politicalConfig),
   );
   const find = (id: string) => getFocuses(config).find((f) => f.id === id);
   const completes = (id: string) => {
@@ -303,6 +320,7 @@ export function buildFocusOverview(
     answers,
     config.electionConfig,
     config.politicalConfig?.relations,
+    getStateGameMode(state, config.politicalConfig),
   );
   const focuses = new Map(getFocuses(config).map((f) => [f.id, f]));
   const current = getCurrentBranch(state, config);
