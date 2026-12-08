@@ -57,37 +57,33 @@ describe("electionMap.utils", () => {
     );
   });
 
-  it("names the district candidates in both rounds of a two-round election", () => {
+  it("names the district candidates in both rounds", () => {
     const panel = getTwoRoundPanel(
-      { megyekod: 1, oevk: 2, jeloltek: { b: ["Jelölt Béla"] } },
+      { megyekod: 1, oevk: 3, jeloltek: { a: ["Kiss Róbert"] } },
       {
         twoRound: {
           districts: [
             {
               megyekod: 1,
-              oevk: 2,
-              firstRound: {
-                votes: { a: 40, b: 50 },
-                turnout: 0.6,
-                valid: true,
-              },
+              oevk: 3,
+              firstRound: { votes: { a: 50, b: 40 }, turnout: 60, valid: true },
               finalists: ["a", "b"],
               secondRound: {
-                votes: { a: 45, b: 55 },
-                turnout: 0.5,
+                votes: { a: 55, b: 45 },
+                turnout: 40,
                 valid: true,
               },
-              winner: "b",
+              winner: "a",
             },
           ],
         },
       } as never,
-      undefined,
+      [],
       config,
     );
     expect(panel?.rounds.map((r) => r.candidates.map((c) => c.name))).toEqual([
-      ["Jelölt Béla", "Vezér Anna"],
-      ["Jelölt Béla", "Vezér Anna"],
+      ["Kiss Róbert", "B Párt"],
+      ["Kiss Róbert", "B Párt"],
     ]);
   });
 });

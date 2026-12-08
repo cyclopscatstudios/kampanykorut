@@ -429,10 +429,15 @@ export function createCampaignMcpAdapter(publicDir: string) {
               mode,
               random,
             );
+            if (!answerId) {
+              throw new Error(
+                `No answer to select for question "${question.id}"`,
+              );
+            }
             const answer = state.answerEffects?.find(
               (item) => item.id === answerId,
             );
-            if (answerId === undefined || !answer) {
+            if (!answer) {
               throw new Error(
                 `No answer effects found for question "${question.id}" answerId "${answerId}"`,
               );

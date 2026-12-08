@@ -134,4 +134,46 @@ describe("player candidate replacement", () => {
     });
     expect(getActiveCandidateId(next.playerSide)).toBe("kadar_janos");
   });
+
+  it("drops activeCandidateId when starting a fresh run from a restarted state", () => {
+    const engine = createEngine();
+    const restarted = engine.createInitialState(
+      "1957",
+      {
+        activeCampaignId: "1957",
+        playerSide: {
+          partyId: "mszmp",
+          candidateId: "nagy",
+          activeCandidateId: "kadar_janos",
+        },
+        turn: 0,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      },
+      config,
+    );
+
+    expect(restarted.playerSide).toEqual({
+      partyId: "mszmp",
+      candidateId: "nagy",
+    });
+    expect(getActiveCandidateId(restarted.playerSide)).toBe("nagy");
+  });
+
+  it("keeps activeCandidateId when resuming a saved run", () => {
+    const engine = createEngine();
+    const initial = {
+      ...engine.createInitialState("1957", null, config),
+      playerSide: { partyId: "mszmp", candidateId: "nagy" },
+    };
+    const swapped = engine.processTurn(initial, decision, [], settings, config);
+
+    const resumed = engine.createInitialState("1957", swapped, config);
+
+    expect(resumed.playerSide).toEqual({
+      partyId: "mszmp",
+      candidateId: "nagy",
+      activeCandidateId: "kadar_janos",
+    });
+  });
 });

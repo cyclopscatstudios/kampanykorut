@@ -6,6 +6,7 @@ import {
   CampaignEventEffect,
   CampaignState,
   ElectionConfig,
+  GameMode,
   HistoryItem,
   Relation,
 } from "@shared/types";
@@ -28,6 +29,7 @@ export class CampaignEventEngine {
     electionConfig: ElectionConfig,
     applyEffects: ApplyEventEffects,
     relations?: Pick<Relation, "id" | "tone">[],
+    gameMode?: GameMode,
   ): CampaignState {
     let current = state;
 
@@ -43,6 +45,7 @@ export class CampaignEventEngine {
         answers,
         electionConfig,
         relations,
+        gameMode,
       );
       const branch = event.conditions.find((b) =>
         evaluateCondition(b.if, context),

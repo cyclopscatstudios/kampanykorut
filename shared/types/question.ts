@@ -1,4 +1,5 @@
 import { Condition } from "./condition";
+import type { GameMode } from "./political";
 
 export interface RawQuestion {
   id: string;
@@ -12,6 +13,7 @@ export interface RawQuestion {
   requires?: { questionId: string; answerId: string }[];
   blocks?: { questionId: string; answerId: string }[];
   visibleIf?: Condition;
+  gameModes?: GameMode[];
   // Id of the question this one may randomly replace; it is shown at its own position.
   alternativeTo?: string;
   // Two-round elections: asked between the rounds. These come after the

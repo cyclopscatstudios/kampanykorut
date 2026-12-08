@@ -1,5 +1,9 @@
 import type { SessionStore } from "@logic/infra/sessionStore";
-import { DistrictGroupEngine, VoterEnvironment } from "@shared/domain";
+import {
+  DistrictGroupEngine,
+  resetActiveCandidate,
+  VoterEnvironment,
+} from "@shared/domain";
 import { createLogger } from "@shared/logger/logger";
 import type { StorageEngine } from "@shared/logic/application/StorageEngine";
 import { CampaignState, HistoryItem } from "@shared/types";
@@ -443,11 +447,8 @@ export class StateEngine extends Emitter<CampaignState> {
       this.startNewSession();
       this.saveState("campaignState", {
         activeCampaignId: state?.activeCampaignId,
-        // activeCandidateId is per-run state; a replay starts with the chosen candidate
-        playerSide: state?.playerSide && {
-          partyId: state.playerSide.partyId,
-          candidateId: state.playerSide.candidateId,
-        },
+        playerSide: resetActiveCandidate(state?.playerSide),
+        gameMode: state?.gameMode,
       } as CampaignState);
       const route = `/game/${state?.activeCampaignId}?sessionId=${this.getSessionId()}`;
       void this.store.flush().then(() => window.location.assign(route));

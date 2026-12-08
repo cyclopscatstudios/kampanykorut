@@ -1,7 +1,9 @@
-import { useSettings } from "@logic/application";
+import { StateEngine, useSettings } from "@logic/application";
 import { track } from "@logic/infra/posthog/track";
+import type { CampaignState } from "@shared/types";
 import { useMemo } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
+import { container } from "tsyringe";
 import { NewsPageLayout } from "../news/NewsPageLayout";
 import {
   buildCampaignPageMeta,
@@ -23,6 +25,12 @@ export function CampaignPage() {
   useDocumentMeta(meta);
 
   const start = (sideId?: string) => {
+    const stateEngine = container.resolve(StateEngine);
+    stateEngine.startNewSession();
+    stateEngine.saveState("campaignState", {
+      activeCampaignId: data.campaign.id,
+      gameMode: undefined,
+    } as CampaignState);
     track("campaign_page_start_clicked", {
       campaign_id: data.campaign.id,
       side_id: sideId,
