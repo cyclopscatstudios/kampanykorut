@@ -1120,9 +1120,9 @@
           {
             "type": "set-relation",
             "relationId": "szdsz",
-            "tone": "tense",
-            "label": "Gyanakszik",
-            "description": "Az SZDSZ kevesli az elhatárolódást, és felfüggeszti az alkut."
+            "tone": "bad",
+            "label": "Kilépett az alkuból",
+            "description": "Az SZDSZ kevesli az elhatárolódást, és kilép az alkuból."
           },
           {
             "type": "shift-relation",

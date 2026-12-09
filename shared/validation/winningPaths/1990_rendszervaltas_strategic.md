@@ -23,7 +23,7 @@ Az út neve az ág, amelyre a játék a fordulóponton fut. A `*` jelű fókusz 
 
 | Út                                                                                       | Partner         | Válaszok                       |
 | ---------------------------------------------------------------------------------------- | --------------- | ------------------------------ |
-| Nyugodt erő → Kerekasztal útja → Nagykoalíció → Közös program                            | Tölgyessy Péter | `BBAAA AABCB AAAAC ACABD AABA` |
+| Nyugodt erő → Kerekasztal útja → Nagykoalíció → Közös program                            | Tölgyessy Péter | `BBAAA AABCB AAAAC AAABB AABD` |
 | Nyugodt erő → Kerekasztal útja → Nagykoalíció → Nyitott ajtó                             | Tölgyessy Péter | `ABAAA AABCB AAAAC AAAAC BAAA` |
 | Nyugodt erő → Elszámoltatás → Nagykoalíció → Közös program                               | önálló többség  | `BBAAA AABCC AAAAC ACAAB AABD` |
 | Nyugodt erő → Elszámoltatás → Nagykoalíció → Nyitott ajtó                                | Tölgyessy Péter | `ABAAA AABCA AAAAB AAAAC BAAA` |
@@ -31,5 +31,5 @@ Az út neve az ág, amelyre a játék a fordulóponton fut. A `*` jelű fókusz 
 | Nemzeti megújulás → Kerekasztal útja → Nagykoalíció → Nyitott ajtó                       | Vörös Vince     | `ABAAA AABCC AAAAD ABAAC AABB` |
 | Nemzeti megújulás → Elszámoltatás → Nagykoalíció → Közös program                         | Tölgyessy Péter | `BBAAA AABCA AAAAB AAAAB BAAA` |
 | Nemzeti megújulás → Elszámoltatás → Nagykoalíció → Nyitott ajtó                          | Tölgyessy Péter | `ABAAA AABCB AAAAC AAAAC AABB` |
-| Az MSZP a küszöb alatt: Nyugodt erő → Elszámoltatás → Nagykoalíció → Közös program       | Tölgyessy Péter | `BCAAA AABCC AACAC ACAAD BAAA` |
-| Az MSZP a küszöb alatt: Nemzeti megújulás → Elszámoltatás → Nagykoalíció → Közös program | Tölgyessy Péter | `BCDAA AABCB AAAAC ACAAD BAAA` |
+| Az MSZP a küszöb alatt: Nyugodt erő → Elszámoltatás → Nagykoalíció → Közös program       | Tölgyessy Péter | `BCAAA AABCC AACAC AAAAD BAAA` |
+| Az MSZP a küszöb alatt: Nemzeti megújulás → Elszámoltatás → Nagykoalíció → Közös program | Tölgyessy Péter | `BCDAA AABCB AAAAC AAAAB AAAA` |

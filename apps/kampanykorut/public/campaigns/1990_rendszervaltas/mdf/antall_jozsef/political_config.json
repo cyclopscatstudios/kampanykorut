@@ -677,51 +677,76 @@
           }
         ],
         "acceptWhen": {
-          "or": [
+          "and": [
             {
-              "and": [
-                {
-                  "type": "focus-selected",
-                  "focusId": "nagykoalicio"
-                },
-                {
-                  "type": "relation",
-                  "relationId": "szdsz",
-                  "tone": ["good", "calm"]
-                }
-              ]
+              "not": {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szdsz_ultimatum",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szdsz_ultimatum",
+                    "answerId": "C"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szdsz_ultimatum",
+                    "answerId": "D"
+                  }
+                ]
+              }
             },
             {
-              "and": [
+              "or": [
                 {
-                  "type": "answer-selected",
-                  "questionId": "egyuttmukodes_hatarai",
-                  "answerId": "D"
-                },
-                {
-                  "type": "relation",
-                  "relationId": "szdsz",
-                  "tone": ["good"]
-                }
-              ]
-            },
-            {
-              "and": [
-                {
-                  "type": "game-mode",
-                  "mode": "classic"
-                },
-                {
-                  "or": [
+                  "and": [
                     {
-                      "type": "answer-selected",
-                      "questionId": "egyuttmukodes_hatarai",
-                      "answerId": "B"
+                      "type": "focus-selected",
+                      "focusId": "nagykoalicio"
                     },
+                    {
+                      "type": "relation",
+                      "relationId": "szdsz",
+                      "tone": ["good", "calm"]
+                    }
+                  ]
+                },
+                {
+                  "and": [
                     {
                       "type": "answer-selected",
                       "questionId": "egyuttmukodes_hatarai",
                       "answerId": "D"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "szdsz",
+                      "tone": ["good"]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "game-mode",
+                      "mode": "classic"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "egyuttmukodes_hatarai",
+                          "answerId": "B"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "egyuttmukodes_hatarai",
+                          "answerId": "D"
+                        }
+                      ]
                     }
                   ]
                 }

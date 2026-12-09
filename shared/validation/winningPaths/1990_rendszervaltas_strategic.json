@@ -109,14 +109,14 @@
         "nemzetpolitika": "A",
         "elso_fordulo": "C",
         "eredmeny_utan": "A",
-        "szdsz_ultimatum": "C",
+        "szdsz_ultimatum": "A",
         "szovetsegesek": "A",
         "visszalepesek": "B",
-        "egyuttmukodes_hatarai": "D",
+        "egyuttmukodes_hatarai": "B",
         "tabor_egyben": "A",
         "tevevita": "A",
         "reszvetel": "B",
-        "valasztas_napja": "A"
+        "valasztas_napja": "D"
       }
     },
     {
@@ -646,7 +646,7 @@
         "nemzetpolitika": "A",
         "elso_fordulo": "C",
         "eredmeny_utan": "A",
-        "szdsz_ultimatum": "C",
+        "szdsz_ultimatum": "A",
         "szovetsegesek": "A",
         "visszalepesek": "A",
         "egyuttmukodes_hatarai": "D",
@@ -684,11 +684,11 @@
         "nemzetpolitika": "A",
         "elso_fordulo": "C",
         "eredmeny_utan": "A",
-        "szdsz_ultimatum": "C",
+        "szdsz_ultimatum": "A",
         "szovetsegesek": "A",
         "visszalepesek": "A",
-        "egyuttmukodes_hatarai": "D",
-        "tabor_egyben": "B",
+        "egyuttmukodes_hatarai": "B",
+        "tabor_egyben": "A",
         "tevevita": "A",
         "reszvetel": "A",
         "valasztas_napja": "A"
