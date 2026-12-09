@@ -309,7 +309,10 @@
       "requiredHint": "A Politikai helyzet oldalon döntsd el, merre viszed a pártot, utána haladhatsz tovább.",
       "availableFrom": "Irányt {{article}} {{turn}}. körtől választhatsz.",
       "requiredBefore": "{{article}} {{turn}}. kör előtt válassz irányt, különben nem haladhatsz tovább.",
-      "open": "Fókusz választása"
+      "open": "Fókusz választása",
+      "pendingOn": "Az előző döntésedtől függ: „{{branch}}”",
+      "pendingAfter": "{{focus}} után",
+      "pendingCount": "{{count}} új irány nyílik"
     },
     "relations": {
       "new": "Új"

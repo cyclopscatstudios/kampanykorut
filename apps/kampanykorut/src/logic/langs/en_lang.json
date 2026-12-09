@@ -310,7 +310,10 @@
       "requiredHint": "Decide on the Political situation page where you take the party, then you can move on.",
       "availableFrom": "You can choose a direction from turn {{turn}}.",
       "requiredBefore": "Choose a direction before turn {{turn}}, or you cannot move on.",
-      "open": "Choose a focus"
+      "open": "Choose a focus",
+      "pendingOn": "Depends on your choice in “{{branch}}”",
+      "pendingAfter": "After {{focus}}",
+      "pendingCount": "{{count}} new directions open"
     },
     "relations": {
       "new": "New"

@@ -71,12 +71,17 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "atmenet",
+            "questionId": "jeloltek_multja",
             "answerId": "A"
           },
           {
             "type": "answer-selected",
-            "questionId": "atmenet",
+            "questionId": "mszp_orokseg",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "mszp_orokseg",
             "answerId": "B"
           }
         ]
@@ -91,22 +96,13 @@
       "completeWhen": {
         "or": [
           {
-            "or": [
-              {
-                "type": "answer-selected",
-                "questionId": "allambiztonsag",
-                "answerId": "A"
-              },
-              {
-                "type": "answer-selected",
-                "questionId": "allambiztonsag",
-                "answerId": "C"
-              }
-            ]
+            "type": "answer-selected",
+            "questionId": "jeloltek_multja",
+            "answerId": "B"
           },
           {
             "type": "answer-selected",
-            "questionId": "atmenet",
+            "questionId": "mszp_orokseg",
             "answerId": "C"
           }
         ]
