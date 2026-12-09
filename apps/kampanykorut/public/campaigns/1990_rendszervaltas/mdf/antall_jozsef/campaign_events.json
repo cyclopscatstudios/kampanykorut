@@ -1045,6 +1045,120 @@
     ]
   },
   {
+    "id": "v_szdsz_ultimatum_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "csurka",
+            "tone": "bad",
+            "label": "Kizárva",
+            "description": "Kizártad Csurka Istvánt, hívei közül sokan otthon maradnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Az SZDSZ marad az alkuban."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szdsz_ultimatum_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "szdsz",
+            "tone": "bad",
+            "label": "Kilépett az alkuból",
+            "description": "Az SZDSZ kilépett a közös alkuból."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 2,
+            "description": "Kiálltál Csurka mellett."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szdsz_ultimatum_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "szdsz",
+            "tone": "tense",
+            "label": "Gyanakszik",
+            "description": "Az SZDSZ kevesli az elhatárolódást, és felfüggeszti az alkut."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "Csurka szerint cserben hagytad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szdsz_ultimatum_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "szdsz",
+            "tone": "bad",
+            "label": "Kilépett az alkuból",
+            "description": "Az SZDSZ szerint csak húzod az időt, és kilép az alkuból."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "v_szovetsegesek_b",
     "gameModes": ["strategic"],
     "label": "Viszonyok: szovetsegesek B",

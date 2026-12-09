@@ -736,24 +736,6 @@
   },
   "epilogues": [
     {
-      "id": "ket_jobboldal",
-      "title": "Két jobboldal",
-      "icon": "scissors",
-      "body": "Csurka István hívei saját pártot alapítottak. A parlamentben két nemzeti párt ül, és a vita köztük a kormányzás minden napját elkíséri.",
-      "when": {
-        "and": [
-          {
-            "type": "game-mode",
-            "mode": "strategic"
-          },
-          {
-            "type": "event-triggered",
-            "eventId": "csurka_kivalik"
-          }
-        ]
-      }
-    },
-    {
       "id": "mszp_kivul",
       "title": "Az állampárt nélkül",
       "icon": "door-closed-fill",
@@ -773,6 +755,44 @@
             "type": "list-threshold",
             "partyId": "mszp",
             "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ket_jobboldal",
+      "title": "Két jobboldal",
+      "icon": "scissors",
+      "body": "Csurka István hívei saját pártot alapítottak. A parlamentben két nemzeti párt ül, és a vita köztük a kormányzás minden napját elkíséri.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "event-triggered",
+            "eventId": "csurka_kivalik"
+          }
+        ]
+      }
+    },
+    {
+      "id": "csurka_nelkul",
+      "title": "Csurka nélkül",
+      "icon": "person-x-fill",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "Antall József kizárta Csurka Istvánt, és megtartotta a szövetséget az SZDSZ-szel. Az MDF kisebb lett, de a nagykoalíció áll, és a rendszerváltás a két párt közös programja szerint halad.",
+      "when": {
+        "and": [
+          {
+            "type": "coalition-partner",
+            "partyId": "szdsz"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "szdsz_ultimatum",
+            "answerId": "A"
           }
         ]
       }
