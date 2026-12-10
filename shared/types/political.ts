@@ -61,6 +61,9 @@ export interface Relation extends RelationStanding {
   partyId?: string;
   // Added to the party's transfer affinity towards the player, by tone.
   bargaining?: Partial<Record<RelationTone, number>>;
+  // While `when` holds, the party and the player give way to each other in
+  // the runoffs the common rival also reached: the one placed lower withdraws.
+  pact?: { against: string; when?: Condition };
 }
 
 export interface PoliticalConfig {

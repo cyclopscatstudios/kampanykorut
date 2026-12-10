@@ -1,4 +1,9 @@
-import type { FocusBranchView, FocusOverview, FocusView } from "@shared/domain";
+import type {
+  FocusBranchView,
+  FocusOverview,
+  FocusView,
+  PendingFocusPath,
+} from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import classNames from "classnames";
@@ -56,7 +61,7 @@ function BranchSection({
   onSelect: (focusId: string) => void;
 }) {
   const schedule =
-    branch.state === "upcoming"
+    branch.state === "upcoming" || branch.state === "pending"
       ? t("politicalDashboard.focus.availableFrom", {
           turn: branch.availableFromTurn,
           article: getHungarianArticle(branch.availableFromTurn),
@@ -88,7 +93,17 @@ function BranchSection({
           {schedule}
         </p>
       )}
+      {branch.pending && (
+        <p className="m-0 text-center text-sm text-slate-400">
+          {t("politicalDashboard.focus.pendingOn", {
+            branch: branch.pending.branchTitle ?? "",
+          })}
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {branch.pending?.paths.map((path) => (
+          <PendingCard key={path.after.id} path={path} />
+        ))}
         {branch.focuses.map((focus) => (
           <FocusCard
             key={focus.id}
@@ -161,6 +176,41 @@ function FocusCard({
         </Button>
       )}
     </div>
+  );
+}
+
+function PendingCard({ path }: { path: PendingFocusPath }) {
+  const image = path.after.icon?.startsWith("/");
+  return (
+    <article
+      aria-label={t("politicalDashboard.focus.pendingAfter", {
+        focus: path.after.title,
+      })}
+      data-testid={`pendingFocus-${path.after.id}`}
+      className="flex min-h-[240px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-slate-500/60 bg-slate-400/5 p-6 text-center"
+    >
+      <span aria-hidden="true" className="relative inline-flex">
+        <span className="inline-flex size-[72px] items-center justify-center rounded-full bg-slate-400/8 text-slate-500 outline-2 outline-dashed outline-slate-500">
+          <Icon name="question-lg" size={30} color="currentColor" />
+        </span>
+        <span className="absolute -bottom-1 -right-1 inline-flex size-8 items-center justify-center overflow-hidden rounded-full bg-slate-700 text-slate-200 shadow-[0_0_0_3px_#0f172a]">
+          <Icon
+            name={path.after.icon ?? "signpost-split-fill"}
+            size={image ? 32 : 15}
+            color="currentColor"
+            className="rounded-full"
+          />
+        </span>
+      </span>
+      <span className="text-lg font-bold text-slate-300">
+        {t("politicalDashboard.focus.pendingAfter", {
+          focus: path.after.title,
+        })}
+      </span>
+      <span className="text-sm text-slate-400">
+        {t("politicalDashboard.focus.pendingCount", { count: path.count })}
+      </span>
+    </article>
   );
 }
 

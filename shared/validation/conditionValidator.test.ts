@@ -172,6 +172,18 @@ describe("validateCondition", () => {
     ]);
   });
 
+  it("checks a list-threshold condition", () => {
+    expect(
+      codes({ type: "list-threshold", partyId: "vitezy", passed: false }),
+    ).toEqual([]);
+    expect(
+      codes({ type: "list-threshold", partyId: "nope", passed: "no" }),
+    ).toEqual([
+      "unknown-candidate@/if/partyId",
+      "condition-invalid@/if/passed",
+    ]);
+  });
+
   it("checks the mode of a game-mode condition", () => {
     expect(codes({ type: "game-mode", mode: "strategic" })).toEqual([]);
     expect(codes({ type: "game-mode", mode: "arcade" })).toEqual([

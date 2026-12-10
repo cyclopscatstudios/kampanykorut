@@ -614,9 +614,11 @@ function PartnerCard({
           data-testid="dealStatus"
         >
           {t(
-            partner.deal.accepted
-              ? "roundBreak.accepted"
-              : "roundBreak.rejected",
+            partner.deal.pact
+              ? "roundBreak.pact"
+              : partner.deal.accepted
+                ? "roundBreak.accepted"
+                : "roundBreak.rejected",
           )}
         </button>
       ) : (

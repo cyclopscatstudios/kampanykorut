@@ -309,7 +309,10 @@
       "requiredHint": "A Politikai helyzet oldalon döntsd el, merre viszed a pártot, utána haladhatsz tovább.",
       "availableFrom": "Irányt {{article}} {{turn}}. körtől választhatsz.",
       "requiredBefore": "{{article}} {{turn}}. kör előtt válassz irányt, különben nem haladhatsz tovább.",
-      "open": "Fókusz választása"
+      "open": "Fókusz választása",
+      "pendingOn": "Az előző döntésedtől függ: „{{branch}}”",
+      "pendingAfter": "{{focus}} után",
+      "pendingCount": "{{count}} új irány nyílik"
     },
     "relations": {
       "new": "Új"
@@ -659,6 +662,7 @@
     "finish": "Alku lezárása",
     "accepted": "Megállapodtatok",
     "rejected": "Elutasította",
+    "pact": "Választási paktum",
     "noPartners": "Egyik 2. fordulós ellenfeled sem közeli párt.",
     "firstRound": "1. forduló",
     "bargainSubtitle": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet.",
@@ -732,8 +736,10 @@
       "canAsk": "Kérhetsz még",
       "canGive": "Adhatsz cserébe",
       "stampAccepted": "Megállapodtunk",
+      "stampPact": "Paktum",
       "stampRejected": "Elutasítva",
       "line": {
+        "pact": "A paktum áll: ahol a közös ellenfél is versenyben van, az lép vissza, aki rosszabbul áll.",
         "empty": "Miben segíthetünk? Tegyétek az asztalra, amit kértek.",
         "eager": "Ez korrekt ajánlat. Kezet rá?",
         "leaning": "Megfontolandó… de mit kapunk mi cserébe?",
