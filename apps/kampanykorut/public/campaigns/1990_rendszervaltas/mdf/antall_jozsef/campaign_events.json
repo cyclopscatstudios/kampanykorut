@@ -416,12 +416,6 @@
             "relationId": "kdnp",
             "steps": 1,
             "description": "A keresztény értékek a programod élén állnak."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "A program a családot és az egyházat teszi előre."
           }
         ]
       }
@@ -1184,12 +1178,6 @@
             "relationId": "fkgp",
             "steps": -2,
             "description": "A földek visszaadását elutasítottad."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az egyházi ügyek rendezését vállaltad."
           }
         ]
       }
@@ -1219,12 +1207,6 @@
             "relationId": "kdnp",
             "steps": 1,
             "description": "Minden feltételt elfogadtál."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az egyházi ügyek rendezését vállaltad."
           }
         ]
       }
@@ -1496,12 +1478,6 @@
             "relationId": "kdnp",
             "steps": 1,
             "description": "A templomba járókat külön megkeresed."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az aktivisták a templomok előtt is ott vannak."
           }
         ]
       }
@@ -1701,12 +1677,6 @@
             "relationId": "kdnp",
             "steps": 2,
             "description": "Szövetséget kötöttetek."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az egyházi ügyek a közös program részei."
           },
           {
             "type": "shift-relation",
@@ -2044,7 +2014,7 @@
             },
             {
               "type": "relation",
-              "relationId": "egyhazak",
+              "relationId": "kdnp",
               "tone": ["good"]
             }
           ]
