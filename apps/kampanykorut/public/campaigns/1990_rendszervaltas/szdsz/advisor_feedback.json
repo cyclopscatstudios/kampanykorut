@@ -1,0 +1,611 @@
+[
+  {
+    "questionId": "duna_gate",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Komoly, törvényes út. Nem kiabálunk, hanem bizonyítunk. Így a nyugalmat váró választó is ránk figyel."
+      },
+      {
+        "answerId": "B",
+        "text": "Erős, egyszerű követelés, a lemondás a mi győzelmünk lesz. Csak ne higgyük, hogy ettől már meg is nyertük a választást."
+      },
+      {
+        "answerId": "C",
+        "text": "A sajtó imádja, napokig mi vagyunk a címlapon. De aki nyugalmat vár, annak ez már sok lehet."
+      },
+      {
+        "answerId": "D",
+        "text": "Felelős döntés, de a botrány a mi érdemünk. Kár lenne, ha mások aratnák le."
+      }
+    ]
+  },
+  {
+    "questionId": "atmenet",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a mi legerősebb érvünk. Novemberben megmutattuk, hogy a választók velünk vannak, és nem Pozsgay Imrével."
+      },
+      {
+        "answerId": "B",
+        "text": "Kemény, de igaz. Csak ne csak a múltról szóljon a kampány."
+      },
+      {
+        "answerId": "C",
+        "text": "Okos, de száraz. Az értelmiség bólogat, a vidéki szavazó elkapcsol."
+      },
+      {
+        "answerId": "D",
+        "text": "Széles közönségnek szól. De ha mi nem beszélünk a pártállamról, ki fog?"
+      }
+    ]
+  },
+  {
+    "questionId": "allambiztonsag",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Elvhű és bátor. Ezzel mi vagyunk a nyilvánosság pártja, de sokakat meg is ijesztünk."
+      },
+      {
+        "answerId": "B",
+        "text": "Jó arány: kemények vagyunk, de nem bosszúállók."
+      },
+      {
+        "answerId": "C",
+        "text": "Jogállami megoldás. A radikálisabb szavazóink szerint viszont ez halogatás."
+      },
+      {
+        "answerId": "D",
+        "text": "Sokan nem ezt várják tőlünk. A Duna-gate után ez visszalépésnek tűnhet."
+      }
+    ]
+  },
+  {
+    "questionId": "partidentitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a mi örökségünk a szamizdatból. Hiteles, de nem mindenkit érint közvetlenül."
+      },
+      {
+        "answerId": "B",
+        "text": "Erős, egyértelmű üzenet. Az antikommunista szavazó nálunk van, a bizonytalan viszont tart tőlünk."
+      },
+      {
+        "answerId": "C",
+        "text": "A fiatal városi szavazók ezt akarják hallani. A falu kevésbé."
+      },
+      {
+        "answerId": "D",
+        "text": "Megnyugtató. Csak vigyázzunk, hogy ne tűnjünk okoskodónak."
+      }
+    ]
+  },
+  {
+    "questionId": "kis_politikus",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Erre vártak a választók. Vezetőt akarnak látni, nem tűnődő filozófust."
+      },
+      {
+        "answerId": "B",
+        "text": "Szép gondolat, de a választó azt kérdezi: ki a főnök?"
+      },
+      {
+        "answerId": "C",
+        "text": "Hiteles és szép. Csak legyen mögötte egy világos igen is."
+      },
+      {
+        "answerId": "D",
+        "text": "Antall erre nem tér ki. Ha mi kitérünk, a választó azt gondolja, magunk sem hiszünk benne."
+      }
+    ]
+  },
+  {
+    "questionId": "tolgyessy_arc",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Jó lépés. A közös kép erősebb, mint bármilyen cáfolat."
+      },
+      {
+        "answerId": "B",
+        "text": "Határozott. A választó vezetőt lát, de a pártban lesz, akinek ez rosszul esik."
+      },
+      {
+        "answerId": "C",
+        "text": "Igaz, de a választó ebből annyit hall, hogy veszekszünk."
+      },
+      {
+        "answerId": "D",
+        "text": "A pletyka ettől nem múlik el, de legalább nem mi tápláljuk."
+      }
+    ]
+  },
+  {
+    "questionId": "gazdasag",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Őszinte, a közgazdászok szerint igaz is. De aki a munkahelyét félti, az most megijed."
+      },
+      {
+        "answerId": "B",
+        "text": "Jó egyensúly. Megmutatjuk, hogy a szabadság nem jelent magárahagyást."
+      },
+      {
+        "answerId": "C",
+        "text": "Népszerű, de nehéz lesz betartani. A szakértőink ezt nem fogják szeretni."
+      },
+      {
+        "answerId": "D",
+        "text": "Ez a mi erősségünk. Egy dolgunk van: érthetően elmondani."
+      }
+    ]
+  },
+  {
+    "questionId": "jelszo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez az, ami megnyugtatja a bizonytalanokat: tudjuk, mit csinálunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Lendületes, harcos üzenet. A mi táborunk imádni fogja."
+      },
+      {
+        "answerId": "C",
+        "text": "Szép és igaz, de mindenki ezt mondja."
+      },
+      {
+        "answerId": "D",
+        "text": "Ez sokaknak szól, de nem különböztet meg minket a többiektől."
+      }
+    ]
+  },
+  {
+    "questionId": "kis_beszelo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a mi történetünk, és ritka erős. A néző látja, hogy nem most lettél ellenzéki."
+      },
+      {
+        "answerId": "B",
+        "text": "Óvatos. Nem hibázunk vele, de kihagyunk egy jó lehetőséget."
+      },
+      {
+        "answerId": "C",
+        "text": "Okos fordulat. A múltunkat a néző jövőjévé tesszük."
+      },
+      {
+        "answerId": "D",
+        "text": "A szerénység szép, de a néző nem ismer meg. Akit nem ismer, arra nem szavaz."
+      }
+    ]
+  },
+  {
+    "questionId": "tolgyessy_kerekasztal",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Igazad van, de a néző a második mondatnál elkapcsolt."
+      },
+      {
+        "answerId": "B",
+        "text": "Ez az! Egy mondat, és a nép döntött. Nehéz ennél jobbat mondani."
+      },
+      {
+        "answerId": "C",
+        "text": "Őszinte és érthető. Pozsgay hívei viszont nem felejtik el."
+      },
+      {
+        "answerId": "D",
+        "text": "Kár. Ebben te vagy a legjobb, és pont erről nem beszélsz."
+      }
+    ]
+  },
+  {
+    "questionId": "jeloltallitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Lassú munka, de vidéken csak így lehet. Ott az emberek a jelöltet ismerik, nem a pártot."
+      },
+      {
+        "answerId": "B",
+        "text": "Ismert nevek, de a falu idegennek látja őket."
+      },
+      {
+        "answerId": "C",
+        "text": "Okos. Ahol külön elveszünk, együtt még nyerhetünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Hatékony, de a második fordulóban hiányozni fog a vidék."
+      }
+    ]
+  },
+  {
+    "questionId": "helyi_szervezetek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A lelkesedés megmarad. Csak a nyilatkozataik ne mondjanak ellent egymásnak."
+      },
+      {
+        "answerId": "B",
+        "text": "Fegyelmezett, egységes kép. Ez kell ahhoz, hogy kormányképesnek lássanak."
+      },
+      {
+        "answerId": "C",
+        "text": "A fiatalok együtt jól dolgoznak. A kérdés, hogy ki kapja a szavazatot."
+      },
+      {
+        "answerId": "D",
+        "text": "Jó ötlet. Ahol a szakértő elmagyarázza, ott kevésbé félnek tőlünk."
+      }
+    ]
+  },
+  {
+    "questionId": "jeloltek_multja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Tiszta lap, senki nem vádolhat minket. De elveszítünk néhány jó szakembert."
+      },
+      {
+        "answerId": "B",
+        "text": "Igazságos. Csak készüljünk fel, hogy az MDF minden esetet felhoz."
+      },
+      {
+        "answerId": "C",
+        "text": "Okos középút: a tudásuk a miénk, a nevük nem a plakáton van."
+      },
+      {
+        "answerId": "D",
+        "text": "Bátor, de az MDF ebből azt csinálja, hogy az SZDSZ is a régi elitet menti."
+      }
+    ]
+  },
+  {
+    "questionId": "media",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Elvileg igazunk van. A választót viszont kevésbé érdekli a médiatörvény."
+      },
+      {
+        "answerId": "B",
+        "text": "A szamizdatban megtanultuk ezt. Most csak sokkal több példány kell."
+      },
+      {
+        "answerId": "C",
+        "text": "Hangos és lendületes. A fiatalok jönnek, az idősebbek otthon nézik a tévét."
+      },
+      {
+        "answerId": "D",
+        "text": "Ha a vitában jók vagyunk, az többet ér minden plakátnál."
+      }
+    ]
+  },
+  {
+    "questionId": "kis_igazsagtetel",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Elvhű, és a jogászok szerint igaz. A teremben viszont sokan bosszút várnak."
+      },
+      {
+        "answerId": "B",
+        "text": "Jó válasz. Nem ígérünk bosszút, de felejtést sem."
+      },
+      {
+        "answerId": "C",
+        "text": "Erős és érthető. Csak a jogászainknak lesz dolga megtalálni, hogyan."
+      },
+      {
+        "answerId": "D",
+        "text": "Jogállami, megfontolt. Kicsit akadémikus, de a teremben megértik."
+      }
+    ]
+  },
+  {
+    "questionId": "tolgyessy_alkotmany",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Szakmailag kifogástalan. Kevesen olvassák, de akik igen, azok véleményformálók."
+      },
+      {
+        "answerId": "B",
+        "text": "A választó cselekvő kormányt akar. A kis pártok viszont gyanakodni fognak."
+      },
+      {
+        "answerId": "C",
+        "text": "Ez a liberális alkotmány lényege. Hosszú távon ez a legfontosabb."
+      },
+      {
+        "answerId": "D",
+        "text": "Népszerű, és emlékeztet a győzelmünkre. A szakmai olvasó szerint kissé populista."
+      }
+    ]
+  },
+  {
+    "questionId": "nemzetpolitika",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Hiteles, és nem nacionalista. A nyugati sajtó is így beszél róla."
+      },
+      {
+        "answerId": "B",
+        "text": "Felelős lépés, de a választó itthon azt látja, hogy nem mi vagyunk a hangosak."
+      },
+      {
+        "answerId": "C",
+        "text": "Bátor és előremutató. Az MDF viszont ezt nemzetárulásként fogja beállítani."
+      },
+      {
+        "answerId": "D",
+        "text": "Ebben a pillanatban ez hidegnek hat. Az MDF learatja a témát."
+      }
+    ]
+  },
+  {
+    "questionId": "elso_fordulo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A biztos szavazóinkat hozzuk el. Ez fontos, de ők úgyis jönnének."
+      },
+      {
+        "answerId": "B",
+        "text": "Fárasztó, de megéri. A második fordulót a vidéki körzetek döntik el."
+      },
+      {
+        "answerId": "C",
+        "text": "Nagy kép, sok fiatal. A Fidesz is nyer vele, de ez most nem baj."
+      },
+      {
+        "answerId": "D",
+        "text": "Okos. A lista adja a mandátumok nagy részét."
+      }
+    ]
+  },
+  {
+    "questionId": "eredmeny_utan",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez kell most. Ha mi nem hiszünk benne, a választó sem fog."
+      },
+      {
+        "answerId": "B",
+        "text": "Elegáns. Csak nehogy a szavazóink azt higgyék, már feladtuk."
+      },
+      {
+        "answerId": "C",
+        "text": "Igaz, de magyarázkodásnak is hallatszik."
+      },
+      {
+        "answerId": "D",
+        "text": "A szövetség most fontosabb, mint valaha. A fiataloknak ez tetszik."
+      }
+    ]
+  },
+  {
+    "questionId": "eldurvulo_kampany",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Igazad van, és ki kell mondani. Csak a kampány tovább durvul."
+      },
+      {
+        "answerId": "B",
+        "text": "Méltóságteljes. Nem hagyjuk szó nélkül, de nem is süllyedünk le."
+      },
+      {
+        "answerId": "C",
+        "text": "Okos. Most az MDF-nek kell magyarázkodnia, nem nekünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Nem akarunk a sárba lépni, de a saját embereink védelmet várnak."
+      }
+    ]
+  },
+  {
+    "questionId": "szovetsegesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nagy engedmény. A kisgazdák barátok lesznek, a közgazdászaink viszont fogják a fejüket."
+      },
+      {
+        "answerId": "B",
+        "text": "Okos kompromisszum. Nem adjuk fel az elveinket, de az ajtót nyitva hagyjuk."
+      },
+      {
+        "answerId": "C",
+        "text": "Tiszta liberális álláspont. Csak a végén ne hiányozzanak a kormányból a kisgazdák."
+      },
+      {
+        "answerId": "D",
+        "text": "Időt nyerünk, de a kisgazdák nem szeretik a halogatást."
+      }
+    ]
+  },
+  {
+    "questionId": "fidesz_kiszolas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A szövetségesünk mellett állunk, ez becsület. Csak a kisgazdák ezt nem felejtik."
+      },
+      {
+        "answerId": "B",
+        "text": "Erős vezetőnek látszunk, aki megmondja a határokat. A Fidesz viszont megsértődik."
+      },
+      {
+        "answerId": "C",
+        "text": "Ez a legjobb. Mindkét partner megmarad, és senki nem veszít arcot."
+      },
+      {
+        "answerId": "D",
+        "text": "Hallgatással most nem nyerünk. Mindkét partner azt várja, hogy állást foglaljunk."
+      }
+    ]
+  },
+  {
+    "questionId": "visszalepesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Igazságos és érthető. Így a Fidesz is bízhat bennünk."
+      },
+      {
+        "answerId": "B",
+        "text": "Sok körzetet nyerhetünk, de a Fidesz nem szereti, ha kistestvérként bánunk vele."
+      },
+      {
+        "answerId": "C",
+        "text": "Új partner, új körzetek. A Fidesz figyeli, kivel tárgyalunk."
+      },
+      {
+        "answerId": "D",
+        "text": "Büszke, de magányos döntés. A második fordulót szövetségesek nélkül nehéz megnyerni."
+      }
+    ]
+  },
+  {
+    "questionId": "kis_elvek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Hitelesek vagyunk. A partnerek viszont nehéz tárgyalásra készülnek."
+      },
+      {
+        "answerId": "B",
+        "text": "Ez a legjobb válasz: nem személyekről, hanem munkáról beszélünk."
+      },
+      {
+        "answerId": "C",
+        "text": "Őszinte, de a filozófustól nem ezt várják. Ez úgy hangzik, mint a régi politika."
+      },
+      {
+        "answerId": "D",
+        "text": "Biztonságos. Kicsit kitérő, de nem hibás."
+      }
+    ]
+  },
+  {
+    "questionId": "tolgyessy_arnyekkormany",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nagy lépés. Most már nem kérdés, hogy tudnánk-e kormányozni."
+      },
+      {
+        "answerId": "B",
+        "text": "Okos. A legnagyobb félelem a gazdaság, erre válaszolunk."
+      },
+      {
+        "answerId": "C",
+        "text": "Biztonságos, de a választó arcokat akar látni."
+      },
+      {
+        "answerId": "D",
+        "text": "A partnereknek tetszik, a választónak kevésbé."
+      }
+    ]
+  },
+  {
+    "questionId": "kis_tevevita",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Szép és hiteles. Antall viszont gyakorlatiasabbnak fog tűnni."
+      },
+      {
+        "answerId": "B",
+        "text": "Erős pont. Az MDF ebben kevésbé biztos."
+      },
+      {
+        "answerId": "C",
+        "text": "Ez meglepi Antallt. Nem a filozófust látják, hanem a kormányfőt."
+      },
+      {
+        "answerId": "D",
+        "text": "Fájni fog nekik, de a néző a nyugodtabbat választja."
+      }
+    ]
+  },
+  {
+    "questionId": "tolgyessy_tevevita",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Szakmailag nyersz, de a néző nem jogász."
+      },
+      {
+        "answerId": "B",
+        "text": "Ez az! Antall a múltról beszél, mi a jövőről."
+      },
+      {
+        "answerId": "C",
+        "text": "Jól célzott, de a néző inkább a jövőről hallana."
+      },
+      {
+        "answerId": "D",
+        "text": "Nyugodt és magabiztos. Pont az, amit Antalltól várnának."
+      }
+    ]
+  },
+  {
+    "questionId": "reszvetel",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Lendületes, de a fiatalok a legkevésbé megbízható szavazók."
+      },
+      {
+        "answerId": "B",
+        "text": "Lassú, de így lehet megfordítani egy szoros körzetet."
+      },
+      {
+        "answerId": "C",
+        "text": "Kényes, de matematikailag igaz: nélkülük nehéz nyerni a körzetekben."
+      },
+      {
+        "answerId": "D",
+        "text": "Szép zárás, de a budapesti körzeteinket már szinte megnyertük."
+      }
+    ]
+  },
+  {
+    "questionId": "valasztas_napja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Magabiztos. Ha nyerünk, ez lesz az első kormányfői beszéd."
+      },
+      {
+        "answerId": "B",
+        "text": "Felelős, de a szavazóink győzelmet akartak hallani."
+      },
+      {
+        "answerId": "C",
+        "text": "Méltó szavak. Ezt a beszédet évek múlva is idézni fogják."
+      },
+      {
+        "answerId": "D",
+        "text": "A szövetség képe. A kormányalakításnál ez számítani fog."
+      }
+    ]
+  }
+]

@@ -843,6 +843,7 @@ function checkQuestionConditions(
       [...questions].map(([id, info]) => [id, info.answers] as const),
     ),
     candidateIds: ctx.parties,
+    playerCandidateIds: ctx.playableCandidates,
     eventIds,
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,
@@ -2567,6 +2568,7 @@ function checkCampaignEvents(
   const refs = {
     questions,
     candidateIds: ctx.parties,
+    playerCandidateIds: ctx.playableCandidates,
     eventIds,
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,
@@ -2825,6 +2827,7 @@ function checkPoliticalConfig(
   const refs = {
     questions,
     candidateIds: ctx.parties,
+    playerCandidateIds: ctx.playableCandidates,
     eventIds,
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,
@@ -2985,6 +2988,7 @@ function checkNewspaper(
   const refs = {
     questions,
     candidateIds: ctx.parties,
+    playerCandidateIds: ctx.playableCandidates,
     eventIds: ctx.eventIds,
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,

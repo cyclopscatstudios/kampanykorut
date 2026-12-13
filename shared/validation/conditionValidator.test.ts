@@ -153,6 +153,25 @@ describe("validateCondition", () => {
     ]);
   });
 
+  it("checks a player-candidate condition against the playable candidates", () => {
+    const withPlayable = {
+      ...refs,
+      playerCandidateIds: new Set(["kis_janos"]),
+    };
+    expect(
+      codes(
+        { type: "player-candidate", candidateId: "kis_janos" },
+        withPlayable,
+      ),
+    ).toEqual([]);
+    expect(
+      codes({ type: "player-candidate", candidateId: "vitezy" }, withPlayable),
+    ).toEqual([]);
+    expect(
+      codes({ type: "player-candidate", candidateId: "nobody" }, withPlayable),
+    ).toEqual(["unknown-candidate@/if/candidateId"]);
+  });
+
   it("checks the focus of a focus-selected condition", () => {
     expect(codes({ type: "focus-selected", focusId: "without_kadar" })).toEqual(
       [],

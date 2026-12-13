@@ -32,6 +32,26 @@
           "endResults": "mdf/antall_jozsef/end_results.json",
           "politicalConfig": "mdf/antall_jozsef/political_config.json"
         }
+      },
+      "szdsz": {
+        "kis_janos": {
+          "questions": "szdsz/questions.json",
+          "answerEffect": "szdsz/answer_effects.json",
+          "advisorFeedback": "szdsz/advisor_feedback.json",
+          "advisorFeedbackAssets": "szdsz/advisor_feedback_assets.json",
+          "campaignEvents": "szdsz/campaign_events.json",
+          "endResults": "szdsz/kis_janos/end_results.json",
+          "politicalConfig": "szdsz/political_config.json"
+        },
+        "tolgyessy_peter": {
+          "questions": "szdsz/questions.json",
+          "answerEffect": "szdsz/answer_effects.json",
+          "advisorFeedback": "szdsz/advisor_feedback.json",
+          "advisorFeedbackAssets": "szdsz/advisor_feedback_assets.json",
+          "campaignEvents": "szdsz/campaign_events.json",
+          "endResults": "szdsz/tolgyessy_peter/end_results.json",
+          "politicalConfig": "szdsz/political_config.json"
+        }
       }
     }
   }

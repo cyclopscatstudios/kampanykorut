@@ -9,7 +9,9 @@
   },
   "election": {
     "type": "two-round-mixed",
-    "rules": { "secondRoundTurnoutFactor": 0.85 },
+    "rules": {
+      "secondRoundTurnoutFactor": 0.85
+    },
     "transfers": {
       "fkgp": {
         "mdf": 55,
@@ -72,6 +74,10 @@
     "mdf": {
       "mdf": -4,
       "szdsz": 4
+    },
+    "szdsz": {
+      "szdsz": -0.25,
+      "mdf": 0.25
     }
   },
   "parties": [
@@ -264,6 +270,24 @@
         }
       ],
       "playableCandidates": ["antall_jozsef"]
+    },
+    {
+      "id": "szdsz",
+      "label": "Szabad Demokraták Szövetsége",
+      "description": "A demokratikus ellenzékből, a szamizdat és a Beszélő köréből kinőtt liberális párt. Nem írta alá a kerekasztal-megállapodást, a négyigenes népszavazással megakadályozta, hogy a köztársasági elnököt a választás előtt válasszák meg, és most a Duna-gate leleplezésével vág neki a kampánynak. Erőssége a lendület és a szakértelem, gyengesége, hogy sokan rideg, városi értelmiségi pártnak látják.",
+      "mainCandidates": [
+        {
+          "id": "kis_janos",
+          "label": "Kis János",
+          "description": "Filozófus, a párt elnöke, a szamizdat Beszélő egyik alapítója. A demokratikus ellenzék erkölcsi tekintélye, aki korábban azt mondta, nem lesz hivatásos politikus. Ha őt választod, a kérdés az, hogy a filozófusból lesz-e vezető."
+        },
+        {
+          "id": "tolgyessy_peter",
+          "label": "Tölgyessy Péter",
+          "description": "Alkotmányjogász, az SZDSZ tárgyalója az Ellenzéki Kerekasztalnál és az országos lista vezetője. Szakember politikus, aki a szabályokat is ismeri. Ha őt választod, a kérdés az, hogy a szakértőből lesz-e vezető, akit nemcsak értenek, hanem követnek is."
+        }
+      ],
+      "playableCandidates": ["kis_janos", "tolgyessy_peter"]
     }
   ],
   "electionAssets": [
@@ -277,6 +301,22 @@
         }
       ],
       "party_logo": "/images/1990_rendszervaltas/mdf.webp"
+    },
+    {
+      "id": "szdsz",
+      "candidateAssets": [
+        {
+          "id": "kis_janos",
+          "portrait": "/images/1990_rendszervaltas/kis_janos.webp",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
+        },
+        {
+          "id": "tolgyessy_peter",
+          "portrait": "/images/1990_rendszervaltas/tolgyessy_peter.png",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
+        }
+      ],
+      "party_logo": "/images/1990_rendszervaltas/szdsz_badge.png"
     }
   ]
 }
