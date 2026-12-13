@@ -120,6 +120,7 @@ export type PlayerSide = {
   // The candidate who fronts the campaign after a replace-player-candidate
   // event; candidateId keeps naming the chosen side and its files.
   activeCandidateId?: string;
+  slogan?: string;
 };
 
 export interface CandidateListData {

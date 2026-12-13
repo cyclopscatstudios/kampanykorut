@@ -302,9 +302,18 @@
         "if": {
           "and": [
             {
-              "type": "turn",
-              "min": 8,
-              "max": 21
+              "or": [
+                {
+                  "type": "turn",
+                  "min": 7,
+                  "max": 10
+                },
+                {
+                  "type": "turn",
+                  "min": 13,
+                  "max": 14
+                }
+              ]
             },
             {
               "type": "relation",
@@ -350,8 +359,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 20,
-              "max": 23
+              "min": 23,
+              "max": 24
             },
             {
               "type": "relation",
@@ -389,8 +398,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 16,
-              "max": 17
+              "min": 17,
+              "max": 18
             },
             {
               "type": "relation",
@@ -414,8 +423,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 16,
-              "max": 17
+              "min": 17,
+              "max": 18
             },
             {
               "type": "relation",
@@ -452,7 +461,7 @@
           "and": [
             {
               "type": "turn",
-              "min": 16,
+              "min": 21,
               "max": 22
             },
             {
@@ -492,7 +501,7 @@
           "and": [
             {
               "type": "turn",
-              "min": 18,
+              "min": 19,
               "max": 20
             },
             {
@@ -503,6 +512,13 @@
               "type": "relation",
               "relationId": "fkgp",
               "tone": ["good"]
+            },
+            {
+              "not": {
+                "type": "relation",
+                "relationId": "fidesz",
+                "tone": ["bad"]
+              }
             }
           ]
         },
@@ -524,6 +540,65 @@
       "icon": "/images/1990_rendszervaltas/fkgp_badge.png",
       "major": true
     }
+  },
+  {
+    "id": "plakat",
+    "label": "Elkészül a plakát",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_merjuk.webp"
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_szabadsag.webp"
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_jolet.webp"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "f_tudjuk",
@@ -2346,15 +2421,15 @@
     ]
   },
   {
-    "id": "v_eredmeny_utan_a",
+    "id": "v_masodik_fordulo_terv_a",
     "gameModes": ["strategic"],
-    "label": "Viszonyok: eredmeny_utan A",
+    "label": "Viszonyok: masodik_fordulo_terv A",
     "once": true,
     "conditions": [
       {
         "if": {
           "type": "answer-selected",
-          "questionId": "eredmeny_utan",
+          "questionId": "masodik_fordulo_terv",
           "answerId": "A"
         },
         "effects": [
@@ -2362,59 +2437,53 @@
             "type": "shift-relation",
             "relationId": "tekintely",
             "steps": 1,
-            "description": "Harcos, magabiztos vezető."
+            "description": "Hideg fejjel, számokkal tervezel."
           }
         ]
       }
     ]
   },
   {
-    "id": "v_eredmeny_utan_b",
+    "id": "v_masodik_fordulo_terv_b",
     "gameModes": ["strategic"],
-    "label": "Viszonyok: eredmeny_utan B",
+    "label": "Viszonyok: masodik_fordulo_terv B",
     "once": true,
     "conditions": [
       {
         "if": {
           "type": "answer-selected",
-          "questionId": "eredmeny_utan",
+          "questionId": "masodik_fordulo_terv",
           "answerId": "B"
-        },
-        "effects": [
-          {
-            "type": "shift-relation",
-            "relationId": "mdf",
-            "steps": 1,
-            "description": "Az MDF értékeli a gesztust."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "tekintely",
-            "steps": 1,
-            "description": "Higgadt, államférfiúi gesztus."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "v_eredmeny_utan_d",
-    "gameModes": ["strategic"],
-    "label": "Viszonyok: eredmeny_utan D",
-    "once": true,
-    "conditions": [
-      {
-        "if": {
-          "type": "answer-selected",
-          "questionId": "eredmeny_utan",
-          "answerId": "D"
         },
         "effects": [
           {
             "type": "shift-relation",
             "relationId": "fidesz",
             "steps": 1,
-            "description": "Közös táborként léptek fel."
+            "description": "A Fidesz látja, hogy számíthat rád."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_masodik_fordulo_terv_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: masodik_fordulo_terv C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "masodik_fordulo_terv",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Végre a falvakban is ott vagytok."
           }
         ]
       }

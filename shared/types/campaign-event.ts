@@ -37,6 +37,12 @@ export interface ReplacePlayerCandidateEffect {
   candidateId: string;
 }
 
+// Swaps the slogan image shown beside the player's portrait.
+export interface SetSloganEffect {
+  type: "set-slogan";
+  slogan: string;
+}
+
 export interface SetRelationEffect extends RelationStanding {
   type: "set-relation";
   relationId: string;
@@ -58,6 +64,7 @@ export type CampaignEventEffect =
       | WithdrawDistrictCandidatesEffect
       | SplitPartyEffect
       | ReplacePlayerCandidateEffect
+      | SetSloganEffect
       | RelationEffect
     ) &
       GameModeScoped);

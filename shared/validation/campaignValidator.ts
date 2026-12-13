@@ -2188,6 +2188,7 @@ const EVENT_ONLY_EFFECT_TYPES = new Set([
   "withdraw-district-candidates",
   "split-party",
   "replace-player-candidate",
+  "set-slogan",
   "shift-relation",
   "set-relation",
 ]);
@@ -2264,6 +2265,19 @@ function checkEventEffects(
           `${effectPath}/description`,
           "description must be a non-empty string",
         );
+      }
+    } else if (isObject(effect) && effect.type === "set-slogan") {
+      if (typeof effect.slogan !== "string" || !effect.slogan) {
+        report(
+          ctx,
+          "error",
+          "effect-invalid",
+          file,
+          `${effectPath}/slogan`,
+          "slogan must be an image path",
+        );
+      } else {
+        checkPublicAsset(ctx, file, `${effectPath}/slogan`, effect.slogan);
       }
     } else if (isObject(effect) && effect.type === "set-relation") {
       checkRelationId(ctx, file, effectPath, effect);

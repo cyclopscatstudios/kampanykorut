@@ -438,25 +438,25 @@
     ]
   },
   {
-    "id": "eredmeny_utan",
-    "title": "Az első forduló után",
-    "question": "Lezárult az első forduló. Az MDF a listán előttetek végzett, de a körzetek többségében második forduló lesz. Mit mondasz az eredményről?",
+    "id": "masodik_fordulo_terv",
+    "title": "Erőforrások a második fordulóra",
+    "question": "Lezárult az első forduló. A körzetek többségében második forduló lesz, de a pénz és az aktivisták ideje véges. Hová teszed a kampány erejét a következő két hétben?",
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Kimondod: a második forduló még fordíthat, minden körzet nyitott."
+        "label": "A szoros körzetekbe küldöd az aktivistákat és a pénzt."
       },
       {
         "id": "B",
-        "label": "Elismered az MDF eredményét, és sportszerű versenyt ígérsz."
+        "label": "A Fidesz jelöltjeit is támogatod, ahol ők állnak jobban."
       },
       {
         "id": "C",
-        "label": "Az alacsony részvételt hangsúlyozod: a csendes többség még nem szavazott."
+        "label": "A vidéki körzetekre koncentrálsz, ahol még fordítani lehet."
       },
       {
         "id": "D",
-        "label": "A Fidesszel közös eredményt mutatod: együtt többen vagytok."
+        "label": "Budapest megtartására koncentrálsz."
       }
     ],
     "round": 2

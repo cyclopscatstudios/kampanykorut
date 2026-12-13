@@ -378,23 +378,23 @@
     ]
   },
   {
-    "questionId": "eredmeny_utan",
+    "questionId": "masodik_fordulo_terv",
     "answers": [
       {
         "answerId": "A",
-        "text": "Ez kell most. Ha mi nem hiszünk benne, a választó sem fog."
+        "text": "Ez a legokosabb: ahol pár száz szavazat dönt, ott minden aktivista számít."
       },
       {
         "answerId": "B",
-        "text": "Elegáns. Csak nehogy a szavazóink azt higgyék, már feladtuk."
+        "text": "Nagyvonalú. A Fidesz meghálálja, és a közös tábor erősebb lesz."
       },
       {
         "answerId": "C",
-        "text": "Igaz, de magyarázkodásnak is hallatszik."
+        "text": "Nehéz terep, de a második fordulót ott lehet megnyerni."
       },
       {
         "answerId": "D",
-        "text": "A szövetség most fontosabb, mint valaha. A fiataloknak ez tetszik."
+        "text": "A biztosat őrizzük. Csak Budapestből nem lesz kormány."
       }
     ]
   },

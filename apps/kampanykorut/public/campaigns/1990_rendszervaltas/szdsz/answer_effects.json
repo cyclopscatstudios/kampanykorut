@@ -927,7 +927,7 @@
     ]
   },
   {
-    "id": "eredmeny_utan",
+    "id": "masodik_fordulo_terv",
     "answers": [
       {
         "id": "A",
@@ -946,8 +946,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 0.1,
-              "mdf": 0.1
+              "szdsz": 0.2,
+              "fidesz": 0.2
             }
           }
         ]
@@ -958,7 +958,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 0.2
+              "szdsz": 0.2,
+              "fkgp": -0.1
             }
           }
         ]
@@ -969,8 +970,7 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 0.2,
-              "fidesz": 0.2
+              "szdsz": 0.2
             }
           }
         ]

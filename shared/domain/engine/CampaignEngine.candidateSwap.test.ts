@@ -177,3 +177,54 @@ describe("player candidate replacement", () => {
     });
   });
 });
+
+describe("slogan swap", () => {
+  const sloganEvent: CampaignEvent = {
+    id: "poster",
+    once: true,
+    conditions: [
+      {
+        if: { type: "answer-selected", questionId: "q1", answerId: "A" },
+        effects: [{ type: "set-slogan", slogan: "/images/poster.webp" }],
+      },
+    ],
+  };
+
+  it("sets the player's slogan and drops it on a restart", () => {
+    const engine = new CampaignEngine(
+      districts,
+      questions,
+      [],
+      container.resolve(ResultModifier),
+      container.resolve(EffectApplier),
+      container.resolve(MandateCalculator),
+      container.resolve(PollsterEngine),
+      container.resolve(MayoralResultCalculator),
+      container.resolve(CampaignEventEngine),
+      container.resolve(CandidateWithdrawalTransformer),
+      undefined,
+      undefined,
+      [sloganEvent],
+    );
+    const initial = {
+      ...engine.createInitialState("1957", null, config),
+      playerSide: { partyId: "mszmp", candidateId: "nagy" },
+    };
+
+    const next = engine.processTurn(initial, decision, [], settings, config);
+    expect(next.playerSide?.slogan).toBe("/images/poster.webp");
+
+    const restarted = engine.createInitialState(
+      "1957",
+      {
+        activeCampaignId: "1957",
+        playerSide: next.playerSide,
+        turn: 0,
+        isEnded: false,
+        isBaseResultsAlreadyApplied: false,
+      },
+      config,
+    );
+    expect(restarted.playerSide?.slogan).toBeUndefined();
+  });
+});
