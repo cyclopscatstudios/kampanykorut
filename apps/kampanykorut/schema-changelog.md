@@ -1,5 +1,12 @@
 # Campaign Schema Changelog
 
+## 1.3.0
+
+Backwards-compatible additions for two-round alliances:
+
+- `political_config.json` relations: optional `pact: { against: "<partyId>", when?: Condition }`. In strategic mode the player and the relation's party give way to each other in the run-offs the rival also reached.
+- New `{ "type": "list-threshold", "partyId": "<id>", "passed": boolean }` condition.
+
 ## 1.2.0
 
 Backwards-compatible addition for mid-campaign candidate swaps:

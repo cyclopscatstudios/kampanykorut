@@ -338,6 +338,16 @@ function check(
     case "coalition-partner":
       checkCandidate(condition.partyId, refs, `${path}/partyId`, issue);
       return;
+    case "list-threshold":
+      checkCandidate(condition.partyId, refs, `${path}/partyId`, issue);
+      if (typeof condition.passed !== "boolean") {
+        issue(
+          "condition-invalid",
+          `${path}/passed`,
+          "passed must be a boolean",
+        );
+      }
+      return;
     case "game-mode":
       if (
         typeof condition.mode !== "string" ||

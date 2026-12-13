@@ -83,7 +83,8 @@
     "announcement": {
       "title": "Lemond a belügyminiszter",
       "body": "A Duna-gate után Horváth István belügyminiszter január 23-án lemond. A botrányt az SZDSZ robbantotta ki, a mérések szerint egyelőre ők nyernek a legtöbbet.",
-      "icon": "eye-slash-fill",
+      "imageUri": "/images/1990_rendszervaltas/horvath_istvan_lemond.png",
+      "icon": "/images/1990_rendszervaltas/horvath_istvan_badge.png",
       "major": true
     }
   },
@@ -114,7 +115,7 @@
       "title": "Fekete március",
       "body": "Március 19–20-án magyarellenes támadások és utcai összecsapások törnek ki Marosvásárhelyen, Sütő András írót súlyosan bántalmazzák. A határon túli magyarok ügye a kampány egyik fő témája lesz.",
       "imageUri": "/images/1990_rendszervaltas/fekete_marcius.webp",
-      "icon": "exclamation-triangle-fill",
+      "icon": "/images/1990_rendszervaltas/fekete_marcius_badge.png",
       "major": true
     }
   },
@@ -202,6 +203,7 @@
     "announcement": {
       "title": "Apák és fiúk",
       "body": "A két forduló között a Magyar Fórum közli az „Apák és fiúk” című írást, amely SZDSZ-es vezetőket és családi hátterüket támadja. A lapot Csurka István szerkeszti. Az ügy a második forduló egyik fő témája lesz.",
+      "imageUri": "/images/1990_rendszervaltas/apak_es_fiuk.png",
       "icon": "newspaper",
       "major": true
     }
@@ -414,12 +416,6 @@
             "relationId": "kdnp",
             "steps": 1,
             "description": "A keresztény értékek a programod élén állnak."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "A program a családot és az egyházat teszi előre."
           }
         ]
       }
@@ -1045,6 +1041,120 @@
     ]
   },
   {
+    "id": "v_szdsz_ultimatum_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "csurka",
+            "tone": "bad",
+            "label": "Kizárva",
+            "description": "Kizártad Csurka Istvánt, hívei közül sokan otthon maradnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Az SZDSZ marad az alkuban."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szdsz_ultimatum_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "szdsz",
+            "tone": "bad",
+            "label": "Kilépett az alkuból",
+            "description": "Az SZDSZ kilépett a közös alkuból."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 2,
+            "description": "Kiálltál Csurka mellett."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szdsz_ultimatum_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "szdsz",
+            "tone": "bad",
+            "label": "Kilépett az alkuból",
+            "description": "Az SZDSZ kevesli az elhatárolódást, és kilép az alkuból."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "Csurka szerint cserben hagytad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szdsz_ultimatum_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szdsz_ultimatum D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szdsz_ultimatum",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "szdsz",
+            "tone": "bad",
+            "label": "Kilépett az alkuból",
+            "description": "Az SZDSZ szerint csak húzod az időt, és kilép az alkuból."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "v_szovetsegesek_b",
     "gameModes": ["strategic"],
     "label": "Viszonyok: szovetsegesek B",
@@ -1068,12 +1178,6 @@
             "relationId": "fkgp",
             "steps": -2,
             "description": "A földek visszaadását elutasítottad."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az egyházi ügyek rendezését vállaltad."
           }
         ]
       }
@@ -1103,12 +1207,6 @@
             "relationId": "kdnp",
             "steps": 1,
             "description": "Minden feltételt elfogadtál."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az egyházi ügyek rendezését vállaltad."
           }
         ]
       }
@@ -1380,12 +1478,6 @@
             "relationId": "kdnp",
             "steps": 1,
             "description": "A templomba járókat külön megkeresed."
-          },
-          {
-            "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az aktivisták a templomok előtt is ott vannak."
           }
         ]
       }
@@ -1588,12 +1680,6 @@
           },
           {
             "type": "shift-relation",
-            "relationId": "egyhazak",
-            "steps": 1,
-            "description": "Az egyházi ügyek a közös program részei."
-          },
-          {
-            "type": "shift-relation",
             "relationId": "szdsz",
             "steps": -1,
             "description": "Az SZDSZ szerint az MDF a vidéki múltba fordul."
@@ -1629,16 +1715,18 @@
             "description": "Közeledtek egymáshoz."
           },
           {
-            "type": "shift-relation",
+            "type": "set-relation",
             "relationId": "fkgp",
-            "steps": -2,
-            "description": "A kisgazdák árulást emlegetnek."
+            "tone": "bad",
+            "label": "Szakítás",
+            "description": "A kisgazdák árulásnak tartják, és szakítanak."
           },
           {
-            "type": "shift-relation",
+            "type": "set-relation",
             "relationId": "kdnp",
-            "steps": -2,
-            "description": "A KDNP nem érti, miért a liberálisok."
+            "tone": "bad",
+            "label": "Elfordult",
+            "description": "A KDNP nem érti, miért a liberálisok, és elfordul."
           },
           {
             "type": "shift-relation",
@@ -1657,7 +1745,7 @@
             "params": {
               "mdf": 0.4,
               "szdsz": -0.2,
-              "mszp": -0.3,
+              "mszp": -2,
               "fkgp": 0.2,
               "kdnp": 0.1
             }
@@ -1791,13 +1879,13 @@
           {
             "type": "shift-relation",
             "relationId": "fkgp",
-            "steps": 1,
+            "steps": 3,
             "description": "A kisgazdák újra számítanak rá."
           },
           {
             "type": "shift-relation",
             "relationId": "kdnp",
-            "steps": 1,
+            "steps": 3,
             "description": "A KDNP újra számít rá."
           },
           {
@@ -1891,7 +1979,7 @@
             "params": {
               "mdf": 0.6,
               "szdsz": 0.2,
-              "mszp": -0.6
+              "mszp": -3.5
             }
           },
           {
@@ -1906,7 +1994,8 @@
     "announcement": {
       "title": "Megnyílnak az akták",
       "body": "Az MDF és az SZDSZ közösen követeli a III/III-as akták nyilvánosságát. Napról napra újabb nevek kerülnek elő, az MSZP védekezésre kényszerül.",
-      "icon": "folder2-open",
+      "imageUri": "/images/1990_rendszervaltas/ugynokaktak.png",
+      "icon": "/images/1990_rendszervaltas/nyitott_aktak_badge.png",
       "major": true
     }
   },
@@ -1925,7 +2014,7 @@
             },
             {
               "type": "relation",
-              "relationId": "egyhazak",
+              "relationId": "kdnp",
               "tone": ["good"]
             }
           ]
@@ -1986,7 +2075,8 @@
     ],
     "announcement": {
       "title": "Nyugati elismerés",
-      "body": "Bonnban és Washingtonban is elismerően beszélnek Antall Józsefről. A nyugati lapok szerint az MDF a kiszámítható átmenet pártja.",
+      "body": "Bécsben és Washingtonban is elismerően beszélnek Antall Józsefről. A nyugati lapok szerint az MDF a kiszámítható átmenet pártja.",
+      "imageUri": "/images/1990_rendszervaltas/nyugati_elismeres.png",
       "icon": "globe-americas"
     }
   },
@@ -2277,7 +2367,56 @@
     "announcement": {
       "title": "Közös program a rendszerváltásért",
       "body": "Antall József és Kis János együtt mutatja be a két párt közös kormányprogramját. A szavazók szerint így a régi rendszer végleg eltűnik.",
+      "imageUri": "/images/1990_rendszervaltas/antall_kis.png",
       "icon": "file-earmark-text",
+      "major": true
+    }
+  },
+  {
+    "id": "mszp_kiesik",
+    "gameModes": ["strategic"],
+    "label": "Az MSZP a küszöb alatt",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            {
+              "type": "list-threshold",
+              "partyId": "mszp",
+              "passed": false
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Együtt szorítottátok ki az állampárt utódját."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -2,
+            "description": "Az MSZP listája nem jutott be."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Az MSZP a küszöb alatt",
+      "body": "Az MSZP országos listája nem érte el a 4 százalékot. Ha az MDF és az SZDSZ a második fordulóban is kitart egymás mellett, az állampárt utódja kiszorul a parlamentből.",
+      "imageUri": "/images/1990_rendszervaltas/mszp_esemeny.png",
+      "icon": "door-closed-fill",
       "major": true
     }
   }

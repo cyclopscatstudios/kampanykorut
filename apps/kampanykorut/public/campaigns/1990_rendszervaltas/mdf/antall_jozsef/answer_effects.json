@@ -1075,6 +1075,71 @@
     ]
   },
   {
+    "id": "szdsz_ultimatum",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.8,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.03
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "szovetsegesek",
     "answers": [
       {

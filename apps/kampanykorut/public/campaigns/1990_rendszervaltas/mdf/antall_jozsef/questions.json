@@ -390,7 +390,62 @@
         "label": "Visszatámadsz: az SZDSZ kampányának durva hangjait gyűjted össze és teszed közzé."
       }
     ],
-    "round": 2
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "and": [
+          {
+            "type": "focus-selected",
+            "focusId": "nagykoalicio"
+          },
+          {
+            "not": {
+              "type": "event-triggered",
+              "eventId": "csurka_kivalik"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "szdsz_ultimatum",
+    "title": "Az SZDSZ ultimátuma",
+    "question": "Megjelent az „Apák és fiúk”. Az SZDSZ vezetői szerint az írás uszító, és amíg Csurka István az MDF-ben marad, kilépnek a közös alkuból. Nélkülük nincs kivel kormányt alakítanod, a kisgazdák és a KDNP már elfordultak tőled. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kizárod Csurkát a pártból."
+      },
+      {
+        "id": "B",
+        "label": "Kiállsz Csurka mellett: a lapját ő szerkeszti, nem a párt."
+      },
+      {
+        "id": "C",
+        "label": "Elhatárolódsz az írástól, de Csurka a pártban marad."
+      },
+      {
+        "id": "D",
+        "label": "Időt kérsz: Csurka sorsáról a választás után dönt a párt."
+      }
+    ],
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "and": [
+        {
+          "type": "focus-selected",
+          "focusId": "nagykoalicio"
+        },
+        {
+          "not": {
+            "type": "event-triggered",
+            "eventId": "csurka_kivalik"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "szovetsegesek",

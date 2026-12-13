@@ -1115,6 +1115,23 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("checks relation pacts", () => {
+      const check = (relation: object) =>
+        codes(validate(withPolitical(relationConfig(relation))));
+      expect(
+        check({
+          partyId: "party_b",
+          pact: { against: "party_a", when: { type: "turn", min: 1 } },
+        }),
+      ).toEqual([]);
+      expect(
+        check({ partyId: "party_b", pact: { against: "party_b" } }),
+      ).toEqual(["error:relation-invalid"]);
+      expect(check({ pact: { against: "party_a" } })).toEqual([
+        "error:relation-invalid",
+      ]);
+    });
+
     const relationConfig = (relation: object) => ({
       gameMode: "strategic",
       relationGroups: [{ id: "party", title: "Párton belül" }],

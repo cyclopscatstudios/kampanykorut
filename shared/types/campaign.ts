@@ -69,6 +69,8 @@ export interface SecondRoundDeal {
   accepted: boolean;
   theirs: DistrictWithdrawal[];
   ours: DistrictWithdrawal[];
+  // Agreed before the bargaining through a relation pact.
+  pact?: boolean;
 }
 
 // "dormant": a party that only enters the race through a split-party event.

@@ -1,3 +1,7 @@
+import {
+  type Answers,
+  createConditionCheck,
+} from "@shared/domain/conditions/ConditionCheck";
 import { createConditionContext } from "@shared/domain/conditions/ConditionContext";
 import {
   countEligibleQuestions,
@@ -31,6 +35,7 @@ import {
   getBargainingTransfers,
   getDealChance,
   getInitialTwoRoundState,
+  getPactDeals,
   getSecondRoundTransfers,
   isDealPartner,
 } from "@shared/domain/results/TwoRound";
@@ -219,6 +224,7 @@ export class CampaignEngine {
           startState,
           position,
           electionConfig as ElectionConfig,
+          [],
         )
       : {
           ...startState,
@@ -347,7 +353,7 @@ export class CampaignEngine {
       this.getQuestionCursor(state) + 1,
     );
     const session = this.isFirstRoundOver(afterEvents, position)
-      ? this.closeFirstRound(afterEvents, position, electionConfig)
+      ? this.closeFirstRound(afterEvents, position, electionConfig, answers)
       : this.settle(
           afterEvents,
           position,
@@ -424,6 +430,29 @@ export class CampaignEngine {
         ? this.politicalConfig?.relations
         : undefined,
     );
+  }
+
+  private getPactDeals(
+    state: CampaignState,
+    answers: Answers,
+    electionConfig: ElectionConfig,
+  ): SecondRoundDeal[] {
+    const player = state.playerSide?.partyId;
+    if (!player || this.getGameMode(state) !== "strategic") return [];
+    const holds = createConditionCheck(
+      state,
+      answers,
+      electionConfig,
+      this.relations,
+      "strategic",
+    );
+    const pacts = (this.politicalConfig?.relations ?? []).flatMap(
+      ({ partyId, pact }) =>
+        partyId && pact && (!pact.when || holds(pact.when))
+          ? [{ partyId, against: pact.against }]
+          : [],
+    );
+    return getPactDeals(state.results, player, pacts);
   }
 
   proposeDeal(
@@ -549,8 +578,9 @@ export class CampaignEngine {
     state: CampaignState,
     position: ReturnType<CampaignEngine["getQuestionPosition"]>,
     electionConfig: ElectionConfig,
+    answers: Answers,
   ): CampaignState {
-    const twoRound = {
+    const firstRound = {
       round: 1 as const,
       awaitingSecondRound: true,
       firstRound: {
@@ -560,17 +590,24 @@ export class CampaignEngine {
       },
       withdrawals: [],
     };
+    const calculated = this.calculateResults(
+      state.candidateListData,
+      state.partyListData,
+      electionConfig,
+      state.partyListVotes,
+      getInactiveCandidateIds(state),
+      firstRound,
+    );
+    const deals = this.getPactDeals(
+      { ...state, ...calculated },
+      answers,
+      electionConfig,
+    );
+    const twoRound = deals.length ? { ...firstRound, deals } : firstRound;
     return {
       ...state,
       twoRound,
-      ...this.calculateResults(
-        state.candidateListData,
-        state.partyListData,
-        electionConfig,
-        state.partyListVotes,
-        getInactiveCandidateIds(state),
-        twoRound,
-      ),
+      ...calculated,
       currentQuestion: undefined,
       answerEffects: undefined,
       questionCursor: position.questionCursor,

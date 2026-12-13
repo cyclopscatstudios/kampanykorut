@@ -310,7 +310,10 @@
       "requiredHint": "Decide on the Political situation page where you take the party, then you can move on.",
       "availableFrom": "You can choose a direction from turn {{turn}}.",
       "requiredBefore": "Choose a direction before turn {{turn}}, or you cannot move on.",
-      "open": "Choose a focus"
+      "open": "Choose a focus",
+      "pendingOn": "Depends on your choice in “{{branch}}”",
+      "pendingAfter": "After {{focus}}",
+      "pendingCount": "{{count}} new directions open"
     },
     "relations": {
       "new": "New"
@@ -664,6 +667,7 @@
     "finish": "Close the bargaining",
     "accepted": "Deal agreed",
     "rejected": "Turned down",
+    "pact": "Electoral pact",
     "noPartners": "None of your second-round rivals is a close party.",
     "firstRound": "First round",
     "bargainSubtitle": "Candidates can withdraw before the second round; nobody can take their place.",
@@ -737,8 +741,10 @@
       "canAsk": "You could also ask for",
       "canGive": "You could give in return",
       "stampAccepted": "Deal",
+      "stampPact": "Pact",
       "stampRejected": "Refused",
       "line": {
+        "pact": "The pact holds: wherever the common rival is still running, whoever trails steps aside.",
         "empty": "How can we help? Put what you want on the table.",
         "eager": "That's a fair offer. Shall we shake on it?",
         "leaning": "Worth considering… but what do we get in return?",

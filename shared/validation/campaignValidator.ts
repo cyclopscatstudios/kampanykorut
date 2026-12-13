@@ -2832,6 +2832,7 @@ function checkPoliticalConfig(
   };
   checkCoalition(ctx, file, data, refs);
   checkEpilogues(ctx, file, data, refs);
+  checkRelationPacts(ctx, file, data, refs);
   if (data.focuses === undefined) {
     return;
   }
@@ -3287,6 +3288,38 @@ function checkRelationStanding(
       );
     }
   }
+}
+
+function checkRelationPacts(
+  ctx: Context,
+  file: string,
+  data: Json,
+  refs: ConditionRefs,
+) {
+  if (!Array.isArray(data.relations)) return;
+  data.relations.forEach((relation, index) => {
+    if (!isObject(relation) || relation.pact === undefined) return;
+    const path = `/relations/${index}/pact`;
+    const pact = relation.pact;
+    if (
+      !isObject(pact) ||
+      typeof pact.against !== "string" ||
+      !ctx.parties.has(pact.against) ||
+      pact.against === relation.partyId ||
+      relation.partyId === undefined
+    ) {
+      report(
+        ctx,
+        "error",
+        "relation-invalid",
+        file,
+        path,
+        "pact needs a partyId on the relation and another known party in against",
+      );
+      return;
+    }
+    checkConditionField(ctx, file, pact.when, refs, `${path}/when`);
+  });
 }
 
 function checkRelations(ctx: Context, file: string, data: Json) {
