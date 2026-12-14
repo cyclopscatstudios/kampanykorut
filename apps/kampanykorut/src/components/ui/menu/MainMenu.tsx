@@ -3,7 +3,8 @@ import { MenuItemId } from "@shared/types";
 import { MenuList, Text } from "@shared/ui";
 import { Button } from "@shared/ui/Button";
 import { Tooltip } from "@shared/ui/Tooltip";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLoaderData, useNavigate } from "react-router";
 import logo from "../../../../../../brand-assets/svg/logo-stacked-dark.svg";
 import { buildInfo } from "../../../buildInfo";
@@ -14,8 +15,12 @@ import { ContactLinks } from "./ContactLinks";
 
 export function MainMenu() {
   const [openBugReporter, setOpenBugReporter] = useState(false);
-  const { quotes } = useLoaderData();
-  const [shuffledQuotes] = useState(() => shuffle(quotes));
+  const quotesByLang = useLoaderData();
+  const { i18n } = useTranslation();
+  const shuffledQuotes = useMemo(
+    () => shuffle(quotesByLang[i18n.language] ?? quotesByLang.en),
+    [quotesByLang, i18n.language],
+  );
   const [quoteIndex, setQuoteIndex] = useState(0);
   const newGame = useTranslateLang("mainMenu.newGame");
   const loadGame = useTranslateLang("mainMenu.loadGame");
