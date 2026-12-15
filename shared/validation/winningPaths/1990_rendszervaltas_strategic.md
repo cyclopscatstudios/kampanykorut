@@ -63,19 +63,19 @@ Az út neve az ág, amelyre a játék a fordulóponton fut. A `*` jelű fókusz 
 
 | Út                                                                 | Partner                    | Válaszok                       |
 | ------------------------------------------------------------------ | -------------------------- | ------------------------------ |
-| Tudjuk → Valódi rendszerváltás → Liberális blokk → Árnyékkormány   | Vörös Vince + Orbán Viktor | `BAADA BABCD ADAAA ACBCC ABBA` |
+| Tudjuk → Valódi rendszerváltás → Liberális blokk → Árnyékkormány   | Vörös Vince + Orbán Viktor | `BBADB DABCD ABAAA BCBCC ABBA` |
 | Tudjuk → Valódi rendszerváltás → Liberális blokk → Vidéki körút    | Vörös Vince + Orbán Viktor | `BBBBA BABCD ADAAB ACACA ABBA` |
 | Tudjuk → Valódi rendszerváltás → Polgári híd → Árnyékkormány       | Vörös Vince + Orbán Viktor | `BABDA BABCD ADAAA ACBCC ABBA` |
 | Tudjuk → Valódi rendszerváltás → Polgári híd → Vidéki körút        | Vörös Vince + Orbán Viktor | `BABDA BABCD ADAAB ACBCC ABBA` |
-| Tudjuk → Nincs boszorkányüldözés → Liberális blokk → Árnyékkormány | Vörös Vince + Orbán Viktor | `BABDB DABCD BDAAC ACBCC ABBA` |
+| Tudjuk → Nincs boszorkányüldözés → Liberális blokk → Árnyékkormány | Vörös Vince + Orbán Viktor | `BABDB DABCD BDAAC BCBCC ABBA` |
 | Tudjuk → Nincs boszorkányüldözés → Liberális blokk → Vidéki körút  | Vörös Vince + Orbán Viktor | `BABDA DABCD BDAAB ACACA ABBA` |
 | Tudjuk → Nincs boszorkányüldözés → Polgári híd → Árnyékkormány     | Vörös Vince + Orbán Viktor | `BBBDA BABCD BDAAA ACBCC ABBA` |
 | Tudjuk → Nincs boszorkányüldözés → Polgári híd → Vidéki körút      | Vörös Vince + Orbán Viktor | `BABDA BABCD BDAAB ACBCC ABBA` |
-| Merjük → Valódi rendszerváltás → Liberális blokk → Árnyékkormány   | Vörös Vince + Orbán Viktor | `BBBBA BBBCD ADAAD ACBCC ABBA` |
+| Merjük → Valódi rendszerváltás → Liberális blokk → Árnyékkormány   | Vörös Vince + Orbán Viktor | `BBBBB BBBCD ADAAD BCBCC ABBA` |
 | Merjük → Valódi rendszerváltás → Liberális blokk → Vidéki körút    | Vörös Vince + Orbán Viktor | `BBBDB BBBCD ADAAB ACACA ABBA` |
 | Merjük → Valódi rendszerváltás → Polgári híd → Árnyékkormány       | Vörös Vince + Orbán Viktor | `BABDA BBBCD ADAAA ACBCC ABBA` |
 | Merjük → Valódi rendszerváltás → Polgári híd → Vidéki körút        | Vörös Vince + Orbán Viktor | `BABDA BBBCD ADAAB ACBCC ABBA` |
-| Merjük → Nincs boszorkányüldözés → Liberális blokk → Árnyékkormány | Vörös Vince + Orbán Viktor | `BBBDB BBBCD BDDAD ACBCC ABBA` |
+| Merjük → Nincs boszorkányüldözés → Liberális blokk → Árnyékkormány | Vörös Vince + Orbán Viktor | `BBBDB BBBCD BDDAD BCBCC ABBA` |
 | Merjük → Nincs boszorkányüldözés → Liberális blokk → Vidéki körút  | Vörös Vince + Orbán Viktor | `BABBA BBBCD BDAAB ACACA ABBA` |
 | Merjük → Nincs boszorkányüldözés → Polgári híd → Árnyékkormány     | Vörös Vince + Orbán Viktor | `BABDA BBBCD BDAAA ACBCC ABBA` |
 | Merjük → Nincs boszorkányüldözés → Polgári híd → Vidéki körút      | Vörös Vince + Orbán Viktor | `BABDA BBBCD BDAAB ACBCC ABBA` |

@@ -120,8 +120,13 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "jeloltallitas",
-            "answerId": "C"
+            "questionId": "masodik_fordulo_terv",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "fidesz_kiszolas",
+            "answerId": "A"
           },
           {
             "type": "answer-selected",
@@ -185,18 +190,9 @@
       "summary": "A falvakban dől el",
       "description": "A második fordulót a vidéki körzetek döntik el. Menj el oda, ahol még idegennek látnak.",
       "completeWhen": {
-        "or": [
-          {
-            "type": "answer-selected",
-            "questionId": "reszvetel",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "elso_fordulo",
-            "answerId": "B"
-          }
-        ]
+        "type": "answer-selected",
+        "questionId": "reszvetel",
+        "answerId": "B"
       }
     }
   ],
