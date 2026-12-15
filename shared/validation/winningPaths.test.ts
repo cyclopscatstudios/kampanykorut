@@ -4,8 +4,8 @@ import { format } from "prettier";
 import { describe, expect, it } from "vitest";
 import {
   describeGovernments,
-  FOCUS_TIMINGS,
   expectedFocusStatus,
+  FOCUS_TIMINGS,
   improveLine,
   isWinning,
   loadSide,
