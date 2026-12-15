@@ -2724,6 +2724,110 @@
     ]
   },
   {
+    "id": "v_kozos_program_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 2,
+            "description": "A Fidesz a magáénak érzi a közös programot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz fiataljai helyet kapnak az árnyékkormányban."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Csapatot építesz, és te vezeted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint a kisebbik partner szerepét szánod nekik."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kimondtad, ki vezeti a kormányt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint a blokk csak papíron létezik."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "v_fidesz_kiszolas_a",
     "gameModes": ["strategic"],
     "label": "Viszonyok: fidesz_kiszolas A",
@@ -3655,6 +3759,11 @@
             },
             {
               "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "kozos_program",
+                  "answerId": "A"
+                },
                 {
                   "type": "answer-selected",
                   "questionId": "masodik_fordulo_terv",

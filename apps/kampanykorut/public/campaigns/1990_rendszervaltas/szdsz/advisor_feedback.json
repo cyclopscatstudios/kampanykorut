@@ -441,6 +441,27 @@
     ]
   },
   {
+    "questionId": "kozos_program",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Végre látszik, hogy ez nem alkalmi szövetség. A Fidesz is a magáénak érzi a programot."
+      },
+      {
+        "answerId": "B",
+        "text": "Jó húzás: a fiatalok bent vannak, a csapat erősebb, és mi tartjuk a kezünkben a kormányt."
+      },
+      {
+        "answerId": "C",
+        "text": "Világos beszéd, a választó tudja, ki lesz a miniszterelnök. Orbánék viszont nem fognak örülni."
+      },
+      {
+        "answerId": "D",
+        "text": "Így mindenki megtartja az arcát, de a választó nem látja, hogy együtt kormányoznánk."
+      }
+    ]
+  },
+  {
     "questionId": "fidesz_kiszolas",
     "answers": [
       {

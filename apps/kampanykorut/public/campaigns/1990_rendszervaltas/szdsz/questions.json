@@ -507,6 +507,40 @@
         "label": "A választás utánra halasztod a tárgyalást."
       }
     ],
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "liberalis_blokk"
+      }
+    }
+  },
+  {
+    "id": "kozos_program",
+    "title": "Közös program",
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "liberalis_blokk"
+    },
+    "question": "A liberális blokk komolyra fordul: a Fidesz vezetői közös kormányprogramot javasolnak, de féltik a saját arculatukat. A kisgazdák nélkül csak együtt lehet többségetek. Mit ajánlasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös kormányprogramot írtok, és együtt mutatjátok be."
+      },
+      {
+        "id": "B",
+        "label": "A Fidesz fiatal szakértőit is bevonod az árnyékkormányba."
+      },
+      {
+        "id": "C",
+        "label": "Megállapodtok, de a miniszterelnök-jelölt az SZDSZ-é."
+      },
+      {
+        "id": "D",
+        "label": "Laza szövetség marad: mindenki a saját programjával kampányol."
+      }
+    ],
     "round": 2
   },
   {
@@ -560,7 +594,7 @@
   {
     "id": "kis_elvek",
     "title": "Elvek vagy alku",
-    "question": "A koalíciós találgatások idején egy újságíró megkérdezi: meddig mehet el az SZDSZ a kormányért? Engedne-e az elveiből egy kisgazda vagy fideszes partner kedvéért?",
+    "question": "A koalíciós találgatások idején egy újságíró megkérdezi: meddig mehet el az SZDSZ a kormányért? Engedne-e az elveiből egy koalíciós partner kedvéért?",
     "possibleAnswers": [
       {
         "id": "A",

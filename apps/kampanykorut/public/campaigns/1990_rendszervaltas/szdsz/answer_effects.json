@@ -1075,6 +1075,50 @@
     ]
   },
   {
+    "id": "kozos_program",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.1,
+              "fidesz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "fidesz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": []
+      }
+    ]
+  },
+  {
     "id": "fidesz_kiszolas",
     "answers": [
       {

@@ -120,6 +120,11 @@
         "or": [
           {
             "type": "answer-selected",
+            "questionId": "kozos_program",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
             "questionId": "masodik_fordulo_terv",
             "answerId": "B"
           },
