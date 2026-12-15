@@ -771,6 +771,12 @@
             "relationId": "videk",
             "steps": 1,
             "description": "A vidék figyel a kisgazdákkal kötött hídra."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz árulásnak tartja a kisgazdákkal kötött hidat."
           }
         ]
       }
@@ -3440,6 +3446,362 @@
             "relationId": "fidesz",
             "steps": 1,
             "description": "Közös siker, közös kép."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tudjuk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Tudjuk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "tudjuk"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jelszo",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "partidentitas",
+                  "answerId": "D"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "gazdasag",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merjuk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Merjük",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "merjuk"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jelszo",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "duna_gate",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "atmenet",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nyitott_aktak_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Valódi rendszerváltás",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nyitott_aktak"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "kis_igazsagtetel",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_kerekasztal",
+                  "answerId": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nincs_boszorkanyuldozes_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Nincs boszorkányüldözés",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nincs_boszorkanyuldozes"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "kis_igazsagtetel",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_alkotmany",
+                  "answerId": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "liberalis_blokk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Liberális blokk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "liberalis_blokk"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "masodik_fordulo_terv",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "fidesz_kiszolas",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "visszalepesek",
+                  "answerId": "A"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 2.0,
+              "fidesz": 1.0,
+              "mdf": -1.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "polgari_hid_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Polgári híd",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "polgari_hid"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.8,
+              "fkgp": 0.8,
+              "mdf": -0.6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arnyekkormany_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Árnyékkormány",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "arnyekkormany"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_arnyekkormany",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_arnyekkormany",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "kis_elvek",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.4,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "videki_korut_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Vidéki körút",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "videki_korut"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "reszvetel",
+              "answerId": "B"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.4,
+              "mdf": -0.1
+            }
           }
         ]
       }

@@ -115,7 +115,7 @@
       "title": "Liberális blokk",
       "icon": "/images/1990_rendszervaltas/liberalis_blokk.png",
       "summary": "Szövetség a Fidesszel",
-      "description": "Kösd össze a sorsotokat a Fidesszel. A második fordulóban ahol bármelyikőtök jobban áll az MDF-fel szemben, ott a másik visszalép.",
+      "description": "Kösd össze a sorsotokat a Fidesszel. A második fordulóban ahol bármelyikőtök jobban áll az MDF-fel szemben, ott a másik visszalép. A kisgazdák ebből a kormányból kimaradnak.",
       "completeWhen": {
         "or": [
           {
@@ -140,8 +140,8 @@
       "id": "polgari_hid",
       "title": "Polgári híd",
       "icon": "/images/1990_rendszervaltas/polgari_blokk_badge.png",
-      "summary": "Fidesz és kisgazdák",
-      "description": "A kormányhoz a kisgazdák is kellhetnek. Építs hidat feléjük, és magyarázd meg nekik a Fidesz kiszólásait is.",
+      "summary": "Szövetség a kisgazdákkal",
+      "description": "A kormányt a kisgazdákkal alakítod meg. Építs hidat feléjük, de a Fidesz ezt nem bocsátja meg: ellenzékben marad.",
       "completeWhen": {
         "or": [
           {
@@ -415,6 +415,12 @@
                     "relationId": "fidesz",
                     "tone": ["bad"]
                   }
+                },
+                {
+                  "not": {
+                    "type": "focus-selected",
+                    "focusId": "polgari_hid"
+                  }
                 }
               ]
             }
@@ -519,6 +525,12 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "not": {
+                    "type": "focus-selected",
+                    "focusId": "liberalis_blokk"
+                  }
                 }
               ]
             }
@@ -530,29 +542,6 @@
     ]
   },
   "epilogues": [
-    {
-      "id": "polgari_liberalis_kormany",
-      "title": "Liberális–kisgazda kormány",
-      "icon": "bricks",
-      "outcomes": ["coalition", "weak-coalition"],
-      "body": "Az SZDSZ, a Fidesz és a kisgazdák kormánya alakul. A földkérdésben kötött kompromisszum minden héten próbára teszi a koalíciót, de a rendszerváltás törvényei gyorsan átmennek a parlamenten.",
-      "when": {
-        "and": [
-          {
-            "type": "game-mode",
-            "mode": "strategic"
-          },
-          {
-            "type": "coalition-partner",
-            "partyId": "fidesz"
-          },
-          {
-            "type": "coalition-partner",
-            "partyId": "fkgp"
-          }
-        ]
-      }
-    },
     {
       "id": "liberalis_kormany",
       "title": "Liberális kormány",
