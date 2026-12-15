@@ -564,7 +564,7 @@
       "title": "Kivel szemben?",
       "focuses": ["harmadik_ero", "igazi_baloldal"],
       "availableFromTurn": 12,
-      "requiredBeforeTurn": 13
+      "requiredBeforeTurn": 12
     },
     {
       "id": "hajra",
