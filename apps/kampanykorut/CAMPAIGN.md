@@ -423,6 +423,19 @@ A `replace-player-candidate` effect hands the player's campaign to another main 
 
 `candidateId` must be one of the side's `mainCandidates`; it does not need to be in `playableCandidates`, so the new face cannot be picked in the menu. From then on the portrait, the slogan, the campaign badge and the share card show the new candidate (`playerSide.activeCandidateId` in the saved state). The questions, events, advisors and end results keep coming from the originally chosen candidate's files, and the `player-candidate` condition still matches the chosen candidate: branch later content with an `event-triggered` condition on the event that made the swap.
 
+##### Swapping the campaign slogan
+
+A `set-slogan` effect replaces the player's campaign slogan image mid-campaign, for example after a poster or messaging question:
+
+```json
+{
+  "type": "set-slogan",
+  "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
+}
+```
+
+`slogan` must be a valid public image path (supports optional `gameModes`). From then on the gameplay banner displays the new slogan (`playerSide.slogan` in the saved state), overriding the candidate's default `electionAssets[].candidateAssets[].slogan`.
+
 ##### Relation changes
 
 An event branch can change a relation from the political config. Most changes should add up, so a `shift-relation` moves the relation's hidden score by `steps` instead of replacing it:

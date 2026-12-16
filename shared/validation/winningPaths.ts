@@ -483,7 +483,11 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
       : partyName(party);
     out.push(
       "",
-      `## ${sideLabel}: ${parties.get(party)?.leader ?? candidateLabel(sideId)}`,
+      `## ${sideLabel}: ${
+        sides.filter((s) => s.startsWith(`${party}/`)).length > 1
+          ? candidateLabel(sideId)
+          : (parties.get(party)?.leader ?? candidateLabel(sideId))
+      }`,
     );
 
     const groups = new Map<string, WinningLine[]>();

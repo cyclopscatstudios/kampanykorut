@@ -3,6 +3,7 @@ import { GAME_MODES, GameMode } from "@shared/types";
 export interface ConditionReferences {
   questions?: Map<string, Set<string>>;
   candidateIds?: Set<string>;
+  playerCandidateIds?: Set<string>;
   eventIds?: Set<string>;
   focusIds?: Set<string>;
   relationIds?: Set<string>;
@@ -199,7 +200,17 @@ function check(
       }
       return;
     case "player-candidate":
-      checkCandidate(condition.candidateId, refs, `${path}/candidateId`, issue);
+      checkCandidate(
+        condition.candidateId,
+        {
+          candidateIds:
+            refs.playerCandidateIds && refs.candidateIds
+              ? new Set([...refs.candidateIds, ...refs.playerCandidateIds])
+              : (refs.playerCandidateIds ?? refs.candidateIds),
+        },
+        `${path}/candidateId`,
+        issue,
+      );
       return;
     case "answer-selected": {
       const questionId = String(condition.questionId);

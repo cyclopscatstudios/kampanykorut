@@ -151,7 +151,6 @@ export function SideSelectorMenu() {
               </Button>
             )}
           </div>
-
           {partySelector}
           {candidateSelector}
         </div>

@@ -1,0 +1,754 @@
+[
+  {
+    "id": "duna_gate",
+    "title": "Duna-gate",
+    "question": "1990. január 5. A Fidesszel közös sajtótájékoztatón bemutatjátok a Fekete Doboz felvételét: a belügyi elhárítás a köztársaság kikiáltása után is megfigyelte az ellenzéki pártokat. A leleplezés a tiétek. Hogyan tartod napirenden az ügyet?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Parlamenti vizsgálóbizottságot követelsz, és minden ülésről beszámolsz a sajtónak."
+      },
+      {
+        "id": "B",
+        "label": "Horváth István belügyminiszter azonnali lemondását követeled."
+      },
+      {
+        "id": "C",
+        "label": "Naponta újabb iratokat és felvételeket hozol nyilvánosságra."
+      },
+      {
+        "id": "D",
+        "label": "Átadod a bizonyítékokat az ügyészségnek, és a kampányban a programodról beszélsz."
+      }
+    ]
+  },
+  {
+    "id": "atmenet",
+    "title": "A rendszerváltás lezárása",
+    "question": "A választók egy része úgy érzi, a rendszerváltás már megtörtént: van köztársaság, szabad választás, többpártrendszer. Te azt mondod, az átmenet még nem teljes. Mivel érvelsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A négyigenes népszavazás győzelmét állítod előtérbe: a nép döntött, nem a pártok."
+      },
+      {
+        "id": "B",
+        "label": "Sorra veszed, mi maradt meg a pártállamból: a munkahelyi pártszervezetek, a Munkásőrség vagyona, a régi vezetők."
+      },
+      {
+        "id": "C",
+        "label": "Az új alkotmányos rendet mutatod be: független bíróságok, szabad sajtó, erős parlament."
+      },
+      {
+        "id": "D",
+        "label": "A múlt helyett a jövőről beszélsz: munkahely, lakás, nyugati fizetés."
+      }
+    ]
+  },
+  {
+    "id": "allambiztonsag",
+    "title": "Állambiztonsági múlt",
+    "question": "A Duna-gate után mindenki az ügynökaktákról kérdez. Az SZDSZ-től várják a legkeményebb választ. Mit kezdesz az állambiztonsági iratokkal?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az akták teljes nyilvánosságát követeled: mindenki megnézhesse, ki jelentett róla."
+      },
+      {
+        "id": "B",
+        "label": "Csak a közszereplők átvilágítását kéred: aki képviselő akar lenni, mutassa meg a múltját."
+      },
+      {
+        "id": "C",
+        "label": "Független szakértői bizottságra bíznád az iratok kezelését."
+      },
+      {
+        "id": "D",
+        "label": "Azt mondod, a múlttal a bíróságok foglalkozzanak, a pártok ne."
+      }
+    ]
+  },
+  {
+    "id": "partidentitas",
+    "title": "Pártidentitás",
+    "question": "A választók sokszor összekeverik az új pártokat. Az MDF a nyugodt erőt hirdeti, a Fidesz a fiatalságot, a kisgazdák a földet. Miben más az SZDSZ?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A szabadságjogok pártjaként mutatkozol be: szólás, sajtó, gyülekezés."
+      },
+      {
+        "id": "B",
+        "label": "A kommunizmussal való teljes szakítás pártja leszel."
+      },
+      {
+        "id": "C",
+        "label": "A nyugati jólétet ígéred: piacgazdaság, vállalkozás, európai bérek."
+      },
+      {
+        "id": "D",
+        "label": "A szakértelem pártja leszel: nálatok vannak a közgazdászok, a jogászok és a programok."
+      }
+    ]
+  },
+  {
+    "id": "kis_politikus",
+    "title": "Politikus leszek?",
+    "question": "Korábban azt mondtad, nem leszel hivatásos politikus. Egy riporter most ezt idézi, és megkérdezi, miniszterelnök lennél-e, ha az SZDSZ nyer. Mit válaszolsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod: vállalod a miniszterelnökséget, és vezeted a kormányt."
+      },
+      {
+        "id": "B",
+        "label": "Elmondod, hogy csapatban gondolkodsz, és megnevezed a társaidat."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondod, a politikát szolgálatnak tekinted, nem pályának."
+      },
+      {
+        "id": "D",
+        "label": "Kitérsz: előbb nyerjen a párt, utána beszéljetek a posztokról."
+      }
+    ],
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    }
+  },
+  {
+    "id": "tolgyessy_arc",
+    "title": "A párt arca, de nem elnöke",
+    "question": "Te vezeted az országos listát, de a párt elnöke Kis János. A sajtó azt írja, az SZDSZ két irányból beszél. Hogyan reagálsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös sajtótájékoztatót tartasz Kis Jánossal, és bemutatjátok a munkamegosztást."
+      },
+      {
+        "id": "B",
+        "label": "Kijelented, hogy a kampányt te vezeted, és a miniszterelnök-jelölt is te vagy."
+      },
+      {
+        "id": "C",
+        "label": "Elmondod, hogy a pártban vita van, és ez a demokrácia lényege."
+      },
+      {
+        "id": "D",
+        "label": "Nem reagálsz, a programról beszélsz tovább."
+      }
+    ],
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    }
+  },
+  {
+    "id": "gazdasag",
+    "title": "Gazdasági átmenet",
+    "question": "Az MDF és az MSZP azzal ijesztget, hogy az SZDSZ sokkterápiát akar: gyors privatizációt, bezáró gyárakat, munkanélküliséget. Hogyan beszélsz az átalakulásról?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod, hogy gyors privatizáció kell, mert minden halogatott év többe kerül."
+      },
+      {
+        "id": "B",
+        "label": "Szociális hálót ígérsz az átalakulás mellé: munkanélküli-segély, átképzés."
+      },
+      {
+        "id": "C",
+        "label": "Azt ígéred, hogy a működő gyárakat nem engeditek bezárni."
+      },
+      {
+        "id": "D",
+        "label": "Bemutatod a gazdasági szakértőid részletes programját."
+      }
+    ]
+  },
+  {
+    "id": "jelszo",
+    "title": "Kampányarc, jelszó",
+    "question": "Kész a plakátterv: egyszerű, tipográfiai, Times betűs. Már csak azt kell eldönteni, melyik üzenet kerüljön középre.",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "„Tudjuk”: a szakértelem és a felkészültség."
+      },
+      {
+        "id": "B",
+        "label": "„Merjük”: a bátorság és a következetes rendszerváltás."
+      },
+      {
+        "id": "C",
+        "label": "A szabadság."
+      },
+      {
+        "id": "D",
+        "label": "A jólét."
+      }
+    ]
+  },
+  {
+    "id": "kis_beszelo",
+    "title": "Beszélő és szamizdat",
+    "question": "A televízió portréfilmet forgat rólad. A szerkesztő azt kérdezi, mennyit mutassatok a szamizdat évekből: a Beszélőből, a házkutatásokból, az állásvesztésből.",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Büszkén vállalod: a rendőri zaklatás, a lakásban készülő újság a hitelességed alapja."
+      },
+      {
+        "id": "B",
+        "label": "Csak röviden, és a jövőről beszélsz többet."
+      },
+      {
+        "id": "C",
+        "label": "A szabadságjogokra fordítod: azért küzdöttetek, hogy ilyen ne történhessen meg senkivel."
+      },
+      {
+        "id": "D",
+        "label": "Nem akarsz magadról beszélni, a stábot a programhoz irányítod."
+      }
+    ],
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    }
+  },
+  {
+    "id": "tolgyessy_kerekasztal",
+    "title": "A kerekasztal jogásza",
+    "question": "Te tárgyaltál az Ellenzéki Kerekasztalnál. Egy tévériporter megkérdezi: ha te is ott ültél, miért nem írta alá az SZDSZ a szeptemberi megállapodást?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Pontról pontra elmagyarázod a jogi okokat: a sietve választott elnök túl nagy hatalmat kapott volna."
+      },
+      {
+        "id": "B",
+        "label": "A népszavazásra hivatkozol: a választók igazat adtak nektek."
+      },
+      {
+        "id": "C",
+        "label": "Kimondod: nem akartátok, hogy Pozsgay Imre legyen az elnök a választás előtt."
+      },
+      {
+        "id": "D",
+        "label": "Más témára térsz: a jövő fontosabb a tárgyalások részleteinél."
+      }
+    ],
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    }
+  },
+  {
+    "id": "jeloltallitas",
+    "title": "Jelöltállítás",
+    "question": "Budapesten és a nagyvárosokban erős a szervezetetek, de sok falusi körzetben még jelöltetek sincs. Hogyan töltöd fel a listát?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Helyi tekintélyeket kérsz fel: orvost, tanárt, mezőgazdászt."
+      },
+      {
+        "id": "B",
+        "label": "Ismert budapesti értelmiségieket indítasz vidéki körzetekben."
+      },
+      {
+        "id": "C",
+        "label": "Közös jelöltet állítasz a Fidesszel, ahol egyedül gyengék vagytok."
+      },
+      {
+        "id": "D",
+        "label": "A városi körzetekre koncentrálsz, vidéken csak listát állítasz."
+      }
+    ]
+  },
+  {
+    "id": "helyi_szervezetek",
+    "title": "Helyi szervezetek",
+    "question": "A helyi SZDSZ-csoportok lelkesek, de mindegyik mást akar. Van, aki tüntetést szervez, van, aki lakossági fórumot. Mennyi szabadságot kapnak?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Teljes önállóságot adsz nekik: ők ismerik a helyi ügyeket."
+      },
+      {
+        "id": "B",
+        "label": "Központi kampánytervet küldesz, egységes plakátokkal és szövegekkel."
+      },
+      {
+        "id": "C",
+        "label": "Közös aktivistahálózatot építesz a Fidesszel."
+      },
+      {
+        "id": "D",
+        "label": "Szakértőket küldesz vidékre, hogy lakossági fórumokat tartsanak."
+      }
+    ]
+  },
+  {
+    "id": "jeloltek_multja",
+    "title": "A jelöltek múltja",
+    "question": "Több volt MSZMP-tag jelentkezik nálatok jelöltnek: reformközgazdászok, szakemberek, akik 1989-ben kiléptek a pártból. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Senkit nem indítasz közülük: az SZDSZ listáján nincs helye volt állampárti tagnak."
+      },
+      {
+        "id": "B",
+        "label": "Egyenként vizsgálod a múltjukat: aki nem volt vezető, indulhat."
+      },
+      {
+        "id": "C",
+        "label": "Szakértőként bevonod őket a programalkotásba, de nem indulnak jelöltként."
+      },
+      {
+        "id": "D",
+        "label": "Nyilvánosan bemutatod őket: ők is a rendszerváltást akarják."
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "title": "Média, nyilvánosság",
+    "question": "Szerinted a Magyar Televízió híradójában még a régi rendszer emberei ülnek, és elfogultan tudósítanak a kampányról. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Pártatlan médiatörvényt követelsz, és nyilvános levelet írsz a tévé vezetőinek."
+      },
+      {
+        "id": "B",
+        "label": "Saját kiadványokat terjesztesz: újságot, szórólapot, kazettát."
+      },
+      {
+        "id": "C",
+        "label": "Utcai kampányra váltasz: gyűlések, koncertek, plakátok."
+      },
+      {
+        "id": "D",
+        "label": "A tévévitákra koncentrálsz: több műsoridőt kérsz, és ott állsz ki."
+      }
+    ]
+  },
+  {
+    "id": "kis_igazsagtetel",
+    "title": "Igazságtétel",
+    "question": "Egy fórumon megkérdezik: megbüntetik-e a régi rendszer bűnöseit, ha az SZDSZ kormányra kerül? A teremben 56-osok és fiatal munkások is ülnek.",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod: visszamenőleges büntetés nem lesz, mert a jogállam ott kezdődik, hogy senkit sem ítélnek el utólag hozott törvény alapján."
+      },
+      {
+        "id": "B",
+        "label": "Azt mondod, az igazságtétel a nyilvánosság: mindenki tudja meg, mi történt."
+      },
+      {
+        "id": "C",
+        "label": "Ígéred, hogy a legsúlyosabb bűnök, köztük 1956 sortüzei, nem maradnak büntetlenül."
+      },
+      {
+        "id": "D",
+        "label": "Független bizottság felállítását javaslod, amely feltárja a múltat."
+      }
+    ],
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    }
+  },
+  {
+    "id": "tolgyessy_alkotmany",
+    "title": "Alkotmány",
+    "question": "Egy jogi szaklap interjút kér tőled az új alkotmányos rendről. A kérdés: milyen parlamentet és kormányt akar az SZDSZ?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Erős parlamentet: a legfontosabb törvényekhez kétharmad kelljen, hogy egy párt se uralkodhasson egyedül."
+      },
+      {
+        "id": "B",
+        "label": "Gyors döntéshozatalt: az új kormánynak cselekednie kell, nem egyeztetnie."
+      },
+      {
+        "id": "C",
+        "label": "Erős alkotmánybíróságot, amely megvédi a jogokat a mindenkori többséggel szemben."
+      },
+      {
+        "id": "D",
+        "label": "Népszavazást a nagy kérdésekben, ahogy novemberben is."
+      }
+    ],
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    }
+  },
+  {
+    "id": "nemzetpolitika",
+    "title": "Marosvásárhely után",
+    "question": "A marosvásárhelyi fekete március után az egész ország a határon túli magyarokról beszél. Az MDF a nemzeti sorskérdést hangsúlyozza. Mit mondasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az emberi és kisebbségi jogok nyelvén állsz ki mellettük."
+      },
+      {
+        "id": "B",
+        "label": "Nemzetközi fórumokhoz fordulsz, és az európai intézmények segítségét kéred."
+      },
+      {
+        "id": "C",
+        "label": "Közös nyilatkozatot adsz ki a román demokratikus ellenzékkel."
+      },
+      {
+        "id": "D",
+        "label": "Óvatosan nyilatkozol, és a nyugati kapcsolatokat helyezed előtérbe."
+      }
+    ]
+  },
+  {
+    "id": "elso_fordulo",
+    "title": "Első forduló, március 25.",
+    "question": "Három nap múlva első forduló. A mérések szerint fej fej mellett haladtok az MDF-fel. Mire fordítod az utolsó napokat?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Budapesten mozgósítasz, ahol a legerősebbek vagytok."
+      },
+      {
+        "id": "B",
+        "label": "Vidéki körzetekbe mész, ahol még nem ismernek."
+      },
+      {
+        "id": "C",
+        "label": "Közös nagygyűlést tartasz a Fidesszel a Hősök terén."
+      },
+      {
+        "id": "D",
+        "label": "A bizonytalanokat kéred, hogy legalább a listán ránk szavazzanak."
+      }
+    ]
+  },
+  {
+    "id": "masodik_fordulo_terv",
+    "title": "Erőforrások a második fordulóra",
+    "question": "Lezárult az első forduló. A körzetek többségében második forduló lesz, de a pénz és az aktivisták ideje véges. Hová teszed a kampány erejét a következő két hétben?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A szoros körzetekbe küldöd az aktivistákat és a pénzt."
+      },
+      {
+        "id": "B",
+        "label": "A Fidesz jelöltjeit is támogatod, ahol ők állnak jobban."
+      },
+      {
+        "id": "C",
+        "label": "A vidéki körzetekre koncentrálsz, ahol még fordítani lehet."
+      },
+      {
+        "id": "D",
+        "label": "Budapest megtartására koncentrálsz."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "eldurvulo_kampany",
+    "title": "Apák és fiúk",
+    "question": "A Magyar Fórum közli az „Apák és fiúk” című írást, amely a párt vezetőit és a családjukat támadja. Sokan antiszemita felhangot hallanak benne. Hogyan reagálsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Keményen visszavágsz: nyilvánosan uszításnak nevezed az írást."
+      },
+      {
+        "id": "B",
+        "label": "Jogi útra viszed: a párt vezetői sajtóhelyreigazítást kérnek."
+      },
+      {
+        "id": "C",
+        "label": "Antall Józseftől kérsz nyilvános elhatárolódást."
+      },
+      {
+        "id": "D",
+        "label": "Nem reagálsz, a programodról beszélsz tovább."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "szovetsegesek",
+    "title": "A földkérdés",
+    "question": "A kisgazdák szerint a második fordulóban segíthetnének egymásnak, és a választás után akár közös kormány is lehet. A feltételük a föld: az 1947-es birtokviszonyok alapján vissza akarják adni a földet. Mit felelsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Elfogadod a földvisszaadás egy korlátozott formáját."
+      },
+      {
+        "id": "B",
+        "label": "Kárpótlást ajánlasz a visszaadás helyett: jegyet, amivel földet vagy részvényt lehet venni."
+      },
+      {
+        "id": "C",
+        "label": "Elutasítod, és a Fidesszel maradsz."
+      },
+      {
+        "id": "D",
+        "label": "A választás utánra halasztod a tárgyalást."
+      }
+    ],
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "liberalis_blokk"
+      }
+    }
+  },
+  {
+    "id": "kozos_program",
+    "title": "Közös program",
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "liberalis_blokk"
+    },
+    "question": "A liberális blokk komolyra fordul: a Fidesz vezetői közös kormányprogramot javasolnak, de féltik a saját arculatukat. A kisgazdák nélkül csak együtt lehet többségetek. Mit ajánlasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös kormányprogramot írtok, és együtt mutatjátok be."
+      },
+      {
+        "id": "B",
+        "label": "A Fidesz fiatal szakértőit is bevonod az árnyékkormányba."
+      },
+      {
+        "id": "C",
+        "label": "Megállapodtok, de a miniszterelnök-jelölt az SZDSZ-é."
+      },
+      {
+        "id": "D",
+        "label": "Laza szövetség marad: mindenki a saját programjával kampányol."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "fidesz_kiszolas",
+    "title": "A Fidesz kiszólása",
+    "question": "A Fidesz egyik fiatal vezetője egy nagygyűlésen gúnyolódik a kisgazdák földprogramján és a „nagyapák pártján”. A kisgazdák magyarázatot követelnek tőled. Mit teszel?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kiállsz a Fidesz mellett: fiatalok, joguk van élesen fogalmazni."
+      },
+      {
+        "id": "B",
+        "label": "Nyilvánosan elhatárolódsz a kijelentéstől."
+      },
+      {
+        "id": "C",
+        "label": "Négyszemközt rendezed: felhívod a Fidesz vezetőit és a kisgazdákat is."
+      },
+      {
+        "id": "D",
+        "label": "Hallgatsz, és várod, hogy az ügy elüljön."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "visszalepesek",
+    "title": "Visszalépések",
+    "question": "Kedd estig kell bejelenteni, ki lép vissza a második fordulóban. A Fidesz jelöltjei sok körzetben harmadikak, a ti jelöltjeitek néhol mögöttük állnak. Mi az elv?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Mindenhol az lép vissza, aki rosszabbul áll: a liberális jelölt nyerjen."
+      },
+      {
+        "id": "B",
+        "label": "Csak a Fidesszel alkuszol, de mindenhol a saját jelöltjeidnek kéred az elsőbbséget."
+      },
+      {
+        "id": "C",
+        "label": "A kisgazdákkal is alkuszol néhány vidéki körzetről."
+      },
+      {
+        "id": "D",
+        "label": "Sehol nem lépsz vissza: mindenhol a saját jelöltedet támogatod."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "kis_elvek",
+    "title": "Elvek vagy alku",
+    "question": "A koalíciós találgatások idején egy újságíró megkérdezi: meddig mehet el az SZDSZ a kormányért? Engedne-e az elveiből egy koalíciós partner kedvéért?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod: az elvekből nem engedsz, a szabadságjogok nem alku tárgyai."
+      },
+      {
+        "id": "B",
+        "label": "Programról alkuszol, és bemutatod a szakértőidet, akik a kormányban dolgoznának."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondod, a posztokról is lehet beszélni, ha a program közös."
+      },
+      {
+        "id": "D",
+        "label": "Nyitva hagyod: előbb a választók döntsenek."
+      }
+    ],
+    "round": 2,
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    }
+  },
+  {
+    "id": "tolgyessy_arnyekkormany",
+    "title": "Szakértői kormány",
+    "question": "A stábod azt javasolja, hogy mutasd be, kik lennének a miniszterek, ha az SZDSZ nyer. Megmutatná, hogy van csapat. De minden név újabb támadási felület.",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Bemutatod mindegyiket: közgazdászok, jogászok, tanárok."
+      },
+      {
+        "id": "B",
+        "label": "Csak a pénzügyminiszter-jelöltet mutatod be."
+      },
+      {
+        "id": "C",
+        "label": "Neveket nem mondasz, de a kormányprogramot fejezetenként bemutatod."
+      },
+      {
+        "id": "D",
+        "label": "Vársz: a koalíciós tárgyalások előtt nem osztod ki a posztokat."
+      }
+    ],
+    "round": 2,
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    }
+  },
+  {
+    "id": "kis_tevevita",
+    "title": "Antall–Kis vita",
+    "question": "Április 4., a nagy televíziós vita Antall Józseffel. Az ország fele nézi. Mire építed a vitát?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az erkölcsi alapokra: a rendszerváltás a tisztességről szól."
+      },
+      {
+        "id": "B",
+        "label": "A jogállamra: fékek, ellensúlyok, szabad sajtó."
+      },
+      {
+        "id": "C",
+        "label": "A gazdaságra: konkrét számok, konkrét program."
+      },
+      {
+        "id": "D",
+        "label": "Antall támadására: Pozsgay, Lakitelek, a régi rendszerrel kötött alkuk."
+      }
+    ],
+    "round": 2,
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    }
+  },
+  {
+    "id": "tolgyessy_tevevita",
+    "title": "Antall–Tölgyessy vita",
+    "question": "A televízió két jogászt ültet le egymással szemben: Antall Józsefet és téged. Az ország fele nézi. Mire építed a vitát?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az alkotmányra: te írtad a szabályokat, te tudod, hogyan működik."
+      },
+      {
+        "id": "B",
+        "label": "A gazdasági programra: konkrét számok, konkrét lépések."
+      },
+      {
+        "id": "C",
+        "label": "Antall régi ígéreteire: mit mondott a kerekasztalnál, és mit mond most."
+      },
+      {
+        "id": "D",
+        "label": "A kormányképességre: kik vannak mögötted, és mit csinálnak az első száz napban."
+      }
+    ],
+    "round": 2,
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    }
+  },
+  {
+    "id": "reszvetel",
+    "title": "Utolsó napok, részvétel",
+    "question": "Sokan úgy gondolják, az első forduló már eldöntötte a választást. A mérések szerint a második fordulóban kevesebben mennek el. Hogyan mozgósítasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A fiatalokat és a diákokat szólítod meg, a Fidesszel együtt."
+      },
+      {
+        "id": "B",
+        "label": "Házról házra jártok a vidéki körzetekben."
+      },
+      {
+        "id": "C",
+        "label": "Az MSZP szavazóit is megszólítod: a második fordulóban a demokratikus jelöltre szavazzanak."
+      },
+      {
+        "id": "D",
+        "label": "Az utolsó napon nagygyűlést tartasz Budapesten."
+      }
+    ],
+    "round": 2
+  },
+  {
+    "id": "valasztas_napja",
+    "title": "A választás napja",
+    "question": "Április 8., zárnak az urnák. Este beszédet mondasz a párt székházában, és az egész ország figyel. Mit mondasz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Győzelemre készülsz: holnap kezdődik a munka."
+      },
+      {
+        "id": "B",
+        "label": "Erős ellenzéket ígérsz, akármi is lesz az eredmény."
+      },
+      {
+        "id": "C",
+        "label": "A demokrácia ünnepét hangsúlyozod: negyven év után szabadon választottunk."
+      },
+      {
+        "id": "D",
+        "label": "A Fidesszel közösen lépsz a színpadra."
+      }
+    ],
+    "round": 2
+  }
+]

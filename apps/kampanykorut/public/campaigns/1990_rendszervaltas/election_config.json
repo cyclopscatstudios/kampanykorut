@@ -1,15 +1,17 @@
 {
-  "title": "A harmadik Magyar Köztársaság",
+  "title": "Rendszerváltás, vagy amit akartok",
   "year": "1990",
   "background": "/images/1990_rendszervaltas/rendszervaltas_bg.png",
   "intro": {
-    "title": "A harmadik Magyar Köztársaság",
+    "title": "Rendszerváltás, vagy amit akartok",
     "subtitle": "Magyarország · 1990. január 5.",
     "text": "Az 1980-as évek második felére meggyengült a szocialista rendszer. A gazdasági válság és a reformok kudarca egyre nyilvánvalóbbá tette, hogy a pártállam nem tartható fenn változatlanul. Az ellenzéki szervezetek és az állampárt képviselői tárgyalóasztalhoz ültek: a Nemzeti Kerekasztalnál lefektették a békés átmenet és a szabad választások kereteit. 1989. október 23-án Szűrös Mátyás kikiáltotta a Magyar Köztársaságot.\n\nA kelet-európai szocialista rendszerek sorra omlanak össze, Moszkva befolyása visszaszorul, és maga a Szovjetunió is a felbomlás jeleit mutatja. Magyarországon új pártok alakulnak, régiek szerveződnek újjá. Liberálisok, konzervatívok, kisgazdák, szocialisták és kereszténydemokraták készülnek arra, hogy először versenyezzenek szabad választáson az ország vezetéséért.\n\nMa kirobban a Duna-gate-botrány: kiderül, hogy az állambiztonság a rendszerváltás után is megfigyelte az ellenzéket. Alig néhány hónappal a köztársaság kikiáltása után a választók arról döntenek, milyen legyen az új Magyarország. Az MDF vagy az SZDSZ vezesse át az országot a pártállam utáni korszakba?"
   },
   "election": {
     "type": "two-round-mixed",
-    "rules": { "secondRoundTurnoutFactor": 0.85 },
+    "rules": {
+      "secondRoundTurnoutFactor": 0.85
+    },
     "transfers": {
       "fkgp": {
         "mdf": 55,
@@ -72,6 +74,10 @@
     "mdf": {
       "mdf": -4,
       "szdsz": 4
+    },
+    "szdsz": {
+      "szdsz": -0.5,
+      "mdf": 0.5
     }
   },
   "parties": [
@@ -87,8 +93,8 @@
       "id": "szdsz",
       "name": "Szabad Demokraták Szövetsége",
       "shortName": "SZDSZ",
-      "leader": "Tölgyessy Péter",
-      "leaderImageUri": "/images/1990_rendszervaltas/tolgyessy_peter.png",
+      "leader": "Kis János",
+      "leaderImageUri": "/images/1990_rendszervaltas/kis_janos.webp",
       "color": "#1565c0"
     },
     {
@@ -110,6 +116,7 @@
       "id": "fidesz",
       "name": "Fiatal Demokraták Szövetsége",
       "shortName": "Fidesz",
+      "leaderImageUri": "/images/1990_rendszervaltas/orban_viktor.webp",
       "leader": "Orbán Viktor",
       "color": "#ef6c00"
     },
@@ -255,15 +262,33 @@
     {
       "id": "mdf",
       "label": "Magyar Demokrata Fórum",
-      "description": "Az 1987-es lakiteleki találkozón létrejött, konzervatív-nemzeti értelmiségiekből kinőtt gyűjtőpárt. Az Ellenzéki Kerekasztal meghatározó szereplőjeként alakította a tárgyalásos rendszerváltást; most a „nyugodt erő” ígéretével készül az első szabad választásra. A Duna-gate után az SZDSZ ragadta magához a kezdeményezést.",
+      "description": "Az 1987-es lakiteleki találkozóból kinőtt nemzeti-konzervatív gyűjtőpárt, amely a népi-nemzeti értelmiség hagyományaira épít. A kereszténydemokrata, nemzeti liberális és népi irányzatokat egyesítő mozgalom meghatározó szerepet játszott a demokratikus ellenzék megszervezésében és a tárgyalásos rendszerváltásban.",
       "mainCandidates": [
         {
           "id": "antall_jozsef",
           "label": "Antall József",
-          "description": "Történész és politikus, az MDF elnöke, listavezetője és miniszterelnök-jelöltje. 1989 őszén került a párt élére; a Nemzeti Kerekasztal egyik vezető ellenzéki tárgyalójaként a békés, törvényes átmenetet képviselte. A kampányban a „nyugodt erő” és a működőképes kormány ígéretével lép fel."
+          "description": "Történész, tanár és muzeológus, politikai gondolkodását a polgári parlamentarizmus, a nemzeti liberalizmus és a kereszténydemokrácia hagyományai határozzák meg. Az 1956-os forradalom résztvevője, a rendszerváltás idején a Nemzeti Kerekasztal egyik meghatározó ellenzéki tárgyalója. 1989 októberében választották az MDF elnökévé."
         }
       ],
       "playableCandidates": ["antall_jozsef"]
+    },
+    {
+      "id": "szdsz",
+      "label": "Szabad Demokraták Szövetsége",
+      "description": "Az 1980-as évek demokratikus ellenzékéből, a szamizdatkiadványok és a Beszélő folyóirat köré szerveződő értelmiségből kinőtt liberális párt. Politikai gondolkodásának középpontjában az egyéni szabadságjogok, a jogállamiság és az alkotmányos demokrácia állnak. Az 1988-ban megalakult párt a kommunista rendszerrel való határozott szakítás egyik legfőbb képviselője.",
+      "mainCandidates": [
+        {
+          "id": "kis_janos",
+          "label": "Kis János",
+          "description": "Filozófus, a demokratikus ellenzék egyik meghatározó alakja és a szamizdat Beszélő társalapítója. A marxizmustól eltávolodva a liberális demokrácia és az emberi jogok elkötelezett képviselőjévé vált. Rendszerkritikus tevékenysége miatt kiszorították a hivatalos tudományos életből. Az SZDSZ alapító tagja és elnöke."
+        },
+        {
+          "id": "tolgyessy_peter",
+          "label": "Tölgyessy Péter",
+          "description": "Alkotmányjogász, a magyar közjogi rendszer és a parlamentarizmus szakértője. Az Ellenzéki Kerekasztal egyik meghatározó tárgyalójaként kulcsszerepet játszott a demokratikus Magyarország alkotmányos kereteinek kialakításában. Politikai gondolkodásának alapja a jogállamiság, a hatalommegosztás és az alkotmányos demokrácia."
+        }
+      ],
+      "playableCandidates": ["kis_janos", "tolgyessy_peter"]
     }
   ],
   "electionAssets": [
@@ -277,6 +302,22 @@
         }
       ],
       "party_logo": "/images/1990_rendszervaltas/mdf.webp"
+    },
+    {
+      "id": "szdsz",
+      "candidateAssets": [
+        {
+          "id": "kis_janos",
+          "portrait": "/images/1990_rendszervaltas/kis_janos.webp",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
+        },
+        {
+          "id": "tolgyessy_peter",
+          "portrait": "/images/1990_rendszervaltas/tolgyessy_peter.webp",
+          "slogan": "/images/1990_rendszervaltas/szdsz_szlogen.webp"
+        }
+      ],
+      "party_logo": "/images/1990_rendszervaltas/szdsz_logo.webp"
     }
   ]
 }
