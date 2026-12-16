@@ -1,0 +1,20 @@
+{
+  "playerSideDefeat": {
+    "title": "Az MDF nyert",
+    "subtitle": "Az SZDSZ ellenzékbe kerül",
+    "description": "Az első szabad országgyűlési választáson a Magyar Demokrata Fórum lett a legerősebb párt. A Duna-gate után megszerzett lendület nem volt elég: a választók a nyugodt erőre bízták az átmenetet. Az SZDSZ a legnagyobb ellenzéki párt lesz, Kis János pedig négy évig az ellenzék padsoraiból figyeli, hogyan halad a rendszerváltás.",
+    "imageUri": "/images/1990_rendszervaltas/kis_janos.webp"
+  },
+  "playerSideVictory": {
+    "title": "A szabad demokraták győzelme",
+    "subtitle": "Az SZDSZ nyeri az első szabad választást",
+    "description": "Az első szabad országgyűlési választáson a Szabad Demokraták Szövetsége lett a legnagyobb párt. A demokratikus ellenzék egykori szamizdatosai most kormányt alakíthatnak. Kis János előtt nehéz feladat áll: végig kell vinni a piacgazdaságra való átállást, meg kell nyitni a múlt aktáit, és meg kell győzni azokat is, akik eddig tartottak a liberálisoktól.",
+    "imageUri": "/images/1990_rendszervaltas/szdsz_gyozelem_kis_janos.webp"
+  },
+  "deadlock": {
+    "title": "Elmaradt a többség",
+    "subtitle": "Bizonytalan kormányalakítás",
+    "description": "Az SZDSZ lett a legnagyobb párt, de nem tudott többséget építeni: a lehetséges partnerek nemet mondtak. Kis János kisebbségi kormányról vagy új választásról tárgyal, miközben az MDF a saját koalícióját szervezi.",
+    "imageUri": "/images/1990_rendszervaltas/kis_janos.webp"
+  }
+}

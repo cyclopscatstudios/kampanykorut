@@ -831,6 +831,22 @@ function checkQuestionAlternatives(
   });
 }
 
+function buildConditionRefs(
+  ctx: Context,
+  questions: Map<string, Set<string>>,
+  eventIds: Set<string> = ctx.eventIds,
+): ConditionReferences {
+  return {
+    questions,
+    candidateIds: ctx.parties,
+    playerCandidateIds: ctx.playableCandidates,
+    eventIds,
+    focusIds: ctx.focusIds,
+    relationIds: ctx.relationIds,
+    issueIds: ctx.issueIds,
+  };
+}
+
 function checkQuestionConditions(
   ctx: Context,
   file: string,
@@ -838,16 +854,11 @@ function checkQuestionConditions(
   questions: Map<string, QuestionInfo>,
   eventIds: Set<string>,
 ) {
-  const refs = {
-    questions: new Map(
-      [...questions].map(([id, info]) => [id, info.answers] as const),
-    ),
-    candidateIds: ctx.parties,
+  const refs = buildConditionRefs(
+    ctx,
+    new Map([...questions].map(([id, info]) => [id, info.answers] as const)),
     eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  );
   let valid = true;
   data.forEach((question, index) => {
     if (!isObject(question)) {
@@ -2187,6 +2198,7 @@ const EVENT_ONLY_EFFECT_TYPES = new Set([
   "withdraw-district-candidates",
   "split-party",
   "replace-player-candidate",
+  "set-slogan",
   "shift-relation",
   "set-relation",
 ]);
@@ -2263,6 +2275,19 @@ function checkEventEffects(
           `${effectPath}/description`,
           "description must be a non-empty string",
         );
+      }
+    } else if (isObject(effect) && effect.type === "set-slogan") {
+      if (typeof effect.slogan !== "string" || !effect.slogan) {
+        report(
+          ctx,
+          "error",
+          "effect-invalid",
+          file,
+          `${effectPath}/slogan`,
+          "slogan must be an image path",
+        );
+      } else {
+        checkPublicAsset(ctx, file, `${effectPath}/slogan`, effect.slogan);
       }
     } else if (isObject(effect) && effect.type === "set-relation") {
       checkRelationId(ctx, file, effectPath, effect);
@@ -2564,14 +2589,7 @@ function checkCampaignEvents(
       .filter((id): id is string => typeof id === "string"),
   );
   const seen = new Set<string>();
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  const refs = buildConditionRefs(ctx, questions, eventIds);
 
   data.forEach((event, index) => {
     const path = `/${index}`;
@@ -2822,14 +2840,7 @@ function checkPoliticalConfig(
   }
   checkRelations(ctx, file, data);
   checkFocusBranches(ctx, file, data);
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  const refs = buildConditionRefs(ctx, questions, eventIds);
   checkCoalition(ctx, file, data, refs);
   checkEpilogues(ctx, file, data, refs);
   checkRelationPacts(ctx, file, data, refs);
@@ -2982,14 +2993,7 @@ function checkNewspaper(
     invalid("/items", "items must be an array");
     return;
   }
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    eventIds: ctx.eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  const refs = buildConditionRefs(ctx, questions);
   const itemIds = new Set<string>();
   data.items.forEach((item, index) => {
     const path = `/items/${index}`;

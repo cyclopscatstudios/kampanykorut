@@ -1031,6 +1031,13 @@ export class CampaignEngine {
             },
           };
         }
+      } else if (effect.type === "set-slogan") {
+        if (current.playerSide) {
+          current = {
+            ...current,
+            playerSide: { ...current.playerSide, slogan: effect.slogan },
+          };
+        }
       } else if (
         effect.type === "set-relation" ||
         effect.type === "shift-relation"

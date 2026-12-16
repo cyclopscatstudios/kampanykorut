@@ -1,5 +1,11 @@
 # Campaign Schema Changelog
 
+## 1.4.0
+
+Backwards-compatible addition for mid-campaign slogan swaps:
+
+- Campaign event effects: new `{ "type": "set-slogan", "slogan": "<imagePath>" }` effect (supports optional `gameModes`), setting `playerSide.slogan` to override the candidate's default slogan image from `electionAssets`.
+
 ## 1.3.0
 
 Backwards-compatible additions for two-round alliances:

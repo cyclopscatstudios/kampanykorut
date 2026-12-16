@@ -1,0 +1,631 @@
+{
+  "gameModes": ["classic", "strategic"],
+  "focuses": [
+    {
+      "id": "tudjuk",
+      "title": "Tudjuk",
+      "icon": "/images/1990_rendszervaltas/tudjuk.webp",
+      "summary": "Szakértelem és felkészültség",
+      "description": "A rendszerváltáshoz nem elég a lelkesedés, az ország újjáépítéséhez tudás és felkészültség is kell. Helyezd előtérbe az SZDSZ szakértőit és gazdasági programját, és mutasd meg, hogy a párt nemcsak a diktatúrával való szakításra, hanem az ország kormányzására is készen áll.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jelszo",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "partidentitas",
+            "answerId": "D"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "gazdasag",
+            "answerId": "D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "merjuk",
+      "title": "Merjük",
+      "icon": "/images/1990_rendszervaltas/merjuk.webp",
+      "summary": "A következetes rendszerváltás pártja",
+      "description": "A Duna-gate megmutatta, hogy a pártállam lebontásához nemcsak tudásra, hanem bátorságra is szükség van. Vállald a konfliktusokat, utasítsd el a régi rendszer átmentését, és tedd az SZDSZ-t a megalkuvás nélküli rendszerváltás zászlóvivőjévé.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jelszo",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "duna_gate",
+            "answerId": "C"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "atmenet",
+            "answerId": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nyitott_aktak",
+      "title": "Nincs bocsánat",
+      "icon": "/images/1990_rendszervaltas/nyitott_aktak_badge.webp",
+      "summary": "Teljes nyilvánosság, valódi elszámoltatás",
+      "description": "A rendszerváltás nem jelenthet felmentést a múlt bűnei alól. Követeld az állambiztonsági akták teljes nyilvánosságát és a pártállam visszaéléseinek feltárását, még akkor is, ha az politikai konfliktusokkal jár. Az új köztársaságban ne juthassanak ismét hatalomhoz azok, akik évtizedeken át a diktatúrát szolgálták.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jeloltek_multja",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "kis_igazsagtetel",
+            "answerId": "C"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "tolgyessy_kerekasztal",
+            "answerId": "C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nincs_boszorkanyuldozes",
+      "title": "Jogállami elégtétel",
+      "icon": "/images/1990_rendszervaltas/jogallam.webp",
+      "summary": "Igazságtétel, nem bosszú",
+      "description": "Az új köztársaság ne a múlt sérelmeire, hanem a jogállam alapjaira épüljön. A pártállam bűneinek feltárása nem vezethet kollektív bűnösséghez és politikai leszámoláshoz. Mutasd meg, hogy a demokratikus Magyarország azoknak is otthona lehet, akik egykor a régi rendszerben hittek.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jeloltek_multja",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "jeloltek_multja",
+            "answerId": "C"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "kis_igazsagtetel",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "tolgyessy_alkotmany",
+            "answerId": "C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "liberalis_blokk",
+      "title": "Liberális blokk",
+      "icon": "/images/1990_rendszervaltas/liberalis_blokk.webp",
+      "summary": "A természetes szövetséges",
+      "description": "A két liberális pártot közös értékek és a rendszerváltásért folytatott küzdelem köti össze. Köss választási szövetséget a Fidesszel, és hangoljátok össze a második fordulós visszalépéseket. Minden szoros körzetben az a jelölt maradjon versenyben, akinek nagyobb esélye van legyőzni az MDF jelöltjét.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "kozos_program",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "masodik_fordulo_terv",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "fidesz_kiszolas",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "visszalepesek",
+            "answerId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polgari_hid",
+      "title": "Polgári híd",
+      "icon": "/images/1990_rendszervaltas/polgari_blokk_badge.webp",
+      "summary": "Vidéki összefogás a kisgazdákkal",
+      "description": "A választást nem lehet pusztán a nagyvárosokban megnyerni. Nyiss a kisgazdák felé, keresd a közös pontokat, és hangoljátok össze a második fordulós visszalépéseket. A kisgazdákkal való együttműködés olyan vidéki körzetekben is esélyt teremthet az SZDSZ számára, ahol a liberális összefogás önmagában kevés lenne.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "szovetsegesek",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "szovetsegesek",
+            "answerId": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arnyekkormany",
+      "title": "Árnyékkormány",
+      "icon": "/images/1990_rendszervaltas/arnyekkormany.webp",
+      "summary": "Felkészülés a kormányzásra",
+      "description": "Ne a választás második fordulójára, hanem a kormányzásra készülj! Mutasd be leendő kormányod tagjait és az ország vezetésére vonatkozó terveiteket. Az SZDSZ ne csupán a rendszerváltás pártjaként, hanem az új köztársaság irányítására felkészült politikai erőként álljon a választók elé.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "tolgyessy_arnyekkormany",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "tolgyessy_arnyekkormany",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "kis_elvek",
+            "answerId": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "videki_korut",
+      "title": "Vidéki körút",
+      "icon": "/images/1990_rendszervaltas/videki_korut.webp",
+      "summary": "A választás vidéken dől el",
+      "description": "Korai még a kormányzásról beszélni, a választás korántsem dőlt el. A kampány hajrájában járd be a vidéki körzeteket, találkozz a helyiekkel, és mutasd meg, hogy az SZDSZ nem csupán a nagyvárosi értelmiség pártja. Minden megszerzett mandátum közelebb vihet a kormányalakításhoz.",
+      "completeWhen": {
+        "type": "answer-selected",
+        "questionId": "reszvetel",
+        "answerId": "B"
+      }
+    }
+  ],
+  "focusBranches": [
+    {
+      "id": "arculat",
+      "title": "Milyen párt legyen az SZDSZ?",
+      "focuses": ["tudjuk", "merjuk"],
+      "availableFromTurn": 1,
+      "requiredBeforeTurn": 1
+    },
+    {
+      "id": "mult",
+      "title": "Mit kezdesz a régi rendszerrel?",
+      "focuses": ["nyitott_aktak", "nincs_boszorkanyuldozes"],
+      "availableFromTurn": 4,
+      "requiredBeforeTurn": 6
+    },
+    {
+      "id": "szovetseg",
+      "title": "Kire építesz?",
+      "focuses": ["liberalis_blokk", "polgari_hid"],
+      "availableFromTurn": 9,
+      "requiredBeforeTurn": 11
+    },
+    {
+      "id": "hajra",
+      "title": "Hogyan zárod a kampányt?",
+      "focuses": ["arnyekkormany", "videki_korut"],
+      "availableFromTurn": 16,
+      "requiredBeforeTurn": 18
+    }
+  ],
+  "relationGroups": [
+    {
+      "id": "partok",
+      "title": "Pártok",
+      "icon": "flag-fill"
+    },
+    {
+      "id": "part",
+      "title": "Párton belül",
+      "icon": "house-fill"
+    },
+    {
+      "id": "tarsadalom",
+      "title": "Társadalom",
+      "icon": "people-fill"
+    }
+  ],
+  "relations": [
+    {
+      "id": "tekintely",
+      "name": "Tekintély",
+      "groupId": "part",
+      "icon": "/images/1990_rendszervaltas/tekintely.webp",
+      "tone": "tense",
+      "label": "Ingatag",
+      "description": "Látják-e benned a vezetőt? Ha elfordulsz, a munkatársaid tisztelettel vagy gúnnyal néznek utánad?",
+      "labels": {
+        "good": "Erős vezető",
+        "calm": "Kérdéses",
+        "tense": "Ingatag",
+        "bad": "Nevetnek rajtad"
+      }
+    },
+    {
+      "id": "fidesz",
+      "name": "Fidesz",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/fidesz_badge.webp",
+      "tone": "good",
+      "label": "Szövetséges",
+      "description": "A liberális kistestvér. Közös a múlt és a tábor, a második fordulóban egymásra vagytok utalva.",
+      "labels": {
+        "good": "Szövetséges",
+        "calm": "Partner",
+        "tense": "Sértett",
+        "bad": "Szakítás"
+      },
+      "partyId": "fidesz",
+      "bargaining": {
+        "good": 10,
+        "tense": -15,
+        "bad": -30
+      },
+      "pact": {
+        "against": "mdf",
+        "when": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "liberalis_blokk"
+            },
+            {
+              "type": "relation",
+              "relationId": "fidesz",
+              "tone": ["good", "calm"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fkgp",
+      "name": "Kisgazdák",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/fkgp_badge.png",
+      "tone": "calm",
+      "label": "Lehetséges partner",
+      "description": "Vidéki, földért küzdő párt. Távol áll tőletek, de a kormányhoz kellhetnek.",
+      "labels": {
+        "good": "Tárgyalópartner",
+        "calm": "Lehetséges partner",
+        "tense": "Bizalmatlan",
+        "bad": "Szakítás"
+      },
+      "partyId": "fkgp",
+      "bargaining": {
+        "good": 20,
+        "tense": -5,
+        "bad": -10
+      }
+    },
+    {
+      "id": "mdf",
+      "name": "MDF",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/mdf_badge.webp",
+      "tone": "tense",
+      "label": "Éles rivalizálás",
+      "description": "A fő vetélytárs. A kampány a két párt párharca.",
+      "labels": {
+        "good": "Tisztelt ellenfél",
+        "calm": "Versengő ellenzék",
+        "tense": "Éles rivalizálás",
+        "bad": "Nyílt ellenségesség"
+      }
+    },
+    {
+      "id": "mszp_szavazok",
+      "name": "MSZP-szavazók",
+      "groupId": "tarsadalom",
+      "icon": "/images/1990_rendszervaltas/mszp_badge.png",
+      "tone": "tense",
+      "label": "Tartanak tőled",
+      "description": "A reformkommunisták szavazói. Ahol az MSZP-jelölt kiesik, ők dönthetik el a második fordulót.",
+      "labels": {
+        "good": "Rád szavaznak",
+        "calm": "Megfontolnak",
+        "tense": "Tartanak tőled",
+        "bad": "Ellened szavaznak"
+      }
+    },
+    {
+      "id": "videk",
+      "name": "Vidék",
+      "groupId": "tarsadalom",
+      "icon": "house-door-fill",
+      "tone": "tense",
+      "label": "Idegen",
+      "description": "A falvak és kisvárosok. Az SZDSZ-t sokan rideg, városi értelmiségi pártnak látják.",
+      "labels": {
+        "good": "Elfogadnak",
+        "calm": "Kíváncsiak",
+        "tense": "Idegen",
+        "bad": "Elutasítanak"
+      }
+    }
+  ],
+  "coalition": {
+    "maxStrongPartners": 2,
+    "partners": [
+      {
+        "partyId": "fidesz",
+        "acceptWhen": {
+          "or": [
+            {
+              "and": [
+                {
+                  "type": "game-mode",
+                  "mode": "classic"
+                },
+                {
+                  "not": {
+                    "or": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "visszalepesek",
+                        "answerId": "D"
+                      },
+                      {
+                        "and": [
+                          {
+                            "type": "answer-selected",
+                            "questionId": "fidesz_kiszolas",
+                            "answerId": "B"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "visszalepesek",
+                            "answerId": "B"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "type": "game-mode",
+                  "mode": "strategic"
+                },
+                {
+                  "not": {
+                    "type": "relation",
+                    "relationId": "fidesz",
+                    "tone": ["bad"]
+                  }
+                },
+                {
+                  "not": {
+                    "type": "focus-selected",
+                    "focusId": "polgari_hid"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "acceptReason": "A Fidesz beszáll a kormányba: a két liberális párt együtt viszi végig a rendszerváltást.",
+        "rejectReason": "A Fidesz úgy érzi, cserben hagytad. Ellenzékben marad."
+      },
+      {
+        "partyId": "fkgp",
+        "acceptWhen": {
+          "or": [
+            {
+              "and": [
+                {
+                  "type": "game-mode",
+                  "mode": "classic"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "szovetsegesek",
+                      "answerId": "A"
+                    },
+                    {
+                      "and": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "szovetsegesek",
+                          "answerId": "B"
+                        },
+                        {
+                          "not": {
+                            "or": [
+                              {
+                                "type": "answer-selected",
+                                "questionId": "fidesz_kiszolas",
+                                "answerId": "A"
+                              },
+                              {
+                                "type": "answer-selected",
+                                "questionId": "visszalepesek",
+                                "answerId": "D"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "and": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "szovetsegesek",
+                          "answerId": "D"
+                        },
+                        {
+                          "or": [
+                            {
+                              "type": "answer-selected",
+                              "questionId": "fidesz_kiszolas",
+                              "answerId": "B"
+                            },
+                            {
+                              "type": "answer-selected",
+                              "questionId": "fidesz_kiszolas",
+                              "answerId": "C"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "type": "game-mode",
+                  "mode": "strategic"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "relation",
+                      "relationId": "fkgp",
+                      "tone": ["good"]
+                    },
+                    {
+                      "and": [
+                        {
+                          "type": "focus-selected",
+                          "focusId": "polgari_hid"
+                        },
+                        {
+                          "type": "relation",
+                          "relationId": "fkgp",
+                          "tone": ["calm"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "type": "focus-selected",
+                    "focusId": "liberalis_blokk"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "acceptReason": "A kisgazdák elfogadják az ajánlatot: a földkérdésben megegyeztek, beszállnak a kormányba.",
+        "rejectReason": "A kisgazdák szerint a liberálisok lenézik a vidéket és a földet. Nemet mondanak."
+      }
+    ]
+  },
+  "epilogues": [
+    {
+      "id": "liberalis_kormany",
+      "title": "Liberális kormány",
+      "icon": "link-45deg",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "Az SZDSZ és a Fidesz együtt kormányoz. A két párt a demokratikus ellenzék örökségét viszi a kormányba: szabad sajtót, nyitott aktákat, gyors piacgazdaságot.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "fidesz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fidesz_nelkul",
+      "title": "Fidesz nélkül",
+      "icon": "signpost-split-fill",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "A kormány az SZDSZ és a kisgazdák szövetségén áll. A Fidesz ellenzékből figyeli, hogyan alkudoznak a liberálisok a földről.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "fkgp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eros_vezeto",
+      "title": "Erős vezető",
+      "icon": "person-badge-fill",
+      "outcomes": ["coalition", "weak-coalition", "single-majority"],
+      "body": "A választók elhitték, hogy az SZDSZ-t erős vezető irányítja. A kormányfő tekintélye a párton belüli vitákat is lecsendesíti.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "relation",
+            "relationId": "tekintely",
+            "tone": ["good"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "egyedul",
+      "title": "Egyedül a kormányrúdnál",
+      "icon": "star-fill",
+      "outcomes": ["single-majority"],
+      "body": "Az SZDSZ egyedül szerzett többséget. A demokratikus ellenzékből kinőtt párt partnerek nélkül kormányoz.",
+      "when": {
+        "type": "game-mode",
+        "mode": "strategic"
+      }
+    },
+    {
+      "id": "paktum",
+      "title": "Paktum az ellenzékből",
+      "icon": "pen-fill",
+      "outcomes": ["opposition"],
+      "body": "Az MDF nyert, az SZDSZ a legnagyobb ellenzéki párt. A választás után paktumot köttök a kormánnyal: kevesebb kétharmados törvény, cserébe az SZDSZ adhatja a köztársasági elnököt, Göncz Árpádot.",
+      "when": {
+        "type": "game-mode",
+        "mode": "strategic"
+      }
+    }
+  ]
+}
