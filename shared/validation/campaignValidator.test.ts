@@ -1598,54 +1598,54 @@ describe("validateCampaign", () => {
     });
   });
 
-    describe("set-slogan event effect", () => {
-        const issues = (slogan: unknown, gameModes?: unknown) =>
-            validate((f: Files) => {
-                file(f, "manifest.json").files.campaignEvents = "events.json";
-                f["events.json"] = [
-                    {
-                        id: "slogan_swap",
-                        conditions: [
-                            {
-                                if: { type: "turn", min: 1 },
-                                effects: [
-                                    {
-                                        type: "set-slogan",
-                                        slogan,
-                                        ...(gameModes !== undefined && { gameModes }),
-                                    },
-                                ],
-                            },
-                        ],
-                    },
-                ];
-            }).map((d) => `${d.code}@${d.path}`);
+  describe("set-slogan event effect", () => {
+    const issues = (slogan: unknown, gameModes?: unknown) =>
+      validate((f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          {
+            id: "slogan_swap",
+            conditions: [
+              {
+                if: { type: "turn", min: 1 },
+                effects: [
+                  {
+                    type: "set-slogan",
+                    slogan,
+                    ...(gameModes !== undefined && { gameModes }),
+                  },
+                ],
+              },
+            ],
+          },
+        ];
+      }).map((d) => `${d.code}@${d.path}`);
 
-        it("accepts an existing public image path", () => {
-            expect(issues("/images/win.png")).toEqual([]);
-        });
-
-        it("rejects empty or non-string slogan values", () => {
-            expect(issues("")).toEqual([
-                "effect-invalid@/0/conditions/0/effects/0/slogan",
-            ]);
-            expect(issues(42)).toEqual([
-                "effect-invalid@/0/conditions/0/effects/0/slogan",
-            ]);
-        });
-
-        it("rejects a missing public image file", () => {
-            expect(issues("/images/missing-slogan.webp")).toEqual([
-                "asset-missing@/0/conditions/0/effects/0/slogan",
-            ]);
-        });
-
-        it("rejects invalid gameModes on set-slogan", () => {
-            expect(issues("/images/win.png", ["invalid"])).toEqual([
-                "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
-            ]);
-        });
+    it("accepts an existing public image path", () => {
+      expect(issues("/images/win.png")).toEqual([]);
     });
+
+    it("rejects empty or non-string slogan values", () => {
+      expect(issues("")).toEqual([
+        "effect-invalid@/0/conditions/0/effects/0/slogan",
+      ]);
+      expect(issues(42)).toEqual([
+        "effect-invalid@/0/conditions/0/effects/0/slogan",
+      ]);
+    });
+
+    it("rejects a missing public image file", () => {
+      expect(issues("/images/missing-slogan.webp")).toEqual([
+        "asset-missing@/0/conditions/0/effects/0/slogan",
+      ]);
+    });
+
+    it("rejects invalid gameModes on set-slogan", () => {
+      expect(issues("/images/win.png", ["invalid"])).toEqual([
+        "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
+      ]);
+    });
+  });
 
   describe("withdraw-candidate event effect", () => {
     const withdraw = (patch: object = {}) => ({

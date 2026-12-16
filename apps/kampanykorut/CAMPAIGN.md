@@ -429,8 +429,8 @@ A `set-slogan` effect replaces the player's campaign slogan image mid-campaign, 
 
 ```json
 {
-    "type": "set-slogan",
-    "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
+  "type": "set-slogan",
+  "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
 }
 ```
 
