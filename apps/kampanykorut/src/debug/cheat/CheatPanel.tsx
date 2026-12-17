@@ -16,9 +16,10 @@ import {
   updateCheatSettings,
   useCheatSettings,
 } from "./cheatStore";
+import { JumpSection } from "./JumpSection";
 import { getSideKey, useFollowedLine, useSideLines } from "./winningLines";
 
-const PANEL_WIDTH = 272;
+const PANEL_WIDTH = 288;
 
 export function CheatPanel({ state }: { state?: CampaignState }) {
   const settings = useCheatSettings();
@@ -153,6 +154,7 @@ function PanelBody({
         onChange={(followPath) => updateCheatSettings({ followPath })}
       />
       {settings.followPath && <PathPicker settings={settings} state={state} />}
+      {state && <JumpSection settings={settings} state={state} />}
     </div>
   );
 }
