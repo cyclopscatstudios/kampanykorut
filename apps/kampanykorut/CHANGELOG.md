@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.10.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.9.0...kampanykorut-v0.10.0) (2026-12-17)
+
+
+### Features
+
+* campaigns playable in classic and strategic mode ([268c0c0](https://github.com/cyclopscatstudios/kampanykorut/commit/268c0c014bdbf84f498d3f63fbdd59ee0d0e0b0a))
+
+
+### Bug Fixes
+
+* address dual game mode review findings ([0642b7b](https://github.com/cyclopscatstudios/kampanykorut/commit/0642b7b92e1988ce99e1d04b1d12f9aa68cb78b7))
+* tighten campaign paths, memoize map fills and validate sort key ([c489c79](https://github.com/cyclopscatstudios/kampanykorut/commit/c489c79683e96d5e955a45f3c90d721cfae76bb3))
+
 ## [0.9.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.8.0...kampanykorut-v0.9.0) (2026-12-03)
 
 
