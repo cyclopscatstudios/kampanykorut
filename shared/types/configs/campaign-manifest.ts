@@ -56,5 +56,5 @@ export interface CampaignListing {
   thinCampaignBanner?: string;
   status: CampaignStatus;
   addedAt?: string;
-    defaultGameMode?: GameMode;
+  defaultGameMode?: GameMode;
 }

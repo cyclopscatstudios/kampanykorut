@@ -66,7 +66,7 @@ export function GovernmentOutcomeBadge({ outcome }: { outcome: FinalOutcome }) {
       <span className="ml-auto text-sm font-semibold">
         {t("endResult.government.seats", {
           seats: outcome.governmentSeats,
-                    majority: outcome.allSeats,
+          majority: outcome.allSeats,
         })}
       </span>
     </div>
