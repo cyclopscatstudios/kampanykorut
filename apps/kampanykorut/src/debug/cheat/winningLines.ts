@@ -67,12 +67,25 @@ export function getSideKey(state?: CampaignState) {
   return `${state.activeCampaignId}|${side.partyId}/${side.candidateId ?? ""}${state.gameMode ? `|${state.gameMode}` : ""}`;
 }
 
+function getSide(state?: CampaignState) {
+  return state?.playerSide
+    ? `${state.playerSide.partyId}/${state.playerSide.candidateId ?? ""}`
+    : undefined;
+}
+
+export async function loadSideLines(
+  state: CampaignState,
+): Promise<WinningLine[]> {
+  const side = getSide(state);
+  if (!side) return [];
+  const all = await loadLines(state.activeCampaignId, state.gameMode);
+  return all.filter((line) => line.side === side);
+}
+
 export function useSideLines(state?: CampaignState) {
   const [loaded, setLoaded] = useState<{ key: string; lines: WinningLine[] }>();
   const campaignId = state?.activeCampaignId;
-  const side = state?.playerSide
-    ? `${state.playerSide.partyId}/${state.playerSide.candidateId ?? ""}`
-    : undefined;
+  const side = getSide(state);
   const mode = state?.gameMode;
   const key = getSideKey(state);
 

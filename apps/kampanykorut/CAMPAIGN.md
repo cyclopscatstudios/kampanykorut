@@ -8,7 +8,7 @@ Entry point for a campaign folder (`CampaignManifest`, [shared/types/configs/cam
 
 - `schemaVersion`: numeric schema version (currently `1`; see [schema-changelog.md](schema-changelog.md)).
 - `metadata` (optional): `{ version, author?, createdAt?, updatedAt? }`.
-- `listing` (optional): campaign selector entry aggregated into `/assets/jsons/campaigns.json` at build/dev time (`id`, `label`, `description`, `year`, `tags`, `campaignBanner`, `thinCampaignBanner?`, `status: "draft" | "candidate" | "published"`, `addedAt?`). Note that `listing.id` is separate from the folder `route` name.
+- `listing` (optional): campaign selector entry aggregated into `/assets/jsons/campaigns.json` at build/dev time (`id`, `label`, `description`, `year`, `tags`, `campaignBanner`, `thinCampaignBanner?`, `status: "draft" | "candidate" | "published"`, `addedAt?`, `defaultGameMode?: "classic" | "strategic"`). `defaultGameMode` sets the starting position of the mode switch in the campaign selector for campaigns that support both modes; it must be one of the campaign's available modes and defaults to `"classic"`. Note that `listing.id` is separate from the folder `route` name.
 - `files`: relative paths inside the campaign folder. Required: `electionConfig`, `voterEnvironmentConfig`, `candidateListData`. Optional: `partyListData`, `regions`, `issues`, `customGroups`, `customPollsters`, `campaignEvents`, `politicalConfig`, `newspaper`, and `playableSides.<partyId>.<candidateId>` (`questions`, `answerEffect`, `campaignStrategies`, `advisorFeedback`, `advisorFeedbackAssets`, `endResults`, `politicalConfig`, `campaignEvents`).
 
 ### `{year}_questions.json`

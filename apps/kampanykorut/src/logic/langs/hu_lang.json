@@ -812,6 +812,40 @@
       "pick": "Válassz utat",
       "recommended": "Most ez a válasz:"
     },
+    "jump": {
+      "label": "Ugrás",
+      "hint": "A játék magától válaszol a kiválasztott eredmény felé, és a kért képernyőnél megáll. A mostani állásból indul, ha onnan elérhető, különben új játékból.",
+      "outcome": {
+        "win": {
+          "label": "Győzelem",
+          "hint": "A válaszok a győzelem felé visznek (ha van, a győztes út szerint)."
+        },
+        "lose": {
+          "label": "Vereség",
+          "hint": "A válaszok a vereség felé visznek."
+        },
+        "deadlock": {
+          "label": "Patt",
+          "hint": "A válaszok a patthelyzet felé visznek: senkinek nincs többsége."
+        }
+      },
+      "target": {
+        "secondRound": {
+          "label": "Alku",
+          "hint": "Az első forduló végéig játszik: fordulóközi összegzés és visszalépési alku."
+        },
+        "coalition": {
+          "label": "Koalíció",
+          "hint": "A választás végéig játszik, és a koalíciós tárgyalásnál áll meg."
+        },
+        "end": {
+          "label": "Vége",
+          "hint": "Végigjátssza a kampányt (a koalíciót is lezárja), és a végeredményre ugrik."
+        }
+      },
+      "closest": "Pontosan ez az eredmény nem jött ki, a legközelebbi állásra ugrottam.",
+      "unreachable": "Ez a képernyő ennél a kampánynál most nem érhető el."
+    },
     "effect": {
       "none": "Nincs hatása",
       "if": "Ha",
