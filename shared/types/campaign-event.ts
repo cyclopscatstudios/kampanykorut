@@ -2,7 +2,7 @@ import { CandidateInactiveReason } from "./campaign";
 import { Condition } from "./condition";
 import { RawEffect } from "./effects";
 import { BootstrapIcon } from "./icon";
-import { RelationStanding } from "./political";
+import { GameModeScoped, RelationStanding } from "./political";
 
 export const ABSTAIN_KEY = "_abstain";
 
@@ -32,6 +32,17 @@ export interface SplitPartyEffect {
   fromByMegye?: Record<string, Record<string, number>>;
 }
 
+export interface ReplacePlayerCandidateEffect {
+  type: "replace-player-candidate";
+  candidateId: string;
+}
+
+// Swaps the slogan image shown beside the player's portrait.
+export interface SetSloganEffect {
+  type: "set-slogan";
+  slogan: string;
+}
+
 export interface SetRelationEffect extends RelationStanding {
   type: "set-relation";
   relationId: string;
@@ -48,10 +59,15 @@ export type RelationEffect = SetRelationEffect | ShiftRelationEffect;
 
 export type CampaignEventEffect =
   | RawEffect
-  | WithdrawCandidateEffect
-  | WithdrawDistrictCandidatesEffect
-  | SplitPartyEffect
-  | RelationEffect;
+  | ((
+      | WithdrawCandidateEffect
+      | WithdrawDistrictCandidatesEffect
+      | SplitPartyEffect
+      | ReplacePlayerCandidateEffect
+      | SetSloganEffect
+      | RelationEffect
+    ) &
+      GameModeScoped);
 
 export interface CampaignEventBranch {
   if: Condition;
@@ -67,7 +83,7 @@ export interface CampaignEventAnnouncement {
   major?: boolean;
 }
 
-export interface CampaignEvent {
+export interface CampaignEvent extends GameModeScoped {
   id: string;
   label?: string;
   once?: boolean;

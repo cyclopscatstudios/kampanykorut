@@ -6,6 +6,10 @@ export type GameMode = "classic" | "strategic";
 
 export const GAME_MODES: readonly GameMode[] = ["classic", "strategic"];
 
+export interface GameModeScoped {
+  gameModes?: GameMode[];
+}
+
 export interface PoliticalFocus {
   id: string;
   title: string;
@@ -53,10 +57,18 @@ export interface Relation extends RelationStanding {
   groupId: string;
   icon?: IconName;
   labels?: Partial<Record<RelationTone, string>>;
+  // The party this relation stands for in second-round bargaining.
+  partyId?: string;
+  // Added to the party's transfer affinity towards the player, by tone.
+  bargaining?: Partial<Record<RelationTone, number>>;
+  // While `when` holds, the party and the player give way to each other in
+  // the runoffs the common rival also reached: the one placed lower withdraws.
+  pact?: { against: string; when?: Condition };
 }
 
 export interface PoliticalConfig {
-  gameMode: GameMode;
+  gameMode?: GameMode;
+  gameModes?: GameMode[];
   focuses?: PoliticalFocus[];
   focusBranches?: FocusBranch[];
   relationGroups?: RelationGroup[];
@@ -72,6 +84,8 @@ export interface CoalitionPartner {
   rejectReason: string;
   // An ideologically distant partner counts as more than one.
   weight?: number;
+  // The first matching entry overrides the weight.
+  weightWhen?: { when: Condition; weight: number }[];
 }
 
 export interface CoalitionConfig {
@@ -107,6 +121,7 @@ export interface Epilogue {
 export interface CoalitionResponse {
   partyId: string;
   accepted: boolean;
+  weight?: number;
 }
 
 export interface CoalitionState {

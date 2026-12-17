@@ -2,6 +2,7 @@ import type { CampaignOutcome } from "@logic/infra/posthog/events";
 import {
   buildFinalOutcome,
   forPlayerSide,
+  getActiveCandidateId,
   getEndResultStory,
   getMajorityType,
   getParliamentaryConfig,
@@ -124,8 +125,9 @@ export function buildShareCard({
   const playerPartyId = state.playerSide?.partyId;
   const playerCandidateId = state.playerSide?.candidateId;
   const side = electionConfig.playableSides.find((s) => s.id === playerPartyId);
+  const activeCandidateId = getActiveCandidateId(state.playerSide);
   const candidateLabel = side?.mainCandidates.find(
-    (c) => c.id === playerCandidateId,
+    (c) => c.id === activeCandidateId,
   )?.label;
   const endResults =
     playerPartyId && playerCandidateId

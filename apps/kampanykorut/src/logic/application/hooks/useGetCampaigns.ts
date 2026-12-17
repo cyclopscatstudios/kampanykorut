@@ -16,6 +16,9 @@ export interface CampaignHeader {
   status: CampaignStatus;
   addedAt?: string;
   gameMode: GameMode;
+  gameModes?: GameMode[];
+  defaultGameMode?: GameMode;
+  sideGameModes?: Record<string, Record<string, GameMode[]>>;
 }
 
 const environment = import.meta.env.VITE_ENVIRONMENT;

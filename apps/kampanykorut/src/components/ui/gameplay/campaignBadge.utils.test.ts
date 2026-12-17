@@ -66,6 +66,42 @@ describe("getCampaignBadgeInfo", () => {
     });
   });
 
+  it("shows the candidate who took over the campaign", () => {
+    const swapped = {
+      ...config,
+      electionConfig: {
+        ...config.electionConfig,
+        playableSides: [
+          {
+            ...config.electionConfig.playableSides[0],
+            mainCandidates: [
+              { id: "vitezy_david", label: "Vitézy Dávid" },
+              { id: "uj_jelolt", label: "Új Jelölt" },
+            ],
+          },
+        ],
+        electionAssets: [
+          {
+            ...config.electionConfig.electionAssets[0],
+            candidateAssets: [
+              { id: "uj_jelolt", portrait: "/images/uj.jpg", slogan: "" },
+            ],
+          },
+        ],
+      },
+    } as CampaignConfig;
+    const info = getCampaignBadgeInfo(
+      {
+        ...state,
+        playerSide: { ...state.playerSide!, activeCandidateId: "uj_jelolt" },
+      },
+      swapped,
+      campaign,
+    );
+    expect(info.candidateName).toBe("Új Jelölt");
+    expect(info.candidatePortrait).toBe("/images/uj.jpg");
+  });
+
   it("works before the campaign list has loaded", () => {
     const info = getCampaignBadgeInfo(state, config, undefined);
     expect(info.campaignName).toBeUndefined();

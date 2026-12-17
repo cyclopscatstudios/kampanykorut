@@ -1,5 +1,5 @@
 import type { CampaignHeader } from "@logic/application/hooks/useGetCampaigns";
-import { getPlayerVoteKey } from "@shared/domain";
+import { getActiveCandidateId, getPlayerVoteKey } from "@shared/domain";
 import { CampaignConfig, CampaignState } from "@shared/types";
 
 export interface CampaignBadgeInfo {
@@ -25,19 +25,18 @@ export function getCampaignBadgeInfo(
 ): CampaignBadgeInfo {
   const electionConfig = config?.electionConfig;
   const playerSide = state?.playerSide;
+  const candidateId = getActiveCandidateId(playerSide);
   const voteKey = getPlayerVoteKey(electionConfig, playerSide);
   const voteParty = electionConfig?.parties.find((p) => p.id === voteKey);
   const side = electionConfig?.playableSides.find(
     (s) => s.id === playerSide?.partyId,
   );
-  const candidate = side?.mainCandidates.find(
-    (c) => c.id === playerSide?.candidateId,
-  );
+  const candidate = side?.mainCandidates.find((c) => c.id === candidateId);
   const assets = electionConfig?.electionAssets.find(
     (a) => a.id === playerSide?.partyId,
   );
   const portrait = assets?.candidateAssets.find(
-    (a) => a.id === playerSide?.candidateId,
+    (a) => a.id === candidateId,
   )?.portrait;
   const bannerFile = campaign?.thinCampaignBanner ?? campaign?.campaignBanner;
 

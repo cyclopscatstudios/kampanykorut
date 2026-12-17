@@ -13,11 +13,11 @@ export type SwingFactor = {
 
 export function getSwingFactorByDistrict(
   district?: District | null,
-  canidateData?: CandidateListData,
+  candidateData?: CandidateListData,
 ) {
   let results = getWinnerResultByDistrict(district);
-  if (canidateData) {
-    results = getWinnerResultByCandidateList(canidateData);
+  if (candidateData) {
+    results = getWinnerResultByCandidateList(candidateData);
   }
   if (!results) {
     return {

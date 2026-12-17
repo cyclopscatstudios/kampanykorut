@@ -209,17 +209,63 @@ describe("Coalition", () => {
       },
     } as typeof config;
 
-    expect(getCoalitionWeight(roomy, ["yellow", "red"])).toBe(4);
-    expect(
-      buildCoalitionView(hung, roomy)?.partners.find((p) => p.partyId === "red")
-        ?.weight,
-    ).toBe(3);
+    const partners = buildCoalitionView(hung, roomy)!.partners;
+    expect(getCoalitionWeight(partners, ["yellow", "red"])).toBe(4);
+    expect(partners.find((p) => p.partyId === "red")?.weight).toBe(3);
     expect(
       buildCoalitionResult(
         submitCoalitionOffer(hung, roomy, answeredA, ["red"]),
         roomy,
       ),
     ).toMatchObject({ outcome: "weak-coalition", partnerCount: 1 });
+  });
+
+  it("overrides the weight with the first matching weightWhen", () => {
+    const roomy = {
+      ...config,
+      politicalConfig: {
+        ...config.politicalConfig!,
+        coalition: {
+          ...config.politicalConfig!.coalition!,
+          partners: config.politicalConfig!.coalition!.partners.map((p) =>
+            p.partyId === "red"
+              ? {
+                  ...p,
+                  weight: 3,
+                  weightWhen: [
+                    {
+                      when: {
+                        type: "answer-selected" as const,
+                        questionId: "q",
+                        answerId: "A",
+                      },
+                      weight: 1,
+                    },
+                  ],
+                }
+              : p,
+          ),
+        },
+      },
+    } as typeof config;
+    const redWeight = (answers: typeof answeredA) =>
+      buildCoalitionView(hung, roomy, answers)?.partners.find(
+        (p) => p.partyId === "red",
+      )?.weight;
+
+    expect(redWeight([])).toBe(3);
+    expect(redWeight(answeredA)).toBe(1);
+    const offered = submitCoalitionOffer(hung, roomy, answeredA, ["red"]);
+    expect(offered.coalition?.responses[0]).toMatchObject({ weight: 1 });
+    expect(buildCoalitionResult(offered, roomy)).toMatchObject({
+      outcome: "coalition",
+    });
+    expect(
+      buildCoalitionResult(
+        submitCoalitionOffer(hung, roomy, [], ["red"]),
+        roomy,
+      ),
+    ).toMatchObject({ outcome: "weak-coalition" });
   });
 
   it("allows only one offer, and only to partners with seats", () => {

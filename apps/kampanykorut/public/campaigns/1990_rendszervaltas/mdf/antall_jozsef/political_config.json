@@ -1,0 +1,875 @@
+{
+  "gameModes": ["classic", "strategic"],
+  "focuses": [
+    {
+      "id": "nyugodt_ero",
+      "title": "Nyugodt erő",
+      "icon": "/images/1990_rendszervaltas/nyugodt_ero.webp",
+      "summary": "Kormányzásra kész, mérsékelt párt",
+      "description": "Legyen az MDF a kiszámítható átmenet pártja. Legyél mérsékelt és válaszolj higgadtan. Győzd meg a városi középosztályt arról, hogy az MDF-re rá lehet bízni az ország kormányzását.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jelszo",
+            "answerId": "A"
+          },
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "televizio",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "televizio",
+                "answerId": "B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nemzeti_megujulas",
+      "title": "Nemzeti megújulás",
+      "icon": "/images/1990_rendszervaltas/nemzeti_megujulas.webp",
+      "summary": "Népi-nemzeti hang",
+      "description": "Az ország sorsa a falvakban dől el, távol a városi értelmiség kávéházaitól. Vállald büszkén az MDF népi-nemzeti hagyományait, és állj ki a magyar falvak és a határon túli magyarok ügyéért. Adj hangot a választáson a negyven éve elhallgattatott jobboldalnak.",
+      "completeWhen": {
+        "or": [
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "partidentitas",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "partidentitas",
+                "answerId": "C"
+              }
+            ]
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "nemzetpolitika",
+            "answerId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kerekasztal_utja",
+      "title": "Békés átmenet",
+      "icon": "/images/1990_rendszervaltas/bekes_atmenet.webp",
+      "summary": "Számonkérés bosszú nélkül",
+      "description": "Ragaszkodj a kerekasztal-tárgyalásokon aláírt megállapodáshoz, és vezesd át az országot békésen a demokráciába. Negyven év megosztottsága után teremtsd meg a nemzeti megbékélés alapjait.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jeloltek_multja",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "mszp_orokseg",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "mszp_orokseg",
+            "answerId": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "elszamoltatas",
+      "title": "Elszámoltatás",
+      "icon": "/images/1990_rendszervaltas/elszamoltatas.webp",
+      "summary": "Ügynökakták és felelősségre vonás",
+      "description": "Negyven év bűnei nem maradhatnak következmények nélkül. Követeld az ügynökakták nyilvánosságra hozatalát és a kommunista rendszer vezetőinek felelősségre vonását.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jeloltek_multja",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "mszp_orokseg",
+            "answerId": "C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polgari_blokk",
+      "title": "Polgári blokk",
+      "icon": "/images/1990_rendszervaltas/polgari_blokk_badege.webp",
+      "summary": "Szövetség a kisgazdákkal és a KDNP-vel",
+      "description": "Köss alkut az MDF természetes szövetségeseivel, a kisgazdákkal és a kereszténydemokratákkal. Teremts egyetértést a földkérdésben és az egyházak szerepében, és rakd le egy közös jobboldali kormány alapjait.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "jeloltallitas",
+            "answerId": "D"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "elso_fordulo",
+            "answerId": "D"
+          },
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "szovetsegesek",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "szovetsegesek",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "szovetsegesek",
+                "answerId": "C"
+              }
+            ]
+          }
+        ]
+      },
+      "failWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "szovetsegesek",
+            "answerId": "D"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "egyuttmukodes_hatarai",
+            "answerId": "D"
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "mdf": -0.4,
+            "fkgp": 0.2,
+            "kdnp": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nagykoalicio",
+      "title": "Antikommunista paktum",
+      "icon": "/images/1990_rendszervaltas/mdf_szdsz_paktum.webp",
+      "summary": "Közös fellépés az SZDSZ-szel az utódpárt ellen",
+      "description": "Tedd félre az SZDSZ-szel fennálló nézeteltéréseket, és ígérj közös rendszerváltást a két legnagyobb ellenzéki párt élén. Tárjátok fel az állampárt bűneit, és akadályozzátok meg az utódpárt politikai túlélését, bármi áron",
+      "completeWhen": {
+        "or": [
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "egyuttmukodes_hatarai",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "egyuttmukodes_hatarai",
+                "answerId": "D"
+              }
+            ]
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "duna_gate",
+            "answerId": "A"
+          }
+        ]
+      },
+      "failWhen": {
+        "type": "answer-selected",
+        "questionId": "eldurvulo_kampany",
+        "answerId": "C"
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "mdf": -0.5,
+            "szdsz": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "jobbkozep_kormany",
+      "title": "Jobbközép kormány",
+      "icon": "/images/1990_rendszervaltas/jobbkozep.webp",
+      "summary": "Közös jelöltek, erős polgári kormány",
+      "description": "Egyezz meg a kisgazdákkal és a kereszténydemokratákkal a második fordulós visszalépésekről. A szoros körzetekben mindhárom párt a legesélyesebb jelöltet támogassa, hogy együtt többséget szerezzetek egy MDF vezette kormányhoz.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "visszalepesek",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "visszalepesek",
+            "answerId": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nemzeti_egyseg",
+      "title": "Nemzeti egység",
+      "icon": "/images/1990_rendszervaltas/nemzeti_egyseg_badge.webp",
+      "summary": "Csurka István a hajrá arca",
+      "description": "Bízd Csurka Istvánra a kampány hajráját, és hívd nagygyűlésekre a nemzeti oldal híveit. Csurka a falvakban azokat is az urnákhoz viheti, akik az első fordulóban otthon maradtak, de éles hangvétele a városokban az SZDSZ táborát is mozgósíthatja.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "tabor_egyben",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "tabor_egyben",
+            "answerId": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kozos_program",
+      "title": "Közös program",
+      "icon": "/images/1990_rendszervaltas/kozos_program.webp",
+      "summary": "Közös kormányprogram az SZDSZ-szel",
+      "description": "A rendszerváltás legfontosabb lépéseihez kétharmados többségre lesz szükség. Mondjátok ki nyíltan, hogy közös kormányzásra készültök, és már a választások előtt állapodjatok meg az új Magyarország alapjairól.",
+      "completeWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "tevevita",
+            "answerId": "A"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "tevevita",
+            "answerId": "C"
+          }
+        ]
+      },
+      "failWhen": {
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "tevevita",
+            "answerId": "D"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "eldurvulo_kampany",
+            "answerId": "D"
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "mdf": -0.3,
+            "szdsz": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyitott_ajto",
+      "title": "Nyitott ajtó",
+      "icon": "/images/1990_rendszervaltas/nyitott_ajto.webp",
+      "summary": "Döntés csak a választás után",
+      "description": "A koalíció kérdésére a választók adják meg a választ. Egyelőre összpontosíts az MDF választási előnyének biztosítására, hogy a kormányalakítás feltételeit te diktálhasd.",
+      "completeWhen": {
+        "type": "answer-selected",
+        "questionId": "egyuttmukodes_hatarai",
+        "answerId": "C"
+      }
+    }
+  ],
+  "focusBranches": [
+    {
+      "id": "arculat",
+      "title": "Milyen párt legyen az MDF?",
+      "focuses": ["nyugodt_ero", "nemzeti_megujulas"],
+      "availableFromTurn": 1,
+      "requiredBeforeTurn": 1
+    },
+    {
+      "id": "mult",
+      "title": "Mit kezdesz a régi rendszerrel?",
+      "focuses": ["kerekasztal_utja", "elszamoltatas"],
+      "availableFromTurn": 4,
+      "requiredBeforeTurn": 6
+    },
+    {
+      "id": "szovetseg",
+      "title": "Kire építesz?",
+      "focuses": ["polgari_blokk", "nagykoalicio"],
+      "availableFromTurn": 9,
+      "requiredBeforeTurn": 11
+    },
+    {
+      "id": "hajra_polgari",
+      "title": "Hogyan zárod a kampányt?",
+      "focuses": ["jobbkozep_kormany", "nemzeti_egyseg"],
+      "requires": "polgari_blokk",
+      "availableFromTurn": 16,
+      "requiredBeforeTurn": 18
+    },
+    {
+      "id": "hajra_nagykoalicio",
+      "title": "Hogyan zárod a kampányt?",
+      "focuses": ["kozos_program", "nyitott_ajto"],
+      "requires": "nagykoalicio",
+      "availableFromTurn": 16,
+      "requiredBeforeTurn": 18
+    }
+  ],
+  "relationGroups": [
+    {
+      "id": "partok",
+      "title": "Pártok",
+      "icon": "flag-fill"
+    },
+    {
+      "id": "part",
+      "title": "Párton belül",
+      "icon": "house-fill"
+    },
+    {
+      "id": "tarsadalom",
+      "title": "Társadalom",
+      "icon": "people-fill"
+    },
+    {
+      "id": "kulfold",
+      "title": "Külföld",
+      "icon": "globe-europe-africa"
+    }
+  ],
+  "relations": [
+    {
+      "id": "szdsz",
+      "name": "SZDSZ",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/szdsz_badge.webp",
+      "tone": "tense",
+      "label": "Éles rivalizálás",
+      "description": "A legnagyobb vetélytárs. Ők robbantották ki a Duna-gate-et, és a városokban vezetnek.",
+      "labels": {
+        "good": "Közös ügy",
+        "calm": "Versengő ellenzék",
+        "tense": "Éles rivalizálás",
+        "bad": "Nyílt ellenségesség"
+      },
+      "partyId": "szdsz",
+      "bargaining": {
+        "good": 25
+      },
+      "pact": {
+        "against": "mszp",
+        "when": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            {
+              "type": "relation",
+              "relationId": "szdsz",
+              "tone": ["good", "calm", "tense"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fkgp",
+      "name": "Kisgazdák",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/fkgp_badge.webp",
+      "tone": "good",
+      "label": "Szövetséges",
+      "description": "Természetes szövetséges vidéken, de a földek visszaadását várják.",
+      "labels": {
+        "good": "Szövetséges",
+        "calm": "Lehetséges partner",
+        "tense": "Bizalmatlan",
+        "bad": "Szakítás"
+      },
+      "partyId": "fkgp",
+      "bargaining": {
+        "good": 10,
+        "tense": -15,
+        "bad": -30
+      }
+    },
+    {
+      "id": "kdnp",
+      "name": "KDNP",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/kdnp_badge.webp",
+      "tone": "good",
+      "label": "Testvérpárt",
+      "description": "A keresztény szavazók pártja, a legközelebbi rokon.",
+      "labels": {
+        "good": "Testvérpárt",
+        "calm": "Partner",
+        "tense": "Megbántott",
+        "bad": "Elfordult"
+      },
+      "partyId": "kdnp",
+      "bargaining": {
+        "good": 10,
+        "tense": -15,
+        "bad": -30
+      }
+    },
+    {
+      "id": "mszp",
+      "name": "MSZP",
+      "groupId": "partok",
+      "icon": "/images/1990_rendszervaltas/mszp_badge.webp",
+      "tone": "tense",
+      "label": "Ellenfél",
+      "description": "Az állampárt utódja. Pozsgay reformerei még remélik, hogy szalonképesek maradnak.",
+      "labels": {
+        "good": "Tárgyalófél",
+        "calm": "Udvarias ellenfél",
+        "tense": "Ellenfél",
+        "bad": "Ellenség"
+      }
+    },
+    {
+      "id": "csurka",
+      "name": "Csurka-szárny",
+      "groupId": "part",
+      "icon": "/images/1990_rendszervaltas/csurka_badge.webp",
+      "tone": "calm",
+      "label": "Fegyelmezett",
+      "description": "Csurka István és a Magyar Fórum köre. Hangos, mozgósít, és nem tűri, ha félreállítják.",
+      "labels": {
+        "good": "Lelkes",
+        "calm": "Fegyelmezett",
+        "tense": "Morgolódó",
+        "bad": "Lázadó"
+      }
+    },
+    {
+      "id": "nyugat",
+      "name": "Nyugat",
+      "groupId": "kulfold",
+      "icon": "/images/1990_rendszervaltas/nyugat.webp",
+      "tone": "calm",
+      "label": "Figyel",
+      "description": "A nyugati kormányok és a sajtó kiszámítható átmenetet várnak.",
+      "labels": {
+        "good": "Bizalmat ad",
+        "calm": "Figyel",
+        "tense": "Aggódik",
+        "bad": "Elhidegült"
+      }
+    },
+    {
+      "id": "hataron_tul",
+      "name": "Határon túli magyarok",
+      "groupId": "kulfold",
+      "icon": "/images/1990_rendszervaltas/hataron_tuli_magyarok.webp",
+      "tone": "calm",
+      "label": "Figyel",
+      "description": "Erdélyben és a Felvidéken az első szabad magyar kormánytól várnak kiállást.",
+      "labels": {
+        "good": "Reményt lát",
+        "calm": "Figyel",
+        "tense": "Csalódott",
+        "bad": "Magára hagyott"
+      }
+    }
+  ],
+  "coalition": {
+    "maxStrongPartners": 2,
+    "partners": [
+      {
+        "partyId": "fkgp",
+        "acceptWhen": {
+          "and": [
+            {
+              "not": {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szovetsegesek",
+                    "answerId": "D"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "egyuttmukodes_hatarai",
+                    "answerId": "D"
+                  },
+                  {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "szovetsegesek",
+                        "answerId": "B"
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "visszalepesek",
+                        "answerId": "D"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "type": "focus-selected",
+                "focusId": "kozos_program"
+              }
+            },
+            {
+              "not": {
+                "type": "relation",
+                "relationId": "fkgp",
+                "tone": ["bad"]
+              }
+            },
+            {
+              "not": {
+                "and": [
+                  {
+                    "type": "focus-selected",
+                    "focusId": "nagykoalicio"
+                  },
+                  {
+                    "type": "relation",
+                    "relationId": "fkgp",
+                    "tone": ["tense"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "acceptReason": "A kisgazdák a polgári kormányban látják a földkérdés rendezését. Igent mondanak.",
+        "rejectReason": "A kisgazdák úgy érzik, cserben hagytad őket. Nemet mondanak."
+      },
+      {
+        "partyId": "kdnp",
+        "acceptWhen": {
+          "and": [
+            {
+              "not": {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szovetsegesek",
+                    "answerId": "D"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "egyuttmukodes_hatarai",
+                    "answerId": "D"
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "type": "focus-selected",
+                "focusId": "kozos_program"
+              }
+            },
+            {
+              "not": {
+                "type": "relation",
+                "relationId": "kdnp",
+                "tone": ["bad"]
+              }
+            },
+            {
+              "not": {
+                "and": [
+                  {
+                    "type": "focus-selected",
+                    "focusId": "nagykoalicio"
+                  },
+                  {
+                    "type": "relation",
+                    "relationId": "kdnp",
+                    "tone": ["tense"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "acceptReason": "A kereszténydemokraták beszállnak a kormányba.",
+        "rejectReason": "A kereszténydemokraták úgy érzik, nem számítottál rájuk. Kimaradnak a kormányból."
+      },
+      {
+        "partyId": "szdsz",
+        "weight": 3,
+        "weightWhen": [
+          {
+            "when": {
+              "type": "focus-selected",
+              "focusId": "kozos_program"
+            },
+            "weight": 1
+          },
+          {
+            "when": {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            "weight": 2
+          }
+        ],
+        "acceptWhen": {
+          "and": [
+            {
+              "not": {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szdsz_ultimatum",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szdsz_ultimatum",
+                    "answerId": "C"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "szdsz_ultimatum",
+                    "answerId": "D"
+                  }
+                ]
+              }
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "nagykoalicio"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "szdsz",
+                      "tone": ["good", "calm"]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "egyuttmukodes_hatarai",
+                      "answerId": "D"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "szdsz",
+                      "tone": ["good"]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "game-mode",
+                      "mode": "classic"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "egyuttmukodes_hatarai",
+                          "answerId": "B"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "egyuttmukodes_hatarai",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "acceptReason": "Az SZDSZ beszáll egy nagykoalícióba: a két párt együtt viszi végig a rendszerváltást, de minden lépésért alkudni kell.",
+        "rejectReason": "Az SZDSZ nem kér a nagykoalícióból, ellenzékben marad."
+      }
+    ]
+  },
+  "epilogues": [
+    {
+      "id": "mszp_kivul",
+      "title": "Az állampárt nélkül",
+      "icon": "door-closed-fill",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "Az MDF és az SZDSZ közös visszalépései kiszorították az MSZP-t a parlamentből. Az első szabad Országgyűlésben nem ül az állampárt utódja, a kisgazdák és a KDNP viszont nem bocsátják meg a szövetséget.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "szdsz"
+          },
+          {
+            "type": "list-threshold",
+            "partyId": "mszp",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ket_jobboldal",
+      "title": "Két jobboldal",
+      "icon": "scissors",
+      "body": "Csurka István hívei saját pártot alapítottak. A parlamentben két nemzeti párt ül, és a vita köztük a kormányzás minden napját elkíséri.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "event-triggered",
+            "eventId": "csurka_kivalik"
+          }
+        ]
+      }
+    },
+    {
+      "id": "csurka_nelkul",
+      "title": "Csurka nélkül",
+      "icon": "person-x-fill",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "Antall József kizárta Csurka Istvánt, és megtartotta a szövetséget az SZDSZ-szel. Az MDF kisebb lett, de a nagykoalíció áll, és a rendszerváltás a két párt közös programja szerint halad.",
+      "when": {
+        "and": [
+          {
+            "type": "coalition-partner",
+            "partyId": "szdsz"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "szdsz_ultimatum",
+            "answerId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gyors_rendszervaltas",
+      "title": "Gyors rendszerváltás",
+      "icon": "lightning-charge-fill",
+      "outcomes": ["coalition", "weak-coalition"],
+      "body": "Az MDF és az SZDSZ közös kormánya megnyitja az aktákat, és törvényt hoz a régi rendszer felelőseiről. A rendszerváltás gyorsabb, mint bárki remélte, de a két párt minden lépésen vitázik.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "szdsz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polgari_kormany",
+      "title": "Polgári kormány",
+      "icon": "bank",
+      "outcomes": ["coalition"],
+      "body": "Antall József az MDF, a kisgazdák és a KDNP kormányát vezeti. A kormány stabil, a rendszerváltás a tárgyalt úton halad tovább.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
+          },
+          {
+            "and": [
+              {
+                "type": "coalition-partner",
+                "partyId": "fkgp"
+              },
+              {
+                "type": "coalition-partner",
+                "partyId": "kdnp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "egyedul",
+      "title": "Egyedül a kormányrúdnál",
+      "icon": "star-fill",
+      "outcomes": ["single-majority"],
+      "body": "Az MDF egyedül szerzett többséget. Antall József partnerek nélkül kormányoz, de minden döntés felelőssége is az övé.",
+      "when": {
+        "type": "game-mode",
+        "mode": "strategic"
+      }
+    },
+    {
+      "id": "ellenzekben",
+      "title": "Ellenzékben",
+      "icon": "arrow-down-circle",
+      "outcomes": ["opposition"],
+      "body": "Az SZDSZ lett a legnagyobb párt, az MDF ellenzékbe kerül. Antall Józsefnek négy éve van megmutatni, hogy a nyugodt erő a jobb út.",
+      "when": {
+        "type": "game-mode",
+        "mode": "strategic"
+      }
+    }
+  ]
+}

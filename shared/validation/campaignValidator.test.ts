@@ -825,6 +825,76 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("accepts a side playable in both modes", () => {
+      expect(
+        validate(withPolitical({ gameModes: ["classic", "strategic"] })),
+      ).toEqual([]);
+    });
+
+    it("reports an empty or unknown mode list", () => {
+      expect(codes(validate(withPolitical({ gameModes: [] })))).toEqual([
+        "error:game-mode-invalid",
+      ]);
+      expect(
+        codes(validate(withPolitical({ gameModes: ["classic", "grand"] }))),
+      ).toEqual(["error:game-mode-invalid"]);
+      expect(
+        codes(
+          validate(
+            withPolitical({
+              gameModes: ["classic", "strategic"],
+              gameMode: "grand",
+            }),
+          ),
+        ),
+      ).toEqual(["error:game-mode-invalid"]);
+    });
+
+    it("checks gameModes on questions, effects, conditionalEffects and campaign events", () => {
+      expect(
+        codes(
+          validate((f) => {
+            file(f, "side/questions.json")[0].gameModes = ["arcade"];
+            file(f, "side/effects.json")[0].answers[0].effects[0].gameModes =
+              [];
+            file(f, "side/effects.json")[1].answers[0].conditionalEffects = [
+              {
+                if: [{ questionId: "q1", answerId: "A" }],
+                mode: "merge",
+                effects: [],
+                gameModes: ["arcade"],
+              },
+            ];
+            file(f, "manifest.json").files.campaignEvents = "events.json";
+            f["events.json"] = [
+              {
+                id: "ev1",
+                gameModes: ["arcade"],
+                conditions: [
+                  {
+                    if: { type: "turn", min: 1 },
+                    effects: [
+                      {
+                        type: "unknown-event-effect",
+                        gameModes: ["arcade"],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ];
+          }),
+        ),
+      ).toEqual([
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:game-mode-invalid",
+        "error:effect-type-unknown",
+      ]);
+    });
+
     const focus = (id: string, extra: object = {}) => ({
       id,
       title: id,
@@ -1003,6 +1073,63 @@ describe("validateCampaign", () => {
       expect(check(2)).toEqual([]);
       expect(check(0)).toEqual(["error:coalition-invalid"]);
       expect(check(1.5)).toEqual(["error:coalition-invalid"]);
+    });
+
+    it("checks conditional coalition weights", () => {
+      const check = (weightWhen: unknown) =>
+        codes(
+          validate(
+            withPolitical({
+              gameMode: "strategic",
+              coalition: {
+                partners: [
+                  {
+                    partyId: "party_b",
+                    acceptReason: "Igen",
+                    rejectReason: "Nem",
+                    weightWhen,
+                  },
+                ],
+              },
+            }),
+          ),
+        );
+      const when = { type: "turn", min: 1 };
+      expect(check([{ when, weight: 1 }])).toEqual([]);
+      expect(check({ when, weight: 1 })).toEqual(["error:coalition-invalid"]);
+      expect(check([{ when, weight: 0 }])).toEqual(["error:coalition-invalid"]);
+    });
+
+    it("checks relation bargaining bonuses", () => {
+      const check = (relation: object) =>
+        codes(validate(withPolitical(relationConfig(relation))));
+      expect(check({ partyId: "party_b", bargaining: { good: 30 } })).toEqual(
+        [],
+      );
+      expect(check({ partyId: "ghost" })).toEqual(["error:unknown-party"]);
+      expect(check({ bargaining: { good: 30 } })).toEqual([
+        "error:relation-invalid",
+      ]);
+      expect(check({ partyId: "party_b", bargaining: { angry: 30 } })).toEqual([
+        "error:relation-invalid",
+      ]);
+    });
+
+    it("checks relation pacts", () => {
+      const check = (relation: object) =>
+        codes(validate(withPolitical(relationConfig(relation))));
+      expect(
+        check({
+          partyId: "party_b",
+          pact: { against: "party_a", when: { type: "turn", min: 1 } },
+        }),
+      ).toEqual([]);
+      expect(
+        check({ partyId: "party_b", pact: { against: "party_b" } }),
+      ).toEqual(["error:relation-invalid"]);
+      expect(check({ pact: { against: "party_a" } })).toEqual([
+        "error:relation-invalid",
+      ]);
     });
 
     const relationConfig = (relation: object) => ({
@@ -1390,6 +1517,136 @@ describe("validateCampaign", () => {
     });
   });
 
+  describe("replace-player-candidate event effect", () => {
+    const issues = (
+      candidateId: string,
+      extra?: Partial<{
+        perSide: boolean;
+        gameModes: unknown;
+      }>,
+    ) =>
+      validate((f: Files) => {
+        const election = file(f, "election_config.json");
+        election.playableSides[0].mainCandidates.push({
+          id: "candidate_a_alt",
+          label: "A Alt",
+        });
+        election.playableSides.push({
+          id: "party_b",
+          label: "B",
+          mainCandidates: [{ id: "candidate_b", label: "B" }],
+          playableCandidates: ["candidate_b"],
+        });
+        election.electionAssets.push({
+          id: "party_b",
+          party_logo: "/images/logo.png",
+        });
+        file(f, "manifest.json").files.playableSides.party_b = {
+          candidate_b: {
+            questions: "side/questions.json",
+            answerEffect: "side/effects.json",
+            campaignStrategies: "side/strategies.json",
+            advisorFeedback: "side/feedback.json",
+            endResults: "side/end.json",
+          },
+        };
+        const effect = {
+          type: "replace-player-candidate",
+          candidateId,
+          ...(extra?.gameModes !== undefined && { gameModes: extra.gameModes }),
+        };
+        const events = [
+          {
+            id: "swap",
+            conditions: [{ if: { type: "turn", min: 1 }, effects: [effect] }],
+          },
+        ];
+        if (extra?.perSide) {
+          file(
+            f,
+            "manifest.json",
+          ).files.playableSides.party_a.candidate_a.campaignEvents =
+            "side/events.json";
+          f["side/events.json"] = events;
+        } else {
+          file(f, "manifest.json").files.campaignEvents = "events.json";
+          f["events.json"] = events;
+        }
+      }).map((d) => `${d.code}@${d.path}`);
+
+    it("accepts a non-playable main candidate of a playable side", () => {
+      expect(issues("candidate_a_alt")).toEqual([]);
+      expect(issues("candidate_a_alt", { perSide: true })).toEqual([]);
+    });
+
+    it("rejects another side's main candidate in a per-side event file", () => {
+      expect(issues("candidate_b", { perSide: true })).toEqual([
+        "unknown-candidate@/0/conditions/0/effects/0/candidateId",
+      ]);
+    });
+
+    it("rejects an unknown candidate", () => {
+      expect(issues("nobody")).toEqual([
+        "unknown-candidate@/0/conditions/0/effects/0/candidateId",
+      ]);
+    });
+
+    it("rejects invalid gameModes on replace-player-candidate", () => {
+      expect(issues("candidate_a_alt", { gameModes: ["invalid"] })).toEqual([
+        "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
+      ]);
+    });
+  });
+
+  describe("set-slogan event effect", () => {
+    const issues = (slogan: unknown, gameModes?: unknown) =>
+      validate((f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          {
+            id: "slogan_swap",
+            conditions: [
+              {
+                if: { type: "turn", min: 1 },
+                effects: [
+                  {
+                    type: "set-slogan",
+                    slogan,
+                    ...(gameModes !== undefined && { gameModes }),
+                  },
+                ],
+              },
+            ],
+          },
+        ];
+      }).map((d) => `${d.code}@${d.path}`);
+
+    it("accepts an existing public image path", () => {
+      expect(issues("/images/win.png")).toEqual([]);
+    });
+
+    it("rejects empty or non-string slogan values", () => {
+      expect(issues("")).toEqual([
+        "effect-invalid@/0/conditions/0/effects/0/slogan",
+      ]);
+      expect(issues(42)).toEqual([
+        "effect-invalid@/0/conditions/0/effects/0/slogan",
+      ]);
+    });
+
+    it("rejects a missing public image file", () => {
+      expect(issues("/images/missing-slogan.webp")).toEqual([
+        "asset-missing@/0/conditions/0/effects/0/slogan",
+      ]);
+    });
+
+    it("rejects invalid gameModes on set-slogan", () => {
+      expect(issues("/images/win.png", ["invalid"])).toEqual([
+        "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
+      ]);
+    });
+  });
+
   describe("withdraw-candidate event effect", () => {
     const withdraw = (patch: object = {}) => ({
       type: "withdraw-candidate",
@@ -1599,6 +1856,42 @@ describe("validateCampaign", () => {
       expect(result[0].message).toContain(
         "4 (all active), 3 (party_b inactive)",
       );
+    });
+
+    it("checks branch question counts separately per game mode", () => {
+      expect(
+        validate((f) => {
+          mayoral(f);
+          addQuestions(
+            f,
+            { ...branch("q3_classic", "active"), gameModes: ["classic"] },
+            {
+              ...branch("q3_classic_after", "inactive"),
+              gameModes: ["classic"],
+            },
+            { ...branch("q3_strategic", "active"), gameModes: ["strategic"] },
+            {
+              ...branch("q3_strategic_after", "inactive"),
+              gameModes: ["strategic"],
+            },
+          );
+        }),
+      ).toEqual([]);
+
+      const imbalanced = validate((f) => {
+        mayoral(f);
+        addQuestions(
+          f,
+          { ...branch("q3_classic", "active"), gameModes: ["classic"] },
+          {
+            ...branch("q3_strategic_after", "inactive"),
+            gameModes: ["strategic"],
+          },
+        );
+      });
+      expect(
+        imbalanced.filter((d) => d.code === "question-count-differs"),
+      ).toHaveLength(2);
     });
 
     it("skips the count check when branches depend on answers", () => {

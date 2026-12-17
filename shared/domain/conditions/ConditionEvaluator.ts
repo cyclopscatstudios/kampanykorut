@@ -106,6 +106,18 @@ function evaluateLeaf(
     }
     case "coalition-partner":
       return context.coalitionPartnerIds?.includes(condition.partyId) ?? false;
+    case "game-mode":
+      return (context.gameMode ?? "classic") === condition.mode;
+    case "list-threshold": {
+      const passed = context.passesListThreshold?.(condition.partyId);
+      if (passed === undefined) {
+        throw new ConditionEvaluationError(
+          `no list result for party "${condition.partyId}"`,
+          condition,
+        );
+      }
+      return passed === condition.passed;
+    }
     default:
       throw new ConditionEvaluationError(
         `unknown condition type "${(condition as { type?: unknown }).type}"`,

@@ -14,19 +14,20 @@ import {
   autoSelectCompletedFocus,
   createConditionCheck,
   forPlayerSide,
+  getGameMode,
   getParliamentaryConfig,
   getPlayerVoteKey,
   getVisibleParties,
   needsCoalitionOffer,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
-import { StorageEngine } from "@shared/logic/application/StorageEngine";
 import {
   Answer,
   CampaignState,
   Decision,
   District,
   ElectionConfig,
+  HistoryItem,
   PendingTurn,
 } from "@shared/types";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
@@ -42,8 +43,13 @@ const log = createLogger("useElectionState");
 
 export function useElectionState(campaignId: string) {
   const config = container.resolve(ConfigEngine).getCampaignConfig(campaignId);
-  const { saveSession, currentState, currentHistory, sessionId } =
-    useStateEngine();
+  const {
+    saveSession,
+    commitTurn: persistTurn,
+    currentState,
+    currentHistory,
+    sessionId,
+  } = useStateEngine();
   const playerSideId = currentState?.playerSide?.partyId;
   const playerCandidateId = currentState?.playerSide?.candidateId;
   const { campaignEngine } = useMemo(
@@ -146,6 +152,7 @@ export function useElectionState(campaignId: string) {
             answers,
             config.electionConfig,
             sideConfig.politicalConfig?.relations,
+            getGameMode(sideConfig, played),
           ),
         ),
         sideConfig,
@@ -176,20 +183,13 @@ export function useElectionState(campaignId: string) {
     rawAnswer,
     decision,
   }: PendingTurn): CampaignState => {
-    let persisted = true;
-    const stopListening = container.resolve(StorageEngine).onWriteError(() => {
-      persisted = false;
-    });
-    try {
-      preserveState(rawAnswer, newGameState, decision);
-    } finally {
-      stopListening();
-    }
-    track("turn_committed", {
-      ...runProperties,
-      turn: newGameState.turn,
-      persisted,
-    });
+    void preserveState(rawAnswer, newGameState, decision).then((persisted) =>
+      track("turn_committed", {
+        ...runProperties,
+        turn: newGameState.turn,
+        persisted,
+      }),
+    );
     return newGameState;
   };
 
@@ -321,7 +321,7 @@ export function useElectionState(campaignId: string) {
   ) => {
     const visitedDistrict = {
       oevk: decision.selectedDistrict?.oevk,
-      megykod: decision.selectedDistrict?.megyekod,
+      megyekod: decision.selectedDistrict?.megyekod,
     };
     const historyEntry = {
       questionId: gameState.currentQuestion?.id ?? "",
@@ -329,10 +329,10 @@ export function useElectionState(campaignId: string) {
       visitedDistrict,
       turn: newGameState.turn,
       results: newGameState.results,
-    };
-    saveSession("turnHistory", historyEntry);
-    saveSession("campaignState", newGameState);
+    } as HistoryItem;
+    const persisted = persistTurn(historyEntry, newGameState);
     setGameState(newGameState);
+    return persisted;
   };
 
   const candidates = gameState?.candidates;

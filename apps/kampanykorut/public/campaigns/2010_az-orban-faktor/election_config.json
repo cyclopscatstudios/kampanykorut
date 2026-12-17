@@ -1,0 +1,217 @@
+{
+  "title": "Orbán-faktor",
+  "year": "2010",
+  "election": {
+    "type": "two-round-mixed",
+    "transfers": {
+      "jobbik_miep": {
+        "fidesz": 35,
+        "polgari_mozgalom": 20,
+        "mdf": 5
+      },
+      "mdf": {
+        "fidesz": 45,
+        "szdsz": 10,
+        "mszp": 10,
+        "polgari_mozgalom": 10
+      },
+      "szdsz": {
+        "mszp": 55,
+        "mdf": 10,
+        "fidesz": 5
+      },
+      "lmp": {
+        "mszp": 25,
+        "szdsz": 15,
+        "fidesz": 15
+      },
+      "mszp": {
+        "szdsz": 40,
+        "lmp": 10
+      },
+      "fidesz": {
+        "mdf": 25,
+        "polgari_mozgalom": 20,
+        "kdnp": 15,
+        "jobbik_miep": 10,
+        "jobbik": 10,
+        "nemzeti_blokk": 10
+      },
+      "_other": {
+        "fidesz": 20,
+        "mszp": 20
+      },
+      "miep": {
+        "jobbik": 30,
+        "fidesz": 30,
+        "polgari_mozgalom": 20
+      },
+      "nemzeti_blokk": {
+        "fidesz": 25,
+        "mdf": 3
+      },
+      "polgari_mozgalom": {
+        "fidesz": 10,
+        "mdf": 15
+      },
+      "kdnp": {
+        "fidesz": 45,
+        "nemzeti_blokk": 20,
+        "polgari_mozgalom": 20
+      },
+      "jobbik": {
+        "fidesz": 35,
+        "polgari_mozgalom": 20,
+        "mdf": 5
+      }
+    }
+  },
+  "listSeats": 58,
+  "allSeats": 386,
+  "thresholdPercent": 5,
+  "districtMap": "1990",
+  "districtBoost": true,
+  "randomAnswerOrder": true,
+  "baseResults": {
+    "fidesz": {
+      "mszp": -8.21,
+      "fidesz": -10.53,
+      "szdsz": -1.5,
+      "mdf": 0.96,
+      "jobbik_miep": 14.3,
+      "lmp": 6,
+      "_other": -1.02
+    }
+  },
+  "parties": [
+    {
+      "id": "fidesz",
+      "name": "Fidesz–KDNP",
+      "shortName": "Fidesz",
+      "leader": "Kósa Lajos",
+      "color": "#ef6c00"
+    },
+    {
+      "id": "mszp",
+      "name": "Magyar Szocialista Párt",
+      "shortName": "MSZP",
+      "color": "#d32f2f",
+      "leader": "Gyurcsány Ferenc"
+    },
+    {
+      "id": "jobbik_miep",
+      "name": "Jobbik–MIÉP",
+      "shortName": "Jobbik–MIÉP",
+      "leader": "Vona Gábor",
+      "color": "#37474f"
+    },
+    {
+      "id": "mdf",
+      "name": "Magyar Demokrata Fórum",
+      "shortName": "MDF",
+      "leader": "Dávid Ibolya",
+      "color": "#2e7d32"
+    },
+    {
+      "id": "szdsz",
+      "name": "Szabad Demokraták Szövetsége",
+      "shortName": "SZDSZ",
+      "color": "#1565c0",
+      "leader": "Fodor Gábor"
+    },
+    {
+      "id": "lmp",
+      "name": "Lehet Más a Politika",
+      "shortName": "LMP",
+      "leader": "Schiffer András",
+      "color": "#7cb342"
+    },
+    {
+      "id": "miep",
+      "name": "Magyar Igazság és Élet Pártja",
+      "shortName": "MIÉP",
+      "leader": "Csurka István",
+      "color": "#8d6e63",
+      "dormant": true
+    },
+    {
+      "id": "jobbik",
+      "name": "Jobbik Magyarországért Mozgalom",
+      "shortName": "Jobbik",
+      "leader": "Vona Gábor",
+      "color": "#37474f",
+      "dormant": true
+    },
+    {
+      "id": "nemzeti_blokk",
+      "name": "Nemzeti Egység (Jobbik–MIÉP)",
+      "shortName": "Nemzeti Egység",
+      "leader": "Orbán Viktor",
+      "color": "#263238",
+      "dormant": true
+    },
+    {
+      "id": "polgari_mozgalom",
+      "name": "Polgári Mozgalom",
+      "shortName": "Polgári Mozgalom",
+      "leader": "Orbán Viktor",
+      "color": "#f9a825",
+      "dormant": true
+    },
+    {
+      "id": "kdnp",
+      "name": "Kereszténydemokrata Néppárt",
+      "shortName": "KDNP",
+      "leader": "Semjén Zsolt",
+      "color": "#3949ab",
+      "dormant": true
+    },
+    {
+      "id": "somogyert",
+      "name": "Somogyért",
+      "color": "#bdbdbd",
+      "independent": true
+    }
+  ],
+  "partyListVotes": {
+    "mszp": 2336705,
+    "fidesz": 2272979,
+    "szdsz": 351612,
+    "mdf": 272831,
+    "jobbik_miep": 119007,
+    "_other": 54916
+  },
+  "playableSides": [
+    {
+      "id": "fidesz",
+      "label": "Fidesz–KDNP",
+      "description": "Kósa Lajos Orbán Viktor nélkül vezeti a jobboldalt. Orbán a kampány közepén visszatér: a döntéseid szabják meg, hová.",
+      "mainCandidates": [
+        {
+          "id": "kosa_lajos",
+          "label": "Kósa Lajos",
+          "description": "Debrecen polgármestere, a Fidesz miniszterelnök-jelöltje."
+        },
+        {
+          "id": "orban_viktor",
+          "label": "Orbán Viktor",
+          "description": "A Fidesz egykori elnöke, akit 2006-ban félreállítottak."
+        }
+      ],
+      "playableCandidates": ["kosa_lajos"]
+    }
+  ],
+  "electionAssets": [
+    {
+      "id": "fidesz",
+      "candidateAssets": [
+        {
+          "id": "kosa_lajos",
+          "portrait": "/images/2010_az-orban-faktor/kosa_lajos.png",
+          "slogan": "/images/2010_az-orban-faktor/fidesz_kosa_szlogen.png"
+        }
+      ],
+      "party_logo": "/images/2010_az-orban-faktor/fidesz_kdnp.png"
+    }
+  ]
+}

@@ -55,6 +55,16 @@ export function PartyAvatar({
   className?: string;
 }) {
   const color = info?.color ?? "#64748b";
+  if (info?.leaderImageUri) {
+    return (
+      <img
+        src={info.leaderImageUri}
+        alt={info.leader ?? info.name}
+        className={classNames("shrink-0 rounded-full object-cover", className)}
+        style={{ backgroundColor: color }}
+      />
+    );
+  }
   return (
     <div
       className={classNames(

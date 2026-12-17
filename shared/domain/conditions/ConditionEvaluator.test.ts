@@ -294,6 +294,40 @@ describe("evaluateCondition", () => {
       ).toBe(true);
     });
 
+    it("checks the game mode, classic when unknown", () => {
+      const strategic: Condition = { type: "game-mode", mode: "strategic" };
+      const classic: Condition = { type: "game-mode", mode: "classic" };
+      expect(evaluateCondition(strategic, context())).toBe(false);
+      expect(evaluateCondition(classic, context())).toBe(true);
+      expect(
+        evaluateCondition(strategic, context({ gameMode: "strategic" })),
+      ).toBe(true);
+    });
+
+    it("checks whether a party list passed the threshold", () => {
+      const out: Condition = {
+        type: "list-threshold",
+        partyId: "mszp",
+        passed: false,
+      };
+      const passes = (partyId: string) => ({ mszp: false, mdf: true })[partyId];
+      expect(
+        evaluateCondition(out, context({ passesListThreshold: passes })),
+      ).toBe(true);
+      expect(
+        evaluateCondition(
+          { ...out, partyId: "mdf" },
+          context({ passesListThreshold: passes }),
+        ),
+      ).toBe(false);
+      expect(() =>
+        evaluateCondition(
+          { ...out, partyId: "fidesz" },
+          context({ passesListThreshold: passes }),
+        ),
+      ).toThrow(ConditionEvaluationError);
+    });
+
     it("checks whether the player plays the candidate", () => {
       const condition: Condition = {
         type: "player-candidate",

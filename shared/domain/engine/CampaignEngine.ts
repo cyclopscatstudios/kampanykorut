@@ -1,3 +1,7 @@
+import {
+  type Answers,
+  createConditionCheck,
+} from "@shared/domain/conditions/ConditionCheck";
 import { createConditionContext } from "@shared/domain/conditions/ConditionContext";
 import {
   countEligibleQuestions,
@@ -28,8 +32,10 @@ import {
 import {
   collectSecondRoundWithdrawals,
   getAffinity,
+  getBargainingTransfers,
   getDealChance,
   getInitialTwoRoundState,
+  getPactDeals,
   getSecondRoundTransfers,
   isDealPartner,
 } from "@shared/domain/results/TwoRound";
@@ -54,6 +60,7 @@ import {
   EffectType,
   ElectionConfig,
   FinalResults,
+  GameMode,
   GameSettings,
   HistoryItem,
   IssueStanceParams,
@@ -79,8 +86,16 @@ import {
   getCandidateStatus,
   getDormantPartyStates,
   getInactiveCandidateIds,
+  resetActiveCandidate,
 } from "./CampaignStateAccess";
 import type { EffectApplier } from "./EffectApplier";
+import {
+  answerForGameMode,
+  effectsForGameMode,
+  filterByGameMode,
+  getStateGameMode,
+  resolveGameMode,
+} from "./GameMode";
 import {
   excludeInactiveCandidates,
   excludeInactiveFromConditionalEffects,
@@ -128,7 +143,10 @@ export class CampaignEngine {
     ) {
       log.info("initial state created from saved data");
       this.warnOnConfigVersionChange(savedState, campaignConfigVersion);
-      return this.restorePollingOpinions(savedState, electionConfig);
+      const restored = this.restorePollingOpinions(savedState, electionConfig);
+      return restored.gameMode
+        ? restored
+        : { ...restored, gameMode: this.getGameMode(restored) };
     }
 
     const { candidateListData: candidateData, partyListData: partyData } =
@@ -162,7 +180,16 @@ export class CampaignEngine {
     }
 
     const dormantParties = getDormantPartyStates(electionConfig?.parties);
-    const questionVariants = pickQuestionVariants(this.questions, random);
+    const requestedMode =
+      !savedState?.activeCampaignId ||
+      savedState.activeCampaignId === campaignId
+        ? savedState?.gameMode
+        : undefined;
+    const gameMode = resolveGameMode(requestedMode, this.politicalConfig);
+    const questionVariants = pickQuestionVariants(
+      filterByGameMode(this.questions, gameMode),
+      random,
+    );
     const twoRound = getInitialTwoRoundState(electionConfig);
     const startState = {
       activeCampaignId: campaignId,
@@ -170,7 +197,8 @@ export class CampaignEngine {
       candidateListData,
       partyListData,
       partyListVotes,
-      playerSide: savedState?.playerSide,
+      playerSide: resetActiveCandidate(savedState?.playerSide),
+      gameMode,
       ...(dormantParties && { candidates: dormantParties }),
       ...this.calculateResults(
         candidateListData,
@@ -196,6 +224,7 @@ export class CampaignEngine {
           startState,
           position,
           electionConfig as ElectionConfig,
+          [],
         )
       : {
           ...startState,
@@ -234,10 +263,19 @@ export class CampaignEngine {
     }
 
     const inactiveCandidateIds = getInactiveCandidateIds(state);
+    const mode = this.getGameMode(state);
+    const decided = answerForGameMode(
+      {
+        id: decision.answerId,
+        effects: decision.effects,
+        conditionalEffects: decision.conditionalEffects,
+      },
+      mode,
+    );
     const effects = this.effectApplier.resolveConditionalEffects(
-      excludeInactiveCandidates(decision.effects, inactiveCandidateIds),
+      excludeInactiveCandidates(decided.effects, inactiveCandidateIds),
       excludeInactiveFromConditionalEffects(
-        decision.conditionalEffects,
+        decided.conditionalEffects,
         inactiveCandidateIds,
       ),
       history,
@@ -281,9 +319,9 @@ export class CampaignEngine {
     const answered = {
       ...stanced,
       turn: nextTurn,
-      candidateListData: candidateListData ?? stanced.candidateListData,
-      partyListData: partyListData ?? stanced.partyListData,
-      partyListVotes: partyListVotes ?? stanced.partyListVotes,
+      candidateListData,
+      partyListData,
+      partyListVotes,
       advisorFeedback: this.getAdivsorFeedback(
         decision.answerId,
         state.currentQuestion,
@@ -298,13 +336,14 @@ export class CampaignEngine {
     ];
 
     const afterEvents = this.eventEngine.run(
-      this.campaignEvents ?? [],
+      filterByGameMode(this.campaignEvents ?? [], mode),
       answered,
       answers,
       electionConfig,
       (current, effects) =>
         this.applyEventEffects(current, effects, electionConfig),
       this.relations,
+      mode,
     );
 
     const position = this.getQuestionPosition(
@@ -314,7 +353,7 @@ export class CampaignEngine {
       this.getQuestionCursor(state) + 1,
     );
     const session = this.isFirstRoundOver(afterEvents, position)
-      ? this.closeFirstRound(afterEvents, position, electionConfig)
+      ? this.closeFirstRound(afterEvents, position, electionConfig, answers)
       : this.settle(
           afterEvents,
           position,
@@ -351,7 +390,7 @@ export class CampaignEngine {
       state.results,
       state.playerSide?.partyId,
       playerWithdrawals,
-      getSecondRoundTransfers(electionConfig),
+      this.getSecondRoundTransfers(state, electionConfig),
       state.twoRound?.deals,
     );
     return {
@@ -380,6 +419,42 @@ export class CampaignEngine {
     ).results?.twoRound;
   }
 
+  getSecondRoundTransfers(
+    state: CampaignState,
+    electionConfig: ElectionConfig,
+  ) {
+    return getBargainingTransfers(
+      getSecondRoundTransfers(electionConfig),
+      state,
+      this.getGameMode(state) === "strategic"
+        ? this.politicalConfig?.relations
+        : undefined,
+    );
+  }
+
+  private getPactDeals(
+    state: CampaignState,
+    answers: Answers,
+    electionConfig: ElectionConfig,
+  ): SecondRoundDeal[] {
+    const player = state.playerSide?.partyId;
+    if (!player || this.getGameMode(state) !== "strategic") return [];
+    const holds = createConditionCheck(
+      state,
+      answers,
+      electionConfig,
+      this.relations,
+      "strategic",
+    );
+    const pacts = (this.politicalConfig?.relations ?? []).flatMap(
+      ({ partyId, pact }) =>
+        partyId && pact && (!pact.when || holds(pact.when))
+          ? [{ partyId, against: pact.against }]
+          : [],
+    );
+    return getPactDeals(state.results, player, pacts);
+  }
+
   proposeDeal(
     state: CampaignState,
     partner: string,
@@ -389,7 +464,7 @@ export class CampaignEngine {
   ): CampaignState {
     const twoRound = state.twoRound;
     const player = state.playerSide?.partyId;
-    const transfers = getSecondRoundTransfers(electionConfig);
+    const transfers = this.getSecondRoundTransfers(state, electionConfig);
     if (
       !twoRound?.awaitingSecondRound ||
       !player ||
@@ -503,8 +578,9 @@ export class CampaignEngine {
     state: CampaignState,
     position: ReturnType<CampaignEngine["getQuestionPosition"]>,
     electionConfig: ElectionConfig,
+    answers: Answers,
   ): CampaignState {
-    const twoRound = {
+    const firstRound = {
       round: 1 as const,
       awaitingSecondRound: true,
       firstRound: {
@@ -514,17 +590,24 @@ export class CampaignEngine {
       },
       withdrawals: [],
     };
+    const calculated = this.calculateResults(
+      state.candidateListData,
+      state.partyListData,
+      electionConfig,
+      state.partyListVotes,
+      getInactiveCandidateIds(state),
+      firstRound,
+    );
+    const deals = this.getPactDeals(
+      { ...state, ...calculated },
+      answers,
+      electionConfig,
+    );
+    const twoRound = deals.length ? { ...firstRound, deals } : firstRound;
     return {
       ...state,
       twoRound,
-      ...this.calculateResults(
-        state.candidateListData,
-        state.partyListData,
-        electionConfig,
-        state.partyListVotes,
-        getInactiveCandidateIds(state),
-        twoRound,
-      ),
+      ...calculated,
       currentQuestion: undefined,
       answerEffects: undefined,
       questionCursor: position.questionCursor,
@@ -564,7 +647,7 @@ export class CampaignEngine {
     answers: Pick<HistoryItem, "questionId" | "answerId">[],
     electionConfig: ElectionConfig,
   ): CampaignState {
-    if (!this.politicalConfig) {
+    if (!this.politicalConfig || this.getGameMode(state) !== "strategic") {
       return state;
     }
     const effects = getFailedFocusEffects(
@@ -630,6 +713,7 @@ export class CampaignEngine {
     | "decisionCount"
     | "isEnded"
   > {
+    const mode = this.getGameMode(state);
     let context: ConditionContext | undefined;
     const getContext = () => {
       if (!electionConfig) {
@@ -640,6 +724,7 @@ export class CampaignEngine {
         answers,
         electionConfig,
         this.relations,
+        mode,
       );
       return context;
     };
@@ -649,13 +734,14 @@ export class CampaignEngine {
       fromIndex,
       getContext,
       state.questionVariants,
+      mode,
     );
     const currentQuestion =
       index === undefined ? undefined : this.questions[index];
 
     return {
       currentQuestion,
-      answerEffects: this.getAnswerEffects(this.answers, currentQuestion),
+      answerEffects: this.getAnswerEffects(this.answers, mode, currentQuestion),
       questionCursor: index ?? this.questions.length,
       decisionCount:
         state.turn +
@@ -666,6 +752,7 @@ export class CampaignEngine {
               index,
               getContext,
               state.questionVariants,
+              mode,
             )),
       isEnded: index === undefined,
     };
@@ -836,7 +923,7 @@ export class CampaignEngine {
 
       const appliedEffects = this.effectApplier.getAppliedEffects(
         excludeInactiveCandidates(
-          reward.effects,
+          effectsForGameMode(reward.effects, this.getGameMode(state)),
           getInactiveCandidateIds(state),
         ),
         candidateListData,
@@ -906,9 +993,10 @@ export class CampaignEngine {
 
   private applyEventEffects(
     state: CampaignState,
-    effects: CampaignEventEffect[],
+    allEffects: CampaignEventEffect[],
     electionConfig: ElectionConfig,
   ): CampaignState {
+    const effects = effectsForGameMode(allEffects, this.getGameMode(state));
     let current = state;
     let batch: RawEffect[] = [];
     const relations: RelationEffect[] = [];
@@ -933,6 +1021,23 @@ export class CampaignEngine {
       } else if (effect.type === "split-party") {
         flush();
         current = this.splitParty(current, effect);
+      } else if (effect.type === "replace-player-candidate") {
+        if (current.playerSide) {
+          current = {
+            ...current,
+            playerSide: {
+              ...current.playerSide,
+              activeCandidateId: effect.candidateId,
+            },
+          };
+        }
+      } else if (effect.type === "set-slogan") {
+        if (current.playerSide) {
+          current = {
+            ...current,
+            playerSide: { ...current.playerSide, slogan: effect.slogan },
+          };
+        }
       } else if (
         effect.type === "set-relation" ||
         effect.type === "shift-relation"
@@ -1161,11 +1266,22 @@ export class CampaignEngine {
 
     log.info("Party splits", { partyId, sources, turn: state.turn });
 
+    // Only a full take-over everywhere merges a party; a county override
+    // that keeps part of its votes leaves it alive.
+    const merged = Object.keys(effect.from).filter(
+      (source) =>
+        effect.from[source] === 1 &&
+        Object.values(effect.fromByMegye ?? {}).every(
+          (shares) => !(source in shares) || shares[source] === 1,
+        ),
+    );
+
     return {
       ...state,
-      candidateListData: splitCandidateListData(
-        state.candidateListData ?? [],
-        effect,
+      candidateListData: withMergedCandidateNames(
+        splitCandidateListData(state.candidateListData ?? [], effect),
+        partyId,
+        merged,
       ),
       ...(state.partyListData && {
         partyListData: splitPartyListData(state.partyListData, effect),
@@ -1175,6 +1291,16 @@ export class CampaignEngine {
       }),
       candidates: {
         ...state.candidates,
+        ...Object.fromEntries(
+          merged.map((source) => [
+            source,
+            {
+              status: "inactive" as const,
+              inactiveReason: "merged" as const,
+              changedAtTurn: state.turn,
+            },
+          ]),
+        ),
         [partyId]: {
           status: "active",
           splitFromIds: Object.keys(effect.from).sort(),
@@ -1441,15 +1567,22 @@ export class CampaignEngine {
     };
   }
 
+  private getGameMode(state: Pick<CampaignState, "gameMode">): GameMode {
+    return getStateGameMode(state, this.politicalConfig);
+  }
+
   private getAnswerEffects(
     answers: RawAnsweEffectProps[],
+    mode: GameMode,
     currentQuestion?: RawQuestion,
   ) {
     if (!currentQuestion) {
       log.info("no currentQuestion was found, game ends in next turn");
       return;
     }
-    return answers.find((e) => e.id === currentQuestion?.id)?.answers;
+    return answers
+      .find((e) => e.id === currentQuestion?.id)
+      ?.answers.map((answer) => answerForGameMode(answer, mode));
   }
 }
 
@@ -1478,5 +1611,22 @@ function withoutWithdrawnVotes(
     const partok = { ...district.partok };
     parties.forEach((partyId) => (partok[partyId] = 0));
     return { ...district, partok };
+  });
+}
+
+// A party that takes every vote of another also takes over its district
+// candidates.
+function withMergedCandidateNames(
+  rows: CandidateListData[],
+  partyId: string,
+  merged: string[],
+): CandidateListData[] {
+  if (!merged.length) return rows;
+  return rows.map((row) => {
+    const names = merged.flatMap((source) => row.jeloltek?.[source] ?? []);
+    if (!names.length || row.jeloltek?.[partyId]) return row;
+    const jeloltek = { ...row.jeloltek, [partyId]: names };
+    for (const source of merged) delete jeloltek[source];
+    return { ...row, jeloltek };
   });
 }

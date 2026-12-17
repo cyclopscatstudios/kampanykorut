@@ -1,0 +1,3921 @@
+[
+  {
+    "id": "duna_gate_lemondas",
+    "label": "Lemond a belügyminiszter",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "duna_gate",
+              "answerId": "B"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.6,
+              "mdf": -0.1,
+              "mszp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "duna_gate",
+              "answerId": "D"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.3,
+              "mdf": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "turn",
+          "min": 1,
+          "max": 1
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.5,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Lemond a belügyminiszter",
+      "body": "A Duna-gate után Horváth István belügyminiszter január 23-án lemond. A botrányt ti robbantottátok ki, a mérések szerint egyelőre az SZDSZ nyer a legtöbbet.",
+      "imageUri": "/images/1990_rendszervaltas/horvath_istvan_lemond.webp",
+      "icon": "/images/1990_rendszervaltas/horvath_istvan_badge.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "pozsgay_joslata",
+    "label": "Pozsgay a három tömbről",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 6,
+              "max": 6
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "allambiztonsag",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "partidentitas",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "mszp": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 6,
+              "max": 6
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "allambiztonsag",
+              "answerId": "D"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": -0.2,
+              "mszp": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "turn",
+          "min": 6,
+          "max": 6
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.1,
+              "mszp": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Pozsgay a három tömbről",
+      "body": "Pozsgay Imre szerint a választás után három tömb lesz: a szocialisták, az MDF köré szerveződő nemzeti oldal és az SZDSZ, a Fidesz és a szociáldemokraták liberális blokkja. A sajtó azt kérdezi, kivel kormányozna az SZDSZ.",
+      "imageUri": "/images/1990_rendszervaltas/pozsgay_imre.webp",
+      "icon": "/images/1990_rendszervaltas/pozsgay_imre_badge.webp"
+    }
+  },
+  {
+    "id": "marosvasarhely",
+    "label": "Fekete március Marosvásárhelyen",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "turn",
+          "min": 12,
+          "max": 12
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": 0.1,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Fekete március",
+      "body": "Március 19–20-án magyarellenes támadások és utcai összecsapások törnek ki Marosvásárhelyen, Sütő András írót súlyosan bántalmazzák. A határon túli magyarok ügye a kampány egyik fő témája lesz.",
+      "imageUri": "/images/1990_rendszervaltas/fekete_marcius.webp",
+      "icon": "/images/1990_rendszervaltas/fekete_marcius_badge.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "apak_es_fiuk",
+    "label": "Az „Apák és fiúk” megjelenése",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "turn",
+          "min": 16,
+          "max": 16
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Apák és fiúk",
+      "body": "A két forduló között a Magyar Fórum közli az „Apák és fiúk” című írást, amely az SZDSZ több vezetőjét és családi hátterüket támadja. A lapot Csurka István szerkeszti. Az ügy a második forduló egyik fő témája lesz.",
+      "imageUri": "/images/1990_rendszervaltas/apak_es_fiuk.webp",
+      "icon": "newspaper",
+      "major": true
+    }
+  },
+  {
+    "id": "fidesz_sajat_utja",
+    "label": "A Fidesz saját útja",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 19,
+              "max": 20
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "game-mode",
+                      "mode": "classic"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "fidesz_kiszolas",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "game-mode",
+                      "mode": "strategic"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "fidesz",
+                      "tone": ["bad"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": -0.4,
+              "fidesz": 0.3,
+              "mdf": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A Fidesz saját útja",
+      "body": "A Fidesz vezetői bejelentik, hogy a második fordulóban a saját jelöltjeiket támogatják, és nem kérnek a szavazóiktól semmit az SZDSZ javára. A liberális tábor kettészakad.",
+      "icon": "signpost-split-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "nevetnek_a_hata_mogott",
+    "gameModes": ["strategic"],
+    "label": "Nevetnek a háta mögött",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "or": [
+                {
+                  "type": "turn",
+                  "min": 7,
+                  "max": 10
+                },
+                {
+                  "type": "turn",
+                  "min": 13,
+                  "max": 14
+                }
+              ]
+            },
+            {
+              "type": "relation",
+              "relationId": "tekintely",
+              "tone": ["bad"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": -0.8,
+              "mdf": 0.4,
+              "fidesz": 0.2
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint az SZDSZ-t nem lehet komolyan venni."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Nevetnek a háta mögött",
+      "body": "Egy lap kiszivárogtatja, mit mondanak rólad a saját párttársaid: túl puha, túl hideg, nem vezető. A cikk után sokan úgy látják: ha elfordulsz, a munkatársaid a hátad mögött nevetnek.",
+      "icon": "emoji-laughing-fill",
+      "major": true
+    },
+    "priority": 100
+  },
+  {
+    "id": "miniszterelnoki_alkat",
+    "gameModes": ["strategic"],
+    "label": "Miniszterelnöki alkat",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 23,
+              "max": 24
+            },
+            {
+              "type": "relation",
+              "relationId": "tekintely",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.3,
+              "mdf": -0.2
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Miniszterelnöki alkat",
+      "body": "A lapok szerint a kampány végére megváltozott a kép: a nézők már nem a vitatkozó értelmiségit, hanem a leendő kormányfőt látják benned. A bizonytalanok egy része felétek fordul.",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kormanyzoero.webp",
+      "icon": "star-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "mszp_szavazok_atjonnek",
+    "gameModes": ["strategic"],
+    "label": "Az MSZP-szavazók átszavaznak",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 17,
+              "max": 18
+            },
+            {
+              "type": "relation",
+              "relationId": "mszp_szavazok",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.3,
+              "mszp": -0.3
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 17,
+              "max": 18
+            },
+            {
+              "type": "relation",
+              "relationId": "mszp_szavazok",
+              "tone": ["calm"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "mszp": -0.2
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Átszavaznak a reformerek",
+      "body": "Ahol az MSZP jelöltje kiesett, a reformkommunisták szavazóinak egy része azt mondja: inkább az SZDSZ, mint az MDF. Tőletek nem várnak bosszút.",
+      "icon": "arrow-left-right"
+    }
+  },
+  {
+    "id": "videki_attores",
+    "gameModes": ["strategic"],
+    "label": "Vidéki áttörés",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 21,
+              "max": 22
+            },
+            {
+              "type": "relation",
+              "relationId": "videk",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.3,
+              "mdf": -0.2,
+              "fkgp": -0.1
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Vidéki áttörés",
+      "body": "A falusi fórumokon már nem idegenként fogadnak titeket. Több vidéki körzetben a felmérések szerint fej fej mellett álltok az MDF-fel.",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kozgyules.webp",
+      "icon": "geo-alt-fill",
+      "major": true
+    }
+  },
+  {
+    "id": "kisgazda_kezfogas",
+    "gameModes": ["strategic"],
+    "label": "Kisgazda kézfogás",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 19,
+              "max": 20
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "polgari_hid"
+            },
+            {
+              "type": "relation",
+              "relationId": "fkgp",
+              "tone": ["good"]
+            },
+            {
+              "not": {
+                "type": "relation",
+                "relationId": "fidesz",
+                "tone": ["bad"]
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "fkgp": 0.1,
+              "mdf": -0.3
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Kisgazda kézfogás",
+      "body": "A kisgazdák vezetői bejelentik, hogy a második fordulóban több vidéki körzetben az SZDSZ jelöltjét támogatják az MDF-fel szemben. A földkérdésben tovább tárgyaltok.",
+      "imageUri": "/images/1990_rendszervaltas/szdsz_kisgazdak.webp",
+      "icon": "/images/1990_rendszervaltas/fkgp_badge.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "plakat",
+    "label": "Elkészül a plakát",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_tudjuk.webp"
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_merjuk.webp"
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_szabadsag.webp"
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "set-slogan",
+            "slogan": "/images/1990_rendszervaltas/szdsz_szlogen_jolet.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_tudjuk",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: tudjuk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "tudjuk"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Felkészült csapatot mutatsz."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf",
+            "steps": 1,
+            "description": "Az MDF-nek nehezebb ijesztgetni veletek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_merjuk",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: merjuk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "merjuk"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz harcostársat lát."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "Az MSZP szavazói leszámolástól tartanak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nyitott_aktak",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: nyitott_aktak",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nyitott_aktak"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz is a teljes nyilvánosságot akarja."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "A reformkommunisták szavazói elfordulnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_nincs_boszorkanyuldozes",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: nincs_boszorkanyuldozes",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "nincs_boszorkanyuldozes"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 2,
+            "description": "Az MSZP szavazói megnyugszanak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint túl engedékeny vagy."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Higgadt, jogállami vezető."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_liberalis_blokk",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: liberalis_blokk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "liberalis_blokk"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Szövetséget kötöttetek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák szerint ez a városi fiatalok szövetsége."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_polgari_hid",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: polgari_hid",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "polgari_hid"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák tárgyalnak veled."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A vidék figyel a kisgazdákkal kötött hídra."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz árulásnak tartja a kisgazdákkal kötött hidat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_arnyekkormany",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: arnyekkormany",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "arnyekkormany"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kész kormány áll mögötted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_videki_korut",
+    "gameModes": ["strategic"],
+    "label": "Fókusz: videki_korut",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "videki_korut"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 2,
+            "description": "Személyesen jársz a falvakban."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_duna_gate_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: duna_gate A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "duna_gate",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Higgadtan, szabályosan viszed végig az ügyet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_duna_gate_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: duna_gate B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "duna_gate",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesszel együtt követelitek a lemondást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_duna_gate_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: duna_gate C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "duna_gate",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "A reformkommunista szavazók hajtóvadászatot látnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Sokan szerint a párt csak leleplezni tud."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_duna_gate_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: duna_gate D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "duna_gate",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kormányzásra kész, megfontolt lépés."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_atmenet_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: atmenet A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atmenet",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A népszavazás közös győzelmetek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_atmenet_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: atmenet B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atmenet",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "A reformkommunisták szavazói személyes támadásnak veszik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_atmenet_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: atmenet C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atmenet",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Hozzáértő, nyugodt hang."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_atmenet_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: atmenet D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "atmenet",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A vidéki szavazót a kenyér érdekli, nem az akták."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_allambiztonsag_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: allambiztonsag A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "allambiztonsag",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "Félnek a leszámolástól."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz teljesen egyetért."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_allambiztonsag_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: allambiztonsag B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "allambiztonsag",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Szigorú, de arányos javaslat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_allambiztonsag_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: allambiztonsag C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "allambiztonsag",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "Megnyugtató, jogállami javaslat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_allambiztonsag_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: allambiztonsag D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "allambiztonsag",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "A reformkommunisták szavazói fellélegeznek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz meglepődik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_partidentitas_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: partidentitas B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "partidentitas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "Az MSZP-szavazók számára elérhetetlenné válsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_partidentitas_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: partidentitas C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "partidentitas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "A vidéken élők szerint ez a városiaknak szól."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_partidentitas_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: partidentitas D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "partidentitas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kormányképes csapatot mutatsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_politikus_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_politikus A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_politikus",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 2,
+            "description": "Végre kimondtad: vezetni akarsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_politikus_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_politikus B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_politikus",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Sokan úgy hallják, kitérsz a felelősség elől."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_politikus_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_politikus C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_politikus",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Hiteles, de még nem elég határozott."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_politikus_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_politikus D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_politikus",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -2,
+            "description": "A kitérő válasz határozatlanságnak tűnik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_arc_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_arc A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_arc",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Egységes vezetést mutattok."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_arc_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_arc B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_arc",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 2,
+            "description": "Határozott, egyértelmű vezető."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_arc_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_arc C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_arc",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Úgy tűnik, nem tartod kézben a pártot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_gazdasag_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: gazdasag A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gazdasag",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "A gyári munkások félnek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "A téeszekben dolgozók félnek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_gazdasag_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: gazdasag B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gazdasag",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "Úgy tűnik, rájuk is gondolsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_gazdasag_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: gazdasag C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gazdasag",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A vidéki ipari városokban figyelnek rád."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_gazdasag_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: gazdasag D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gazdasag",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Hozzáértő csapatot mutatsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jelszo_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jelszo A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Felkészült, megnyugtató üzenet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jelszo_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jelszo B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz szerint ez a közös hangotok."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jelszo_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jelszo D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jelszo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Ez a vidéki szavazónak is szól."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_beszelo_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_beszelo A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_beszelo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Bátor ember, aki nem hajolt meg."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_beszelo_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_beszelo C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_beszelo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Nem magadról beszélsz, hanem a nézőről."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_beszelo_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_beszelo D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_beszelo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Távolságtartónak, hidegnek tűnsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_kerekasztal_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_kerekasztal A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_kerekasztal",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Pontos, de kioktató. A néző elveszíti a fonalat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_kerekasztal_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_kerekasztal B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_kerekasztal",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Rövid, magabiztos válasz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_kerekasztal_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_kerekasztal C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_kerekasztal",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "Pozsgay hívei megsértődnek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_kerekasztal_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_kerekasztal D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_kerekasztal",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Mintha kerülnéd a kérdést."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltallitas_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltallitas A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltallitas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Ismerős arcok jelennek meg a falvakban."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltallitas_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltallitas B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltallitas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "Ejtőernyősöknek tartják őket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltallitas_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltallitas C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltallitas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A közös jelöltek összekötik a két pártot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltallitas_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltallitas D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltallitas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -2,
+            "description": "A vidék úgy érzi, lemondtál róla."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_helyi_szervezetek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: helyi_szervezetek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "helyi_szervezetek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A helyi aktivisták lelkesek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Néhány helyi nyilatkozat ellentmond a központnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_helyi_szervezetek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: helyi_szervezetek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "helyi_szervezetek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Fegyelmezett, egységes párt képe."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_helyi_szervezetek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: helyi_szervezetek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "helyi_szervezetek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A fiatalok együtt plakátolnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_helyi_szervezetek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: helyi_szervezetek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "helyi_szervezetek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A falusi fórumokon figyelnek rátok."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Hozzáértő párt képe."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltek_multja_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltek_multja A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltek_multja",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "A reformerek is kívül rekednek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz szerint ez következetes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltek_multja_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltek_multja B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltek_multja",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "A reformerek esélyt kapnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Mérlegelő, igazságos döntés."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltek_multja_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltek_multja C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltek_multja",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "A tudásukat megbecsülöd."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jeloltek_multja_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jeloltek_multja D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jeloltek_multja",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 2,
+            "description": "Az MSZP-szavazók látják, hogy nálatok is van helyük."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz nem érti, mit csinálsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_media_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: media A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "media",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Elvszerű, jogállami fellépés."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_media_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: media B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "media",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A szórólapok a falvakba is eljutnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_media_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: media C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "media",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Közös koncerteket szerveztek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_media_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: media D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "media",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "A képernyőn magabiztosnak látszol."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_igazsagtetel_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_igazsagtetel A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_igazsagtetel",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 2,
+            "description": "Megnyugszanak: nem lesz bosszú."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint túl engedékeny vagy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_igazsagtetel_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_igazsagtetel B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_igazsagtetel",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Meggyőző, átgondolt válasz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_igazsagtetel_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_igazsagtetel C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_igazsagtetel",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "Félnek a felelősségre vonástól."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz egyetért."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_igazsagtetel_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_igazsagtetel D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_igazsagtetel",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "Megfontolt, nem bosszúálló javaslat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_alkotmany_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_alkotmany A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_alkotmany",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Az alkotmány szakértőjeként beszélsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_alkotmany_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_alkotmany B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_alkotmany",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Határozott, kormányzásra kész."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák szerint a kis pártokat háttérbe szorítanád."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_alkotmany_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_alkotmany C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_alkotmany",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Elvhű, jogállami."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "A vesztesek is biztonságban érezhetik magukat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_alkotmany_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_alkotmany D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_alkotmany",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A népszavazás a közös sikeretek volt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nemzetpolitika A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Világos, elvszerű kiállás."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nemzetpolitika C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf",
+            "steps": -1,
+            "description": "Az MDF szerint a nemzeti ügyet mások kezébe adod."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nemzetpolitika_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nemzetpolitika D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetpolitika",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Úgy tűnik, kerülöd a témát."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "Vidéken sokan érzéketlennek tartanak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_elso_fordulo_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: elso_fordulo B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elso_fordulo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Végre személyesen is eljöttél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_elso_fordulo_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: elso_fordulo C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elso_fordulo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Közös nagygyűlés, közös lendület."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_elso_fordulo_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: elso_fordulo D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elso_fordulo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Szerény, de magabiztos kérés."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_masodik_fordulo_terv_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: masodik_fordulo_terv A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "masodik_fordulo_terv",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Hideg fejjel, számokkal tervezel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_masodik_fordulo_terv_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: masodik_fordulo_terv B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "masodik_fordulo_terv",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz látja, hogy számíthat rád."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_masodik_fordulo_terv_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: masodik_fordulo_terv C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "masodik_fordulo_terv",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Végre a falvakban is ott vagytok."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: eldurvulo_kampany A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf",
+            "steps": -1,
+            "description": "Az MDF-ben sokan személyes sértésnek veszik."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz kiáll melletted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: eldurvulo_kampany B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Higgadt, jogállami válasz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: eldurvulo_kampany C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf",
+            "steps": -1,
+            "description": "Antall nem szereti, ha sarokba szorítják."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Erős, de nem durva lépés."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_eldurvulo_kampany_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: eldurvulo_kampany D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "eldurvulo_kampany",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Sokan úgy érzik, nem védted meg a társaidat."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz nem érti a hallgatást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szovetsegesek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 2,
+            "description": "A kisgazdák látják, hogy komolyan veszed őket."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint ez elvtelen alku."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A falvakban figyelnek a földkérdésre."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szovetsegesek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Nem ezt kérték, de tárgyalnak róla."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Szakszerű, kreatív javaslat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szovetsegesek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -2,
+            "description": "A kisgazdák úgy érzik, lenézed őket."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz örül a hűségnek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_szovetsegesek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: szovetsegesek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "szovetsegesek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák kitérésnek veszik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 2,
+            "description": "A Fidesz a magáénak érzi a közös programot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz fiataljai helyet kapnak az árnyékkormányban."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Csapatot építesz, és te vezeted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint a kisebbik partner szerepét szánod nekik."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kimondtad, ki vezeti a kormányt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint a blokk csak papíron létezik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_fidesz_kiszolas_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: fidesz_kiszolas A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fidesz_kiszolas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fidesz számíthat rád."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -2,
+            "description": "A kisgazdák szerint te is lenézed őket."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Úgy tűnik, a Fidesz diktálja a hangot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_fidesz_kiszolas_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: fidesz_kiszolas B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fidesz_kiszolas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -2,
+            "description": "A Fidesz árulásnak érzi."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák értékelik a gesztust."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Te húzod meg a határokat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_fidesz_kiszolas_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: fidesz_kiszolas C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fidesz_kiszolas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Csendben, de kézben tartod a szövetséget."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák elfogadják a magyarázatot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_fidesz_kiszolas_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: fidesz_kiszolas D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fidesz_kiszolas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák válaszra vártak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Nem kezeled a válságot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: visszalepesek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Igazságos, kölcsönös alku."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: visszalepesek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint nagyképű vagy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: visszalepesek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák látják, hogy számítasz rájuk."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz gyanakszik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_visszalepesek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: visszalepesek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "visszalepesek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -2,
+            "description": "A Fidesz egyedül marad."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák szerint nem lehet veled tárgyalni."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_elvek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_elvek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_elvek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Szilárd, elvhű vezető."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák merevnek tartanak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_elvek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_elvek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_elvek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kormányképes csapat."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák látják, hogy lehet veled tárgyalni."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_elvek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_elvek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_elvek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák érdeklődnek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Úgy hangzik, mint egy alkudozó."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_arnyekkormany_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_arnyekkormany A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_arnyekkormany",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 2,
+            "description": "Kész kormány áll mögötted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_arnyekkormany_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_arnyekkormany B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_arnyekkormany",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Egy erős név, megnyugtató üzenet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_arnyekkormany_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_arnyekkormany D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_arnyekkormany",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák értékelik, hogy hagysz helyet nekik."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Úgy tűnik, nincs csapatod."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_tevevita_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_tevevita A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_tevevita",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Meggyőző, emberi hang."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_tevevita_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_tevevita B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_tevevita",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Világos, elvszerű vita."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_tevevita_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_tevevita C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_tevevita",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 2,
+            "description": "Kormányfőként vitázol."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kis_tevevita_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kis_tevevita D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kis_tevevita",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf",
+            "steps": -1,
+            "description": "Az MDF személyes támadásnak veszi."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Sokan túl agresszívnak látnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_tevevita_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_tevevita A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_tevevita",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Kioktatónak hatsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_tevevita_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_tevevita B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_tevevita",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 2,
+            "description": "Kormányfőként vitázol."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_tevevita_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_tevevita C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_tevevita",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf",
+            "steps": -1,
+            "description": "Az MDF szerint tisztességtelen vagy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_tolgyessy_tevevita_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: tolgyessy_tevevita D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tolgyessy_tevevita",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Kész kormány képe."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_reszvetel_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: reszvetel A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "reszvetel",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Közös ifjúsági kampány."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_reszvetel_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: reszvetel B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "reszvetel",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Személyesen kopogtatsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_reszvetel_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: reszvetel C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "reszvetel",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": 1,
+            "description": "Úgy érzik, számítasz rájuk."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "A Fidesz szerint ez kétszínűség."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_valasztas_napja_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: valasztas_napja A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "valasztas_napja",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Magabiztos vezető."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_valasztas_napja_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: valasztas_napja C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "valasztas_napja",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Államférfiúi hang."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_valasztas_napja_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: valasztas_napja D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "valasztas_napja",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Közös siker, közös kép."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tudjuk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Tudjuk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "tudjuk"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jelszo",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "partidentitas",
+                  "answerId": "D"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "gazdasag",
+                  "answerId": "D"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merjuk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Merjük",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "merjuk"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jelszo",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "duna_gate",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "atmenet",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nyitott_aktak_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Nincs bocsánat",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nyitott_aktak"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "kis_igazsagtetel",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_kerekasztal",
+                  "answerId": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nincs_boszorkanyuldozes_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Jogállami elégtétel",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nincs_boszorkanyuldozes"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "jeloltek_multja",
+                  "answerId": "C"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "kis_igazsagtetel",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_alkotmany",
+                  "answerId": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 1.2,
+              "mdf": -0.8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "liberalis_blokk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Liberális blokk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "liberalis_blokk"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "kozos_program",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "masodik_fordulo_terv",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "fidesz_kiszolas",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "visszalepesek",
+                  "answerId": "A"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 2.0,
+              "fidesz": 1.0,
+              "mdf": -1.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "polgari_hid_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Polgári híd",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "polgari_hid"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "szovetsegesek",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.8,
+              "fkgp": 0.8,
+              "mdf": -0.6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arnyekkormany_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Árnyékkormány",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "arnyekkormany"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_arnyekkormany",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "tolgyessy_arnyekkormany",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "kis_elvek",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.4,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "videki_korut_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Vidéki körút",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "videki_korut"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "reszvetel",
+              "answerId": "B"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.4,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

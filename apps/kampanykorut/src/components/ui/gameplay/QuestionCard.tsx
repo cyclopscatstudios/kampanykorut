@@ -323,13 +323,23 @@ function WideActions({
       </div>
       <div className="flex items-end justify-center gap-4">
         <div className="h-[150px] border border-slate-600 rounded overflow-hidden">
-          <img src={portrait} alt="" className="w-full h-full object-cover" />
+          {portrait && (
+            <img src={portrait} alt="" className="w-full h-full object-cover" />
+          )}
         </div>
         <div className="h-[150px] w-[350px] border border-slate-600 rounded overflow-hidden">
-          <img src={slogan} alt="" className="w-full h-full object-cover" />
+          {slogan && (
+            <img src={slogan} alt="" className="w-full h-full object-cover" />
+          )}
         </div>
         <div className="h-[150px] border border-slate-600 rounded overflow-hidden">
-          <img src={party_logo} alt="" className="w-full h-full object-cover" />
+          {party_logo && (
+            <img
+              src={party_logo}
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          )}
         </div>
       </div>
     </>
@@ -348,11 +358,19 @@ function NarrowActions({
     <div className="shrink-0">
       <div className="flex items-center gap-2 mb-3">
         <div className="size-12 shrink-0 border border-slate-600 rounded overflow-hidden">
-          <img src={portrait} alt="" className="w-full h-full object-cover" />
+          {portrait && (
+            <img src={portrait} alt="" className="w-full h-full object-cover" />
+          )}
         </div>
         <LocationLabel cityName={cityName} className="flex-1" />
         <div className="size-12 shrink-0 border border-slate-600 rounded overflow-hidden">
-          <img src={party_logo} alt="" className="w-full h-full object-cover" />
+          {party_logo && (
+            <img
+              src={party_logo}
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          )}
         </div>
       </div>
       <div className="flex gap-2">

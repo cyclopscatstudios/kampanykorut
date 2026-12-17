@@ -123,6 +123,7 @@ export type RawParty = {
   color: string;
   // The face of the party list, shown where no district candidate is named.
   leader?: string;
+  leaderImageUri?: string;
   // Hidden and voteless until a split-party event brings it into the race.
   dormant?: boolean;
   // Runs district candidates only: no list, no fragment votes, no threshold.

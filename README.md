@@ -19,6 +19,8 @@ An interactive election simulation game built with React and TypeScript. Players
 - ⚛️ **Frontend**: React 19.2 + TypeScript 5
 - ⚡ **Build Tool**: Vite 7
 - 🎨 **Styling**: Tailwind CSS 4
+- 💾 **Client Persistence**: Dexie (IndexedDB) + `localStorage`
+- 🖥️ **Backend (`campaign-api`)**: Node.js 24, Fastify 5, TypeBox, Zod, Mongoose (MongoDB)
 - 🧪 **Testing**: Vitest + @testing-library/react, Playwright (e2e & component tests)
 - 📖 **Component Explorer**: Ladle
 - 🧩 **State Management**: tsyringe (dependency injection)
@@ -37,7 +39,7 @@ The domain enforces strict constraints:
 
 ### Prerequisites
 
-- 🟢 Node.js 18+
+- 🟢 Node.js 22+ (Node.js 24 recommended for `apps/campaign-api`)
 - 📦 Yarn Classic (`corepack enable` — pinned via `packageManager` in the root `package.json`)
 
 ## Apps
@@ -45,7 +47,10 @@ The domain enforces strict constraints:
 Yarn (Classic v1) workspaces monorepo.
 
 - [`apps/kampanykorut`](apps/kampanykorut) — the Kampánykörút election simulation game (see its README for details).
-- [`apps/campaign-maker`](apps/campaign-maker) — campaign authoring tool (new, minimal scaffold).
+- [`apps/campaign-api`](apps/campaign-api) — Fastify backend service (news sync from GitHub Discussions, bug reports, play-time tracking).
+- [`apps/campaign-maker`](apps/campaign-maker) — campaign authoring tool (early scaffold).
+- [`apps/campaign-mcp`](apps/campaign-mcp) — local read-only MCP server for inspecting, validating, and simulating shipped campaigns.
+- `shared/` — framework-agnostic domain engine, types, campaign validators, logger, storage, and shared UI primitives.
 
 ### Development
 
@@ -53,28 +58,34 @@ Yarn (Classic v1) workspaces monorepo.
 corepack enable        # ensures Yarn Classic 1.22.x is used (see root package.json "packageManager")
 yarn install            # installs all workspaces from the repo root
 
-yarn kampanykorut      # http://localhost:3000
-yarn cmaker            # http://localhost:3001
+yarn kampanykorut      # Game dev server: http://localhost:3000
+yarn cmaker            # Campaign Maker dev server: http://localhost:3001
+yarn api               # Campaign API dev server: http://localhost:4000
+yarn campaign-mcp      # Local campaign MCP server (stdio)
 ```
 
-Starts the Vite dev server with HMR.
+Starts the Vite dev server with HMR (or `tsup --watch` for `campaign-api`).
 
 ### Build
 
 ```bash
-yarn build:kampanykorut # Build Kampánykörút
-yarn build:cmaker # Build Campaign Maker
+yarn build:kampanykorut # Build Kampánykörút (tsc + Vite + prerender)
+yarn build:cmaker       # Build Campaign Maker
+yarn build:api          # Build Campaign API
 ```
 
-Compiles TypeScript and optimizes with Vite.
+Compiles TypeScript and optimizes with Vite (or bundles the API with `tsup`).
 
 ### Testing
 
 ```bash
-yarn test             # Run unit tests (Vitest, watch mode)
-yarn playwright       # Playwright e2e tests, UI mode
-yarn playwright:headed # Playwright e2e tests, UI mode + headed
-yarn playwright:ct    # Playwright component tests, UI mode
+yarn test               # Run game/domain unit tests (Vitest, watch mode)
+yarn test:api           # Run Campaign API unit & integration tests
+yarn validate:campaigns # Validate all shipped campaign JSON data
+yarn playwright         # Playwright e2e tests (headless CLI)
+yarn playwright:headed  # Playwright e2e tests (UI mode + headed)
+yarn test-ct            # Playwright component tests (headless CLI)
+yarn playwright:ct      # Playwright component tests (UI mode)
 ```
 
 ### Performance testing

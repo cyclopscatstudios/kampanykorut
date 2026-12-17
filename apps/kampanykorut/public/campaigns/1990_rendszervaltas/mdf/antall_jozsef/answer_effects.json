@@ -1,6 +1,6 @@
 [
   {
-    "id": "q1",
+    "id": "duna_gate",
     "answers": [
       {
         "id": "A",
@@ -8,8 +8,497 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 1.0,
-              "szdsz": -0.5
+              "mdf": 0.2,
+              "szdsz": 0.3,
+              "fidesz": 0.1,
+              "mszp": -0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.1,
+              "mszp": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.2,
+              "szdsz": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.2,
+              "mszp": -0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atmenet",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.2,
+              "mszp": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.2,
+              "mszp": -0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.0,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "allambiztonsag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.2,
+              "mszp": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1,
+              "mszp": -0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "mszp": -0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "partidentitas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "kdnp": -0.1,
+              "fkgp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "kdnp": -0.2,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "fkgp": -0.2,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": -0.2,
+              "fkgp": 0.2,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "belso_hangok",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.1,
+              "fkgp": -0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.4,
+              "fkgp": -0.1,
+              "mszp": -0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gazdasag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.1,
+              "mszp": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": -0.3,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "mszp": -0.2,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jelszo",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.7,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "kdnp": -0.1,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.2,
+              "mszp": -0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.1,
+              "fidesz": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "televizio",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "fidesz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.2,
+              "fidesz": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jeloltallitas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": -0.1
             }
           }
         ]
@@ -21,15 +510,748 @@
             "type": "uniform-swing",
             "params": {
               "mdf": 0.5,
+              "fkgp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "helyi_szervezetek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": -0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jeloltek_multja",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": -0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mszp_orokseg",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "mszp": -0.1,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "mszp": 0.2,
               "szdsz": 0.3
             }
           }
         ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "mszp": -0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "mszp": 0.1
+            }
+          }
+        ]
       }
     ]
   },
   {
-    "id": "q2",
+    "id": "nemzetpolitika",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "belso_hangok",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "mdf": -0.2,
+                  "szdsz": 0.2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.1,
+              "fkgp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elso_fordulo",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": 0.1,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eredmeny_utan",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01,
+              "szdsz": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eldurvulo_kampany",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "szdsz_ultimatum",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.8,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.03
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "szovetsegesek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "fkgp": 0.1,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visszalepesek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "fkgp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "fkgp": -0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "egyuttmukodes_hatarai",
     "answers": [
       {
         "id": "A",
@@ -38,8 +1260,7 @@
             "type": "uniform-swing",
             "params": {
               "mdf": 0.4,
-              "fkgp": 0.4,
-              "szdsz": -0.6
+              "szdsz": -0.1
             }
           }
         ]
@@ -50,8 +1271,33 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.6,
-              "fkgp": -0.4
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.2,
+              "szdsz": 0.2,
+              "fkgp": 0.1,
+              "kdnp": 0.1
             }
           }
         ]
@@ -59,7 +1305,7 @@
     ]
   },
   {
-    "id": "q3",
+    "id": "tabor_egyben",
     "answers": [
       {
         "id": "A",
@@ -67,7 +1313,13 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.8
+              "mdf": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
             }
           }
         ]
@@ -78,8 +1330,67 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.4,
-              "szdsz": -0.6
+              "mdf": 0.2,
+              "szdsz": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "eldurvulo_kampany",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "szdsz": 0.2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
             }
           }
         ]
@@ -87,7 +1398,7 @@
     ]
   },
   {
-    "id": "q4",
+    "id": "tevevita",
     "answers": [
       {
         "id": "A",
@@ -95,8 +1406,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.8,
-              "mszp": -0.4
+              "mdf": 0.6,
+              "szdsz": -0.2
             }
           }
         ]
@@ -107,8 +1418,161 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.6,
-              "szdsz": -0.3
+              "mdf": 0.5,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.3
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "eldurvulo_kampany",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "mdf": -0.1,
+                  "szdsz": 0.2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reszvetel",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.04
+            }
+          }
+        ],
+        "conditionalEffects": [
+          {
+            "if": [
+              {
+                "questionId": "helyi_szervezetek",
+                "answerId": "A"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "turnout-change",
+                "params": {
+                  "mdf": 0.01
+                }
+              }
+            ]
+          },
+          {
+            "if": [
+              {
+                "questionId": "helyi_szervezetek",
+                "answerId": "C"
+              }
+            ],
+            "mode": "merge",
+            "effects": [
+              {
+                "type": "turnout-change",
+                "params": {
+                  "mdf": 0.01
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02,
+              "szdsz": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.03
             }
           }
         ]
@@ -116,7 +1580,7 @@
     ]
   },
   {
-    "id": "round2_q1",
+    "id": "valasztas_napja",
     "answers": [
       {
         "id": "A",
@@ -124,7 +1588,13 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 1.0
+              "mdf": 0.2
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": 0.01
             }
           }
         ]
@@ -135,36 +1605,35 @@
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.6,
-              "szdsz": -0.4
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "round2_q2",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.6,
-              "fkgp": 0.4
+              "mdf": 0.2
             }
           }
         ]
       },
       {
-        "id": "B",
+        "id": "C",
         "effects": [
           {
             "type": "uniform-swing",
             "params": {
-              "mdf": 0.8
+              "szdsz": 0.1
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
             }
           }
         ]

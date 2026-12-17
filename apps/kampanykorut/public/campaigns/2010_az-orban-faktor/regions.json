@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t01",
+    "name": "Budapest",
+    "seats": 28,
+    "megyekods": [1]
+  },
+  {
+    "id": "t02",
+    "name": "Baranya",
+    "seats": 6,
+    "megyekods": [2]
+  },
+  {
+    "id": "t03",
+    "name": "Bács-Kiskun",
+    "seats": 8,
+    "megyekods": [3]
+  },
+  {
+    "id": "t04",
+    "name": "Békés",
+    "seats": 6,
+    "megyekods": [4]
+  },
+  {
+    "id": "t05",
+    "name": "Borsod-Abaúj-Zemplén",
+    "seats": 11,
+    "megyekods": [5]
+  },
+  {
+    "id": "t06",
+    "name": "Csongrád",
+    "seats": 6,
+    "megyekods": [6]
+  },
+  {
+    "id": "t07",
+    "name": "Fejér",
+    "seats": 6,
+    "megyekods": [7]
+  },
+  {
+    "id": "t08",
+    "name": "Győr-Moson-Sopron",
+    "seats": 6,
+    "megyekods": [8]
+  },
+  {
+    "id": "t09",
+    "name": "Hajdú-Bihar",
+    "seats": 8,
+    "megyekods": [9]
+  },
+  {
+    "id": "t10",
+    "name": "Heves",
+    "seats": 5,
+    "megyekods": [10]
+  },
+  {
+    "id": "t11",
+    "name": "Jász-Nagykun-Szolnok",
+    "seats": 6,
+    "megyekods": [11]
+  },
+  {
+    "id": "t12",
+    "name": "Komárom-Esztergom",
+    "seats": 5,
+    "megyekods": [12]
+  },
+  {
+    "id": "t13",
+    "name": "Nógrád",
+    "seats": 4,
+    "megyekods": [13]
+  },
+  {
+    "id": "t14",
+    "name": "Pest",
+    "seats": 14,
+    "megyekods": [14]
+  },
+  {
+    "id": "t15",
+    "name": "Somogy",
+    "seats": 5,
+    "megyekods": [15]
+  },
+  {
+    "id": "t16",
+    "name": "Szabolcs-Szatmár-Bereg",
+    "seats": 9,
+    "megyekods": [16]
+  },
+  {
+    "id": "t17",
+    "name": "Tolna",
+    "seats": 4,
+    "megyekods": [17]
+  },
+  {
+    "id": "t18",
+    "name": "Vas",
+    "seats": 4,
+    "megyekods": [18]
+  },
+  {
+    "id": "t19",
+    "name": "Veszprém",
+    "seats": 6,
+    "megyekods": [19]
+  },
+  {
+    "id": "t20",
+    "name": "Zala",
+    "seats": 5,
+    "megyekods": [20]
+  }
+]

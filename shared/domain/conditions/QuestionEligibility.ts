@@ -1,6 +1,8 @@
+import { isInGameMode } from "@shared/domain/engine/GameMode";
 import {
   Condition,
   ConditionContext,
+  GameMode,
   QuestionVariants,
   RawQuestion,
 } from "@shared/types";
@@ -36,7 +38,11 @@ export function getQuestionCondition(
 export function isQuestionEligible(
   question: RawQuestion,
   getContext: () => ConditionContext,
+  mode?: GameMode,
 ): boolean {
+  if (mode && !isInGameMode(question, mode)) {
+    return false;
+  }
   const condition = getQuestionCondition(question);
   return !condition || evaluateCondition(condition, getContext());
 }
@@ -81,11 +87,12 @@ export function findNextQuestionIndex(
   fromIndex: number,
   getContext: () => ConditionContext,
   variants?: QuestionVariants,
+  mode?: GameMode,
 ): number | undefined {
   for (let i = fromIndex; i < questions.length; i++) {
     if (
       isSelectedVariant(questions[i], variants) &&
-      isQuestionEligible(questions[i], getContext)
+      isQuestionEligible(questions[i], getContext, mode)
     ) {
       return i;
     }
@@ -98,12 +105,13 @@ export function countEligibleQuestions(
   fromIndex: number,
   getContext: () => ConditionContext,
   variants?: QuestionVariants,
+  mode?: GameMode,
 ): number {
   return questions
     .slice(Math.max(0, fromIndex))
     .filter(
       (question) =>
         isSelectedVariant(question, variants) &&
-        isQuestionEligible(question, getContext),
+        isQuestionEligible(question, getContext, mode),
     ).length;
 }

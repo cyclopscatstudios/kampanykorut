@@ -4,11 +4,15 @@ import {
   getSelectedFocusIds,
 } from "@shared/domain/engine/CampaignStateAccess";
 import { getIssuePosition, getIssues } from "@shared/domain/political/Issues";
-import { isMayoralElection } from "@shared/domain/results/ElectionType";
+import {
+  getParliamentaryConfig,
+  isMayoralElection,
+} from "@shared/domain/results/ElectionType";
 import {
   CampaignState,
   ConditionContext,
   ElectionConfig,
+  GameMode,
   HistoryItem,
   Relation,
 } from "@shared/types";
@@ -18,6 +22,7 @@ export function createConditionContext(
   answers: Pick<HistoryItem, "questionId" | "answerId">[],
   electionConfig: ElectionConfig,
   relations: Pick<Relation, "id" | "tone">[] = [],
+  gameMode?: GameMode,
 ): ConditionContext {
   const ballotIds = new Set(electionConfig.parties.map((p) => p.id));
   const shares = isMayoralElection(electionConfig)
@@ -60,6 +65,17 @@ export function createConditionContext(
     coalitionPartnerIds: state.coalition?.responses
       .filter((r) => r.accepted)
       .map((r) => r.partyId),
+    gameMode: gameMode ?? state.gameMode,
+    passesListThreshold: (partyId) => {
+      const passed = state.results?.twoRound?.thresholdParties;
+      if (passed) return passed.includes(partyId);
+      const share = state.results?.percentages.partyListResults[partyId];
+      const threshold =
+        getParliamentaryConfig(electionConfig)?.thresholdPercent;
+      return share === undefined || threshold === undefined
+        ? undefined
+        : share * 100 >= threshold;
+    },
     getIssuePosition: (issueId, party = state.playerSide?.partyId) => {
       const issue = getIssues(electionConfig).find((i) => i.id === issueId);
       return issue && party

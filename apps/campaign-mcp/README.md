@@ -10,7 +10,7 @@ From the repository root:
 corepack yarn install
 ```
 
-The repository root `.mcp.json` configures the server for Claude Code. Restart Claude Code after installing dependencies; if it asks whether to trust the project MCP server, approve it to enable the tools.
+The repository root `.mcp.json` configures the server for Claude Code and other compatible MCP clients. Restart your client after installing dependencies; if it asks whether to trust the project MCP server, approve it to enable the tools.
 
 You can also start it manually with:
 

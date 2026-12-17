@@ -52,7 +52,9 @@ export function getTwoRoundRules(
 
 const isBallotParty = (party: string) => !party.startsWith("_");
 
-function cleanVotes(votes: Record<string, number | undefined>): PartyVotes {
+export function cleanVotes(
+  votes: Record<string, number | undefined>,
+): PartyVotes {
   const out: PartyVotes = {};
   for (const [party, v] of Object.entries(votes)) {
     if (typeof v === "number" && Number.isFinite(v) && v > 0) {

@@ -96,9 +96,12 @@ const split: CampaignEvent = {
 
 const settings = { showAdvisorFeedback: false, language: "hu" as const };
 
-const createEngine = () =>
+const createEngine = (
+  events: CampaignEvent[] = [split],
+  rows: CandidateListData[] = districts,
+) =>
   new CampaignEngine(
-    districts,
+    rows,
     questions,
     [],
     container.resolve(ResultModifier),
@@ -110,7 +113,7 @@ const createEngine = () =>
     container.resolve(CandidateWithdrawalTransformer),
     undefined,
     undefined,
-    [split],
+    events,
   );
 
 const decision = (params: Record<string, number> = { mszmp: 0 }): Decision => ({
@@ -186,5 +189,41 @@ describe("party split", () => {
     );
 
     expect(next.candidateListData!.every((d) => !d.partok.kadar)).toBe(true);
+  });
+
+  it("retires a party whose every vote moves and hands over its candidates", () => {
+    const rename: CampaignEvent = {
+      id: "rename",
+      once: true,
+      conditions: [
+        {
+          if: { type: "answer-selected", questionId: "q1", answerId: "A" },
+          effects: [
+            { type: "split-party", partyId: "kadar", from: { szdp: 1 } },
+          ],
+        },
+      ],
+    };
+    const named = districts.map((d) => ({
+      ...d,
+      jeloltek: { szdp: [`Jelölt ${d.oevk}`] },
+    }));
+    const engine = createEngine([rename], named);
+    const initial = engine.createInitialState("1957", null, config);
+    const next = engine.processTurn(initial, decision(), [], settings, config);
+
+    expect(next.candidates?.szdp).toEqual({
+      status: "inactive",
+      inactiveReason: "merged",
+      changedAtTurn: 1,
+    });
+    expect(next.candidateListData![0].partok.szdp).toBe(0);
+    expect(next.candidateListData![0].partok.kadar).toBe(20000);
+    expect(next.candidateListData![0].jeloltek?.kadar).toEqual(["Jelölt 1"]);
+    expect(getVisibleParties(config.parties, next).map((p) => p.id)).toEqual([
+      "mszmp",
+      "fkgp",
+      "kadar",
+    ]);
   });
 });

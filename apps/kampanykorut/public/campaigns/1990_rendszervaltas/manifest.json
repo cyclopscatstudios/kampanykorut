@@ -5,13 +5,15 @@
   },
   "listing": {
     "id": "1990_rendszervaltas",
-    "label": "1990: Rendszerváltás (vázlat)",
-    "description": "Az első szabad országgyűlési választás a valós 1990-es eredményekkel: 176 egyéni körzet két fordulóval, 152 területi és 58 országos listás hely. Vázlat, a kampánytartalom még hiányzik.",
+    "label": "1990: Rendszerváltás, vagy amit akartok",
+    "description": "Az 1980-as évek végére a gazdasági válság és a reformok kudarca megrendíti a pártállamot. A Nemzeti Kerekasztal tárgyalásain az állampárt és az ellenzék megállapodik a szabad választások feltételeiről, 1989. október 23-án pedig Szűrös Mátyás kikiáltja a Magyar Köztársaságot. Alig néhány hónappal később kirobban a Duna-gate-botrány. Kiderül, hogy az állambiztonság a köztársaság kikiáltása után is megfigyelte az ellenzéket. A botrány lendületet ad az SZDSZ-nek, Antall József MDF-je így hátrányból vág neki a kampánynak. Melyikük alakíthat kormányt az első szabad választás után?",
     "year": 1990,
-    "tags": ["test"],
-    "campaignBanner": "default-banner.webp",
-    "thinCampaignBanner": "default-banner-thin.webp",
-    "status": "draft"
+    "tags": ["historical"],
+    "defaultGameMode": "strategic",
+    "campaignBanner": "banner.webp",
+    "thinCampaignBanner": "banner-thin.webp",
+    "status": "published",
+    "addedAt": "2026-12-03"
   },
   "files": {
     "electionConfig": "election_config.json",
@@ -19,14 +21,40 @@
     "voterEnvironmentConfig": "voter_environment_config.json",
     "candidateListData": "oevk_constituency_results.json",
     "partyListData": "oevk_list_results.json",
+    "newspaper": "newspaper.json",
+    "customPollsters": "custom_pollsters.json",
     "playableSides": {
       "mdf": {
         "antall_jozsef": {
           "questions": "mdf/antall_jozsef/questions.json",
-          "answerEffect": "mdf/antall_jozsef/answer_effects.json"
+          "answerEffect": "mdf/antall_jozsef/answer_effects.json",
+          "advisorFeedback": "mdf/antall_jozsef/advisor_feedback.json",
+          "advisorFeedbackAssets": "mdf/antall_jozsef/advisor_feedback_assets.json",
+          "campaignEvents": "mdf/antall_jozsef/campaign_events.json",
+          "endResults": "mdf/antall_jozsef/end_results.json",
+          "politicalConfig": "mdf/antall_jozsef/political_config.json"
+        }
+      },
+      "szdsz": {
+        "kis_janos": {
+          "questions": "szdsz/questions.json",
+          "answerEffect": "szdsz/answer_effects.json",
+          "advisorFeedback": "szdsz/advisor_feedback.json",
+          "advisorFeedbackAssets": "szdsz/advisor_feedback_assets.json",
+          "campaignEvents": "szdsz/campaign_events.json",
+          "endResults": "szdsz/kis_janos/end_results.json",
+          "politicalConfig": "szdsz/political_config.json"
+        },
+        "tolgyessy_peter": {
+          "questions": "szdsz/questions.json",
+          "answerEffect": "szdsz/answer_effects.json",
+          "advisorFeedback": "szdsz/advisor_feedback.json",
+          "advisorFeedbackAssets": "szdsz/advisor_feedback_assets.json",
+          "campaignEvents": "szdsz/campaign_events.json",
+          "endResults": "szdsz/tolgyessy_peter/end_results.json",
+          "politicalConfig": "szdsz/political_config.json"
         }
       }
-    },
-    "politicalConfig": "political_config.json"
+    }
   }
 }

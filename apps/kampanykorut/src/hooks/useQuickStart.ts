@@ -34,8 +34,14 @@ export function useQuickStart(campaigns: CampaignHeader[]) {
       ? await loadCampaignConfig(campaignId).catch(() => undefined)
       : undefined;
     if (!mounted.current) return;
+    const campaign = campaigns.find((c) => c.id === campaignId);
     const side =
-      config && pickRandomSide(config.electionConfig.playableSides ?? []);
+      config &&
+      pickRandomSide(
+        config.electionConfig.playableSides ?? [],
+        Math.random,
+        campaign?.sideGameModes,
+      );
     if (!campaignId || !side) {
       goToCampaignSelector();
       return;

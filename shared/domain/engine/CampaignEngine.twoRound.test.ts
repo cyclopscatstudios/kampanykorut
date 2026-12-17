@@ -346,6 +346,23 @@ describe("bargaining between the rounds", () => {
     ).not.toContainEqual({ megyekod: 2, oevk: 1, party: "fkgp" });
   });
 
+  it("always lists a pact partner", () => {
+    const { state } = between();
+    const transfers = config.election.transfers;
+    const pact = {
+      party: "szdsz",
+      mode: "oneSided" as const,
+      accepted: true,
+      pact: true,
+      theirs: [],
+      ours: [{ megyekod: 1, oevk: 1, party: "mdf" }],
+    };
+    const partners = getDealPartners(state.results, "mdf", transfers, {}, [
+      pact,
+    ]);
+    expect(partners.find((p) => p.party === "szdsz")?.deal).toBe(pact);
+  });
+
   it("applies an accepted deal to the second round", () => {
     const { engine, state } = between();
     const offer = {

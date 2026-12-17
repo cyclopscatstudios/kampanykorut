@@ -10,7 +10,6 @@ import {
   getPlanOffer,
   getPlanWithdrawals,
   getRecommendedPlan,
-  getSecondRoundTransfers,
   nextPlanChoice,
   type PlanChoice,
 } from "@shared/domain";
@@ -44,7 +43,10 @@ export function useSecondRoundPlan({
   const player = state.playerSide?.partyId ?? "";
   const awaiting = Boolean(state.twoRound?.awaitingSecondRound);
   const source = state.twoRound?.firstRound;
-  const transfers = getSecondRoundTransfers(electionConfig);
+  const transfers = useMemo(
+    () => engine.getSecondRoundTransfers(state, electionConfig),
+    [engine, state, electionConfig],
+  );
   const deals = useMemo(() => state.twoRound?.deals ?? [], [state.twoRound]);
   const [overrides, setOverrides] = useState<Overrides>({
     source: undefined,

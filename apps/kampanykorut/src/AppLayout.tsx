@@ -1,4 +1,4 @@
-import { StateEngine, useStateEngine } from "@logic/application";
+import { StateEngine } from "@logic/application";
 import { useGetCampaigns } from "@logic/application/hooks/useGetCampaigns";
 import { useSeason } from "@logic/application/hooks/useSeason";
 import { NavigationBinder } from "@logic/application/navigation/NavigationBinder";
@@ -88,7 +88,7 @@ export function RootLayout() {
 
 export function MainGameScreenWrapper() {
   const { campaignId } = useParams();
-  const { saveSession } = useStateEngine();
+  const saveSession = container.resolve(StateEngine).saveState;
 
   useEffect(() => {
     if (!campaignId) {

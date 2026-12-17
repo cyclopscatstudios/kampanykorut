@@ -1,5 +1,6 @@
 import { ConfigEngine, StateEngine } from "@logic/application";
 import { AssetService } from "@logic/application/AssetService";
+import { getActiveCandidateId } from "@shared/domain";
 import { container } from "tsyringe";
 
 export function useAssets() {
@@ -16,7 +17,7 @@ export function useAssets() {
     };
   }
   const partyId = campaignState?.playerSide?.partyId;
-  const candidateId = campaignState?.playerSide?.candidateId;
+  const candidateId = getActiveCandidateId(campaignState?.playerSide);
 
   if (!partyId || !candidateId) {
     return {
@@ -32,7 +33,8 @@ export function useAssets() {
 
   return {
     portrait: getAsset(candidate?.portrait) ?? "",
-    slogan: getAsset(candidate?.slogan) ?? "",
+    slogan:
+      getAsset(campaignState.playerSide?.slogan ?? candidate?.slogan) ?? "",
     party_logo:
       getAsset(
         gameConfig.electionAssets.find((asset) => asset.id === partyId)

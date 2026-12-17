@@ -1,0 +1,4073 @@
+[
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 1,
+    "telepules": "Budapest I. kerület",
+    "valasztopolgar": 42570,
+    "partok": {
+      "fidesz": 16164,
+      "szdsz": 14824,
+      "mdf": 1571,
+      "jobbik_miep": 899,
+      "mszp": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Nagy Gábor Tamás"],
+      "szdsz": ["Dr. Kóka János"],
+      "mdf": ["Dr. Vaskor László"],
+      "jobbik_miep": ["Pörzse Sándor"],
+      "mszp": ["Dr. Molnár Zsolt"],
+      "lmp": ["Ertsey Katalin"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 2,
+    "telepules": "Budapest II. kerület",
+    "valasztopolgar": 50845,
+    "partok": {
+      "fidesz": 18841,
+      "mszp": 15062,
+      "szdsz": 4595,
+      "mdf": 1982,
+      "jobbik_miep": 1409,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Balsai István"],
+      "mszp": ["Donáth László"],
+      "szdsz": ["Póta Gyula"],
+      "mdf": ["Dr. Pusztai Erzsébet"],
+      "jobbik_miep": ["Balczó Zoltán"],
+      "lmp": ["Szombati Kristóf"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 3,
+    "telepules": "Budapest III. kerület",
+    "valasztopolgar": 45040,
+    "partok": {
+      "mszp": 15921,
+      "fidesz": 11917,
+      "szdsz": 3854,
+      "mdf": 1686,
+      "jobbik_miep": 881,
+      "_other": 300,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Orosz Sándor"],
+      "fidesz": ["Menczer Erzsébet"],
+      "szdsz": ["Szász Domokos"],
+      "mdf": ["Szegner László György"],
+      "jobbik_miep": ["Fejes István"],
+      "lmp": ["Szabó Tímea"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 4,
+    "telepules": "Budapest III. kerület",
+    "valasztopolgar": 57873,
+    "partok": {
+      "mszp": 19570,
+      "fidesz": 15905,
+      "szdsz": 4932,
+      "mdf": 2193,
+      "jobbik_miep": 1280,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Kiss László"],
+      "fidesz": ["Bús Balázs"],
+      "szdsz": ["Dr Badacsonyi Szabolcs"],
+      "mdf": ["Király Zoltán"],
+      "jobbik_miep": ["Zsiga-Kárpát Dániel Gábor"],
+      "lmp": ["Quickert Liliána Diána"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 5,
+    "telepules": "Budapest IV. kerület",
+    "valasztopolgar": 61057,
+    "partok": {
+      "mszp": 22363,
+      "fidesz": 12799,
+      "mdf": 4151,
+      "szdsz": 3702,
+      "jobbik_miep": 997,
+      "_other": 290,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Csizmár Gábor"],
+      "fidesz": ["Dr. Hollósi Antal Gábor"],
+      "mdf": ["Hock Zoltán"],
+      "szdsz": ["Boruzs András Kálmán"],
+      "jobbik_miep": ["Pajor Tibor"],
+      "lmp": ["Tálosné Pálvölgyi Márta"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 6,
+    "telepules": "Budapest IV. kerület",
+    "valasztopolgar": 42309,
+    "partok": {
+      "mszp": 15798,
+      "fidesz": 9672,
+      "szdsz": 2069,
+      "mdf": 1637,
+      "jobbik_miep": 1023,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Kiss Péter"],
+      "fidesz": ["Wintermantel Zsolt"],
+      "szdsz": ["Geberle Erzsébet Ágnes"],
+      "mdf": ["Pettkó András"],
+      "jobbik_miep": ["Szegedi Csanád"],
+      "lmp": ["Perneczky László"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 7,
+    "telepules": "Budapest V. kerület",
+    "valasztopolgar": 32047,
+    "partok": {
+      "fidesz": 9987,
+      "mszp": 7915,
+      "szdsz": 5760,
+      "jobbik_miep": 868,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Rogán Antal"],
+      "mszp": ["Dr. Steiner Pál"],
+      "szdsz": ["Dr. Pető Iván"],
+      "jobbik_miep": ["Hegedűs Lórántné"],
+      "mdf": ["Debreczeni József"],
+      "lmp": ["Schiffer András"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 8,
+    "telepules": "Budapest VI. kerület",
+    "valasztopolgar": 32703,
+    "partok": {
+      "mszp": 8889,
+      "fidesz": 8698,
+      "szdsz": 3299,
+      "mdf": 993,
+      "jobbik_miep": 641,
+      "_other": 318,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Hatvani Csaba"],
+      "fidesz": ["Dr. Illés Zoltán"],
+      "szdsz": ["Ikvai-Szabó Imre"],
+      "mdf": ["Baranyai Zsolt"],
+      "jobbik_miep": ["Dr. Cziráki Adorján"],
+      "lmp": ["Kaszics Bálint"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 9,
+    "telepules": "Budapest VII. kerület",
+    "valasztopolgar": 34928,
+    "partok": {
+      "mszp": 9928,
+      "fidesz": 7969,
+      "szdsz": 3721,
+      "mdf": 1072,
+      "jobbik_miep": 748,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Kispál Tibor"],
+      "fidesz": ["Rónaszékiné Keresztes Monika Mária"],
+      "szdsz": ["Molnár István"],
+      "mdf": ["Simon Péter Béla"],
+      "jobbik_miep": ["Silhavy Máté Tibor"],
+      "lmp": ["Csiba Katalin Gyöngyvér"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 10,
+    "telepules": "Budapest VIII. kerület",
+    "valasztopolgar": 30592,
+    "partok": {
+      "mszp": 8914,
+      "fidesz": 8184,
+      "szdsz": 2842,
+      "mdf": 976,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["dr. Szabó Zoltán"],
+      "fidesz": ["dr. Fónagy János"],
+      "szdsz": ["Takács Gábor"],
+      "mdf": ["Herényi Károly"],
+      "jobbik_miep": ["Pintér Attila"],
+      "lmp": ["Moldován László"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 11,
+    "telepules": "Budapest VIII. kerület",
+    "valasztopolgar": 41362,
+    "partok": {
+      "mszp": 9526,
+      "fidesz": 8201,
+      "szdsz": 4946,
+      "mdf": 1114,
+      "jobbik_miep": 805,
+      "_other": 242,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Komássy Ákos"],
+      "fidesz": ["dr. Kocsis Máté"],
+      "szdsz": ["Csécsei Béla"],
+      "mdf": ["Dr. Farkas Péter"],
+      "jobbik_miep": ["Losonczy Pál"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 12,
+    "telepules": "Budapest IX. kerület",
+    "valasztopolgar": 31746,
+    "partok": {
+      "fidesz": 8344,
+      "mszp": 7514,
+      "szdsz": 4859,
+      "mdf": 754,
+      "_other": 153,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Bácskai János"],
+      "mszp": ["Budai Bernadett"],
+      "szdsz": ["Dr. Gegesy Ferenc"],
+      "mdf": ["Szilassy Gábor Cézár"],
+      "jobbik_miep": ["Kassab Adonis"],
+      "lmp": ["Csárdi Antal"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 13,
+    "telepules": "Budapest XX. kerület",
+    "valasztopolgar": 35957,
+    "partok": {
+      "mszp": 13635,
+      "fidesz": 7627,
+      "szdsz": 1780,
+      "mdf": 1146,
+      "_other": 241,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Pál Tibor"],
+      "fidesz": ["Dr. Vas Imre"],
+      "szdsz": ["Dr. Szolnoki Andrea"],
+      "mdf": ["Kecskés Balázs"],
+      "jobbik_miep": ["Győry Sarolta"],
+      "lmp": ["Dr. Erőss Gábor"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 14,
+    "telepules": "Budapest X. kerület",
+    "valasztopolgar": 42645,
+    "partok": {
+      "mszp": 15604,
+      "fidesz": 10474,
+      "szdsz": 1944,
+      "mdf": 1067,
+      "_other": 268,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Arató Gergely László"],
+      "fidesz": ["Dr. György István"],
+      "szdsz": ["Győri Dénes"],
+      "mdf": ["Győri Dénes"],
+      "jobbik_miep": ["Farnady László"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 15,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 32929,
+    "partok": {
+      "fidesz": 11315,
+      "mszp": 8264,
+      "szdsz": 2949,
+      "mdf": 2858,
+      "jobbik_miep": 643,
+      "_other": 147,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Rétvári Bence"],
+      "mszp": ["Szabó Vilmos"],
+      "szdsz": ["Lakos Imre"],
+      "mdf": ["Dr. Csapody Miklós"],
+      "jobbik_miep": ["Dúró Dóra"],
+      "lmp": ["Jávor Benedek"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 16,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 41689,
+    "partok": {
+      "mszp": 15822,
+      "fidesz": 11044,
+      "szdsz": 2421,
+      "mdf": 1556,
+      "jobbik_miep": 1114,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Molnár Gyula"],
+      "fidesz": ["Dr. Simicskó István"],
+      "szdsz": ["John Emese"],
+      "mdf": ["Szőke László"],
+      "jobbik_miep": ["Szabó Gábor"],
+      "lmp": ["Diószegi Ernő Endre"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 17,
+    "telepules": "Budapest XI. kerület",
+    "valasztopolgar": 34351,
+    "partok": {
+      "fidesz": 11361,
+      "mszp": 11272,
+      "szdsz": 2834,
+      "mdf": 1397,
+      "jobbik_miep": 996,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Kupper András"],
+      "mszp": ["Dr. Józsa István"],
+      "szdsz": ["Dr. Bőhm András Henrik"],
+      "mdf": ["Szegedi Ferenc"],
+      "jobbik_miep": ["Novák Előd"],
+      "lmp": ["Dr. Bajomi Iván"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 18,
+    "telepules": "Budapest XII. kerület",
+    "valasztopolgar": 49594,
+    "partok": {
+      "fidesz": 19425,
+      "mszp": 12572,
+      "szdsz": 5316,
+      "mdf": 2105,
+      "jobbik_miep": 1205,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Pokorni Zoltán"],
+      "mszp": ["Dr. Katona Tamás"],
+      "szdsz": ["Ungár Klára"],
+      "mdf": ["Slosár Gábor"],
+      "jobbik_miep": ["Martinez Gábor"],
+      "lmp": ["Sipos Péter"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 19,
+    "telepules": "Budapest XIII. kerület",
+    "valasztopolgar": 39709,
+    "partok": {
+      "mszp": 14068,
+      "fidesz": 8196,
+      "szdsz": 4883,
+      "mdf": 1284,
+      "jobbik_miep": 660,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Szanyi Tibor"],
+      "fidesz": ["Dr. Szalay Péter"],
+      "szdsz": ["Horn Gábor"],
+      "mdf": ["Varga Zalán"],
+      "jobbik_miep": ["Kovács Bertalan Tamás"],
+      "lmp": ["Tordai Bence"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 20,
+    "telepules": "Budapest XIII. kerület",
+    "valasztopolgar": 39556,
+    "partok": {
+      "mszp": 15886,
+      "fidesz": 7479,
+      "szdsz": 2187,
+      "mdf": 1005,
+      "jobbik_miep": 844,
+      "_other": 203,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Tóth József"],
+      "fidesz": ["Spaller Endre"],
+      "szdsz": ["Szabadai Viktor"],
+      "mdf": ["Flórián Antalné"],
+      "jobbik_miep": ["Csender Tamás"],
+      "lmp": ["Vári György"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 21,
+    "telepules": "Budapest XIV. kerület",
+    "valasztopolgar": 45341,
+    "partok": {
+      "mszp": 13974,
+      "fidesz": 13847,
+      "szdsz": 4548,
+      "mdf": 1558,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Bárándy Gergely"],
+      "fidesz": ["Dr. Papcsák Ferenc"],
+      "szdsz": ["Dr. Magyar Bálint"],
+      "mdf": ["Seres András"],
+      "jobbik_miep": ["Dr. Gyenes Géza"],
+      "lmp": ["Várnai László Sándor"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 22,
+    "telepules": "Budapest XIV. kerület",
+    "valasztopolgar": 47525,
+    "partok": {
+      "mszp": 17784,
+      "fidesz": 11807,
+      "szdsz": 4280,
+      "mdf": 1802,
+      "jobbik_miep": 1083,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Tóth Csaba"],
+      "fidesz": ["Kulcsár József Ferenc"],
+      "szdsz": ["Dr. Molnár Lajos"],
+      "mdf": ["Bárándi Zoltán"],
+      "jobbik_miep": ["Czeglédi János"],
+      "lmp": ["Hámori Zsolt"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 23,
+    "telepules": "Budapest XV. kerület",
+    "valasztopolgar": 45186,
+    "partok": {
+      "mszp": 18747,
+      "fidesz": 9633,
+      "szdsz": 1965,
+      "mdf": 1387,
+      "jobbik_miep": 864,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Hetyei László Antal"],
+      "fidesz": ["László Tamás"],
+      "szdsz": ["Máté Gyula"],
+      "mdf": ["Dr. Varga Pál"],
+      "jobbik_miep": ["Dr. Gaudi-Nagy Tamás"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 24,
+    "telepules": "Budapest XVI. kerület",
+    "valasztopolgar": 56878,
+    "partok": {
+      "mszp": 19668,
+      "fidesz": 16766,
+      "szdsz": 3205,
+      "mdf": 2608,
+      "jobbik_miep": 1611,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Vidorné Dr. Szabó Györgyi Mária"],
+      "fidesz": ["Kovács Péter"],
+      "szdsz": ["Szabó Imre Gábor"],
+      "mdf": ["Fejér László Előd"],
+      "jobbik_miep": ["Vas Zoltán"],
+      "lmp": ["Szabó Barbara"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 25,
+    "telepules": "Budapest XVII. kerület",
+    "valasztopolgar": 65240,
+    "partok": {
+      "mszp": 21271,
+      "fidesz": 17085,
+      "szdsz": 4133,
+      "_other": 2704,
+      "mdf": 2029,
+      "jobbik_miep": 1281,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Alexa György"],
+      "fidesz": ["Riz Levente"],
+      "szdsz": ["Barna Andor"],
+      "mdf": ["Dr. Farkas Tibor"],
+      "jobbik_miep": ["Szilágyi György"],
+      "lmp": ["Berze Márton"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 26,
+    "telepules": "Budapest XVIII. kerület",
+    "valasztopolgar": 39977,
+    "partok": {
+      "mszp": 15242,
+      "fidesz": 9356,
+      "szdsz": 2220,
+      "mdf": 1211,
+      "jobbik_miep": 746,
+      "_other": 221,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Simon Gábor"],
+      "fidesz": ["Kucsák László"],
+      "szdsz": ["Béki Gabriella"],
+      "mdf": ["Csatlós Csaba"],
+      "jobbik_miep": ["Makai Tibor"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 27,
+    "telepules": "Budapest XVIII. kerület",
+    "valasztopolgar": 56171,
+    "partok": {
+      "mszp": 21072,
+      "fidesz": 13426,
+      "szdsz": 2801,
+      "mdf": 1772,
+      "jobbik_miep": 913,
+      "_other": 336,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Mester László"],
+      "fidesz": ["Ughy Attila"],
+      "szdsz": ["Ferencz István"],
+      "mdf": ["Katona László"],
+      "jobbik_miep": ["Gönczöl András"],
+      "lmp": ["Scheiring Gábor"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 28,
+    "telepules": "Budapest XIX. kerület",
+    "valasztopolgar": 49891,
+    "partok": {
+      "mszp": 18837,
+      "fidesz": 11681,
+      "szdsz": 2961,
+      "mdf": 1677,
+      "jobbik_miep": 792,
+      "_other": 356,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Burány Sándor"],
+      "fidesz": ["Dr. Tarnai Richárd"],
+      "szdsz": ["Dr. Kóródi Mária"],
+      "mdf": ["Nagy Tamás"],
+      "jobbik_miep": ["Pősze Lajos"],
+      "lmp": ["Faith Balázs"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 29,
+    "telepules": "Budapest XX. kerület",
+    "valasztopolgar": 48701,
+    "partok": {
+      "mszp": 18687,
+      "fidesz": 10711,
+      "szdsz": 2055,
+      "mdf": 1772,
+      "jobbik_miep": 951,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Hiller István"],
+      "fidesz": ["Földesi Gyula"],
+      "szdsz": ["Gál Szabolcs"],
+      "mdf": ["Hardy László"],
+      "jobbik_miep": ["Balog Barna"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 30,
+    "telepules": "Budapest XXI. kerület",
+    "valasztopolgar": 31955,
+    "partok": {
+      "mszp": 11519,
+      "fidesz": 5811,
+      "szdsz": 1653,
+      "_other": 1040,
+      "mdf": 965,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Podolák György"],
+      "fidesz": ["Borbély Lénárd"],
+      "szdsz": ["Bauer Tamás"],
+      "mdf": ["Németh Ferenc"],
+      "jobbik_miep": ["Nagy Ferenc"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 31,
+    "telepules": "Budapest XXI. kerület",
+    "valasztopolgar": 31129,
+    "partok": {
+      "mszp": 12102,
+      "fidesz": 6823,
+      "szdsz": 1946,
+      "mdf": 1107,
+      "_other": 674,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Avarkeszi Dezső"],
+      "fidesz": ["Németh Szilárd"],
+      "szdsz": ["Dr. Eörsi Mátyás"],
+      "mdf": ["Dr. Bakai László"],
+      "jobbik_miep": ["Hegedűs Tamás Mihály"],
+      "lmp": ["Hudák János"]
+    }
+  },
+  {
+    "megyekod": 1,
+    "megye": "Budapest",
+    "oevk": 32,
+    "telepules": "Budapest XXII. kerület",
+    "valasztopolgar": 41963,
+    "partok": {
+      "mszp": 14741,
+      "fidesz": 13299,
+      "szdsz": 2681,
+      "jobbik_miep": 1113,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Szincsák József"],
+      "fidesz": ["Németh Zoltán"],
+      "szdsz": ["Dr. Lányi István"],
+      "jobbik_miep": ["Dr. Staudt Gábor"],
+      "lmp": ["Polákovics Balázs"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 1,
+    "telepules": "Pécs",
+    "valasztopolgar": 53156,
+    "partok": {
+      "mszp": 17747,
+      "fidesz": 13789,
+      "mdf": 1769,
+      "szdsz": 1769,
+      "_other": 860,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Bókay Endre"],
+      "fidesz": ["Dr. Hoppál Péter"],
+      "mdf": ["Dr. Füredi Péter"],
+      "szdsz": ["Pörös Béla"],
+      "jobbik_miep": ["Porpáczy Ernő"],
+      "lmp": ["Kölcsey-Gyurkóné Baka Sára"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 2,
+    "telepules": "Pécs",
+    "valasztopolgar": 41812,
+    "partok": {
+      "mszp": 15712,
+      "fidesz": 11169,
+      "szdsz": 1908,
+      "mdf": 1305,
+      "jobbik_miep": 432,
+      "_other": 122,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Szili Katalin"],
+      "fidesz": ["Nagy Csaba"],
+      "szdsz": ["Horváth Zoltán"],
+      "mdf": ["Pap András"],
+      "jobbik_miep": ["Németh Zsolt"],
+      "lmp": ["Dr. Wildmann János Ferenc"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 3,
+    "telepules": "Pécs",
+    "valasztopolgar": 50065,
+    "partok": {
+      "mszp": 20276,
+      "fidesz": 10047,
+      "szdsz": 1884,
+      "mdf": 1509,
+      "_other": 609,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Tóth Bertalan"],
+      "fidesz": ["Kővári János"],
+      "szdsz": ["Metzing József"],
+      "mdf": ["Várbiró Péter"],
+      "jobbik_miep": ["Draskócziné Kertész Júlia"],
+      "lmp": ["Dr. Kóbor József"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 4,
+    "telepules": "Komló",
+    "valasztopolgar": 46129,
+    "partok": {
+      "mszp": 16412,
+      "fidesz": 10165,
+      "szdsz": 1513,
+      "mdf": 1054,
+      "_other": 695,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Szakács László"],
+      "fidesz": ["Polics József"],
+      "szdsz": ["Szigeti Szabolcs"],
+      "mdf": ["Ordas Miklós"],
+      "jobbik_miep": ["Talált Tímea"],
+      "lmp": ["Ladányi Attila"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 5,
+    "telepules": "Mohács",
+    "valasztopolgar": 52005,
+    "partok": {
+      "fidesz": 17153,
+      "mszp": 11698,
+      "szdsz": 3131,
+      "mdf": 1841,
+      "_other": 940,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Hargitai János"],
+      "mszp": ["Dr. Nyul István"],
+      "szdsz": ["Dr. Wekler Ferenc"],
+      "mdf": ["Dr. Habjánecz Tibor"],
+      "jobbik_miep": ["Polgár Károly"],
+      "lmp": ["Hartweg Ildikó"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 6,
+    "telepules": "Siklós",
+    "valasztopolgar": 43962,
+    "partok": {
+      "fidesz": 12008,
+      "mszp": 11492,
+      "mdf": 3923,
+      "szdsz": 950,
+      "_other": 433,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Tiffán Zsolt"],
+      "mszp": ["Kocsi László"],
+      "mdf": ["Dr. Marenics János"],
+      "szdsz": ["Ottó Krisztián Ottó"],
+      "jobbik_miep": ["Barkó Béla"],
+      "lmp": ["Balogh Edina"]
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Baranya",
+    "oevk": 7,
+    "telepules": "Szigetvár",
+    "valasztopolgar": 35326,
+    "partok": {
+      "mszp": 11341,
+      "fidesz": 8701,
+      "szdsz": 995,
+      "mdf": 922,
+      "jobbik_miep": 428,
+      "_other": 351,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Szubotics Miklós"],
+      "fidesz": ["Pichler Imre"],
+      "szdsz": ["Dr. Rodek Gyula"],
+      "mdf": ["Dr. Péterfia Tamás"],
+      "jobbik_miep": ["Kovács Bernadett"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 1,
+    "telepules": "Kecskemét",
+    "valasztopolgar": 48913,
+    "partok": {
+      "fidesz": 15289,
+      "mszp": 13673,
+      "mdf": 1933,
+      "szdsz": 1818,
+      "jobbik_miep": 652,
+      "_other": 232,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Zombor Gábor"],
+      "mszp": ["Dr. Balogh László"],
+      "mdf": ["Gavaldi István"],
+      "jobbik_miep": ["Dr. Károlyfalvi József"],
+      "lmp": ["Vágó Gábor"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 2,
+    "telepules": "Kecskemét",
+    "valasztopolgar": 37380,
+    "partok": {
+      "fidesz": 10852,
+      "mszp": 10392,
+      "mdf": 1410,
+      "szdsz": 1382,
+      "jobbik_miep": 535,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Horváth Zsolt"],
+      "mszp": ["Király József"],
+      "mdf": ["Dr. Györfi Attila Gábor"],
+      "szdsz": ["Dr. Szécsi Gábor"],
+      "jobbik_miep": ["Tóth Sándor"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 3,
+    "telepules": "Tiszakécske",
+    "valasztopolgar": 42162,
+    "partok": {
+      "fidesz": 13994,
+      "mszp": 8338,
+      "mdf": 1294,
+      "szdsz": 807,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Lezsák Sándor"],
+      "mszp": ["Csernus Ferenc"],
+      "mdf": ["Dr. Csernus Tibor"],
+      "szdsz": ["Soósné Csóti Szilvia"],
+      "jobbik_miep": ["Gyöngyösi Márton"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 4,
+    "telepules": "Kunszentmiklós",
+    "valasztopolgar": 47976,
+    "partok": {
+      "fidesz": 15838,
+      "mszp": 10335,
+      "mdf": 1207,
+      "szdsz": 799,
+      "jobbik_miep": 725,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Balogh József"],
+      "mszp": ["Hortobágyi István"],
+      "mdf": ["Takács Imre"],
+      "szdsz": ["Lengyel László"],
+      "jobbik_miep": ["Boros László"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 5,
+    "telepules": "Kiskunfélegyháza",
+    "valasztopolgar": 40926,
+    "partok": {
+      "fidesz": 10117,
+      "mszp": 10107,
+      "szdsz": 2037,
+      "mdf": 1457,
+      "_other": 689,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Kapus Krisztián"],
+      "mszp": ["Dr. Garai István Levente"],
+      "szdsz": ["Ficsór József"],
+      "mdf": ["Dr. Kiss Ákos Csaba"],
+      "jobbik_miep": ["Dr. Vakulya István"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 6,
+    "telepules": "Kiskőrös",
+    "valasztopolgar": 43186,
+    "partok": {
+      "fidesz": 16926,
+      "mszp": 6916,
+      "szdsz": 1824,
+      "mdf": 693,
+      "jobbik_miep": 605,
+      "_other": 350,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Font Sándor"],
+      "mszp": ["Kollarik László"],
+      "szdsz": ["Kudron Nándor Csaba"],
+      "mdf": ["Orgoványi Zsolt István"],
+      "jobbik_miep": ["Szávay István"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 7,
+    "telepules": "Kalocsa",
+    "valasztopolgar": 44038,
+    "partok": {
+      "fidesz": 13372,
+      "mszp": 10046,
+      "szdsz": 3914,
+      "mdf": 1289,
+      "jobbik_miep": 471,
+      "_other": 226,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Semjén Zsolt"],
+      "mszp": ["András István"],
+      "szdsz": ["Török Gusztáv Andor"],
+      "mdf": ["Romsics Imre"],
+      "jobbik_miep": ["Beck Ottó"],
+      "lmp": ["Dr. Dudás József"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 8,
+    "telepules": "Kiskunhalas",
+    "valasztopolgar": 40426,
+    "partok": {
+      "fidesz": 11039,
+      "mszp": 8805,
+      "szdsz": 2913,
+      "mdf": 931,
+      "jobbik_miep": 649,
+      "_other": 452,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Lukács László"],
+      "mszp": ["Szabó Károly"],
+      "szdsz": ["Dr. Komáromi Szilárd"],
+      "mdf": ["Kiss Norbert"],
+      "jobbik_miep": ["Vizi István"],
+      "lmp": ["Wágner Szabolcs Ákos"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 9,
+    "telepules": "Baja",
+    "valasztopolgar": 49081,
+    "partok": {
+      "fidesz": 15088,
+      "mszp": 12632,
+      "szdsz": 1753,
+      "_other": 1248,
+      "mdf": 1133,
+      "jobbik_miep": 691,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Zsigó Róbert"],
+      "mszp": ["Márfai Péter"],
+      "szdsz": ["Nemes Gábor"],
+      "mdf": ["Dujmov Novák"],
+      "jobbik_miep": ["Ambrus Tibor"],
+      "lmp": ["Ikotity István"]
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Bács-Kiskun",
+    "oevk": 10,
+    "telepules": "Bácsalmás",
+    "valasztopolgar": 38192,
+    "partok": {
+      "fidesz": 11663,
+      "mszp": 9377,
+      "mdf": 1557,
+      "szdsz": 674,
+      "_other": 277,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Bányai Gábor"],
+      "mszp": ["Mamuzsits Sándor"],
+      "mdf": ["Karsai Péter"],
+      "szdsz": ["Rapcsák András"],
+      "jobbik_miep": ["Kiss-Pető Tibor"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 1,
+    "telepules": "Békéscsaba",
+    "valasztopolgar": 52406,
+    "partok": {
+      "fidesz": 14390,
+      "mszp": 13288,
+      "szdsz": 4365,
+      "mdf": 1970,
+      "_other": 1162,
+      "jobbik_miep": 791,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Vantara Gyula"],
+      "mszp": ["Molnár László"],
+      "szdsz": ["Velkey Gábor"],
+      "mdf": ["Takács Péter"],
+      "jobbik_miep": ["Szabóné Kocziha Tünde"],
+      "lmp": ["Gál István Elek"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 2,
+    "telepules": "Gyula",
+    "valasztopolgar": 50043,
+    "partok": {
+      "fidesz": 14567,
+      "mszp": 13837,
+      "szdsz": 1772,
+      "_other": 975,
+      "mdf": 896,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Kovács József"],
+      "mszp": ["Dr. Perjési Klára"],
+      "szdsz": ["Dr. Bartóki László"],
+      "mdf": ["Dr. Pocsay Gábor"],
+      "jobbik_miep": ["Dr. Pomuczné Nagy Ildikó Anna"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 3,
+    "telepules": "Békés",
+    "valasztopolgar": 38588,
+    "partok": {
+      "fidesz": 12010,
+      "mszp": 8966,
+      "mdf": 2933,
+      "szdsz": 571,
+      "_other": 444,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Erdős Norbert"],
+      "mszp": ["Nagy László"],
+      "mdf": ["Valentinyi Károly"],
+      "szdsz": ["Sós Sándor"],
+      "jobbik_miep": ["Molnár József"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 4,
+    "telepules": "Szeghalom",
+    "valasztopolgar": 38605,
+    "partok": {
+      "mszp": 10686,
+      "fidesz": 9891,
+      "mdf": 1166,
+      "szdsz": 1010,
+      "jobbik_miep": 359,
+      "_other": 323,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Veress József"],
+      "fidesz": ["Farkas Zoltán"],
+      "mdf": ["Dr. Ágoston Sándor"],
+      "szdsz": ["Dr. Farkas József"],
+      "jobbik_miep": ["Séllei Zsigmond"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 5,
+    "telepules": "Szarvas",
+    "valasztopolgar": 37992,
+    "partok": {
+      "fidesz": 12283,
+      "mszp": 9153,
+      "szdsz": 1081,
+      "mdf": 903,
+      "jobbik_miep": 558,
+      "_other": 267,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Domokos László"],
+      "mszp": ["Földesi Zoltán"],
+      "szdsz": ["Kovács Mátyás"],
+      "mdf": ["Balog Károlyné"],
+      "jobbik_miep": ["Samu Tamás Gergő"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 6,
+    "telepules": "Orosháza",
+    "valasztopolgar": 51482,
+    "partok": {
+      "mszp": 14368,
+      "fidesz": 13314,
+      "mdf": 2802,
+      "_other": 1281,
+      "szdsz": 874,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Varga Zoltán"],
+      "fidesz": ["Dr. Dancsó József"],
+      "mdf": ["Muszka Kálmánné"],
+      "szdsz": ["Kiss Attila"],
+      "jobbik_miep": ["Jámbor Nándor"],
+      "lmp": ["Fanaczán Istvánné"]
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Békés",
+    "oevk": 7,
+    "telepules": "Mezőkovácsháza",
+    "valasztopolgar": 42481,
+    "partok": {
+      "mszp": 10308,
+      "fidesz": 9373,
+      "szdsz": 3740,
+      "_other": 833,
+      "mdf": 590,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Karsai József"],
+      "fidesz": ["Simonka György"],
+      "szdsz": ["Dr. Nagy Béla"],
+      "mdf": ["Dr. Nagy Béla"],
+      "jobbik_miep": ["Dr. Dévényi-Dabrowsky Géza Dániel"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 1,
+    "telepules": "Miskolc",
+    "valasztopolgar": 44075,
+    "partok": {
+      "mszp": 15061,
+      "fidesz": 11141,
+      "mdf": 1486,
+      "szdsz": 860,
+      "_other": 243,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Fedor Vilmos"],
+      "fidesz": ["Csöbör Katalin"],
+      "mdf": ["Csanálossi Béla"],
+      "szdsz": ["Kovács Józsefné"],
+      "jobbik_miep": ["Egyed Zsolt"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 2,
+    "telepules": "Miskolc",
+    "valasztopolgar": 42287,
+    "partok": {
+      "mszp": 15166,
+      "fidesz": 11362,
+      "szdsz": 1527,
+      "mdf": 1228,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Simon Gábor"],
+      "fidesz": ["Dr. Zsiga Marcell"],
+      "szdsz": ["T.Asztalos Ildikó"],
+      "mdf": ["Katona Kálmán"],
+      "jobbik_miep": ["Csorba János"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 3,
+    "telepules": "Miskolc",
+    "valasztopolgar": 45452,
+    "partok": {
+      "mszp": 17386,
+      "fidesz": 9631,
+      "mdf": 1135,
+      "szdsz": 1023,
+      "jobbik_miep": 628,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Káli Sándor"],
+      "fidesz": ["Dr. Nagy Kálmán"],
+      "mdf": ["Papp László"],
+      "szdsz": ["Köteles Péter"],
+      "jobbik_miep": ["Szabó Attila"],
+      "lmp": ["Mile Lajos"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 4,
+    "telepules": "Miskolc",
+    "valasztopolgar": 42720,
+    "partok": {
+      "mszp": 16232,
+      "fidesz": 9640,
+      "mdf": 1273,
+      "szdsz": 1005,
+      "_other": 157,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Tompa Sándor"],
+      "fidesz": ["Sebestyén László"],
+      "mdf": ["Halmai István"],
+      "szdsz": ["Bátai István"],
+      "jobbik_miep": ["Sztancsik Barnabás"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 5,
+    "telepules": "Ózd",
+    "valasztopolgar": 42164,
+    "partok": {
+      "mszp": 13346,
+      "fidesz": 5892,
+      "jobbik_miep": 988,
+      "szdsz": 938,
+      "mdf": 648,
+      "_other": 457,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Tóth István"],
+      "fidesz": ["Riz Gábor"],
+      "jobbik_miep": ["Kisgergely András"],
+      "szdsz": ["NEUWIRTH LÁSZLÓ"],
+      "mdf": ["DR. ELEK VILMOS"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 6,
+    "telepules": "Sajószentpéter",
+    "valasztopolgar": 37273,
+    "partok": {
+      "mszp": 12018,
+      "fidesz": 8006,
+      "szdsz": 875,
+      "jobbik_miep": 802,
+      "_other": 720,
+      "mdf": 607,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Varga László"],
+      "fidesz": ["Demeter Zoltán"],
+      "szdsz": ["Dr. Sóczó Réka Ildikó"],
+      "jobbik_miep": ["Bencs Gábor"],
+      "mdf": ["Zsiros László"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 7,
+    "telepules": "Kazincbarcika",
+    "valasztopolgar": 41273,
+    "partok": {
+      "mszp": 15908,
+      "fidesz": 6759,
+      "szdsz": 1563,
+      "mdf": 1398,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Szitka Péter"],
+      "fidesz": ["Tamás Barnabás"],
+      "szdsz": ["Pétervári György"],
+      "mdf": ["Bulla Gusztáv"],
+      "jobbik_miep": ["Endrésik Zsolt"],
+      "lmp": ["Dr. Király Bálint"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 8,
+    "telepules": "Edelény",
+    "valasztopolgar": 36710,
+    "partok": {
+      "fidesz": 11084,
+      "mszp": 10994,
+      "mdf": 633,
+      "szdsz": 453,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Daher Pierre"],
+      "mszp": ["Gúr Nándor"],
+      "mdf": ["Veres Edit"],
+      "szdsz": ["Dely Tibor Ferenc"],
+      "jobbik_miep": ["Miklós Árpád"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 9,
+    "telepules": "Encs",
+    "valasztopolgar": 47293,
+    "partok": {
+      "fidesz": 16609,
+      "mszp": 12993,
+      "_other": 689,
+      "szdsz": 431,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Ódor Ferenc"],
+      "mszp": ["Nyakó István"],
+      "szdsz": ["Csizmadia Géza"],
+      "jobbik_miep": ["Baksy Rezső András"],
+      "mdf": ["Szabó Gyula"],
+      "lmp": ["Bihi Miklós"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 10,
+    "telepules": "Sátoraljaújhely",
+    "valasztopolgar": 48082,
+    "partok": {
+      "fidesz": 14704,
+      "mszp": 11191,
+      "mdf": 1610,
+      "jobbik_miep": 1596,
+      "szdsz": 1207,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Hörcsik Richárd"],
+      "mszp": ["Vécsi István"],
+      "mdf": ["Németh Károly"],
+      "jobbik_miep": ["Szajkó Gábor"],
+      "szdsz": ["Bardi Miklós"],
+      "lmp": ["Koleszár Sándor"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 11,
+    "telepules": "Szerencs",
+    "valasztopolgar": 47845,
+    "partok": {
+      "mszp": 14896,
+      "fidesz": 13411,
+      "jobbik_miep": 829,
+      "szdsz": 502,
+      "mdf": 501,
+      "_other": 156,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Ficsor Ádám"],
+      "fidesz": ["Koncz Ferenc"],
+      "jobbik_miep": ["Holcman László"],
+      "szdsz": ["Lukácsné Vanczó Emese"],
+      "mdf": ["Kemény Endre"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 12,
+    "telepules": "Tiszaújváros",
+    "valasztopolgar": 51398,
+    "partok": {
+      "mszp": 15836,
+      "fidesz": 10568,
+      "szdsz": 2036,
+      "_other": 1503,
+      "jobbik_miep": 671,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Kovács Tibor"],
+      "fidesz": ["Dr. Mengyi Roland"],
+      "szdsz": ["Farkas Zoltán"],
+      "jobbik_miep": ["Balla Gergő"],
+      "mdf": ["Tóth Ferenc"]
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Borsod-Abaúj-Zemplén",
+    "oevk": 13,
+    "telepules": "Mezőkövesd",
+    "valasztopolgar": 44569,
+    "partok": {
+      "fidesz": 15785,
+      "mszp": 11364,
+      "szdsz": 1214,
+      "jobbik_miep": 816,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Tállai András"],
+      "mszp": ["Kormos Dénes"],
+      "szdsz": ["Balla Erzsébet"],
+      "jobbik_miep": ["Csikai Balázs"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 1,
+    "telepules": "Szeged",
+    "valasztopolgar": 49515,
+    "partok": {
+      "mszp": 18361,
+      "fidesz": 13200,
+      "szdsz": 2201,
+      "_other": 1456,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Ujhelyi István"],
+      "fidesz": ["Bodó Imre"],
+      "jobbik_miep": ["Zagyva György Gyula"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 2,
+    "telepules": "Szeged",
+    "valasztopolgar": 60796,
+    "partok": {
+      "fidesz": 18735,
+      "mszp": 16750,
+      "mdf": 2082,
+      "szdsz": 2008,
+      "_other": 634,
+      "jobbik_miep": 614,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Nógrádi Zoltán"],
+      "mszp": ["Dr. Kozma József"],
+      "mdf": ["Hódi Tamás"],
+      "szdsz": ["Dr. Sándor Klára"],
+      "jobbik_miep": ["Tóth Péter"],
+      "lmp": ["Bozsóné Dr. Margóczi Katalin"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 3,
+    "telepules": "Szeged",
+    "valasztopolgar": 57636,
+    "partok": {
+      "mszp": 20427,
+      "fidesz": 13352,
+      "szdsz": 2448,
+      "mdf": 1891,
+      "_other": 615,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Botka László"],
+      "fidesz": ["Dr. Bohács Zsolt József"],
+      "mdf": ["Dr. Tímárné Horváth Magdolna Jolán"],
+      "jobbik_miep": ["Molnár Áron"],
+      "lmp": ["Málovics György"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 4,
+    "telepules": "Csongrád",
+    "valasztopolgar": 47311,
+    "partok": {
+      "fidesz": 14230,
+      "mszp": 11769,
+      "mdf": 1474,
+      "szdsz": 832,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Vincze László Mihály"],
+      "mszp": ["Bedő Tamás Albert"],
+      "mdf": ["Rabi Mihály"],
+      "szdsz": ["Otrosinka Ferenc"],
+      "jobbik_miep": ["Dudás Zoltán Sándor"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 5,
+    "telepules": "Szentes",
+    "valasztopolgar": 35625,
+    "partok": {
+      "mszp": 11452,
+      "fidesz": 9639,
+      "szdsz": 1376,
+      "_other": 325,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Móra József Antal"],
+      "fidesz": ["Farkas Sándor"],
+      "szdsz": ["Dr. Gombos András"],
+      "jobbik_miep": ["Varga Géza"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 6,
+    "telepules": "Hódmezővásárhely",
+    "valasztopolgar": 47014,
+    "partok": {
+      "fidesz": 15260,
+      "_other": 8656,
+      "mszp": 5334,
+      "mdf": 1116,
+      "szdsz": 881,
+      "jobbik_miep": 593,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Lázár János"],
+      "mszp": ["Csengeri István"],
+      "mdf": ["Dr. Takács Róbert"],
+      "szdsz": ["Dr. Horváth László"],
+      "jobbik_miep": ["Kristó Gabriella"]
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Csongrád",
+    "oevk": 7,
+    "telepules": "Makó",
+    "valasztopolgar": 39993,
+    "partok": {
+      "mszp": 11878,
+      "fidesz": 9979,
+      "_other": 1035,
+      "szdsz": 603,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Buzás Péter"],
+      "fidesz": ["Mágori Józsefné"],
+      "szdsz": ["Dr. Siket István"],
+      "jobbik_miep": ["Fazekas Ferenc"],
+      "mdf": ["Szabó Sámuel"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 1,
+    "telepules": "Székesfehérvár",
+    "valasztopolgar": 42708,
+    "partok": {
+      "mszp": 16228,
+      "fidesz": 11072,
+      "szdsz": 1465,
+      "mdf": 1394,
+      "jobbik_miep": 547,
+      "_other": 31,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Knizse Gyula"],
+      "fidesz": ["Dr. Cser-Palkovics András"],
+      "szdsz": ["Dr. Szelier András"],
+      "mdf": ["Viniczai Tibor"],
+      "jobbik_miep": ["Dr. Kummer Ákos"],
+      "lmp": ["Takács László"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 2,
+    "telepules": "Székesfehérvár",
+    "valasztopolgar": 53417,
+    "partok": {
+      "fidesz": 16556,
+      "mszp": 14327,
+      "szdsz": 2830,
+      "mdf": 2164,
+      "_other": 922,
+      "jobbik_miep": 639,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Vargha Tamás"],
+      "mszp": ["Dr. Márton Roland"],
+      "szdsz": ["Dr. Világosi Gábor"],
+      "mdf": ["Horváth Dóra"],
+      "jobbik_miep": ["Gál Péter Pál"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 3,
+    "telepules": "Dunaújváros",
+    "valasztopolgar": 42242,
+    "partok": {
+      "mszp": 13320,
+      "fidesz": 9150,
+      "szdsz": 4080,
+      "mdf": 1763,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Kálmán András"],
+      "fidesz": ["Dr. Dorkota Lajos"],
+      "szdsz": ["Dr. Skaliczki Andrea"],
+      "mdf": ["Kovács Gábor"],
+      "jobbik_miep": ["Pintér Tamás"],
+      "lmp": ["Dr. Kiss Endre"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 4,
+    "telepules": "Gárdony",
+    "valasztopolgar": 56813,
+    "partok": {
+      "mszp": 17278,
+      "fidesz": 14517,
+      "mdf": 1898,
+      "szdsz": 1817,
+      "_other": 960,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Ecsődi László"],
+      "fidesz": ["L. Simon László"],
+      "mdf": ["Kránitz László Viktor"],
+      "szdsz": ["Hajdú Éva Emese"],
+      "jobbik_miep": ["Rozgonyi Ernő"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 5,
+    "telepules": "Mór",
+    "valasztopolgar": 51360,
+    "partok": {
+      "fidesz": 17380,
+      "mszp": 12507,
+      "mdf": 2014,
+      "szdsz": 1435,
+      "jobbik_miep": 683,
+      "_other": 277,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Törő Gábor"],
+      "mszp": ["Velez Árpád"],
+      "mdf": ["Mészáros Tamás"],
+      "szdsz": ["Dr. Perczel Zsófia"],
+      "jobbik_miep": ["Krausz Attila"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 6,
+    "telepules": "Sárbogárd",
+    "valasztopolgar": 48631,
+    "partok": {
+      "fidesz": 13149,
+      "mszp": 11854,
+      "mdf": 1427,
+      "szdsz": 1144,
+      "jobbik_miep": 559,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Varga Gábor"],
+      "mszp": ["Dr. Szabadkai Tamás"],
+      "mdf": ["Vas István János"],
+      "szdsz": ["Sándor Endre"],
+      "jobbik_miep": ["Árgyelán János"]
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Fejér",
+    "oevk": 7,
+    "telepules": "Bicske",
+    "valasztopolgar": 47557,
+    "partok": {
+      "fidesz": 15626,
+      "mszp": 12859,
+      "mdf": 1305,
+      "szdsz": 1175,
+      "jobbik_miep": 692,
+      "_other": 123,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Tessely Zoltán"],
+      "mszp": ["Horváth András Tibor"],
+      "mdf": ["Dr. Göblyös István"],
+      "szdsz": ["Száraz Zoltán"],
+      "jobbik_miep": ["Som Tamás Gyula"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 1,
+    "telepules": "Győr",
+    "valasztopolgar": 60904,
+    "partok": {
+      "fidesz": 22730,
+      "mszp": 13004,
+      "mdf": 2735,
+      "szdsz": 1519,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Kara Ákos"],
+      "mszp": ["Bajorfi Tamás"],
+      "mdf": ["Babos Attila"],
+      "szdsz": ["Fodor Pálné"],
+      "jobbik_miep": ["Farkas Ádám"],
+      "lmp": ["Pinczés Bálint"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 2,
+    "telepules": "Győr",
+    "valasztopolgar": 51499,
+    "partok": {
+      "fidesz": 17128,
+      "mszp": 15452,
+      "mdf": 1828,
+      "szdsz": 1727,
+      "jobbik_miep": 689,
+      "_other": 210,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Szakács Imre"],
+      "mszp": ["Dr. Molnár Csaba"],
+      "mdf": ["Prácser Attila Endre"],
+      "szdsz": ["Mohos Péter"],
+      "jobbik_miep": ["Hofbauer Sándor József"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 3,
+    "telepules": "Győr",
+    "valasztopolgar": 50981,
+    "partok": {
+      "fidesz": 16665,
+      "mszp": 16571,
+      "mdf": 1945,
+      "szdsz": 1509,
+      "_other": 154,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Borkai Zsolt"],
+      "mszp": ["Gergely Zoltán"],
+      "mdf": ["Szabó József"],
+      "szdsz": ["Graffelner Kálmán"],
+      "jobbik_miep": ["Dr. Nagy Gergely"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 4,
+    "telepules": "Mosonmagyaróvár",
+    "valasztopolgar": 48330,
+    "partok": {
+      "mszp": 14819,
+      "fidesz": 13432,
+      "mdf": 2870,
+      "szdsz": 1318,
+      "jobbik_miep": 477,
+      "_other": 285,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Beke Károly"],
+      "fidesz": ["Dr. Nagy István"],
+      "mdf": ["Luksa Attila"],
+      "szdsz": ["Dr. Szalai Zsuzsanna"],
+      "jobbik_miep": ["Kopetti Tamás Márton"],
+      "lmp": ["Oross Dániel"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 5,
+    "telepules": "Csorna",
+    "valasztopolgar": 45238,
+    "partok": {
+      "fidesz": 17784,
+      "mszp": 9668,
+      "mdf": 1623,
+      "szdsz": 1477,
+      "_other": 505,
+      "jobbik_miep": 463,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Gyopáros Alpár"],
+      "mszp": ["Balogh Csaba"],
+      "mdf": ["Szabó Tamás"],
+      "szdsz": ["Dr. Mohos Antal"],
+      "jobbik_miep": ["Takács Krisztián"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 6,
+    "telepules": "Kapuvár",
+    "valasztopolgar": 44569,
+    "partok": {
+      "fidesz": 18627,
+      "mszp": 9703,
+      "mdf": 1449,
+      "szdsz": 1152,
+      "jobbik_miep": 840,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Ivanics Ferenc"],
+      "mszp": ["Róka István"],
+      "mdf": ["Pethő István Ernő"],
+      "szdsz": ["Horváth Zoltán"],
+      "jobbik_miep": ["Magyar Zoltán"]
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Győr-Moson-Sopron",
+    "oevk": 7,
+    "telepules": "Sopron",
+    "valasztopolgar": 51977,
+    "partok": {
+      "fidesz": 17563,
+      "mszp": 14613,
+      "szdsz": 2142,
+      "mdf": 2021,
+      "jobbik_miep": 1011,
+      "_other": 391,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Firtl Mátyás Sándor"],
+      "mszp": ["Kránitz László"],
+      "szdsz": ["DR. KERTÉSZ ZOLTÁN"],
+      "mdf": ["Nagy Tamás"],
+      "jobbik_miep": ["Gőbl Gábor"],
+      "lmp": ["Bebesi József Lajos"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 1,
+    "telepules": "Debrecen",
+    "valasztopolgar": 65316,
+    "partok": {
+      "fidesz": 23089,
+      "mszp": 14895,
+      "mdf": 2067,
+      "szdsz": 1286,
+      "jobbik_miep": 675,
+      "_other": 530,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Pósán László"],
+      "mszp": ["Varga Zoltán Imre"],
+      "mdf": ["Danka Beáta"],
+      "szdsz": ["Belgyár László"],
+      "jobbik_miep": ["Kulcsár Gergely"],
+      "lmp": ["Biró Tamás"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 2,
+    "telepules": "Debrecen",
+    "valasztopolgar": 48138,
+    "partok": {
+      "fidesz": 17068,
+      "mszp": 11716,
+      "mdf": 1948,
+      "szdsz": 1408,
+      "_other": 422,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Halász János"],
+      "mszp": ["Dr. Rónai György"],
+      "mdf": ["Szani Bernadett"],
+      "szdsz": ["Kovács László"],
+      "jobbik_miep": ["Kőszeghy Csanád Ábel"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 3,
+    "telepules": "Debrecen",
+    "valasztopolgar": 50289,
+    "partok": {
+      "fidesz": 20482,
+      "mszp": 11506,
+      "mdf": 1716,
+      "szdsz": 1620,
+      "_other": 483,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Kósa Lajos"],
+      "mszp": ["Dr. Zsiros Zsolt"],
+      "mdf": ["Kovács Edit"],
+      "szdsz": ["Gadus István János"],
+      "jobbik_miep": ["Kulcsár Gábor"],
+      "lmp": ["Gosztonyi Tibor"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 4,
+    "telepules": "Hajdúhadház",
+    "valasztopolgar": 47859,
+    "partok": {
+      "fidesz": 14279,
+      "mszp": 12502,
+      "mdf": 1055,
+      "szdsz": 618,
+      "jobbik_miep": 259,
+      "_other": 246,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Tasó László"],
+      "mszp": ["Dr. Juhászné Lévai Katalin"],
+      "mdf": ["Komor Sándor"],
+      "szdsz": ["Dr. Mándi László"],
+      "jobbik_miep": ["Rubi Gergely"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 5,
+    "telepules": "Berettyóújfalu",
+    "valasztopolgar": 43002,
+    "partok": {
+      "mszp": 12625,
+      "fidesz": 11291,
+      "mdf": 1128,
+      "szdsz": 968,
+      "jobbik_miep": 454,
+      "_other": 280,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Gyula Ferencné"],
+      "fidesz": ["Dr. Vitányi István"],
+      "mdf": ["Lakatos Tibor József"],
+      "szdsz": ["Fülöp Mihály István"],
+      "jobbik_miep": ["Balázs István"],
+      "lmp": ["Bozsányi László"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 6,
+    "telepules": "Püspökladány",
+    "valasztopolgar": 40899,
+    "partok": {
+      "mszp": 11464,
+      "fidesz": 11336,
+      "mdf": 1137,
+      "jobbik_miep": 1107,
+      "szdsz": 465,
+      "_other": 130,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Csontos János"],
+      "fidesz": ["Arnóth Sándor"],
+      "mdf": ["Tóth István"],
+      "jobbik_miep": ["Rigán István"],
+      "szdsz": ["Dr. Szöőr István"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 7,
+    "telepules": "Hajdúszoboszló",
+    "valasztopolgar": 51162,
+    "partok": {
+      "fidesz": 15999,
+      "mszp": 12354,
+      "mdf": 1851,
+      "szdsz": 973,
+      "jobbik_miep": 518,
+      "_other": 213,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Márton Attila"],
+      "mszp": ["Dr. Oláh Lajos"],
+      "mdf": ["Makay Zsolt"],
+      "szdsz": ["Tarcsi András"],
+      "jobbik_miep": ["Kocsis Zsolt"],
+      "lmp": ["Dede Tamás"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 8,
+    "telepules": "Balmazújváros",
+    "valasztopolgar": 37825,
+    "partok": {
+      "mszp": 9228,
+      "fidesz": 9036,
+      "szdsz": 3181,
+      "mdf": 989,
+      "jobbik_miep": 409,
+      "_other": 310,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Tóth József"],
+      "fidesz": ["Dr. Tiba István"],
+      "szdsz": ["Gál István"],
+      "mdf": ["Joó Szabolcs"],
+      "jobbik_miep": ["Kis Csaba"],
+      "lmp": ["Bekker Gyula"]
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Hajdú-Bihar",
+    "oevk": 9,
+    "telepules": "Hajdúböszörmény",
+    "valasztopolgar": 46335,
+    "partok": {
+      "fidesz": 12683,
+      "mszp": 12137,
+      "mdf": 2010,
+      "szdsz": 923,
+      "jobbik_miep": 605,
+      "_other": 282,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Kiss Attila"],
+      "mszp": ["Dr. Forgács Barnabás"],
+      "mdf": ["Iván Alfréd"],
+      "szdsz": ["Csarnai Gabriella"],
+      "jobbik_miep": ["Pogácsás Mariann"]
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 1,
+    "telepules": "Eger",
+    "valasztopolgar": 50212,
+    "partok": {
+      "mszp": 16781,
+      "fidesz": 14543,
+      "szdsz": 1958,
+      "mdf": 1724,
+      "jobbik_miep": 1312,
+      "_other": 382,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Nagy Imre"],
+      "fidesz": ["Habis László"],
+      "szdsz": ["Dr. Horuczi Csaba"],
+      "mdf": ["Kelemen Csaba"],
+      "jobbik_miep": ["Sneider Tamás"],
+      "lmp": ["Juhász Mihály"]
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 2,
+    "telepules": "Pétervására",
+    "valasztopolgar": 37074,
+    "partok": {
+      "mszp": 11876,
+      "fidesz": 9379,
+      "mdf": 987,
+      "_other": 702,
+      "jobbik_miep": 641,
+      "szdsz": 562,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Sós Tamás"],
+      "fidesz": ["Horváth László"],
+      "mdf": ["Borsos László"],
+      "jobbik_miep": ["Dudás Róbert"],
+      "szdsz": ["Virág János"],
+      "lmp": ["Ivády Gábor"]
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 3,
+    "telepules": "Gyöngyös",
+    "valasztopolgar": 49655,
+    "partok": {
+      "mszp": 16671,
+      "fidesz": 12110,
+      "szdsz": 3615,
+      "mdf": 1158,
+      "jobbik_miep": 1088,
+      "_other": 426,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Magda Sándor"],
+      "fidesz": ["Balázs József"],
+      "szdsz": ["Dr. FODOR GÁBOR"],
+      "mdf": ["PAULIK TIBOR"],
+      "jobbik_miep": ["Vona Gábor"],
+      "lmp": ["Dr. Lukács Zoltán"]
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 4,
+    "telepules": "Hatvan",
+    "valasztopolgar": 45472,
+    "partok": {
+      "mszp": 17195,
+      "fidesz": 8143,
+      "mdf": 977,
+      "szdsz": 919,
+      "jobbik_miep": 869,
+      "_other": 158,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Érsek Zsolt"],
+      "fidesz": ["Szabó Zsolt"],
+      "mdf": ["Oroszi László"],
+      "szdsz": ["Tábi Zoltán"],
+      "jobbik_miep": ["Dr. Nyujtó Zsolt"],
+      "lmp": ["Püspöki Gábor"]
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 5,
+    "telepules": "Heves",
+    "valasztopolgar": 40015,
+    "partok": {
+      "mszp": 11754,
+      "fidesz": 8324,
+      "mdf": 1062,
+      "szdsz": 905,
+      "jobbik_miep": 835,
+      "_other": 201,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Godó Lajos"],
+      "fidesz": ["Dr. Tóth József"],
+      "mdf": ["Karsai Miklós"],
+      "szdsz": ["Svoób István"],
+      "jobbik_miep": ["Dr. Árvai György"]
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Heves",
+    "oevk": 6,
+    "telepules": "Füzesabony",
+    "valasztopolgar": 36360,
+    "partok": {
+      "mszp": 11374,
+      "fidesz": 9299,
+      "jobbik_miep": 839,
+      "mdf": 811,
+      "szdsz": 616,
+      "_other": 358,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Korózs Lajos"],
+      "fidesz": ["Herman István"],
+      "jobbik_miep": ["Mirkóczki Ádám"],
+      "mdf": ["Dudás Ferenc"],
+      "szdsz": ["Tóth István"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 1,
+    "telepules": "Jászberény",
+    "valasztopolgar": 37670,
+    "partok": {
+      "mszp": 10907,
+      "fidesz": 8843,
+      "szdsz": 2173,
+      "mdf": 1031,
+      "_other": 104,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Gedei József"],
+      "fidesz": ["Dr. Szabó Tamás"],
+      "szdsz": ["Dr. Kis Zoltán"],
+      "mdf": ["Szentesi Mihály"],
+      "jobbik_miep": ["Murányi Levente"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 2,
+    "telepules": "Jászapáti",
+    "valasztopolgar": 32756,
+    "partok": {
+      "mszp": 8807,
+      "fidesz": 7760,
+      "mdf": 1874,
+      "jobbik_miep": 656,
+      "szdsz": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Szekeres Imre"],
+      "fidesz": ["Pócs János"],
+      "mdf": ["Lukácsi Katalin"],
+      "jobbik_miep": ["Madarász Sándor"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 3,
+    "telepules": "Szolnok",
+    "valasztopolgar": 46968,
+    "partok": {
+      "mszp": 13814,
+      "fidesz": 13316,
+      "szdsz": 1782,
+      "mdf": 1322,
+      "_other": 594,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Csák László"],
+      "fidesz": ["Szalay Ferenc"],
+      "szdsz": ["Erdei Péter"],
+      "mdf": ["Demeter István Ferenc"],
+      "jobbik_miep": ["Baráth Zsolt"],
+      "lmp": ["Dr. Pető Ernő Zoltán"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 4,
+    "telepules": "Szolnok",
+    "valasztopolgar": 46719,
+    "partok": {
+      "mszp": 15492,
+      "fidesz": 11639,
+      "szdsz": 1812,
+      "mdf": 1515,
+      "jobbik_miep": 702,
+      "_other": 434,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Iváncsik Imre"],
+      "fidesz": ["Jánosiné Dr. Bene Ildikó"],
+      "szdsz": ["Pálmai László"],
+      "mdf": ["Petronyák László"],
+      "jobbik_miep": ["Kalóczkai Sándor"],
+      "lmp": ["Nagy Gábor"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 5,
+    "telepules": "Kunszentmárton",
+    "valasztopolgar": 36899,
+    "partok": {
+      "mszp": 11068,
+      "fidesz": 7156,
+      "szdsz": 2473,
+      "mdf": 1125,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Tokajiné Demecs Katalin"],
+      "fidesz": ["Sági István"],
+      "szdsz": ["Dr. Czuczi Mihály"],
+      "mdf": ["Ferenczi György"],
+      "jobbik_miep": ["Soós Antal"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 6,
+    "telepules": "Mezőtúr",
+    "valasztopolgar": 34533,
+    "partok": {
+      "mszp": 10861,
+      "fidesz": 8176,
+      "mdf": 924,
+      "szdsz": 817,
+      "jobbik_miep": 416,
+      "_other": 408,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Rózsa Endre"],
+      "fidesz": ["Boldog István"],
+      "mdf": ["Jenei István Imre"],
+      "szdsz": ["Herbály Kálmán"],
+      "jobbik_miep": ["Csányi Tamás"],
+      "lmp": ["Szabó Attila Antal"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 7,
+    "telepules": "Kunhegyes",
+    "valasztopolgar": 45624,
+    "partok": {
+      "mszp": 11743,
+      "fidesz": 10975,
+      "mdf": 1358,
+      "szdsz": 1018,
+      "_other": 674,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Serfőző István"],
+      "fidesz": ["Fejér Andor"],
+      "mdf": ["Mező József"],
+      "szdsz": ["Nagy-Bana Zoltán"],
+      "jobbik_miep": ["Dr. Nagy Levente"]
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Jász-Nagykun-Szolnok",
+    "oevk": 8,
+    "telepules": "Karcag",
+    "valasztopolgar": 45411,
+    "partok": {
+      "fidesz": 15089,
+      "mszp": 11230,
+      "mdf": 724,
+      "szdsz": 633,
+      "_other": 568,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Varga Mihály"],
+      "mszp": ["Dr. Vadai Ágnes"],
+      "mdf": ["Fógel Béla"],
+      "szdsz": ["Korpás János"],
+      "jobbik_miep": ["Boros István"]
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 1,
+    "telepules": "Tatabánya",
+    "valasztopolgar": 56707,
+    "partok": {
+      "mszp": 19251,
+      "fidesz": 14302,
+      "szdsz": 2789,
+      "mdf": 952,
+      "_other": 366,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Kilián Géza"],
+      "fidesz": ["Bencsik János"],
+      "szdsz": ["Szalay Gábor"],
+      "mdf": ["Ludányi Tamás"],
+      "jobbik_miep": ["Vágó Sebestyén"],
+      "lmp": ["Szilágyi László"]
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 2,
+    "telepules": "Tata",
+    "valasztopolgar": 48825,
+    "partok": {
+      "fidesz": 15095,
+      "mszp": 15034,
+      "szdsz": 2492,
+      "jobbik_miep": 624,
+      "_other": 321,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Michl József"],
+      "mszp": ["Szaniszló Zoltán"],
+      "szdsz": ["Kerti Katalin"],
+      "jobbik_miep": ["Michl Miklós"],
+      "mdf": ["Jagarics Ferenc"],
+      "lmp": ["Dr. Nagy Sándor"]
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 3,
+    "telepules": "Kisbér",
+    "valasztopolgar": 46551,
+    "partok": {
+      "mszp": 14930,
+      "fidesz": 11525,
+      "szdsz": 1679,
+      "mdf": 1077,
+      "_other": 531,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Keleti György"],
+      "fidesz": ["Czunyiné Dr. Bertalan Judit"],
+      "szdsz": ["Takács Flóra"],
+      "mdf": ["Kovácsné Dr. Trázsi Csilla"],
+      "jobbik_miep": ["Schwarcz János"]
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 4,
+    "telepules": "Komárom",
+    "valasztopolgar": 50055,
+    "partok": {
+      "mszp": 16909,
+      "fidesz": 13731,
+      "mdf": 1389,
+      "szdsz": 1377,
+      "jobbik_miep": 587,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Nagy Zoltán"],
+      "fidesz": ["Dr. Völner Pál"],
+      "mdf": ["Szemereki Zoltán"],
+      "szdsz": ["Novák Pál"],
+      "jobbik_miep": ["Tóth Ferenc"],
+      "lmp": ["József Imre"]
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Komárom-Esztergom",
+    "oevk": 5,
+    "telepules": "Esztergom",
+    "valasztopolgar": 49303,
+    "partok": {
+      "mszp": 15211,
+      "fidesz": 14550,
+      "szdsz": 2129,
+      "mdf": 1833,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Winkfein Csaba"],
+      "fidesz": ["Meggyes Tamás"],
+      "szdsz": ["Dr. Varga Győző"],
+      "mdf": ["Dr. Jónás László"],
+      "jobbik_miep": ["Balog János"],
+      "lmp": ["Batyikné Csőke Ágnes Erzsébet"]
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 1,
+    "telepules": "Salgótarján",
+    "valasztopolgar": 43478,
+    "partok": {
+      "mszp": 12604,
+      "fidesz": 10307,
+      "szdsz": 2740,
+      "_other": 1622,
+      "mdf": 1606,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Boldvai László"],
+      "fidesz": ["Székyné Dr. Sztrémi Melinda"],
+      "szdsz": ["Gusztos Péter"],
+      "mdf": ["Tomka István"],
+      "jobbik_miep": ["Bagó László"]
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 2,
+    "telepules": "Pásztó",
+    "valasztopolgar": 45564,
+    "partok": {
+      "mszp": 13923,
+      "fidesz": 10011,
+      "_other": 1786,
+      "szdsz": 1150,
+      "mdf": 1147,
+      "jobbik_miep": 578,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Juhász Gábor"],
+      "fidesz": ["Becsó Zsolt"],
+      "szdsz": ["Maczó László"],
+      "mdf": ["Sisák Imre János"],
+      "jobbik_miep": ["Navratil Attila"],
+      "lmp": ["Fekete József"]
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 3,
+    "telepules": "Szécsény",
+    "valasztopolgar": 38321,
+    "partok": {
+      "fidesz": 12365,
+      "mszp": 9822,
+      "_other": 1078,
+      "mdf": 962,
+      "jobbik_miep": 696,
+      "szdsz": 502,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Nagy Andor"],
+      "mszp": ["Borenszki Ervin"],
+      "mdf": ["Smelkó István"],
+      "jobbik_miep": ["Betz József"],
+      "szdsz": ["Janovszki Zsolt"]
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Nógrád",
+    "oevk": 4,
+    "telepules": "Balassagyarmat",
+    "valasztopolgar": 45096,
+    "partok": {
+      "fidesz": 15607,
+      "mszp": 11600,
+      "mdf": 1159,
+      "szdsz": 1146,
+      "_other": 1146,
+      "jobbik_miep": 746,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Balla Mihály"],
+      "mszp": ["Lombos István"],
+      "mdf": ["Dr. Dobos Attila"],
+      "szdsz": ["Dr. Horváth László"],
+      "jobbik_miep": ["Dr. Czuczi János"],
+      "lmp": ["Galanics Zoltán"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 1,
+    "telepules": "Szob",
+    "valasztopolgar": 49503,
+    "partok": {
+      "fidesz": 15914,
+      "mszp": 12809,
+      "szdsz": 1826,
+      "mdf": 1435,
+      "jobbik_miep": 1346,
+      "_other": 678,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Harrach Péter"],
+      "mszp": ["Kárpáti Zsuzsa"],
+      "szdsz": ["Tolnai Jánosné"],
+      "mdf": ["Krenedits Sándor"],
+      "jobbik_miep": ["Bedéné dr. Balogh Róza"],
+      "lmp": ["Tatár Sándor"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 2,
+    "telepules": "Vác",
+    "valasztopolgar": 43500,
+    "partok": {
+      "mszp": 14828,
+      "fidesz": 13541,
+      "szdsz": 2091,
+      "jobbik_miep": 1328,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Jakab Zoltán Attila"],
+      "fidesz": ["Bábiné Szottfried Gabriella"],
+      "szdsz": ["Alexy Norbert"],
+      "jobbik_miep": ["Fehér Zsolt"],
+      "lmp": ["Elekes Balázs"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 3,
+    "telepules": "Dunakeszi",
+    "valasztopolgar": 53560,
+    "partok": {
+      "mszp": 17002,
+      "fidesz": 16329,
+      "szdsz": 3680,
+      "jobbik_miep": 1400,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Fábry Béla"],
+      "fidesz": ["Dióssi Csaba"],
+      "szdsz": ["Dr. Kiss Róbert"],
+      "jobbik_miep": ["Nyiri Márton"],
+      "mdf": ["Móczár Béla"],
+      "lmp": ["Lukácsi Bálint"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 4,
+    "telepules": "Gödöllő",
+    "valasztopolgar": 67092,
+    "partok": {
+      "fidesz": 20422,
+      "mszp": 18498,
+      "mdf": 2529,
+      "szdsz": 2354,
+      "_other": 1978,
+      "jobbik_miep": 1651,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Vécsey László"],
+      "mszp": ["Fogarasiné Deák Valéria"],
+      "mdf": ["Roszík Gábor"],
+      "szdsz": ["Dr. Szakács Gyula"],
+      "jobbik_miep": ["Bertha Szilvia"],
+      "lmp": ["Lengyel Szilvia"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 5,
+    "telepules": "Aszód",
+    "valasztopolgar": 42296,
+    "partok": {
+      "mszp": 11713,
+      "fidesz": 11638,
+      "mdf": 1303,
+      "jobbik_miep": 1030,
+      "szdsz": 849,
+      "_other": 432,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Szabóné Müller Timea"],
+      "fidesz": ["Tóth Gábor"],
+      "mdf": ["Perna Pál"],
+      "jobbik_miep": ["Koncz Balázs"],
+      "szdsz": ["Bódi Gábor"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 6,
+    "telepules": "Nagykáta",
+    "valasztopolgar": 59739,
+    "partok": {
+      "fidesz": 17336,
+      "mszp": 14190,
+      "szdsz": 1645,
+      "mdf": 1238,
+      "jobbik_miep": 862,
+      "_other": 456,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Czerván György"],
+      "mszp": ["Varró István"],
+      "szdsz": ["Bodrogi Györgyné"],
+      "mdf": ["Törőcsik József"],
+      "jobbik_miep": ["Csanádi Gábor Ferenc"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 7,
+    "telepules": "Monor",
+    "valasztopolgar": 64055,
+    "partok": {
+      "mszp": 18267,
+      "fidesz": 17829,
+      "szdsz": 2756,
+      "mdf": 1993,
+      "jobbik_miep": 1019,
+      "_other": 726,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Gémesi Ferenc János"],
+      "fidesz": ["Pogácsás Tibor János"],
+      "szdsz": ["Dr. Gerencsér Balázs"],
+      "mdf": ["Horváth István Attila"],
+      "jobbik_miep": ["Szabóné Papp Klára"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 8,
+    "telepules": "Érd",
+    "valasztopolgar": 67026,
+    "partok": {
+      "mszp": 21061,
+      "fidesz": 18377,
+      "szdsz": 5348,
+      "mdf": 2055,
+      "jobbik_miep": 1005,
+      "_other": 291,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Tóbiás József"],
+      "fidesz": ["Dr. Aradszki András"],
+      "szdsz": ["Dr. Csőzik László"],
+      "mdf": ["Dr. Tóth István"],
+      "jobbik_miep": ["Süle-Szigeti Gábor"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 9,
+    "telepules": "Budaörs",
+    "valasztopolgar": 53366,
+    "partok": {
+      "fidesz": 15599,
+      "mszp": 14978,
+      "szdsz": 5174,
+      "mdf": 2430,
+      "jobbik_miep": 1137,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Csenger-Zalán Zsolt"],
+      "mszp": ["Keller László"],
+      "szdsz": ["Wittinghoff Tamás"],
+      "mdf": ["Dr. Palovics Lajos"],
+      "jobbik_miep": ["Pályi István"],
+      "lmp": ["Dr. Görög Balázs"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 10,
+    "telepules": "Pilisvörösvár",
+    "valasztopolgar": 61786,
+    "partok": {
+      "fidesz": 20831,
+      "mszp": 16311,
+      "szdsz": 5219,
+      "mdf": 2808,
+      "jobbik_miep": 1150,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Gulyás Dénes"],
+      "mszp": ["Sass Szabolcs"],
+      "szdsz": ["Grószné Krupp Erzsébet"],
+      "mdf": ["Dr. Biró Benjamin"],
+      "jobbik_miep": ["Dr. Lenhardt Balázs Péter"],
+      "lmp": ["Szél Bernadett"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 11,
+    "telepules": "Szentendre",
+    "valasztopolgar": 57920,
+    "partok": {
+      "fidesz": 19692,
+      "mszp": 14797,
+      "szdsz": 4112,
+      "mdf": 2820,
+      "jobbik_miep": 1652,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Hadházy Sándor"],
+      "mszp": ["Szabó Imre"],
+      "szdsz": ["Gulyás József"],
+      "mdf": ["Dr. Dragon Pál"],
+      "jobbik_miep": ["Dr. Filó András"],
+      "lmp": ["Kukorelly Endre"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 12,
+    "telepules": "Szigetszentmiklós",
+    "valasztopolgar": 66766,
+    "partok": {
+      "mszp": 17764,
+      "fidesz": 15558,
+      "szdsz": 8692,
+      "mdf": 1710,
+      "jobbik_miep": 1129,
+      "_other": 750,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Varju László"],
+      "fidesz": ["Hoffman Pál"],
+      "szdsz": ["Kuncze Gábor"],
+      "mdf": ["Droppa Béla"],
+      "jobbik_miep": ["Lévai György"],
+      "lmp": ["Kaufer Virág"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 13,
+    "telepules": "Ráckeve",
+    "valasztopolgar": 63977,
+    "partok": {
+      "mszp": 17960,
+      "fidesz": 16941,
+      "szdsz": 2482,
+      "mdf": 2242,
+      "jobbik_miep": 1164,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Szentgyörgyi József"],
+      "fidesz": ["Pánczél Károly"],
+      "szdsz": ["Venczel Éva"],
+      "mdf": ["Tóth Imre"],
+      "jobbik_miep": ["Gerecz Attila"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 14,
+    "telepules": "Dabas",
+    "valasztopolgar": 55185,
+    "partok": {
+      "fidesz": 16671,
+      "mszp": 14286,
+      "szdsz": 1119,
+      "jobbik_miep": 967,
+      "_other": 263,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Szűcs Lajos"],
+      "mszp": ["Végh Tibor"],
+      "szdsz": ["Oláh József"],
+      "jobbik_miep": ["Volner János"],
+      "lmp": ["Dr. Bartháné Harsányi Nóra"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 15,
+    "telepules": "Cegléd",
+    "valasztopolgar": 53548,
+    "partok": {
+      "mszp": 14513,
+      "fidesz": 13970,
+      "mdf": 3166,
+      "szdsz": 1475,
+      "jobbik_miep": 1260,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Nagy Tamás"],
+      "fidesz": ["Földi László"],
+      "mdf": ["Dr. Fülöp Hajnalka Ilona"],
+      "szdsz": ["Kovács Zoltán"],
+      "jobbik_miep": ["Korondi Miklós"]
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Pest",
+    "oevk": 16,
+    "telepules": "Nagykőrös",
+    "valasztopolgar": 41199,
+    "partok": {
+      "fidesz": 11090,
+      "mszp": 10231,
+      "mdf": 1422,
+      "jobbik_miep": 1048,
+      "szdsz": 937,
+      "_other": 350,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Czira Szabolcs"],
+      "mszp": ["László Ferenc"],
+      "mdf": ["Barabás Ferenc"],
+      "jobbik_miep": ["Dénes Dénes"],
+      "szdsz": ["Kovács István"],
+      "lmp": ["Földi Áron"]
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 1,
+    "telepules": "Kaposvár",
+    "valasztopolgar": 40622,
+    "partok": {
+      "fidesz": 13089,
+      "mszp": 12795,
+      "szdsz": 1208,
+      "_other": 425,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Heintz Tamás"],
+      "mszp": ["Dr. Lamperth Mónika"],
+      "jobbik_miep": ["Nemes Károly"]
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 2,
+    "telepules": "Kaposvár",
+    "valasztopolgar": 50284,
+    "partok": {
+      "mszp": 15629,
+      "fidesz": 13581,
+      "mdf": 1045,
+      "szdsz": 889,
+      "jobbik_miep": 472,
+      "_other": 271,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Kolber István"],
+      "fidesz": ["Gelencsér Attila"],
+      "mdf": ["Rózsahegyi Péter"],
+      "szdsz": ["Jászberényi Péter"],
+      "jobbik_miep": ["Futó Tibor"],
+      "lmp": ["Felder Frigyes"]
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 3,
+    "telepules": "Siófok",
+    "valasztopolgar": 47989,
+    "partok": {
+      "fidesz": 15514,
+      "mszp": 12767,
+      "mdf": 1488,
+      "szdsz": 1239,
+      "jobbik_miep": 682,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Gruber Attila László"],
+      "mszp": ["Harangozó Gábor István"],
+      "mdf": ["Géczi Tibor"],
+      "szdsz": ["Dr. Csepeli György"],
+      "jobbik_miep": ["Dr. Léhmann György"]
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 4,
+    "telepules": "Balatonboglár",
+    "valasztopolgar": 42607,
+    "partok": {
+      "fidesz": 13858,
+      "mszp": 11016,
+      "mdf": 3032,
+      "szdsz": 1199,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Móring József Attila"],
+      "mszp": ["Hajmási Judit"],
+      "mdf": ["Herényi Károly"],
+      "szdsz": ["Dr. Mézes Éva Adrienne"],
+      "jobbik_miep": ["Stamler József"],
+      "lmp": ["Filák Péter"]
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 5,
+    "telepules": "Marcali",
+    "valasztopolgar": 41629,
+    "partok": {
+      "fidesz": 13343,
+      "mszp": 10878,
+      "mdf": 554,
+      "szdsz": 507,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Szászfalvi László"],
+      "mszp": ["Dr. Suchman Tamás"],
+      "mdf": ["Zolnai Sándor"],
+      "szdsz": ["Horváthné Csoszó Gyöngyi"],
+      "jobbik_miep": ["Széll Károly"]
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Somogy",
+    "oevk": 6,
+    "telepules": "Nagyatád",
+    "valasztopolgar": 42237,
+    "partok": {
+      "somogyert": 9457,
+      "fidesz": 8749,
+      "mszp": 6585,
+      "szdsz": 999,
+      "jobbik_miep": 0,
+      "mdf": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Karvalics Ottó János"],
+      "mszp": ["Feigli Ferenc"],
+      "szdsz": ["Vértes György"],
+      "jobbik_miep": ["Egervári József"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 1,
+    "telepules": "Nyíregyháza",
+    "valasztopolgar": 48709,
+    "partok": {
+      "mszp": 17501,
+      "fidesz": 12376,
+      "szdsz": 2082,
+      "mdf": 1663,
+      "jobbik_miep": 648,
+      "_other": 140,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Jeszenszki András"],
+      "fidesz": ["Dr. Kovács Ferenc"],
+      "szdsz": ["Felbermann Endre"],
+      "mdf": ["Petrika Ibolya"],
+      "jobbik_miep": ["Dr. Sztankó Éva"],
+      "lmp": ["Priksz Gábor"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 2,
+    "telepules": "Nyíregyháza",
+    "valasztopolgar": 53444,
+    "partok": {
+      "mszp": 18057,
+      "fidesz": 13273,
+      "mdf": 1778,
+      "szdsz": 1536,
+      "jobbik_miep": 519,
+      "_other": 359,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Tukacs István"],
+      "fidesz": ["Dr. Vinnai Győző"],
+      "mdf": ["Dr. Helmeczy László"],
+      "szdsz": ["Lövei Csaba"],
+      "jobbik_miep": ["Dr. Gyüre Csaba"],
+      "lmp": ["Zalatnay László"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 3,
+    "telepules": "Tiszavasvári",
+    "valasztopolgar": 43370,
+    "partok": {
+      "mszp": 13822,
+      "fidesz": 10804,
+      "mdf": 1664,
+      "szdsz": 1001,
+      "_other": 181,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Juhász Ferenc"],
+      "fidesz": ["Dr. Karakó László"],
+      "mdf": ["Várkonyi István"],
+      "jobbik_miep": ["Császár József"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 4,
+    "telepules": "Nagykálló",
+    "valasztopolgar": 46546,
+    "partok": {
+      "mszp": 10347,
+      "fidesz": 9524,
+      "mdf": 6396,
+      "szdsz": 351,
+      "jobbik_miep": 288,
+      "_other": 158,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Demendi László"],
+      "fidesz": ["Dr. Budai Gyula"],
+      "mdf": ["Juhász Zoltán"],
+      "szdsz": ["Lendvai István"],
+      "jobbik_miep": ["Szilágyi Péter"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 5,
+    "telepules": "Baktalórántháza",
+    "valasztopolgar": 45058,
+    "partok": {
+      "mszp": 13821,
+      "fidesz": 13177,
+      "szdsz": 1029,
+      "mdf": 917,
+      "_other": 116,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Gazda László"],
+      "fidesz": ["Lipők Sándor"],
+      "szdsz": ["Kiss Gyula"],
+      "mdf": ["Farkas Bertalan"],
+      "jobbik_miep": ["Vass Zoltán Géza"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 6,
+    "telepules": "Nyírbátor",
+    "valasztopolgar": 42126,
+    "partok": {
+      "mszp": 13992,
+      "fidesz": 12686,
+      "jobbik_miep": 548,
+      "mdf": 418,
+      "szdsz": 385,
+      "_other": 112,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Veres János"],
+      "fidesz": ["Dr. Simon Miklós"],
+      "jobbik_miep": ["Dr. Kiss Sándor"],
+      "mdf": ["Petróczki Ferenc"],
+      "szdsz": ["Fodor Zsolt"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 7,
+    "telepules": "Kisvárda",
+    "valasztopolgar": 44867,
+    "partok": {
+      "mszp": 12043,
+      "fidesz": 10835,
+      "szdsz": 1728,
+      "mdf": 1718,
+      "jobbik_miep": 922,
+      "_other": 679,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Boros László"],
+      "fidesz": ["Dr. Seszták Miklós"],
+      "szdsz": ["Dr. Nagy Mária"],
+      "mdf": ["Gyüre Lajos"],
+      "jobbik_miep": ["Bodrog László"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 8,
+    "telepules": "Vásárosnamény",
+    "valasztopolgar": 40503,
+    "partok": {
+      "fidesz": 14430,
+      "mszp": 8461,
+      "_other": 893,
+      "mdf": 728,
+      "jobbik_miep": 703,
+      "szdsz": 612,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Czomba Sándor"],
+      "mszp": ["Dr. Legény Zsolt"],
+      "mdf": ["Albi István"],
+      "jobbik_miep": ["Adorján Béla"],
+      "szdsz": ["Jüttner Csaba"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 9,
+    "telepules": "Mátészalka",
+    "valasztopolgar": 42873,
+    "partok": {
+      "fidesz": 13230,
+      "mszp": 11174,
+      "mdf": 1287,
+      "jobbik_miep": 590,
+      "szdsz": 546,
+      "_other": 321,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Fülöp István"],
+      "mszp": ["Kárpáti Tibor"],
+      "mdf": ["Dr. Vékony Miklós"],
+      "jobbik_miep": ["Dr. Apáti István"],
+      "szdsz": ["Dr. Tóth András"]
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Szabolcs-Szatmár-Bereg",
+    "oevk": 10,
+    "telepules": "Fehérgyarmat",
+    "valasztopolgar": 36363,
+    "partok": {
+      "fidesz": 11515,
+      "mszp": 9259,
+      "mdf": 2189,
+      "szdsz": 1491,
+      "jobbik_miep": 397,
+      "_other": 206,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Tilki Attila"],
+      "mszp": ["Hopka András"],
+      "mdf": ["Erdős Tamás"],
+      "szdsz": ["Dr. Sértő-Radics István"],
+      "jobbik_miep": ["Kovács András Bálint"],
+      "lmp": ["Sipos László"]
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 1,
+    "telepules": "Szekszárd",
+    "valasztopolgar": 52720,
+    "partok": {
+      "fidesz": 16059,
+      "mszp": 14253,
+      "szdsz": 2524,
+      "mdf": 1637,
+      "jobbik_miep": 734,
+      "_other": 192,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Horváth István"],
+      "mszp": ["Dr. Harangozó Tamás"],
+      "szdsz": ["Kocsis Imre Antal"],
+      "mdf": ["Horváth István"],
+      "jobbik_miep": ["Tóth Endre"],
+      "lmp": ["Rák Vilmos"]
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 2,
+    "telepules": "Paks",
+    "valasztopolgar": 46753,
+    "partok": {
+      "fidesz": 14519,
+      "mszp": 11757,
+      "mdf": 1487,
+      "szdsz": 1257,
+      "_other": 735,
+      "jobbik_miep": 641,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Tóth Ferenc"],
+      "mszp": ["Horváth Zsolt"],
+      "mdf": ["Komáromi Lilla"],
+      "szdsz": ["Dr. Strasszer Tamás Ignác"],
+      "jobbik_miep": ["Horváth Zoltán"]
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 3,
+    "telepules": "Bonyhád",
+    "valasztopolgar": 36216,
+    "partok": {
+      "fidesz": 13546,
+      "mszp": 8720,
+      "szdsz": 2013,
+      "mdf": 1101,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Potápi Árpád János"],
+      "mszp": ["Takács László"],
+      "szdsz": ["Dióssy Gábor"],
+      "mdf": ["Helfenbein Péter"],
+      "jobbik_miep": ["László Ferenc"]
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 4,
+    "telepules": "Dombóvár",
+    "valasztopolgar": 27768,
+    "partok": {
+      "mszp": 8741,
+      "fidesz": 7348,
+      "mdf": 1047,
+      "szdsz": 407,
+      "_other": 229,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Tóth Gyula"],
+      "fidesz": ["Patay Vilmos"],
+      "mdf": ["Dr. Tóth Mária"],
+      "szdsz": ["Jobban Zoltán"],
+      "jobbik_miep": ["Bodó Imre"],
+      "lmp": ["Máté Mihály"]
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Tolna",
+    "oevk": 5,
+    "telepules": "Tamási",
+    "valasztopolgar": 33429,
+    "partok": {
+      "fidesz": 9456,
+      "mszp": 7976,
+      "mdf": 2687,
+      "_other": 474,
+      "szdsz": 399,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Hirt Ferenc"],
+      "mszp": ["Dr. Benkő András"],
+      "mdf": ["Balogh Árpádné"],
+      "szdsz": ["Tölgyesi Csaba"],
+      "jobbik_miep": ["Bencze János"],
+      "lmp": ["Bóni Zoltán"]
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 1,
+    "telepules": "Szombathely",
+    "valasztopolgar": 40725,
+    "partok": {
+      "fidesz": 12809,
+      "mszp": 12539,
+      "szdsz": 2005,
+      "mdf": 1865,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Puskás Tivadar"],
+      "mszp": ["Dr. Ipkovich György"],
+      "szdsz": ["Dr. Hankó Faragó Miklós"],
+      "mdf": ["Dr. Szabó Gábor"],
+      "jobbik_miep": ["Balassa Péter"]
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 2,
+    "telepules": "Szombathely",
+    "valasztopolgar": 40974,
+    "partok": {
+      "fidesz": 12704,
+      "mszp": 10963,
+      "mdf": 2536,
+      "szdsz": 1753,
+      "_other": 387,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Hende Csaba"],
+      "mszp": ["Dr. Nemény András"],
+      "mdf": ["Böröcz Miklós"],
+      "jobbik_miep": ["Dr. Árvai Roland"]
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 3,
+    "telepules": "Kőszeg",
+    "valasztopolgar": 43318,
+    "partok": {
+      "fidesz": 17265,
+      "mszp": 8455,
+      "mdf": 1585,
+      "szdsz": 1532,
+      "_other": 1450,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Básthy Tamás"],
+      "mszp": ["Rába László"],
+      "mdf": ["Racker Béla"],
+      "szdsz": ["Dr. Göde György"],
+      "jobbik_miep": ["Giczy József"],
+      "lmp": ["Plechl Tibor István"]
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 4,
+    "telepules": "Sárvár",
+    "valasztopolgar": 44928,
+    "partok": {
+      "fidesz": 15200,
+      "mszp": 11816,
+      "mdf": 1157,
+      "jobbik_miep": 973,
+      "szdsz": 873,
+      "_other": 62,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Kovács Ferenc"],
+      "mszp": ["Szabó Lajos"],
+      "mdf": ["Gróf István László"],
+      "jobbik_miep": ["György Tamás"],
+      "szdsz": ["Dr. Szabó István"],
+      "lmp": ["Gergácz Ildikó"]
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Vas",
+    "oevk": 5,
+    "telepules": "Körmend",
+    "valasztopolgar": 43760,
+    "partok": {
+      "fidesz": 17727,
+      "mszp": 8838,
+      "mdf": 1488,
+      "jobbik_miep": 902,
+      "szdsz": 876,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["V.Németh Zsolt"],
+      "mszp": ["Oroszvári Péter"],
+      "mdf": ["Szabó Ferenc"],
+      "jobbik_miep": ["Bana Tibor"],
+      "szdsz": ["Tompa László"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 1,
+    "telepules": "Ajka",
+    "valasztopolgar": 46276,
+    "partok": {
+      "mszp": 13852,
+      "fidesz": 13133,
+      "mdf": 1814,
+      "szdsz": 1417,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Schwartz Béla"],
+      "fidesz": ["Ékes József László"],
+      "mdf": ["Marton József Gyula"],
+      "szdsz": ["Enesey Rita"],
+      "jobbik_miep": ["Ferenczi Gábor"],
+      "lmp": ["Halmay Zsuzsa Réka"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 2,
+    "telepules": "Balatonfüred",
+    "valasztopolgar": 40401,
+    "partok": {
+      "fidesz": 16914,
+      "mszp": 9629,
+      "szdsz": 1462,
+      "mdf": 1056,
+      "jobbik_miep": 512,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Bóka István"],
+      "mszp": ["Nagy Jenő"],
+      "szdsz": ["Dr. Tihanyi László"],
+      "mdf": ["Dr. Kiszely Pál"],
+      "jobbik_miep": ["Kepli Lajos"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 3,
+    "telepules": "Pápa",
+    "valasztopolgar": 49382,
+    "partok": {
+      "fidesz": 19095,
+      "mszp": 11795,
+      "mdf": 999,
+      "jobbik_miep": 709,
+      "szdsz": 567,
+      "_other": 186,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Kovács Zoltán"],
+      "mszp": ["Gőgös Zoltán"],
+      "mdf": ["TAKÁCS PÁL"],
+      "jobbik_miep": ["Erőss Bulcsú"],
+      "szdsz": ["SZÉKELY GÁBOR"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 4,
+    "telepules": "Tapolca",
+    "valasztopolgar": 44818,
+    "partok": {
+      "fidesz": 16220,
+      "mszp": 10791,
+      "mdf": 1136,
+      "szdsz": 654,
+      "jobbik_miep": 641,
+      "_other": 295,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Lasztovicza Jenő"],
+      "mszp": ["Lévai József"],
+      "mdf": ["Mészáros László"],
+      "szdsz": ["Bogdán Tamás"],
+      "jobbik_miep": ["Dobó Zoltán"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 5,
+    "telepules": "Várpalota",
+    "valasztopolgar": 48224,
+    "partok": {
+      "mszp": 13502,
+      "fidesz": 13260,
+      "szdsz": 2940,
+      "mdf": 1844,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Deák Istvánné"],
+      "fidesz": ["Talabér Márta"],
+      "szdsz": ["Baky György Sándor"],
+      "mdf": ["Máhl Ferenc"],
+      "jobbik_miep": ["Szabó Richárd"],
+      "lmp": ["Vancsek Ferenc"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 6,
+    "telepules": "Veszprém",
+    "valasztopolgar": 27073,
+    "partok": {
+      "fidesz": 9605,
+      "mszp": 6863,
+      "mdf": 1559,
+      "szdsz": 1325,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Horváth Zsolt"],
+      "mszp": ["Brantmüller László"],
+      "mdf": ["Dr. Bense László Erik"],
+      "szdsz": ["Dr. Polinszky András"],
+      "jobbik_miep": ["Kovács Rajmund"]
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Veszprém",
+    "oevk": 7,
+    "telepules": "Veszprém",
+    "valasztopolgar": 39447,
+    "partok": {
+      "mszp": 13051,
+      "fidesz": 11361,
+      "mdf": 1764,
+      "szdsz": 1676,
+      "_other": 267,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Pál Béla"],
+      "fidesz": ["Dr. Navracsics Tibor"],
+      "mdf": ["Kuti Csaba"],
+      "szdsz": ["Dr. Szalay András"],
+      "jobbik_miep": ["Forgó Gyula"],
+      "lmp": ["Hites Viktor"]
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 1,
+    "telepules": "Zalaegerszeg",
+    "valasztopolgar": 49337,
+    "partok": {
+      "fidesz": 17633,
+      "mszp": 13396,
+      "mdf": 2325,
+      "szdsz": 1973,
+      "jobbik_miep": 0,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Dr. Gyimesi Endre"],
+      "mszp": ["Major Gábor"],
+      "mdf": ["Baján Antal"],
+      "szdsz": ["Vitkovics Péter"],
+      "jobbik_miep": ["Pete Róbert"],
+      "lmp": ["Viant Zsolt"]
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 2,
+    "telepules": "Nagykanizsa",
+    "valasztopolgar": 48251,
+    "partok": {
+      "mszp": 14789,
+      "fidesz": 12915,
+      "szdsz": 2341,
+      "mdf": 1258,
+      "jobbik_miep": 781,
+      "_other": 149,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "mszp": ["Dr. Fodor Csaba"],
+      "fidesz": ["Cseresnyés Péter"],
+      "szdsz": ["Kovács Kálmán"],
+      "mdf": ["Kisgyura János András"],
+      "jobbik_miep": ["Zakó László"]
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 3,
+    "telepules": "Keszthely",
+    "valasztopolgar": 47672,
+    "partok": {
+      "fidesz": 17955,
+      "mszp": 10355,
+      "szdsz": 2429,
+      "mdf": 1498,
+      "jobbik_miep": 950,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Manninger Jenő"],
+      "mszp": ["Mohácsi József"],
+      "szdsz": ["Dr. Persányi Miklós"],
+      "mdf": ["Dr. Szabó Imre"],
+      "jobbik_miep": ["Dr. Pap Ervin"]
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 4,
+    "telepules": "Lenti",
+    "valasztopolgar": 44020,
+    "partok": {
+      "fidesz": 13941,
+      "mszp": 8527,
+      "mdf": 2632,
+      "szdsz": 1610,
+      "jobbik_miep": 560,
+      "_other": 198,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Pintér László"],
+      "mszp": ["Rada Tamás"],
+      "mdf": ["Budai Tünde"],
+      "szdsz": ["Tislér István"],
+      "jobbik_miep": ["Völgyi Zoltán"]
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Zala",
+    "oevk": 5,
+    "telepules": "Zalaszentgrót",
+    "valasztopolgar": 49751,
+    "partok": {
+      "fidesz": 14528,
+      "mszp": 9611,
+      "_other": 4059,
+      "mdf": 1519,
+      "szdsz": 1437,
+      "jobbik_miep": 462,
+      "lmp": 0
+    },
+    "jeloltek": {
+      "fidesz": ["Vigh László"],
+      "mszp": ["Baracskai József"],
+      "mdf": ["Dr. Szigethy István"],
+      "szdsz": ["Csordás István"],
+      "jobbik_miep": ["Péntek László"],
+      "lmp": ["Mező János Bálint"]
+    }
+  }
+]

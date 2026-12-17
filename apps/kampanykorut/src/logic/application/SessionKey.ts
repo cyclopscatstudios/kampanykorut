@@ -11,6 +11,7 @@ export type SessionKey =
   | "savedSessions"
   | "autoSaveTimestamp"
   | "autoSaveRegistry"
+  | "sessionActivity"
   | "language"
   | "debugMode"
   | "cheatMode"

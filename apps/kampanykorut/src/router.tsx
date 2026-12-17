@@ -1,5 +1,7 @@
 import { NEWS_PATH } from "@logic/application/news/newsPaths";
+import { SessionStore } from "@logic/infra/sessionStore";
 import { createBrowserRouter, redirect } from "react-router";
+import { container } from "tsyringe";
 import {
   MainGameScreenWrapper,
   NewGameLayout,
@@ -39,6 +41,13 @@ import { SideSelectorMenu } from "./components/ui/menu/SideSelectorMenu";
 import { NewsArchivePage } from "./components/ui/news/NewsArchivePage";
 import { NewsDetailPage } from "./components/ui/news/NewsDetailPage";
 
+function afterHydration<A extends unknown[], R>(loader: (...args: A) => R) {
+  return async (...args: A) => {
+    await container.resolve(SessionStore).ready();
+    return loader(...args);
+  };
+}
+
 export const router = createBrowserRouter([
   {
     element: <ScrollLayout />,
@@ -46,7 +55,7 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: <LandingPage />,
-        loader: landingPageRouter,
+        loader: afterHydration(landingPageRouter),
       },
       {
         path: ABOUT_PAGE_PATH,
@@ -71,11 +80,15 @@ export const router = createBrowserRouter([
       },
       {
         element: <RootLayout />,
-        loader: rootLoader,
+        loader: afterHydration(rootLoader),
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <div>loading...</div>,
         children: [
-          { path: "menu", element: <MainMenu />, loader: mainMenuLoader },
+          {
+            path: "menu",
+            element: <MainMenu />,
+            loader: afterHydration(mainMenuLoader),
+          },
           { path: "settings", element: <SettingsMenu /> },
           { path: "load-game", element: <LoadSavedSessionsMenu /> },
           { path: "about", element: <AboutMenu /> },
@@ -91,12 +104,12 @@ export const router = createBrowserRouter([
                   {
                     index: true,
                     element: <ClassicModeSelectorMenu />,
-                    loader: newGameSelectorLoader,
+                    loader: afterHydration(newGameSelectorLoader),
                   },
                   {
                     path: "sides/:campaignId",
                     element: <SideSelectorMenu />,
-                    loader: sideSelectorLoader,
+                    loader: afterHydration(sideSelectorLoader),
                   },
                 ],
               },
@@ -105,22 +118,22 @@ export const router = createBrowserRouter([
           {
             path: "game/:id",
             element: <MainGameScreenWrapper />,
-            loader: mainGameScreenLoader,
+            loader: afterHydration(mainGameScreenLoader),
           },
           {
             path: "game/:id/dashboard",
             element: <PoliticalDashboardPage />,
-            loader: politicalDashboardLoader,
+            loader: afterHydration(politicalDashboardLoader),
           },
           {
             path: "game/:id/coalition",
             element: <CoalitionPage />,
-            loader: coalitionLoader,
+            loader: afterHydration(coalitionLoader),
           },
           {
             path: "game/:id/end-results",
             element: <FinalResultScreen />,
-            loader: finalResultLoader,
+            loader: afterHydration(finalResultLoader),
           },
         ],
       },

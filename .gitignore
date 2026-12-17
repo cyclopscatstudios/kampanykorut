@@ -13,7 +13,8 @@ dist-ssr
 *.local
 .env
 coverage
-.agents
+.agents/*
+!.agents/skills.json
 
 # Editor directories and files
 .vscode/*

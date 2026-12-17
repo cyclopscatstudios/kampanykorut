@@ -1,6 +1,7 @@
 import {
   type SeatCountView,
   tallyRevealedSeats,
+  VACANT_SEAT,
 } from "@logic/view/SeatCountView";
 import type { RawParty } from "@shared/types";
 import { Button } from "@shared/ui/Button";
@@ -39,6 +40,8 @@ export function SeatCountScreen({
     () => tallyRevealedSeats(view, revealed),
     [view, revealed],
   );
+  const mixed = view.kind === "mixed";
+  const hasListRings = mixed && view.regions.some((r) => r.dots.length > 0);
   const colorOf = (party: string) =>
     parties.find((p) => p.id === party)?.color ?? "#64748b";
   const nameOf = (party: string) =>
@@ -63,7 +66,7 @@ export function SeatCountScreen({
             </h1>
           </div>
           <span aria-live="polite" className="text-sm font-bold text-blue-200">
-            {t("seatCount.progress", {
+            {t(mixed ? "seatCount.progressAreas" : "seatCount.progress", {
               done: Math.min(revealed, view.regions.length),
               total: view.regions.length,
             })}
@@ -78,7 +81,7 @@ export function SeatCountScreen({
                 key={region.id}
                 aria-label={
                   isIn
-                    ? `${region.name}: ${region.dots.length} / ${region.seats}`
+                    ? `${region.name}: ${region.dots.length + (region.districtDots?.length ?? 0)} / ${region.seats}`
                     : `${region.name}: ${t("seatCount.counting")}`
                 }
                 className={classNames(
@@ -103,12 +106,16 @@ export function SeatCountScreen({
                 </span>
                 {isIn ? (
                   <span aria-hidden="true" className="flex flex-wrap gap-1">
-                    {region.dots.map((party, i) => (
-                      <span
-                        key={i}
-                        className="size-3 rounded-full"
-                        style={{ backgroundColor: colorOf(party) }}
+                    {region.districtDots?.map((party, i) => (
+                      <SeatDot
+                        key={`d${i}`}
+                        color={
+                          party === VACANT_SEAT ? undefined : colorOf(party)
+                        }
                       />
+                    ))}
+                    {region.dots.map((party, i) => (
+                      <SeatDot key={i} color={colorOf(party)} ring={mixed} />
                     ))}
                   </span>
                 ) : (
@@ -172,7 +179,15 @@ export function SeatCountScreen({
         </section>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm text-slate-400">{t("seatCount.hint")}</span>
+          <span className="text-sm text-slate-400">
+            {t(
+              hasListRings
+                ? "seatCount.hintMixed"
+                : mixed
+                  ? "seatCount.hintDistricts"
+                  : "seatCount.hint",
+            )}
+          </span>
           <Button
             onClick={done ? onComplete : () => setRevealed(view.regions.length)}
             variant={done ? "primary" : "tertiary"}
@@ -185,5 +200,23 @@ export function SeatCountScreen({
         </div>
       </div>
     </div>
+  );
+}
+
+function SeatDot({ color, ring }: { color?: string; ring?: boolean }) {
+  if (!color) {
+    return (
+      <span className="size-3 rounded-full border border-dashed border-slate-500" />
+    );
+  }
+  return (
+    <span
+      className="size-3 rounded-full"
+      style={
+        ring
+          ? { boxShadow: `inset 0 0 0 2.5px ${color}` }
+          : { backgroundColor: color }
+      }
+    />
   );
 }

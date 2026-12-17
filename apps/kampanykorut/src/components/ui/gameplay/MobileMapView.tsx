@@ -10,7 +10,13 @@ import {
 } from "@shared/types";
 import { Button } from "@shared/ui/Button";
 import { t } from "i18next";
-import { type ReactNode, type RefObject, useRef, useState } from "react";
+import {
+  type ReactNode,
+  type RefObject,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useResizeObserver } from "usehooks-ts";
 import { BottomSheet } from "../BottomSheet";
 import { getWinnerResultByCandidateList } from "../map.utils";
@@ -18,6 +24,7 @@ import { AreaIssues } from "./AreaIssues";
 import { DecidedDistrictNote } from "./DecidedDistrictNote";
 import {
   formatVoters,
+  getDecidedFills,
   getDistrictInsight,
   getDistrictName,
   getSwingColor,
@@ -56,6 +63,7 @@ interface MobileMapViewProps {
   onSetView: (view: CurrentView) => void;
   visitBlocked?: boolean;
   decided?: boolean;
+  decidedDistricts?: Set<string>;
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
@@ -73,6 +81,7 @@ export function MobileMapView({
   onSetView,
   visitBlocked,
   decided,
+  decidedDistricts,
   isReturning,
   mapOverlay,
   visitChange,
@@ -83,6 +92,15 @@ export function MobileMapView({
   const listChanges = visitChange
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)
     : undefined;
+  const decidedFills = useMemo(
+    () =>
+      getDecidedFills(
+        candidateListData,
+        decidedDistricts,
+        electionConfig.parties,
+      ),
+    [candidateListData, decidedDistricts, electionConfig.parties],
+  );
   const [view, setViewState] = useState<MobileView>(() => {
     try {
       return sessionStorage.getItem(MOBILE_VIEW_KEY) === "map" ? "map" : "list";
@@ -163,6 +181,7 @@ export function MobileMapView({
           parties={electionConfig.parties}
           selectedDistrict={selectedDistrict}
           changes={listChanges}
+          decidedDistricts={decidedDistricts}
           scrollToSelected={!visitChange?.isSummaryOpen}
           onSelect={(district) =>
             openDistrict(getWinnerResultByCandidateList(district))
@@ -179,6 +198,7 @@ export function MobileMapView({
           onSelect={openDistrict}
           onOpenEstimate={openEstimate}
           changes={changes}
+          fills={decidedFills}
         />
       )}
 
@@ -250,6 +270,7 @@ function MobileMap({
   onSelect,
   onOpenEstimate,
   changes,
+  fills,
 }: {
   isCityMap: boolean;
   districts: DistrictPoligon[];
@@ -260,6 +281,7 @@ function MobileMap({
   onSelect: (district: District) => void;
   onOpenEstimate: () => void;
   changes?: Record<string, MapChange>;
+  fills?: Record<string, string>;
 }) {
   const [showCapital, setShowCapital] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -320,6 +342,7 @@ function MobileMap({
               selectedDistrict={selectedDistrict}
               electionConfig={electionConfig}
               changes={changes}
+              fills={fills}
             />
           )}
         </div>

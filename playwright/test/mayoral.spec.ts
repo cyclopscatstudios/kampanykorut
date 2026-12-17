@@ -103,20 +103,15 @@ test("mayoral test campaign: a pending announcement is shown once", async ({
   await page.goto(`/game/${CAMPAIGN_ID}?sessionId=${seedData?.sessionId}`);
   await expect(page.getByText("0/4")).toBeVisible();
 
-  await page.evaluate((sessionId) => {
-    const key = `kampanykorut_campaignState-${sessionId}`;
-    const state = JSON.parse(localStorage.getItem(key) ?? "{}");
-    localStorage.setItem(
-      key,
-      JSON.stringify({
-        ...state,
-        campaignEvents: {
-          triggeredEventIds: ["szentkiralyi_alexandra_withdrawal"],
-          pendingAnnouncementIds: ["szentkiralyi_alexandra_withdrawal"],
-        },
-      }),
-    );
-  }, seedData?.sessionId);
+  await page.evaluate(() =>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).kampanykorut.updateCampaignState({
+      campaignEvents: {
+        triggeredEventIds: ["szentkiralyi_alexandra_withdrawal"],
+        pendingAnnouncementIds: ["szentkiralyi_alexandra_withdrawal"],
+      },
+    }),
+  );
   await page.reload();
 
   await expect(

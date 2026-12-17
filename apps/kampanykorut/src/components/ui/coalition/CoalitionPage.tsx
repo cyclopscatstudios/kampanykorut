@@ -43,12 +43,16 @@ export function CoalitionPage() {
   );
   const [offered, setOffered] = useState<string[]>([]);
   const maxStrongPartners = getMaxStrongCoalitionPartners(config);
-  const weakens = getCoalitionWeight(config, offered) > maxStrongPartners;
 
   const view = useMemo(
-    () => (state ? buildCoalitionView(state, config) : undefined),
-    [state, config],
+    () =>
+      state
+        ? buildCoalitionView(state, config, stateEngine.getHistory() ?? [])
+        : undefined,
+    [state, config, stateEngine],
   );
+  const weakens =
+    getCoalitionWeight(view?.partners ?? [], offered) > maxStrongPartners;
   const result = useMemo(
     () => (state ? buildCoalitionResult(state, config) : undefined),
     [state, config],

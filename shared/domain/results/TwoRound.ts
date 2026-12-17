@@ -3,6 +3,7 @@ import type {
   CampaignState,
   DistrictWithdrawal,
   ElectionConfig,
+  Relation,
   SecondRoundDeal,
   SecondRoundTransfers,
   TwoRoundState,
@@ -20,8 +21,36 @@ export function getSecondRoundTransfers(
 ): SecondRoundTransfers | undefined {
   const config = getParliamentaryConfig(electionConfig);
   return isTwoRoundMixedElection(config)
-    ? config.election.transfers
+    ? (config.election.transfers ?? {})
     : undefined;
+}
+
+export function getBargainingTransfers(
+  transfers: SecondRoundTransfers | undefined,
+  state: Pick<CampaignState, "playerSide" | "politicalDashboard">,
+  relations: Pick<Relation, "id" | "tone" | "partyId" | "bargaining">[] = [],
+): SecondRoundTransfers | undefined {
+  const player = state.playerSide?.partyId;
+  if (!transfers || !player) {
+    return transfers;
+  }
+  let next = transfers;
+  for (const { id, tone, partyId, bargaining } of relations) {
+    const current = state.politicalDashboard?.relations?.[id]?.tone ?? tone;
+    const bonus = bargaining?.[current] ?? 0;
+    if (!partyId || partyId === player || !bonus) {
+      continue;
+    }
+    const shift = (row: Record<string, number> = {}, to: string) => ({
+      ...row,
+      [to]: Math.min(Math.max((row[to] ?? 0) + bonus, 0), 100),
+    });
+    next = { ...next, [partyId]: shift(next[partyId], player) };
+    if (next[player]?.[partyId] !== undefined) {
+      next = { ...next, [player]: shift(next[player], partyId) };
+    }
+  }
+  return next;
 }
 
 export function getInitialTwoRoundState(
@@ -158,4 +187,34 @@ export function collectSecondRoundWithdrawals(
     ...dealt,
     ...recommendRivalWithdrawals(results, player, transfers),
   ]);
+}
+
+export function getPactDeals(
+  results: Pick<CalculateResults, "twoRound"> | undefined,
+  player: string,
+  pacts: { partyId: string; against: string }[],
+): SecondRoundDeal[] {
+  return pacts.flatMap(({ partyId, against }) => {
+    const theirs: DistrictWithdrawal[] = [];
+    const ours: DistrictWithdrawal[] = [];
+    for (const d of runoffs(results)) {
+      const mine = d.finalists.indexOf(player);
+      const partner = d.finalists.indexOf(partyId);
+      if (mine < 0 || partner < 0 || !d.finalists.includes(against)) continue;
+      const place = { megyekod: d.megyekod, oevk: d.oevk };
+      if (partner > mine) theirs.push({ ...place, party: partyId });
+      else ours.push({ ...place, party: player });
+    }
+    if (!theirs.length && !ours.length) return [];
+    return [
+      {
+        party: partyId,
+        mode: ours.length && theirs.length ? "mutual" : "oneSided",
+        accepted: true,
+        pact: true,
+        theirs,
+        ours,
+      },
+    ];
+  });
 }

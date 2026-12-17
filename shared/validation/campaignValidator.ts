@@ -1,6 +1,10 @@
 import { evaluateCondition } from "@shared/domain/conditions/ConditionEvaluator";
 import { getQuestionCondition } from "@shared/domain/conditions/QuestionEligibility";
 import { defaultGroups } from "@shared/domain/defaults/DefaultGroups";
+import {
+  filterByGameMode,
+  getAvailableGameModes,
+} from "@shared/domain/engine/GameMode";
 import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
   CandidateStatus,
@@ -9,6 +13,7 @@ import {
   GameMode,
   GOVERNMENT_OUTCOMES,
   GovernmentOutcome,
+  PoliticalConfig,
   RawQuestion,
   RELATION_TONES,
   RelationTone,
@@ -369,6 +374,27 @@ function checkDistrictTransfer(
   });
 }
 
+function checkGameModes(ctx: Context, file: string, path: string, item: Json) {
+  const modes = item.gameModes;
+  if (modes === undefined) {
+    return;
+  }
+  if (
+    !Array.isArray(modes) ||
+    modes.length === 0 ||
+    !modes.every((mode) => GAME_MODES.includes(mode as GameMode))
+  ) {
+    report(
+      ctx,
+      "error",
+      "game-mode-invalid",
+      file,
+      `${path}/gameModes`,
+      `gameModes must be a non-empty array of ${GAME_MODES.join(", ")}`,
+    );
+  }
+}
+
 function checkEffect(
   ctx: Context,
   file: string,
@@ -386,6 +412,7 @@ function checkEffect(
     );
     return;
   }
+  checkGameModes(ctx, file, path, effect);
   if (typeof effect.type !== "string" || !EFFECT_TYPES.includes(effect.type)) {
     report(
       ctx,
@@ -733,6 +760,7 @@ function checkQuestions(
         answers.add(answer.id);
       });
     }
+    checkGameModes(ctx, file, path, question);
     questions.set(question.id, { index, answers });
   });
   checkQuestionAlternatives(ctx, file, data);
@@ -803,6 +831,22 @@ function checkQuestionAlternatives(
   });
 }
 
+function buildConditionRefs(
+  ctx: Context,
+  questions: Map<string, Set<string>>,
+  eventIds: Set<string> = ctx.eventIds,
+): ConditionReferences {
+  return {
+    questions,
+    candidateIds: ctx.parties,
+    playerCandidateIds: ctx.playableCandidates,
+    eventIds,
+    focusIds: ctx.focusIds,
+    relationIds: ctx.relationIds,
+    issueIds: ctx.issueIds,
+  };
+}
+
 function checkQuestionConditions(
   ctx: Context,
   file: string,
@@ -810,16 +854,11 @@ function checkQuestionConditions(
   questions: Map<string, QuestionInfo>,
   eventIds: Set<string>,
 ) {
-  const refs = {
-    questions: new Map(
-      [...questions].map(([id, info]) => [id, info.answers] as const),
-    ),
-    candidateIds: ctx.parties,
+  const refs = buildConditionRefs(
+    ctx,
+    new Map([...questions].map(([id, info]) => [id, info.answers] as const)),
     eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  );
   let valid = true;
   data.forEach((question, index) => {
     if (!isObject(question)) {
@@ -883,6 +922,26 @@ function checkQuestionCountBalance(
   file: string,
   questions: RawQuestion[],
 ) {
+  if (questions.some((q) => q.gameModes !== undefined)) {
+    for (const mode of GAME_MODES) {
+      checkModeQuestionCountBalance(
+        ctx,
+        file,
+        filterByGameMode(questions, mode),
+        mode,
+      );
+    }
+    return;
+  }
+  checkModeQuestionCountBalance(ctx, file, questions);
+}
+
+function checkModeQuestionCountBalance(
+  ctx: Context,
+  file: string,
+  questions: RawQuestion[],
+  mode?: GameMode,
+) {
   const conditions = questions.map(getQuestionCondition);
   const candidates = new Set<string>();
   const verifiable = conditions.every(
@@ -909,6 +968,7 @@ function checkQuestionCountBalance(
       getStandings: () => undefined,
       getCandidateStatus: status,
       triggeredEventIds: [],
+      gameMode: mode,
     };
     const visible = conditions.filter(
       (condition) => !condition || evaluateCondition(condition, context),
@@ -926,13 +986,14 @@ function checkQuestionCountBalance(
       .sort(([a], [b]) => b - a)
       .map(([count, label]) => `${count} (${label})`)
       .join(", ");
+    const scope = mode ? ` in ${mode} mode` : "";
     report(
       ctx,
       "warning",
       "question-count-differs",
       file,
       "",
-      `the number of shown questions depends on candidate status: ${summary}; every branch must replace exactly the questions it skips`,
+      `the number of shown questions${scope} depends on candidate status: ${summary}; every branch must replace exactly the questions it skips`,
     );
   }
 }
@@ -1051,6 +1112,7 @@ function checkAnswerEffects(
             );
             return;
           }
+          checkGameModes(ctx, file, condPath, cond);
           if (cond.mode !== "merge" && cond.mode !== "replace") {
             report(
               ctx,
@@ -2131,12 +2193,23 @@ function checkPlayableSides(
   }
 }
 
+const EVENT_ONLY_EFFECT_TYPES = new Set([
+  "withdraw-candidate",
+  "withdraw-district-candidates",
+  "split-party",
+  "replace-player-candidate",
+  "set-slogan",
+  "shift-relation",
+  "set-relation",
+]);
+
 function checkEventEffects(
   ctx: Context,
   file: string,
   path: string,
   effects: unknown,
   guard?: unknown,
+  sideCandidates?: Set<string>,
 ) {
   if (!Array.isArray(effects)) {
     checkEffects(ctx, file, path, effects);
@@ -2144,6 +2217,13 @@ function checkEventEffects(
   }
   effects.forEach((effect, i) => {
     const effectPath = `${path}/${i}`;
+    if (
+      isObject(effect) &&
+      typeof effect.type === "string" &&
+      EVENT_ONLY_EFFECT_TYPES.has(effect.type)
+    ) {
+      checkGameModes(ctx, file, effectPath, effect);
+    }
     if (isObject(effect) && effect.type === "withdraw-candidate") {
       checkWithdrawEffect(ctx, file, effectPath, effect, guard);
     } else if (
@@ -2153,6 +2233,23 @@ function checkEventEffects(
       checkDistrictWithdrawEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "split-party") {
       checkSplitEffect(ctx, file, effectPath, effect);
+    } else if (isObject(effect) && effect.type === "replace-player-candidate") {
+      const allowedCandidates = sideCandidates ?? ctx.playableCandidates;
+      if (
+        typeof effect.candidateId !== "string" ||
+        !allowedCandidates.has(effect.candidateId)
+      ) {
+        report(
+          ctx,
+          "error",
+          "unknown-candidate",
+          file,
+          `${effectPath}/candidateId`,
+          sideCandidates
+            ? `candidateId must be a main candidate of this side (got "${String(effect.candidateId)}")`
+            : `candidateId must be a main candidate of a playable side (got "${String(effect.candidateId)}")`,
+        );
+      }
     } else if (isObject(effect) && effect.type === "shift-relation") {
       checkRelationId(ctx, file, effectPath, effect);
       if (
@@ -2178,6 +2275,19 @@ function checkEventEffects(
           `${effectPath}/description`,
           "description must be a non-empty string",
         );
+      }
+    } else if (isObject(effect) && effect.type === "set-slogan") {
+      if (typeof effect.slogan !== "string" || !effect.slogan) {
+        report(
+          ctx,
+          "error",
+          "effect-invalid",
+          file,
+          `${effectPath}/slogan`,
+          "slogan must be an image path",
+        );
+      } else {
+        checkPublicAsset(ctx, file, `${effectPath}/slogan`, effect.slogan);
       }
     } else if (isObject(effect) && effect.type === "set-relation") {
       checkRelationId(ctx, file, effectPath, effect);
@@ -2232,15 +2342,11 @@ function checkSplitEffect(
       return;
     }
     for (const [source, share] of Object.entries(shares)) {
-      if (
-        !ctx.parties.has(source) ||
-        source === partyId ||
-        ctx.dormantParties.has(source)
-      ) {
+      if (!ctx.parties.has(source) || source === partyId) {
         error(
           "unknown-candidate",
           `${at}/${source}`,
-          `"${source}" is not another active party in parties`,
+          `"${source}" is not another party in parties`,
         );
       }
       if (!isFiniteNumber(share) || share < 0 || share > 1) {
@@ -2467,6 +2573,7 @@ function checkCampaignEvents(
   file: string,
   data: unknown,
   questions: Map<string, Set<string>>,
+  sideCandidates?: Set<string>,
 ) {
   if (data === undefined) {
     return;
@@ -2482,14 +2589,7 @@ function checkCampaignEvents(
       .filter((id): id is string => typeof id === "string"),
   );
   const seen = new Set<string>();
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  const refs = buildConditionRefs(ctx, questions, eventIds);
 
   data.forEach((event, index) => {
     const path = `/${index}`;
@@ -2515,6 +2615,7 @@ function checkCampaignEvents(
       );
     }
     seen.add(event.id);
+    checkGameModes(ctx, file, path, event);
     if (event.once !== undefined && typeof event.once !== "boolean") {
       report(
         ctx,
@@ -2568,6 +2669,7 @@ function checkCampaignEvents(
           `${branchPath}/effects`,
           branch.effects,
           branch.if,
+          sideCandidates,
         );
       });
     }
@@ -2718,28 +2820,30 @@ function checkPoliticalConfig(
     );
     return;
   }
-  if (!GAME_MODES.includes(data.gameMode as GameMode)) {
+  if (data.gameModes !== undefined) {
+    checkGameModes(ctx, file, "", data);
+  }
+  if (
+    (data.gameMode !== undefined || data.gameModes === undefined) &&
+    !GAME_MODES.includes(data.gameMode as GameMode)
+  ) {
     report(
       ctx,
       "error",
       "game-mode-invalid",
       file,
       "/gameMode",
-      `gameMode must be one of ${GAME_MODES.join(", ")}`,
+      data.gameModes !== undefined
+        ? `gameMode must be one of ${GAME_MODES.join(", ")}`
+        : `gameMode or gameModes must name ${GAME_MODES.join(", ")}`,
     );
   }
   checkRelations(ctx, file, data);
   checkFocusBranches(ctx, file, data);
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  const refs = buildConditionRefs(ctx, questions, eventIds);
   checkCoalition(ctx, file, data, refs);
   checkEpilogues(ctx, file, data, refs);
+  checkRelationPacts(ctx, file, data, refs);
   if (data.focuses === undefined) {
     return;
   }
@@ -2889,14 +2993,7 @@ function checkNewspaper(
     invalid("/items", "items must be an array");
     return;
   }
-  const refs = {
-    questions,
-    candidateIds: ctx.parties,
-    eventIds: ctx.eventIds,
-    focusIds: ctx.focusIds,
-    relationIds: ctx.relationIds,
-    issueIds: ctx.issueIds,
-  };
+  const refs = buildConditionRefs(ctx, questions);
   const itemIds = new Set<string>();
   data.items.forEach((item, index) => {
     const path = `/items/${index}`;
@@ -3038,6 +3135,38 @@ function checkCoalition(
         "coalition partner weight must be a positive number",
       );
     }
+    if (partner.weightWhen !== undefined) {
+      if (!Array.isArray(partner.weightWhen)) {
+        report(
+          ctx,
+          "error",
+          "coalition-invalid",
+          file,
+          `${path}/weightWhen`,
+          "weightWhen must be an array of { when, weight }",
+        );
+      } else {
+        partner.weightWhen.forEach((entry: unknown, i: number) => {
+          const entryPath = `${path}/weightWhen/${i}`;
+          if (
+            !isObject(entry) ||
+            typeof entry.weight !== "number" ||
+            !(entry.weight > 0)
+          ) {
+            report(
+              ctx,
+              "error",
+              "coalition-invalid",
+              file,
+              entryPath,
+              "weightWhen entry needs a condition and a positive weight",
+            );
+            return;
+          }
+          checkConditionField(ctx, file, entry.when, refs, `${entryPath}/when`);
+        });
+      }
+    }
     checkConditionField(
       ctx,
       file,
@@ -3163,6 +3292,38 @@ function checkRelationStanding(
       );
     }
   }
+}
+
+function checkRelationPacts(
+  ctx: Context,
+  file: string,
+  data: Json,
+  refs: ConditionRefs,
+) {
+  if (!Array.isArray(data.relations)) return;
+  data.relations.forEach((relation, index) => {
+    if (!isObject(relation) || relation.pact === undefined) return;
+    const path = `/relations/${index}/pact`;
+    const pact = relation.pact;
+    if (
+      !isObject(pact) ||
+      typeof pact.against !== "string" ||
+      !ctx.parties.has(pact.against) ||
+      pact.against === relation.partyId ||
+      relation.partyId === undefined
+    ) {
+      report(
+        ctx,
+        "error",
+        "relation-invalid",
+        file,
+        path,
+        "pact needs a partyId on the relation and another known party in against",
+      );
+      return;
+    }
+    checkConditionField(ctx, file, pact.when, refs, `${path}/when`);
+  });
 }
 
 function checkRelations(ctx: Context, file: string, data: Json) {
@@ -3293,6 +3454,48 @@ function checkRelations(ctx: Context, file: string, data: Json) {
         );
       }
     }
+    if (
+      relation.partyId !== undefined &&
+      !ctx.parties.has(String(relation.partyId))
+    ) {
+      report(
+        ctx,
+        "error",
+        "unknown-party",
+        file,
+        `${path}/partyId`,
+        `unknown party "${String(relation.partyId)}"`,
+      );
+    }
+    if (relation.bargaining !== undefined) {
+      const bargaining = relation.bargaining;
+      if (
+        !isObject(bargaining) ||
+        Object.entries(bargaining).some(
+          ([tone, bonus]) =>
+            !RELATION_TONES.includes(tone as RelationTone) ||
+            typeof bonus !== "number",
+        )
+      ) {
+        report(
+          ctx,
+          "error",
+          "relation-invalid",
+          file,
+          `${path}/bargaining`,
+          `bargaining must map ${RELATION_TONES.join(", ")} to numbers`,
+        );
+      } else if (relation.partyId === undefined) {
+        report(
+          ctx,
+          "error",
+          "relation-invalid",
+          file,
+          `${path}/bargaining`,
+          "bargaining needs a partyId",
+        );
+      }
+    }
   });
 }
 
@@ -3311,6 +3514,7 @@ function readSideFiles(
             ? [
                 {
                   side: `${partyId}/${candidateId}`,
+                  partyId,
                   file: String(paths[key]),
                   data: readFile(
                     ctx,
@@ -3465,7 +3669,12 @@ export function validateCampaign(
   ];
   politicalFiles.forEach(({ data }) => collectPoliticalIds(ctx, data));
 
-  const eventFiles: { file: string; data: unknown; side?: string }[] = [
+  const eventFiles: {
+    file: string;
+    data: unknown;
+    side?: string;
+    partyId?: string;
+  }[] = [
     ...(files.campaignEvents === undefined
       ? []
       : [
@@ -3514,8 +3723,14 @@ export function validateCampaign(
     );
   }
 
-  eventFiles.forEach(({ file, data }) =>
-    checkCampaignEvents(ctx, file, data, allQuestions),
+  eventFiles.forEach(({ file, data, partyId }) =>
+    checkCampaignEvents(
+      ctx,
+      file,
+      data,
+      allQuestions,
+      partyId ? sides?.get(partyId)?.candidates : undefined,
+    ),
   );
 
   // The campaign-wide political config is used by every side without its own,
@@ -3555,7 +3770,9 @@ export function validateCampaign(
       String(files.newspaper),
       readFile(ctx, files.newspaper, "manifest.json", "/files/newspaper"),
       politicalFiles.some(
-        ({ data }) => isObject(data) && data.gameMode === "strategic",
+        ({ data }) =>
+          isObject(data) &&
+          getAvailableGameModes(data as PoliticalConfig).includes("strategic"),
       ),
       allQuestions,
     );

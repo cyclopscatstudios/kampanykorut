@@ -6,11 +6,12 @@ import { IssuePositions } from "./issue";
 import { Mandate, PartyVotes } from "./mandate";
 import { MayoralResult } from "./mayoral-result";
 import { NewspaperState } from "./newspaper";
-import { CoalitionState, PoliticalDashboardState } from "./political";
+import { CoalitionState, GameMode, PoliticalDashboardState } from "./political";
 import { QuestionVariants, RawQuestion } from "./question";
 
 export interface CampaignState {
   activeCampaignId: string;
+  gameMode?: GameMode;
   playerSide?: PlayerSide;
   turn: number;
   currentQuestion?: RawQuestion;
@@ -68,6 +69,8 @@ export interface SecondRoundDeal {
   accepted: boolean;
   theirs: DistrictWithdrawal[];
   ours: DistrictWithdrawal[];
+  // Agreed before the bargaining through a relation pact.
+  pact?: boolean;
 }
 
 // "dormant": a party that only enters the race through a split-party event.
@@ -76,6 +79,8 @@ export type CandidateStatus = "active" | "inactive" | "dormant";
 export type CandidateInactiveReason =
   | "withdrawal"
   | "disqualification"
+  // Every vote went to a party split from it (split-party with share 1).
+  | "merged"
   | "other";
 
 export interface CandidateCampaignState {
@@ -112,6 +117,10 @@ export interface PollingOpinions {
 export type PlayerSide = {
   partyId: string;
   candidateId?: string;
+  // The candidate who fronts the campaign after a replace-player-candidate
+  // event; candidateId keeps naming the chosen side and its files.
+  activeCandidateId?: string;
+  slogan?: string;
 };
 
 export interface CandidateListData {

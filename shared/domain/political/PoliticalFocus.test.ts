@@ -87,8 +87,28 @@ describe("PoliticalFocus", () => {
     expect(branches(stateWith())).toEqual([
       ["kadar", "open", ["with_kadar:available", "without_kadar:available"]],
       ["base", "upcoming", ["workers:upcoming", "peasants:upcoming"]],
+      ["pending-kadar", "pending", []],
     ]);
     expect(canSelectFocus(stateWith(), config, "workers")).toBe(false);
+  });
+
+  it("holds a place for a branch that depends on an open choice", () => {
+    const [, , pending] = buildFocusOverview(stateWith(), config, []).branches;
+    expect(pending.pending).toEqual({
+      branchTitle: "Kádár",
+      paths: [
+        {
+          after: { id: "without_kadar", title: "without_kadar" },
+          count: 2,
+        },
+      ],
+    });
+    const decided = pick(stateWith({ turn: 2 }), "without_kadar");
+    expect(branches(decided).map(([id]) => id)).toEqual([
+      "kadar",
+      "base",
+      "justice",
+    ]);
   });
 
   it("lets the player change the choice until the next turn", () => {
@@ -220,6 +240,22 @@ describe("PoliticalFocus", () => {
 
     const quiet = stateWith({ turn: 1 });
     expect(autoSelectCompletedFocus(quiet, config, [])).toBe(quiet);
+
+    const classic = stateWith({
+      turn: 1,
+      campaignEvents: pact,
+      gameMode: "classic",
+    });
+    const dual = {
+      ...config,
+      politicalConfig: {
+        ...config.politicalConfig,
+        gameModes: ["classic", "strategic"],
+      },
+    } as typeof config;
+    expect(autoSelectCompletedFocus(classic, dual, [])).toBe(classic);
+    expect(canSelectFocus(classic, dual, "with_kadar")).toBe(false);
+    expect(selectFocus(classic, dual, "with_kadar")).toBe(classic);
   });
 
   it("rules out a focus that already failed and picks its pair", () => {

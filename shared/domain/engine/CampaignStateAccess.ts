@@ -4,6 +4,7 @@ import {
   CampaignEventState,
   CampaignState,
   CandidateStatus,
+  PlayerSide,
 } from "@shared/types";
 
 export function getCandidateStatus(
@@ -11,6 +12,26 @@ export function getCandidateStatus(
   candidateId: string,
 ): CandidateStatus {
   return state.candidates?.[candidateId]?.status ?? "active";
+}
+
+export function getActiveCandidateId(
+  playerSide: PlayerSide | undefined,
+): string | undefined {
+  return playerSide?.activeCandidateId ?? playerSide?.candidateId;
+}
+
+export function resetActiveCandidate(
+  playerSide: PlayerSide | undefined,
+): PlayerSide | undefined {
+  if (!playerSide) {
+    return undefined;
+  }
+  return {
+    partyId: playerSide.partyId,
+    ...(playerSide.candidateId !== undefined && {
+      candidateId: playerSide.candidateId,
+    }),
+  };
 }
 
 export function getInactiveCandidateIds(
@@ -38,9 +59,12 @@ export function getVisibleParties<T extends { id: string }>(
   parties: T[],
   state: Pick<CampaignState, "candidates"> | undefined,
 ): T[] {
-  return parties.filter(
-    (party) => state?.candidates?.[party.id]?.status !== "dormant",
-  );
+  return parties.filter((party) => {
+    const candidate = state?.candidates?.[party.id];
+    return (
+      candidate?.status !== "dormant" && candidate?.inactiveReason !== "merged"
+    );
+  });
 }
 
 export function getCampaignEventState(
