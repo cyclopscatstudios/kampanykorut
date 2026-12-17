@@ -609,7 +609,11 @@
       "mapCaption": "Real constituencies, seats counted under the Hungarian electoral system."
     },
     "campaigns": {
-      "heading": "Available campaigns"
+      "heading": "Available campaigns",
+      "previous": "Previous campaigns",
+      "next": "Next campaigns",
+      "pause": "Pause autoplay",
+      "play": "Start autoplay"
     },
     "footer": "Kampánykörút — a free election simulation that runs in your browser."
   },

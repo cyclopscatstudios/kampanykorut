@@ -604,7 +604,11 @@
       "mapCaption": "Valódi választókerületek, a magyar választási rendszer szerint számolt mandátumok."
     },
     "campaigns": {
-      "heading": "Elérhető kampányok"
+      "heading": "Elérhető kampányok",
+      "previous": "Előző kampányok",
+      "next": "Következő kampányok",
+      "pause": "Automatikus lapozás megállítása",
+      "play": "Automatikus lapozás indítása"
     },
     "footer": "Kampánykörút — ingyenes, böngészőben futó választási szimuláció."
   },
