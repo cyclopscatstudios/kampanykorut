@@ -1,3 +1,5 @@
+import type { GameMode } from "../political";
+
 export interface CandidateManifest {
   questions?: string;
   answerEffect?: string;
@@ -54,4 +56,5 @@ export interface CampaignListing {
   thinCampaignBanner?: string;
   status: CampaignStatus;
   addedAt?: string;
+  defaultGameMode?: GameMode;
 }

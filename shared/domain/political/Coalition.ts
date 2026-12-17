@@ -61,6 +61,7 @@ export interface FinalOutcome {
   majority: number;
   partnerCount: number;
   epilogue?: Epilogue;
+  allSeats?: number;
 }
 
 // One partner still leaves a working government; every further one waters
@@ -313,6 +314,7 @@ export function buildFinalOutcome(
     governmentSeats: inCoalition ? coalition.seats : setup.player.seats,
     majority: setup.majority,
     partnerCount: inCoalition ? coalition.partnerCount : 0,
+    allSeats: setup.allSeats,
     epilogue,
   };
 }
