@@ -9,9 +9,14 @@ import type { Campaign } from "./types";
 interface CampaignCardProps {
   campaign: Campaign;
   onOpen: (campaign: Campaign) => void;
+  isClone?: boolean;
 }
 
-export function CampaignCard({ campaign, onOpen }: CampaignCardProps) {
+export function CampaignCard({
+  campaign,
+  onOpen,
+  isClone = false,
+}: CampaignCardProps) {
   const to = campaignPagePath(campaign.id);
   const isOpening = useViewTransitionState(to);
 
@@ -19,6 +24,7 @@ export function CampaignCard({ campaign, onOpen }: CampaignCardProps) {
     <Link
       to={to}
       viewTransition
+      tabIndex={isClone ? -1 : undefined}
       onClick={() => onOpen(campaign)}
       className="group flex h-full flex-col overflow-hidden rounded-md border border-blue-500/30 bg-[rgba(148,163,184,0.05)] text-left transition-[border-color,background-color,scale] duration-200 ease-out-strong hover:border-blue-400 hover:bg-[rgba(148,163,184,0.1)] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 touch-manipulation"
     >
@@ -31,7 +37,8 @@ export function CampaignCard({ campaign, onOpen }: CampaignCardProps) {
           loading="lazy"
           decoding="async"
           style={{
-            viewTransitionName: isOpening ? "campaign-banner" : undefined,
+            viewTransitionName:
+              isOpening && !isClone ? "campaign-banner" : undefined,
           }}
           className="h-auto w-full object-contain transition-[scale] duration-300 ease-out-strong group-hover:scale-[1.03]"
         />
