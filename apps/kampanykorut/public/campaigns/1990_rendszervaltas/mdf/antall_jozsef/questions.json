@@ -23,6 +23,52 @@
     ]
   },
   {
+    "id": "partidentitas",
+    "title": "Pártidentitás",
+    "question": "Az MDF a lakiteleki találkozóból nőtt ki, és ma népi-nemzeti, kereszténydemokrata és nemzeti-liberális tagjai is vannak. A programírásnál mindegyik irányzat a saját hangsúlyait kéri. Mi kerüljön előre?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Széles programot írsz: mindhárom irányzat kap egy fejezetet, a szöveg a középhez szól."
+      },
+      {
+        "id": "B",
+        "label": "A keresztény-nemzeti értékeket teszed előre: család, egyház, hagyomány."
+      },
+      {
+        "id": "C",
+        "label": "A népi-nemzeti hagyományt állítod előre: falu, földművesek, vidék."
+      },
+      {
+        "id": "D",
+        "label": "Nemzeti-liberális, városi programmal versenyzel az SZDSZ szavazóiért."
+      }
+    ]
+  },
+  {
+    "id": "jelszo",
+    "title": "Kampányarc, jelszó",
+    "question": "A plakátok nyomdába mennek. A kampánystáb négy irányt javasol: kiszámíthatóság, nemzeti színek, leszámolás a régi renddel, vagy a gyors változás. Melyik kerül a plakátokra?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "„Nyugodt erő”: a plakátokon Antall és a kormányzásra kész csapat."
+      },
+      {
+        "id": "B",
+        "label": "Nemzeti színekre és történelmi jelképekre épülő plakátsorozatot rendelsz."
+      },
+      {
+        "id": "C",
+        "label": "A régi rend arcait mutató, búcsúztató plakátokat választasz."
+      },
+      {
+        "id": "D",
+        "label": "A változás sebességét hirdeted, sürgető, fiatalos plakátokkal."
+      }
+    ]
+  },
+  {
     "id": "atmenet",
     "title": "A rendszerváltás lezárása",
     "question": "Az MDF aláírta a kerekasztal-megállapodást, az SZDSZ és a Fidesz nem. Az ország köztársaság, a választás időpontja kitűzve. Az SZDSZ szerint a rendszerváltás csak félig történt meg, a régi apparátus a helyén maradt. Mit mondasz az átmenetről?",
@@ -65,29 +111,6 @@
       {
         "id": "D",
         "label": "Az MSZP vezetőinek múltját állítod a kampány középpontjába."
-      }
-    ]
-  },
-  {
-    "id": "partidentitas",
-    "title": "Pártidentitás",
-    "question": "Az MDF a lakiteleki találkozóból nőtt ki, és ma népi-nemzeti, kereszténydemokrata és nemzeti-liberális tagjai is vannak. A programírásnál mindegyik irányzat a saját hangsúlyait kéri. Mi kerüljön előre?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Széles programot írsz: mindhárom irányzat kap egy fejezetet, a szöveg a középhez szól."
-      },
-      {
-        "id": "B",
-        "label": "A keresztény-nemzeti értékeket teszed előre: család, egyház, hagyomány."
-      },
-      {
-        "id": "C",
-        "label": "A népi-nemzeti hagyományt állítod előre: falu, földművesek, vidék."
-      },
-      {
-        "id": "D",
-        "label": "Nemzeti-liberális, városi programmal versenyzel az SZDSZ szavazóiért."
       }
     ]
   },
@@ -138,29 +161,6 @@
     ]
   },
   {
-    "id": "jelszo",
-    "title": "Kampányarc, jelszó",
-    "question": "A plakátok nyomdába mennek. A kampánystáb négy irányt javasol: kiszámíthatóság, nemzeti színek, leszámolás a régi renddel, vagy a gyors változás. Melyik kerül a plakátokra?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "„Nyugodt erő”: a plakátokon Antall és a kormányzásra kész csapat."
-      },
-      {
-        "id": "B",
-        "label": "Nemzeti színekre és történelmi jelképekre épülő plakátsorozatot rendelsz."
-      },
-      {
-        "id": "C",
-        "label": "A régi rend arcait mutató, búcsúztató plakátokat választasz."
-      },
-      {
-        "id": "D",
-        "label": "A változás sebességét hirdeted, sürgető, fiatalos plakátokkal."
-      }
-    ]
-  },
-  {
     "id": "televizio",
     "title": "Televízió, ismertség",
     "question": "A pártok ingyenes műsoridőt kapnak a Magyar Televízióban. Antallt kevesen ismerik, az SZDSZ fiatal szónokai otthonosan mozognak a képernyőn. Mire használod a műsoridőt?",
@@ -187,6 +187,20 @@
     "id": "jeloltallitas",
     "title": "Jelöltállítás",
     "question": "Március elejéig minden egyéni körzetben ajánlószelvényeket kell gyűjteni a jelölteknek. Kiket indítasz a 176 körzetben?",
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "polgari_blokk"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "nagykoalicio"
+          }
+        ]
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -210,6 +224,20 @@
     "id": "helyi_szervezetek",
     "title": "Helyi szervezetek",
     "question": "Az MDF-nek sok helyen működik helyi csoportja, gyakran erősebb, mint bármelyik másik új pártnak. A helyi vezetők szabad kezet kérnek a kampányban. Mennyit adsz?",
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "polgari_blokk"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "nagykoalicio"
+          }
+        ]
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -226,6 +254,118 @@
       {
         "id": "D",
         "label": "A helyi aktivistákat a nagyvárosokba vezényled, ahol az SZDSZ a legerősebb."
+      }
+    ]
+  },
+  {
+    "id": "polgari_korzetek",
+    "title": "Polgári blokk: körzetek",
+    "question": "Megállapodtál a kisgazdákkal és a KDNP-vel, hogy együtt készültök a kormányzásra. Március elejéig minden körzetben le kell adni a jelöltek ajánlószelvényeit. Hogyan osztjátok el a körzeteket?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "polgari_blokk"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Ahol a kisgazdák erősek, nem állítasz jelöltet, cserébe ők máshol lépnek hátrébb."
+      },
+      {
+        "id": "B",
+        "label": "Mindenhol saját jelöltet állítasz, de a második fordulós visszalépéseket már most rögzítitek."
+      },
+      {
+        "id": "C",
+        "label": "Mindenhol saját jelöltet állítasz, a visszalépésekről az első forduló után beszéltek."
+      },
+      {
+        "id": "D",
+        "label": "Csak a KDNP-vel egyezel meg, a kisgazdák földprogramjától távol tartod magad."
+      }
+    ]
+  },
+  {
+    "id": "polgari_nagygyules",
+    "title": "Közös nagygyűlés",
+    "question": "Vörös Vince és Keresztes Sándor közös nagygyűlést javasol: a három párt vezetője egy színpadon. Az MDF városi szavazói közül sokan idegenkednek a kisgazdák földprogramjától. Mit felelsz?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "polgari_blokk"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Elmész, és a polgári kormány közös programjáról beszélsz."
+      },
+      {
+        "id": "B",
+        "label": "Elmész, de csak a kommunizmus utáni újjáépítésről beszélsz, a földről nem."
+      },
+      {
+        "id": "C",
+        "label": "Kónya Imrét küldöd magad helyett."
+      },
+      {
+        "id": "D",
+        "label": "Lemondod: a hajráig mindhárom párt külön kampányol."
+      }
+    ]
+  },
+  {
+    "id": "paktum_bejelentes",
+    "title": "Az antikommunista paktum",
+    "question": "Antall József és Kis János megegyezett: az MDF és az SZDSZ közösen lép fel az MSZP ellen. A két párt eddig egymást támadta a kampányban. Hogyan hozod nyilvánosságra?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nagykoalicio"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös sajtótájékoztatón Kis Jánossal együtt követelitek az állambiztonsági akták megnyitását."
+      },
+      {
+        "id": "B",
+        "label": "Közös nyilatkozatban rögzítitek, hogy a második fordulóban egyik párt sem segít MSZP-s jelöltet."
+      },
+      {
+        "id": "C",
+        "label": "Csak annyit mondasz, hogy a választás után minden demokratikus párttal tárgyalsz."
+      },
+      {
+        "id": "D",
+        "label": "A megállapodást a párt vezetésén belül tartod, a tagság csak később tud róla."
+      }
+    ]
+  },
+  {
+    "id": "paktum_tagsag",
+    "title": "Árulást kiáltanak",
+    "question": "A paktum híre után vidéki MDF-szervezetek tiltakoznak, a Magyar Fórum szerint az MDF a liberálisoknak adta el a rendszerváltást. Csurka István nyilvános magyarázatot követel. Mit teszel?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nagykoalicio"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Végigjárod a megyei szervezeteket, és személyesen magyarázod el a paktumot."
+      },
+      {
+        "id": "B",
+        "label": "Nyilvánosan rendre utasítod Csurkát: a párt politikáját az elnökség határozza meg."
+      },
+      {
+        "id": "C",
+        "label": "Engedsz: kijelented, hogy a paktum csak a második fordulós visszalépésekről szól."
+      },
+      {
+        "id": "D",
+        "label": "Nem válaszolsz, a kampányt a gazdaságról folytatod."
       }
     ]
   },
@@ -348,6 +488,7 @@
     "id": "eredmeny_utan",
     "title": "Az első forduló után",
     "question": "Lezárult az első forduló. Csak néhány körzetben dőlt el a mandátum, a többiben április 8-án újra szavaznak. A második fordulóban a részvétel várhatóan jóval alacsonyabb lesz. Mit üzensz másnap?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -365,13 +506,19 @@
         "id": "D",
         "label": "Visszavonulsz a nyilvánosságtól, a pártközpontban a körzeti számokat elemzed."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "eldurvulo_kampany",
     "title": "Eldurvuló kampány",
     "question": "A Magyar Fórum közölte az „Apák és fiúk” című írást, amely SZDSZ-es vezetőket és családi hátterüket támadja. Az SZDSZ szerint az írás uszító, és az MDF elnökétől várja a választ. Mit teszel?",
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "nagykoalicio"
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -389,29 +536,28 @@
         "id": "D",
         "label": "Visszatámadsz: az SZDSZ kampányának durva hangjait gyűjted össze és teszed közzé."
       }
-    ],
-    "round": 2,
-    "visibleIf": {
-      "not": {
-        "and": [
-          {
-            "type": "focus-selected",
-            "focusId": "nagykoalicio"
-          },
-          {
-            "not": {
-              "type": "event-triggered",
-              "eventId": "csurka_kivalik"
-            }
-          }
-        ]
-      }
-    }
+    ]
   },
   {
     "id": "szdsz_ultimatum",
     "title": "Az SZDSZ ultimátuma",
-    "question": "Megjelent az „Apák és fiúk”. Az SZDSZ vezetői szerint az írás uszító, és amíg Csurka István az MDF-ben marad, kilépnek a közös alkuból. Nélkülük nincs kivel kormányt alakítanod, a kisgazdák és a KDNP már elfordultak tőled. Mit teszel?",
+    "question": "Megjelent az „Apák és fiúk”. Az SZDSZ vezetői szerint az írás uszító, és amíg Csurka István az MDF-ben marad, kilépnek a közös alkuból. Nélkülük nincs kivel kormányt alakítanod, a kisgazdákkal és a KDNP-vel megromlott a viszonyod. Mit teszel?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "and": [
+        {
+          "type": "focus-selected",
+          "focusId": "nagykoalicio"
+        },
+        {
+          "not": {
+            "type": "event-triggered",
+            "eventId": "csurka_kivalik"
+          }
+        }
+      ]
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -429,7 +575,12 @@
         "id": "D",
         "label": "Időt kérsz: Csurka sorsáról a választás után dönt a párt."
       }
-    ],
+    ]
+  },
+  {
+    "id": "apak_kivalt",
+    "title": "Apák és fiúk",
+    "question": "A Magyar Fórum közli az „Apák és fiúk” című írást, amely SZDSZ-es vezetőket és családi hátterüket támadja. A lapot Csurka István szerkeszti, aki már a saját pártját vezeti. Az SZDSZ azt kérdezi, mit mond erről a paktum másik fele.",
     "round": 2,
     "gameModes": ["strategic"],
     "visibleIf": {
@@ -439,18 +590,41 @@
           "focusId": "nagykoalicio"
         },
         {
-          "not": {
-            "type": "event-triggered",
-            "eventId": "csurka_kivalik"
-          }
+          "type": "event-triggered",
+          "eventId": "csurka_kivalik"
         }
       ]
-    }
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Elítéled az írást, és kimondod, hogy az uszításnak nincs helye a közéletben."
+      },
+      {
+        "id": "B",
+        "label": "Azt mondod, Csurka már nem az MDF tagja, az ő lapjáért nem felelsz."
+      },
+      {
+        "id": "C",
+        "label": "A sajtószabadságra hivatkozol, és visszautasítod az SZDSZ számonkérését."
+      },
+      {
+        "id": "D",
+        "label": "Kis Jánossal közös nyilatkozatot adtok ki az uszítás ellen."
+      }
+    ]
   },
   {
     "id": "szovetsegesek",
     "title": "Szövetségesek",
     "question": "A kisgazdák a földek visszaadását, a KDNP az egyházi iskolák ügyét kéri a közös kormányzás feltételéül. Mindkét párt a második fordulós együttműködéshez köti a választ. Mit ígérsz?",
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "nagykoalicio"
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -468,13 +642,42 @@
         "id": "D",
         "label": "Egyik feltételt sem fogadod el: az MDF egyedül is nyerhet."
       }
-    ],
-    "round": 2
+    ]
+  },
+  {
+    "id": "paktum_szovetsegesek",
+    "title": "A kisgazda szavazók",
+    "question": "A paktum után a kisgazdák és a KDNP szakítottak veled, de sok vidéki körzetben a második fordulóban az ő szavazóik döntenek. Mit ígérsz nekik?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nagykoalicio"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kárpótlást ígérsz az elvett földekért, és az egyházi iskolák visszaadását."
+      },
+      {
+        "id": "B",
+        "label": "A pártok helyett közvetlenül a szavazóikat szólítod meg a falusi gyűléseken."
+      },
+      {
+        "id": "C",
+        "label": "Csak a KDNP-nek teszel ígéretet, a földkérdést nyitva hagyod."
+      },
+      {
+        "id": "D",
+        "label": "Az SZDSZ-szel közösen kéritek a kisgazda szavazók támogatását."
+      }
+    ]
   },
   {
     "id": "visszalepesek",
     "title": "Visszalépések",
     "question": "Az alku lezárult: egyes körzetekben a partner jelöltje maradt versenyben, máshol a tiéd. Néhány helyi MDF-szervezet nem akar a kisgazda jelöltre buzdítani. Hogyan viszed végig a megállapodást?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -492,13 +695,251 @@
         "id": "D",
         "label": "Ahol a helyi MDF-es erős, a megállapodás ellenére is kampányolhat."
       }
-    ],
-    "round": 2
+    ]
+  },
+  {
+    "id": "jobbkozep_jeloltek",
+    "title": "Közös jelöltek",
+    "question": "Megvannak a visszalépések. A szoros körzetekben most az a kérdés, hogyan álljon a három párt egy jelölt mögé. Mit javasolsz?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "jobbkozep_kormany"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös plakátokon mutatjátok be a polgári jelölteket, a három párt jelével."
+      },
+      {
+        "id": "B",
+        "label": "A visszalépett kisgazda és KDNP-s jelöltekkel együtt kampányolsz a körzetekben."
+      },
+      {
+        "id": "C",
+        "label": "Mindhárom párt a saját kampányát folytatja, csak a szavazólapon segítitek egymást."
+      },
+      {
+        "id": "D",
+        "label": "Csak ott kéred a partnerek támogatását, ahol MDF-es jelölt maradt versenyben."
+      }
+    ]
+  },
+  {
+    "id": "jobbkozep_miniszterek",
+    "title": "A polgári kormány",
+    "question": "Az újságírók azt kérdezik, kik lesznek a polgári kormány miniszterei. A kisgazdák a földművelésügyi, a KDNP a népjóléti tárcát szeretné. Mit mondasz?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "jobbkozep_kormany"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Bejelented, hogy a koalíciós partnerek is kapnak minisztériumot, nevek nélkül."
+      },
+      {
+        "id": "B",
+        "label": "Megnevezed a leendő minisztereket, köztük kisgazda és KDNP-s politikusokat."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondod, a posztokról a választás után tárgyaltok."
+      },
+      {
+        "id": "D",
+        "label": "Kijelented, hogy a kulcstárcák az MDF-é maradnak."
+      }
+    ]
+  },
+  {
+    "id": "csurka_korut",
+    "title": "Csurka vidéki körútja",
+    "question": "Csurka István vállalta, hogy a hajrában ő járja a vidéki nagygyűléseket. A stáb azt kérdezi, hova menjen.",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nemzeti_egyseg"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az alföldi és dunántúli falvakba, ahol az első fordulóban sokan otthon maradtak."
+      },
+      {
+        "id": "B",
+        "label": "A megyeszékhelyekre, a legnagyobb terekre."
+      },
+      {
+        "id": "C",
+        "label": "A határ menti városokba, ahol Marosvásárhely óta a határon túliak ügye a fő téma."
+      },
+      {
+        "id": "D",
+        "label": "Csak a rádióban szólal meg, a gyűlésekre más szónokok mennek."
+      }
+    ]
+  },
+  {
+    "id": "csurka_hangja",
+    "title": "Két hang",
+    "question": "Csurka nagygyűlésein keményebb a hang, mint Antall városi beszédeiben. A nyugati tudósítók és az SZDSZ is idézik. Hogyan tartod egyben a kampányt?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nemzeti_egyseg"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös szónoki tervet adsz ki: Csurka a falvakban, te a városokban beszélsz ugyanarról."
+      },
+      {
+        "id": "B",
+        "label": "Csurka beszédeit a Magyar Fórumban is közlitek, hogy az egész tábor hallja."
+      },
+      {
+        "id": "C",
+        "label": "Előre átnézed Csurka beszédeit."
+      },
+      {
+        "id": "D",
+        "label": "Nem foglalkozol vele: a te kampányod a tiéd, az övé az övé."
+      }
+    ]
+  },
+  {
+    "id": "kozos_program_tartalom",
+    "title": "A közös program",
+    "question": "Az MDF és az SZDSZ szakértői közös kormányprogramon dolgoznak. Mi kerüljön az első fejezetbe?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "kozos_program"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az állambiztonsági akták megnyitása és a régi vezetők felelőssége."
+      },
+      {
+        "id": "B",
+        "label": "A kétharmados törvények: alkotmány, önkormányzatok, sajtószabadság."
+      },
+      {
+        "id": "C",
+        "label": "A privatizáció és a gazdasági átalakítás menetrendje."
+      },
+      {
+        "id": "D",
+        "label": "Csak elveket rögzítetek, konkrét vállalás nélkül."
+      }
+    ]
+  },
+  {
+    "id": "kozos_program_bemutatas",
+    "title": "A program bemutatása",
+    "question": "Kész a közös program. Hogyan mutatjátok be a választóknak?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "kozos_program"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kis Jánossal együtt álltok a kamerák elé."
+      },
+      {
+        "id": "B",
+        "label": "Közös szórólap kerül minden postaládába."
+      },
+      {
+        "id": "C",
+        "label": "A két párt külön mutatja be, a saját hangsúlyaival."
+      },
+      {
+        "id": "D",
+        "label": "Csak a választás után hozzátok nyilvánosságra."
+      }
+    ]
+  },
+  {
+    "id": "nyitott_ajto_kisgazdak",
+    "title": "Visszaút a kisgazdákhoz",
+    "question": "A paktum óta a kisgazdák és a KDNP hidegen fogadnak, pedig a második fordulóban sok vidéki körzetben az ő szavazóik döntenek. Mit üzensz nekik?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nyitott_ajto"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Levélben ajánlasz tárgyalást Vörös Vincének és Keresztes Sándornak a választás utánra."
+      },
+      {
+        "id": "B",
+        "label": "A falusi gyűléseken a földkérdést és az egyházi iskolák ügyét is szóba hozod."
+      },
+      {
+        "id": "C",
+        "label": "Semmit: a paktum ügyében nem hátrálsz."
+      },
+      {
+        "id": "D",
+        "label": "Nyilvánosan elismered, hogy a paktummal megbántottad őket."
+      }
+    ]
+  },
+  {
+    "id": "nyitott_ajto_szdsz",
+    "title": "Válasz az SZDSZ-nek",
+    "question": "Az SZDSZ azt kérdezi, mi lesz a paktummal, ha a kisgazdák felé is nyitva hagyod a kaput. Mit felelsz?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nyitott_ajto"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Azt mondod, a paktum az MSZP ellen szólt, a kormányról a választók döntenek."
+      },
+      {
+        "id": "B",
+        "label": "Megerősíted, hogy először az SZDSZ-szel tárgyalsz."
+      },
+      {
+        "id": "C",
+        "label": "Kijelented, hogy a paktum a második fordulóval lejár."
+      },
+      {
+        "id": "D",
+        "label": "Nem válaszolsz."
+      }
+    ]
   },
   {
     "id": "egyuttmukodes_hatarai",
     "title": "Az együttműködés határai",
     "question": "A sajtó azt kérdezi: lesz-e nagykoalíció az MDF és az SZDSZ között, ha egyik sem szerez többséget? A kisgazdák és a KDNP is figyelik a választ. Mit mondasz?",
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "nagykoalicio"
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -516,13 +957,43 @@
         "id": "D",
         "label": "Nyilvánosan nagykoalíciót ajánlasz az SZDSZ-nek."
       }
-    ],
-    "round": 2
+    ]
+  },
+  {
+    "id": "paktum_hatarai",
+    "title": "Meddig tart a paktum?",
+    "question": "Az újságírók azt kérdezik: mi lesz a paktummal a választás után? Kormányoz-e együtt az MDF és az SZDSZ?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nagykoalicio"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod: közös kormányt akartok, a kétharmados törvényeket együtt hozzátok meg."
+      },
+      {
+        "id": "B",
+        "label": "Azt mondod, a paktum a régi rendszer lebontásáról szól, a kormányról a választás után döntetek."
+      },
+      {
+        "id": "C",
+        "label": "Kijelented, hogy a paktum a második fordulóval lejár."
+      },
+      {
+        "id": "D",
+        "label": "Az MDF vezette kormányba hívod az SZDSZ-t, Antall miniszterelnökségével."
+      }
+    ]
   },
   {
     "id": "tabor_egyben",
     "title": "A tábor egyben tartása",
     "question": "A párt keményebb hangjai szerint túl engedékeny vagy az SZDSZ-szel szemben, a mérsékeltek szerint a Magyar Fórum ügye ártott. Hogyan tartod egyben a tábort?",
+    "round": 2,
+    "gameModes": ["classic"],
     "possibleAnswers": [
       {
         "id": "A",
@@ -540,13 +1011,13 @@
         "id": "D",
         "label": "Nem foglalkozol vele, a vitát a választás utánra halasztod."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "tevevita",
     "title": "Antall–Kis vita",
     "question": "A második forduló előtt Antall József és Kis János a televízióban vitázik. A nézők Európáról, az elszegényedés veszélyéről és arról kérdeznek, milyen erős legyen a kormány. Mire építed a vitát?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -564,13 +1035,14 @@
         "id": "D",
         "label": "Az SZDSZ vezetőinek múltjáról teszel fel személyes kérdéseket Kis Jánosnak."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "reszvetel",
     "title": "Utolsó napok, részvétel",
     "question": "A második fordulóban sokan otthon maradhatnak, mert úgy érzik, az első már mindent eldöntött. Hogyan mozgósítod újra a szavazóidat?",
+    "round": 2,
+    "gameModes": ["classic"],
     "possibleAnswers": [
       {
         "id": "A",
@@ -588,13 +1060,13 @@
         "id": "D",
         "label": "A biztos győzelem hangulatát erősíted."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "valasztas_napja",
     "title": "A választás napja",
     "question": "Április 8., a második forduló napja. A szavazás napján már kevés múlik rajtad, de a nyilatkozatok és az esti beszéd igen. Hogyan töltöd a napot?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -612,7 +1084,6 @@
         "id": "D",
         "label": "Csendben vársz, az esti beszédet a kormányzásról és a megbékélésről írod."
       }
-    ],
-    "round": 2
+    ]
   }
 ]

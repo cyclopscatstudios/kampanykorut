@@ -3574,18 +3574,13 @@
               "or": [
                 {
                   "type": "answer-selected",
-                  "questionId": "jelszo",
-                  "answerId": "A"
-                },
-                {
-                  "type": "answer-selected",
                   "questionId": "partidentitas",
                   "answerId": "D"
                 },
                 {
                   "type": "answer-selected",
-                  "questionId": "gazdasag",
-                  "answerId": "D"
+                  "questionId": "jelszo",
+                  "answerId": "A"
                 }
               ]
             }
@@ -3595,8 +3590,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 1.2,
-              "mdf": -0.8
+              "szdsz": 1.02,
+              "mdf": -0.68
             }
           }
         ]
@@ -3620,17 +3615,12 @@
               "or": [
                 {
                   "type": "answer-selected",
-                  "questionId": "jelszo",
+                  "questionId": "partidentitas",
                   "answerId": "B"
                 },
                 {
                   "type": "answer-selected",
-                  "questionId": "duna_gate",
-                  "answerId": "C"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "atmenet",
+                  "questionId": "jelszo",
                   "answerId": "B"
                 }
               ]
@@ -3641,8 +3631,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 1.2,
-              "mdf": -0.8
+              "szdsz": 1.02,
+              "mdf": -0.68
             }
           }
         ]
@@ -3666,18 +3656,13 @@
               "or": [
                 {
                   "type": "answer-selected",
-                  "questionId": "jeloltek_multja",
+                  "questionId": "atmenet",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "allambiztonsag",
                   "answerId": "A"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "kis_igazsagtetel",
-                  "answerId": "C"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "tolgyessy_kerekasztal",
-                  "answerId": "C"
                 }
               ]
             }
@@ -3687,8 +3672,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 1.2,
-              "mdf": -0.8
+              "szdsz": 1.02,
+              "mdf": -0.68
             }
           }
         ]
@@ -3712,23 +3697,22 @@
               "or": [
                 {
                   "type": "answer-selected",
-                  "questionId": "jeloltek_multja",
-                  "answerId": "B"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "jeloltek_multja",
+                  "questionId": "atmenet",
                   "answerId": "C"
                 },
                 {
-                  "type": "answer-selected",
-                  "questionId": "kis_igazsagtetel",
-                  "answerId": "A"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "tolgyessy_alkotmany",
-                  "answerId": "C"
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "allambiztonsag",
+                      "answerId": "C"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "allambiztonsag",
+                      "answerId": "D"
+                    }
+                  ]
                 }
               ]
             }
@@ -3738,8 +3722,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 1.2,
-              "mdf": -0.8
+              "szdsz": 1.02,
+              "mdf": -0.68
             }
           }
         ]
@@ -3762,24 +3746,32 @@
             {
               "or": [
                 {
-                  "type": "answer-selected",
-                  "questionId": "kozos_program",
-                  "answerId": "A"
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "liberalis_jeloltek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "liberalis_jeloltek",
+                      "answerId": "B"
+                    }
+                  ]
                 },
                 {
-                  "type": "answer-selected",
-                  "questionId": "masodik_fordulo_terv",
-                  "answerId": "B"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "fidesz_kiszolas",
-                  "answerId": "A"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "visszalepesek",
-                  "answerId": "A"
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "liberalis_kampany",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "liberalis_kampany",
+                      "answerId": "B"
+                    }
+                  ]
                 }
               ]
             }
@@ -3789,9 +3781,9 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 2.0,
-              "fidesz": 1.0,
-              "mdf": -1.5
+              "szdsz": 1.7,
+              "fidesz": 0.85,
+              "mdf": -1.27
             }
           }
         ]
@@ -3814,14 +3806,32 @@
             {
               "or": [
                 {
-                  "type": "answer-selected",
-                  "questionId": "szovetsegesek",
-                  "answerId": "A"
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "hid_targyalas",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "hid_targyalas",
+                      "answerId": "B"
+                    }
+                  ]
                 },
                 {
-                  "type": "answer-selected",
-                  "questionId": "szovetsegesek",
-                  "answerId": "B"
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "hid_videk",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "hid_videk",
+                      "answerId": "B"
+                    }
+                  ]
                 }
               ]
             }
@@ -3831,9 +3841,9 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 0.8,
-              "fkgp": 0.8,
-              "mdf": -0.6
+              "szdsz": 0.68,
+              "fkgp": 0.68,
+              "mdf": -0.51
             }
           }
         ]
@@ -3857,18 +3867,36 @@
               "or": [
                 {
                   "type": "answer-selected",
-                  "questionId": "tolgyessy_arnyekkormany",
-                  "answerId": "A"
-                },
-                {
-                  "type": "answer-selected",
-                  "questionId": "tolgyessy_arnyekkormany",
-                  "answerId": "B"
-                },
-                {
-                  "type": "answer-selected",
                   "questionId": "kis_elvek",
                   "answerId": "B"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "tolgyessy_arnyekkormany",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "tolgyessy_arnyekkormany",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "arnyekkormany_program",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "arnyekkormany_program",
+                      "answerId": "B"
+                    }
+                  ]
                 }
               ]
             }
@@ -3878,8 +3906,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 0.4,
-              "mdf": -0.1
+              "szdsz": 0.34,
+              "mdf": -0.09
             }
           }
         ]
@@ -3900,9 +3928,36 @@
               "focusId": "videki_korut"
             },
             {
-              "type": "answer-selected",
-              "questionId": "reszvetel",
-              "answerId": "B"
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "videki_utvonal",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "videki_utvonal",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "videki_forumok",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "videki_forumok",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -3910,9 +3965,631 @@
           {
             "type": "uniform-swing",
             "params": {
-              "szdsz": 0.4,
-              "mdf": -0.1
+              "szdsz": 0.34,
+              "mdf": -0.09
             }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_jeloltek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_jeloltek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_jeloltek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Közös jelölteket állítottatok."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_jeloltek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_jeloltek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_jeloltek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Az egyetemi városokat nekik adtad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_jeloltek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_jeloltek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_jeloltek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "Nem adtál nekik körzetet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_jeloltek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_jeloltek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_jeloltek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -2,
+            "description": "Kistestvérként kezelted őket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_kampany_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_kampany A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_kampany",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Felváltva beszéltek a közös fórumokon."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_kampany_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_kampany B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_kampany",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "Közös aktivistahálózat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_kampany_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_kampany C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_kampany",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "Vendégként hívtad meg őket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_liberalis_kampany_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: liberalis_kampany D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "liberalis_kampany",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": -1,
+            "description": "Külön kampányoltok."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_targyalas_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_targyalas A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_targyalas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Elismerted a földkérdést."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_targyalas_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_targyalas B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_targyalas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Közös fórumokat ajánlottál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A falusi fórumokon is ott vagy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_targyalas_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_targyalas C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_targyalas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A Fideszt is magaddal vitted."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fidesz",
+            "steps": 1,
+            "description": "A Fideszt is bevontad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_videk_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_videk A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_videk",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Elfogadtad a körzetcserét."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_videk_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_videk B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_videk",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Helyi jelölteket állítottál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_videk_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_videk C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_videk",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "Budapestieket küldtél vidékre."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák szerint nem érted a falut."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_hid_videk_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: hid_videk D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hid_videk",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "Vidéken nincsenek jelöltjeid."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_arnyekkormany_program_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: arnyekkormany_program A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "arnyekkormany_program",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Konkrét gazdasági programot mutattál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_arnyekkormany_program_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: arnyekkormany_program B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "arnyekkormany_program",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": 1,
+            "description": "Az új jogállam programját mutattad be."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_arnyekkormany_program_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: arnyekkormany_program C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "arnyekkormany_program",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp_szavazok",
+            "steps": -1,
+            "description": "A reformerek szerint bosszút ígérsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_arnyekkormany_program_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: arnyekkormany_program D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "arnyekkormany_program",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "tekintely",
+            "steps": -1,
+            "description": "Nem mutattál programot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_utvonal_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_utvonal A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_utvonal",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A szoros vidéki körzetekben kampányolsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_utvonal_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_utvonal B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_utvonal",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Az Alföldet járod."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A kisgazdák is meghallgatnak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_utvonal_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_utvonal D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_utvonal",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "Visszamentél Budapestre."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_forumok_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_forumok A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_forumok",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "Tulajdont ígértél a téesztagoknak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_forumok_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_forumok B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_forumok",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": 1,
+            "description": "A helyi jelöltek beszéltek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_forumok_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_forumok C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_forumok",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "Budapesti beszédet tartottál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_videki_forumok_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: videki_forumok D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "videki_forumok",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "videk",
+            "steps": -1,
+            "description": "A számok elriasztották a hallgatóságot."
           }
         ]
       }

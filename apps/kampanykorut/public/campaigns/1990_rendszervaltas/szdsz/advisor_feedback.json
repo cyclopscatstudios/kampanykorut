@@ -21,6 +21,48 @@
     ]
   },
   {
+    "questionId": "partidentitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a mi örökségünk a szamizdatból. Hiteles, de nem mindenkit érint közvetlenül."
+      },
+      {
+        "answerId": "B",
+        "text": "Erős, egyértelmű üzenet. Az antikommunista szavazó nálunk van, a bizonytalan viszont tart tőlünk."
+      },
+      {
+        "answerId": "C",
+        "text": "A fiatal városi szavazók ezt akarják hallani. A falu kevésbé."
+      },
+      {
+        "answerId": "D",
+        "text": "Megnyugtató. Csak vigyázzunk, hogy ne tűnjünk okoskodónak."
+      }
+    ]
+  },
+  {
+    "questionId": "jelszo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez az, ami megnyugtatja a bizonytalanokat: tudjuk, mit csinálunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Lendületes, harcos üzenet. A mi táborunk imádni fogja."
+      },
+      {
+        "answerId": "C",
+        "text": "Szép és igaz, de mindenki ezt mondja."
+      },
+      {
+        "answerId": "D",
+        "text": "Ez sokaknak szól, de nem különböztet meg minket a többiektől."
+      }
+    ]
+  },
+  {
     "questionId": "atmenet",
     "answers": [
       {
@@ -59,27 +101,6 @@
       {
         "answerId": "D",
         "text": "Sokan nem ezt várják tőlünk. A Duna-gate után ez visszalépésnek tűnhet."
-      }
-    ]
-  },
-  {
-    "questionId": "partidentitas",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "Ez a mi örökségünk a szamizdatból. Hiteles, de nem mindenkit érint közvetlenül."
-      },
-      {
-        "answerId": "B",
-        "text": "Erős, egyértelmű üzenet. Az antikommunista szavazó nálunk van, a bizonytalan viszont tart tőlünk."
-      },
-      {
-        "answerId": "C",
-        "text": "A fiatal városi szavazók ezt akarják hallani. A falu kevésbé."
-      },
-      {
-        "answerId": "D",
-        "text": "Megnyugtató. Csak vigyázzunk, hogy ne tűnjünk okoskodónak."
       }
     ]
   },
@@ -143,27 +164,6 @@
       {
         "answerId": "D",
         "text": "Ez a mi erősségünk. Egy dolgunk van: érthetően elmondani."
-      }
-    ]
-  },
-  {
-    "questionId": "jelszo",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "Ez az, ami megnyugtatja a bizonytalanokat: tudjuk, mit csinálunk."
-      },
-      {
-        "answerId": "B",
-        "text": "Lendületes, harcos üzenet. A mi táborunk imádni fogja."
-      },
-      {
-        "answerId": "C",
-        "text": "Szép és igaz, de mindenki ezt mondja."
-      },
-      {
-        "answerId": "D",
-        "text": "Ez sokaknak szól, de nem különböztet meg minket a többiektől."
       }
     ]
   },
@@ -248,6 +248,90 @@
       {
         "answerId": "D",
         "text": "Jó ötlet. Ahol a szakértő elmagyarázza, ott kevésbé félnek tőlünk."
+      }
+    ]
+  },
+  {
+    "questionId": "liberalis_jeloltek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Kevesebb szavazat vész el a gyenge körzetekben. A Fidesz komolyan vette az ajánlatot."
+      },
+      {
+        "answerId": "B",
+        "text": "Jó munkamegosztás: ők a diákokat, mi a többieket érjük el."
+      },
+      {
+        "answerId": "C",
+        "text": "Több jelölt, több szavazat az első fordulóban. A Fidesz ezt riválisként fogja fel."
+      },
+      {
+        "answerId": "D",
+        "text": "Orbán Viktor ezt nem fogja elfelejteni. A Fidesz nem kistestvér akar lenni."
+      }
+    ]
+  },
+  {
+    "questionId": "liberalis_kampany",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A fiatalok szeretik. A két párt egy csapatnak látszik."
+      },
+      {
+        "answerId": "B",
+        "text": "Megvan a közös munka, és a Fidesz is megtartja az arcát."
+      },
+      {
+        "answerId": "C",
+        "text": "A mi gyűléseink lettek nagyobbak, a Fidesz vendég maradt."
+      },
+      {
+        "answerId": "D",
+        "text": "A liberális blokk így egyelőre csak egy szó."
+      }
+    ]
+  },
+  {
+    "questionId": "hid_targyalas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az első lépés megvan. A kisgazdák ezt nem várták egy városi párttól."
+      },
+      {
+        "answerId": "B",
+        "text": "Így a falvakban is megjelenünk, és nem csak budapestiként."
+      },
+      {
+        "answerId": "C",
+        "text": "A kisgazdák a fiatalokban a gúnyolódókat látják. A tárgyalás hűvös maradt."
+      },
+      {
+        "answerId": "D",
+        "text": "Gyakorlatias, de a kisgazdák többet vártak egy szövetségestől."
+      }
+    ]
+  },
+  {
+    "questionId": "hid_videk",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Kevesebb körzet, de biztosabb szövetséges. Vidéken ez számít."
+      },
+      {
+        "answerId": "B",
+        "text": "Saját jelöltek, de előre rögzített együttműködés. Jó egyensúly."
+      },
+      {
+        "answerId": "C",
+        "text": "Ismert nevek, de a falvakban idegennek számítanak."
+      },
+      {
+        "answerId": "D",
+        "text": "Megspóroltuk a pénzt, de a falusi körzeteket feladtuk."
       }
     ]
   },
@@ -483,27 +567,6 @@
     ]
   },
   {
-    "questionId": "visszalepesek",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "Igazságos és érthető. Így a Fidesz is bízhat bennünk."
-      },
-      {
-        "answerId": "B",
-        "text": "Sok körzetet nyerhetünk, de a Fidesz nem szereti, ha kistestvérként bánunk vele."
-      },
-      {
-        "answerId": "C",
-        "text": "Új partner, új körzetek. A Fidesz figyeli, kivel tárgyalunk."
-      },
-      {
-        "answerId": "D",
-        "text": "Büszke, de magányos döntés. A második fordulót szövetségesek nélkül nehéz megnyerni."
-      }
-    ]
-  },
-  {
     "questionId": "kis_elvek",
     "answers": [
       {
@@ -542,6 +605,90 @@
       {
         "answerId": "D",
         "text": "A partnereknek tetszik, a választónak kevésbé."
+      }
+    ]
+  },
+  {
+    "questionId": "arnyekkormany_program",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A közgazdászaink ebben a legerősebbek. Kormányképesnek látszunk."
+      },
+      {
+        "answerId": "B",
+        "text": "A jogállam a mi terepünk. A városi szavazók értik."
+      },
+      {
+        "answerId": "C",
+        "text": "Hű a kampányunkhoz, de nem kormányprogram."
+      },
+      {
+        "answerId": "D",
+        "text": "Így az árnyékkormány csak névsor marad."
+      }
+    ]
+  },
+  {
+    "questionId": "videki_utvonal",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Itt dől el a második forduló. Jó helyen vagyunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Nehéz terep, de a kisgazda szavazók második választása lehetünk."
+      },
+      {
+        "answerId": "C",
+        "text": "Nagy tömeg, de ezek a körzetek már a mieink."
+      },
+      {
+        "answerId": "D",
+        "text": "Biztos szavazók, de a körút így elmaradt."
+      }
+    ]
+  },
+  {
+    "questionId": "videki_forumok",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ezt megértik. A téesztagok nem kisgazdák, de szavaznak."
+      },
+      {
+        "answerId": "B",
+        "text": "A helyi arcok hitelesebbek, mint mi. Jó döntés volt."
+      },
+      {
+        "answerId": "C",
+        "text": "Udvariasan meghallgattak, de nem erre voltak kíváncsiak."
+      },
+      {
+        "answerId": "D",
+        "text": "A teremben sokan a munkahelyüket féltik. A számok ezt nem oszlatták el."
+      }
+    ]
+  },
+  {
+    "questionId": "visszalepesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Igazságos és érthető. Így a Fidesz is bízhat bennünk."
+      },
+      {
+        "answerId": "B",
+        "text": "Sok körzetet nyerhetünk, de a Fidesz nem szereti, ha kistestvérként bánunk vele."
+      },
+      {
+        "answerId": "C",
+        "text": "Új partner, új körzetek. A Fidesz figyeli, kivel tárgyalunk."
+      },
+      {
+        "answerId": "D",
+        "text": "Büszke, de magányos döntés. A második fordulót szövetségesek nélkül nehéz megnyerni."
       }
     ]
   },
