@@ -1844,13 +1844,13 @@
           "and": [
             {
               "type": "turn",
-              "min": 8
+              "min": 8,
+              "max": 8
             },
             {
               "type": "candidate-rank",
               "candidateId": "fidesz",
-              "min": 2,
-              "minGapBehind": 0.02
+              "min": 2
             }
           ]
         },
@@ -1911,7 +1911,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 10
+              "min": 10,
+              "max": 11
             },
             {
               "type": "relation",
@@ -1934,7 +1935,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 10
+              "min": 10,
+              "max": 11
             },
             {
               "type": "relation",
@@ -1969,7 +1971,7 @@
           "and": [
             {
               "type": "turn",
-              "min": 9
+              "min": 12
             },
             {
               "or": [
@@ -2021,36 +2023,7 @@
             "type": "merge-party",
             "partyId": "jobbik_miep",
             "into": "jobbik"
-          }
-        ]
-      }
-    ],
-    "announcement": {
-      "title": "Szétvált a Jobbik–MIÉP",
-      "icon": "scissors",
-      "major": true,
-      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A Jobbik ezentúl önállóan indul, a radikális tábor kettészakad. A sajtó a Fidesz sikeréről ír."
-    }
-  },
-  {
-    "id": "gazdatlan_aktivistak",
-    "label": "Előjel: gazdátlan aktivisták",
-    "once": true,
-    "conditions": [
-      {
-        "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 11
-            },
-            {
-              "type": "event-triggered",
-              "eventId": "miep_kivalas"
-            }
-          ]
-        },
-        "effects": [
+          },
           {
             "type": "shift-relation",
             "relationId": "orbanista_lojalitas",
@@ -2061,9 +2034,10 @@
       }
     ],
     "announcement": {
-      "title": "Szervezet nélkül maradtak",
-      "icon": "person-x",
-      "body": "A szakítás után sok jobbikos és MIÉP-es aktivista nem tudja, kinek gyűjtsön ajánlószelvényt. Borsodban egy volt MIÉP-es szervező azt mondja: „Mi nem a Fideszre várunk, hanem egy vezérre.”"
+      "title": "Szétvált a Jobbik–MIÉP",
+      "icon": "scissors",
+      "major": true,
+      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A Jobbik ezentúl önállóan indul, a radikális tábor kettészakad. Borsodban egy volt MIÉP-es szervező azt mondja: „Mi nem a Fideszre várunk, hanem egy vezérre.”"
     }
   },
   {
@@ -2073,8 +2047,18 @@
     "conditions": [
       {
         "if": {
-          "type": "turn",
-          "min": 12
+          "and": [
+            {
+              "type": "turn",
+              "min": 12
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "miep_kivalas"
+              }
+            }
+          ]
         },
         "effects": []
       }
@@ -2355,6 +2339,10 @@
               "eventId": "orban_blokk"
             },
             {
+              "type": "turn",
+              "min": 21
+            },
+            {
               "type": "relation",
               "relationId": "orbanista_lojalitas",
               "tone": ["tense", "bad"]
@@ -2377,6 +2365,10 @@
             {
               "type": "event-triggered",
               "eventId": "polgari_mozgalom_alakul"
+            },
+            {
+              "type": "turn",
+              "min": 17
             },
             {
               "type": "relation",
@@ -3387,7 +3379,7 @@
             },
             {
               "type": "turn",
-              "min": 19
+              "min": 23
             },
             {
               "not": {

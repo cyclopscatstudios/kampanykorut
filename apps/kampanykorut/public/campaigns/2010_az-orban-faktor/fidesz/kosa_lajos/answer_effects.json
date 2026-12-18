@@ -424,54 +424,6 @@
     ]
   },
   {
-    "id": "csurka_vona",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "fidesz": 0.3,
-              "jobbik_miep": -0.3,
-              "jobbik": -0.3
-            }
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "fidesz": 0.2,
-              "jobbik_miep": -0.2,
-              "jobbik": -0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "C",
-        "effects": []
-      },
-      {
-        "id": "D",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "fidesz": 0.2,
-              "jobbik_miep": -0.2,
-              "jobbik": -0.2
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "devizahitelek",
     "answers": [
       {
@@ -579,6 +531,54 @@
               "fidesz": 0.3,
               "mdf": 0.2,
               "mszp": -0.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csurka_vona",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.3,
+              "jobbik_miep": -0.3,
+              "jobbik": -0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.2,
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": []
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.2,
+              "jobbik_miep": -0.2,
+              "jobbik": -0.2
             }
           }
         ]

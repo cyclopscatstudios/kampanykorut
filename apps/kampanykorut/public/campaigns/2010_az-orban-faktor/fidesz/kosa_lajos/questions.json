@@ -207,29 +207,6 @@
     ]
   },
   {
-    "id": "csurka_vona",
-    "title": "Csurka és Vona",
-    "question": "Novemberben Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Beleszólsz a radikálisok vitájába?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Csurkát idős nemzeti politikusként méltatom."
-      },
-      {
-        "id": "B",
-        "label": "Fideszes szervezőket küldök a MIÉP helyi vezetőihez."
-      },
-      {
-        "id": "C",
-        "label": "Nem szólok bele."
-      },
-      {
-        "id": "D",
-        "label": "Azt mondom, mindkét párt alkalmatlan a kormányzásra."
-      }
-    ]
-  },
-  {
     "id": "devizahitelek",
     "title": "A devizahitelesek",
     "question": "A svájci frank árfolyama új csúcson, százezrek törlesztőrészlete nő. A Fidesz-frakció javaslatot készít. Mit nyújtatsz be?",
@@ -255,7 +232,7 @@
   {
     "id": "bkv_botrany",
     "title": "A BKV-ügy",
-    "question": "Decemberre kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a sajtó szerint a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
+    "question": "Novemberre kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a sajtó szerint a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -272,6 +249,29 @@
       {
         "id": "D",
         "label": "Közös sajtótájékoztatót tartok az MDF-fel."
+      }
+    ]
+  },
+  {
+    "id": "csurka_vona",
+    "title": "Csurka és Vona",
+    "question": "Decemberben Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Beleszólsz a radikálisok vitájába?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Csurkát idős nemzeti politikusként méltatom."
+      },
+      {
+        "id": "B",
+        "label": "Fideszes szervezőket küldök a MIÉP helyi vezetőihez."
+      },
+      {
+        "id": "C",
+        "label": "Nem szólok bele."
+      },
+      {
+        "id": "D",
+        "label": "Azt mondom, mindkét párt alkalmatlan a kormányzásra."
       }
     ]
   },

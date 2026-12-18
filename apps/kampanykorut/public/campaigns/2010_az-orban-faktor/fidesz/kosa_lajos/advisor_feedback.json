@@ -189,27 +189,6 @@
     ]
   },
   {
-    "questionId": "csurka_vona",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "A MIÉP-es szavazók egy része felénk fordul, a radikálisok szövetsége gyengült. Dávid Ibolya viszont felháborodott a gesztuson."
-      },
-      {
-        "answerId": "B",
-        "text": "Csendben dolgoztunk, a MIÉP helyi vezetői megnyíltak felénk. A radikális egység repedezik, és ehhez nem kellett nyilatkoznunk."
-      },
-      {
-        "answerId": "C",
-        "text": "Kimaradtunk a vitából. A radikálisok magukban marakodnak, de ebből most semmit sem nyertünk."
-      },
-      {
-        "answerId": "D",
-        "text": "Az MDF egyetért, néhány szavazó felénk is mozdul. A közös ellenfél viszont összezárta a Jobbikot és a MIÉP-et."
-      }
-    ]
-  },
-  {
     "questionId": "devizahitelek",
     "answers": [
       {
@@ -248,6 +227,27 @@
       {
         "answerId": "D",
         "text": "Az MDF-fel együtt léptünk fel, és mindkettőnknek jól jött. A kormány nehéz hetet élt meg."
+      }
+    ]
+  },
+  {
+    "questionId": "csurka_vona",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A MIÉP-es szavazók egy része felénk fordul, a radikálisok szövetsége gyengült. Dávid Ibolya viszont felháborodott a gesztuson."
+      },
+      {
+        "answerId": "B",
+        "text": "Csendben dolgoztunk, a MIÉP helyi vezetői megnyíltak felénk. A radikális egység repedezik, és ehhez nem kellett nyilatkoznunk."
+      },
+      {
+        "answerId": "C",
+        "text": "Kimaradtunk a vitából. A radikálisok magukban marakodnak, de ebből most semmit sem nyertünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF egyetért, néhány szavazó felénk is mozdul. A közös ellenfél viszont összezárta a Jobbikot és a MIÉP-et."
       }
     ]
   },

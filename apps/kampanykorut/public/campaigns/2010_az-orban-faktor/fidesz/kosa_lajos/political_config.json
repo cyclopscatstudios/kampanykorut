@@ -410,8 +410,8 @@
       "id": "radikalisok",
       "title": "Mit kezdesz a radikálisokkal?",
       "focuses": ["nyilt_harc", "ekveres"],
-      "availableFromTurn": 9,
-      "requiredBeforeTurn": 11
+      "availableFromTurn": 12,
+      "requiredBeforeTurn": 12
     },
     {
       "id": "orban_utan_fidesz",
