@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.10.0...kampanykorut-v0.10.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **landing:** fix nested i18n keys for highlights and FAQ and restore formatting ([86b591e](https://github.com/cyclopscatstudios/kampanykorut/commit/86b591e002afd980b26269f1981bdff0623f744c))
+
 ## [0.10.0](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.9.0...kampanykorut-v0.10.0) (2026-12-17)
 
 

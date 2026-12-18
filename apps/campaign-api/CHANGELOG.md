@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/cyclopscatstudios/kampanykorut/compare/campaign-api-v0.6.0...campaign-api-v0.6.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **landing:** fix nested i18n keys for highlights and FAQ and restore formatting ([86b591e](https://github.com/cyclopscatstudios/kampanykorut/commit/86b591e002afd980b26269f1981bdff0623f744c))
+
 ## [0.6.0](https://github.com/cyclopscatstudios/kampanykorut/compare/campaign-api-v0.5.0...campaign-api-v0.6.0) (2026-11-25)
 
 
