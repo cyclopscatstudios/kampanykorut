@@ -2740,7 +2740,12 @@ function checkCampaignEvents(
   });
 }
 
-function checkFocusBranches(ctx: Context, file: string, data: Json) {
+function checkFocusBranches(
+  ctx: Context,
+  file: string,
+  data: Json,
+  eventIds: Set<string>,
+) {
   const invalid = (path: string, message: string) =>
     report(ctx, "error", "focus-branch-invalid", file, path, message);
   for (const key of ["focusSelection", "focusLockEventId"] as const) {
@@ -2800,6 +2805,16 @@ function checkFocusBranches(ctx: Context, file: string, data: Json) {
       invalid(
         `${path}/requires`,
         "requires must name a focus of an earlier branch",
+      );
+    }
+    if (
+      branch.requiresEvent !== undefined &&
+      (typeof branch.requiresEvent !== "string" ||
+        !eventIds.has(branch.requiresEvent))
+    ) {
+      invalid(
+        `${path}/requiresEvent`,
+        `unknown event "${String(branch.requiresEvent)}"`,
       );
     }
     for (const key of ["availableFromTurn", "requiredBeforeTurn"] as const) {
@@ -2884,7 +2899,7 @@ function checkPoliticalConfig(
     );
   }
   checkRelations(ctx, file, data);
-  checkFocusBranches(ctx, file, data);
+  checkFocusBranches(ctx, file, data, eventIds);
   const refs = buildConditionRefs(ctx, questions, eventIds);
   checkCoalition(ctx, file, data, refs);
   checkEpilogues(ctx, file, data, refs);

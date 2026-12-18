@@ -990,6 +990,21 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("checks the event a focus branch waits for", () => {
+      const result = validate(
+        withPolitical({
+          gameMode: "strategic",
+          focuses: ["a", "b"].map((id) => focus(id)),
+          focusBranches: [
+            { id: "later", focuses: ["a", "b"], requiresEvent: "nope" },
+          ],
+        }),
+      );
+      expect(result.map((d) => `${d.severity}:${d.path}`)).toEqual([
+        "error:/focusBranches/0/requiresEvent",
+      ]);
+    });
+
     it("accepts coalition partners and epilogues", () => {
       expect(
         validate(

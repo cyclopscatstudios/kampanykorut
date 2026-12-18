@@ -77,18 +77,32 @@ function getChoice(branch: FocusBranch, selectedIds: string[]) {
   return branch.focuses.find((id) => selectedIds.includes(id));
 }
 
+function hasRequiredEvent(
+  branch: FocusBranch,
+  state: Pick<CampaignState, "campaignEvents">,
+) {
+  return (
+    branch.requiresEvent === undefined ||
+    (state.campaignEvents?.triggeredEventIds ?? []).includes(
+      branch.requiresEvent,
+    )
+  );
+}
+
 function isOnPath(branch: FocusBranch, selectedIds: string[]) {
   return branch.requires === undefined || selectedIds.includes(branch.requires);
 }
 
 export function getCurrentBranch(
-  state: Pick<CampaignState, "politicalDashboard">,
+  state: Pick<CampaignState, "politicalDashboard" | "campaignEvents">,
   config: BranchConfig,
 ): FocusBranch | undefined {
   const selectedIds = getSelectedFocusIds(state);
   return getFocusBranches(config).find(
     (branch) =>
-      isOnPath(branch, selectedIds) && !getChoice(branch, selectedIds),
+      hasRequiredEvent(branch, state) &&
+      isOnPath(branch, selectedIds) &&
+      !getChoice(branch, selectedIds),
   );
 }
 
@@ -355,6 +369,9 @@ export function buildFocusOverview(
     allBranches.find((b) => b.focuses.includes(focusId));
   const branches: FocusBranchView[] = [];
   for (const branch of allBranches) {
+    if (!hasRequiredEvent(branch, state)) {
+      continue;
+    }
     if (!isOnPath(branch, selectedIds)) {
       const deciding = branch.requires ? branchOf(branch.requires) : undefined;
       const focus = branch.requires ? focuses.get(branch.requires) : undefined;
