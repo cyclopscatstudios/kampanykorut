@@ -500,6 +500,7 @@ The coalition phase opens only when the player's party has the most seats but no
 
 - `focuses`: at least two focus ids; a focus belongs to one branch only.
 - `requires`: a focus of an earlier branch. The branch is on the path only if that focus was chosen, otherwise it is skipped.
+- `requiresEvent`: a campaign event id. The branch stays hidden until that event has run, so a turning point can open a different branch on each of its paths.
 - `availableFromTurn`: the branch can be decided from this turn on (default 1).
 - `requiredBeforeTurn`: while the branch is undecided, no district can be visited from this turn on. Left out, the choice is never forced.
 
