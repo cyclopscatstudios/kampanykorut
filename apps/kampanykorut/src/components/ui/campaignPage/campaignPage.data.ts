@@ -1,7 +1,7 @@
 import type { CampaignHeader } from "@logic/application/hooks/useGetCampaigns";
 import type {
-    ElectionConfig,
-    ElectionType,
+  ElectionConfig,
+  ElectionType,
 } from "@shared/types/configs/election-config";
 import i18n, { t } from "i18next";
 import { truncate } from "../menu/landing/utils";
@@ -12,33 +12,33 @@ export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 const META_DESCRIPTION_LENGTH = 160;
 
 export interface CampaignPageCandidate {
-    id: string;
-    label: string;
-    description?: string;
-    portrait?: string;
+  id: string;
+  label: string;
+  description?: string;
+  portrait?: string;
 }
 
 export interface CampaignPageSide {
   id: string;
   label: string;
   description?: string;
-    candidate: CampaignPageCandidate;
-    candidates: CampaignPageCandidate[];
+  candidate: CampaignPageCandidate;
+  candidates: CampaignPageCandidate[];
   partyLogo?: string;
   portrait?: string;
 }
 
 export interface CampaignPageFacts {
-    electionType: ElectionType;
-    allSeats?: number;
+  electionType: ElectionType;
+  allSeats?: number;
 }
 
 export interface CampaignPageData {
   campaign: CampaignHeader;
   sides: CampaignPageSide[];
   side?: CampaignPageSide;
-    facts?: CampaignPageFacts;
-    otherCampaigns?: CampaignHeader[];
+  facts?: CampaignPageFacts;
+  otherCampaigns?: CampaignHeader[];
 }
 
 export interface PageMeta {
@@ -72,104 +72,104 @@ export function getPlayableSides(
 ): CampaignPageSide[] {
   return electionConfig.playableSides.flatMap((side) => {
     const assets = electionConfig.electionAssets.find((a) => a.id === side.id);
-        const playableCandidates = side.mainCandidates
-            .filter((c) => side.playableCandidates?.includes(c.id))
-            .map((candidate) => ({
-                id: candidate.id,
-                label: candidate.label,
-                description: candidate.description,
-                portrait: assets?.candidateAssets.find((a) => a.id === candidate.id)
-                    ?.portrait,
-            }));
-        const primary = playableCandidates[0];
-        if (!primary) return [];
+    const playableCandidates = side.mainCandidates
+      .filter((c) => side.playableCandidates?.includes(c.id))
+      .map((candidate) => ({
+        id: candidate.id,
+        label: candidate.label,
+        description: candidate.description,
+        portrait: assets?.candidateAssets.find((a) => a.id === candidate.id)
+          ?.portrait,
+      }));
+    const primary = playableCandidates[0];
+    if (!primary) return [];
     return [
       {
         id: side.id,
         label: side.label,
         description: side.description,
-                candidate: primary,
-                candidates: playableCandidates,
+        candidate: primary,
+        candidates: playableCandidates,
         partyLogo: assets?.party_logo,
-                portrait: primary.portrait,
+        portrait: primary.portrait,
       },
     ];
   });
 }
 
 function extractFacts(
-    electionConfig: Partial<ElectionConfig>,
+  electionConfig: Partial<ElectionConfig>,
 ): CampaignPageFacts {
-    const electionType: ElectionType =
-        electionConfig.election?.type ?? "parliamentary";
-    const allSeats =
-        "allSeats" in electionConfig && typeof electionConfig.allSeats === "number"
-            ? electionConfig.allSeats
-            : undefined;
-    return { electionType, allSeats };
+  const electionType: ElectionType =
+    electionConfig.election?.type ?? "parliamentary";
+  const allSeats =
+    "allSeats" in electionConfig && typeof electionConfig.allSeats === "number"
+      ? electionConfig.allSeats
+      : undefined;
+  return { electionType, allSeats };
 }
 
 export function buildCampaignPageData(
   campaign: CampaignHeader,
-    electionConfig: Pick<ElectionConfig, "playableSides" | "electionAssets"> &
-        Partial<ElectionConfig>,
+  electionConfig: Pick<ElectionConfig, "playableSides" | "electionAssets"> &
+    Partial<ElectionConfig>,
   sideId?: string,
-    otherCampaigns?: CampaignHeader[],
+  otherCampaigns?: CampaignHeader[],
 ): CampaignPageData | null {
   const sides = getPlayableSides(electionConfig);
-    const facts = extractFacts(electionConfig);
-    const filteredOthers = otherCampaigns?.filter((c) => c.id !== campaign.id);
-    if (!sideId) {
-        return {
-            campaign,
-            sides,
-            facts,
-            ...(filteredOthers ? { otherCampaigns: filteredOthers } : {}),
-        };
-    }
+  const facts = extractFacts(electionConfig);
+  const filteredOthers = otherCampaigns?.filter((c) => c.id !== campaign.id);
+  if (!sideId) {
+    return {
+      campaign,
+      sides,
+      facts,
+      ...(filteredOthers ? { otherCampaigns: filteredOthers } : {}),
+    };
+  }
   const side = sides.find((s) => s.id === sideId);
-    return side
-        ? {
-            campaign,
-            sides,
-            side,
-            facts,
-            ...(filteredOthers ? { otherCampaigns: filteredOthers } : {}),
-        }
-        : null;
+  return side
+    ? {
+        campaign,
+        sides,
+        side,
+        facts,
+        ...(filteredOthers ? { otherCampaigns: filteredOthers } : {}),
+      }
+    : null;
 }
 
 export function buildCampaignPageMeta({
   campaign,
   side,
 }: CampaignPageData): PageMeta {
-    const isHungarian = (i18n.language ?? "hu").startsWith("hu");
+  const isHungarian = (i18n.language ?? "hu").startsWith("hu");
   if (!side) {
     return {
-            title:
-                isHungarian && campaign.seoTitle
-                    ? campaign.seoTitle
-                    : t("campaignPage.meta.campaignTitle", { campaign: campaign.label }),
-            description:
-                isHungarian && campaign.seoDescription
-                    ? campaign.seoDescription
-                    : truncate(campaign.description, META_DESCRIPTION_LENGTH),
+      title:
+        isHungarian && campaign.seoTitle
+          ? campaign.seoTitle
+          : t("campaignPage.meta.campaignTitle", { campaign: campaign.label }),
+      description:
+        isHungarian && campaign.seoDescription
+          ? campaign.seoDescription
+          : truncate(campaign.description, META_DESCRIPTION_LENGTH),
       path: campaignPagePath(campaign.id),
       image: ogImagePath(campaign.id),
     };
   }
-    const candidateNames = side.candidates.map((c) => c.label).join(" / ");
+  const candidateNames = side.candidates.map((c) => c.label).join(" / ");
   const about = side.candidate.description ?? side.description ?? "";
   return {
     title: t("campaignPage.meta.sideTitle", {
-            candidate: candidateNames,
-            party: side.label,
+      candidate: candidateNames,
+      party: side.label,
       year: campaign.year,
     }),
     description: truncate(
       `${t("campaignPage.meta.sideDescription", {
-                candidate: candidateNames,
-                party: side.label,
+        candidate: candidateNames,
+        party: side.label,
         campaign: campaign.label,
       })} ${about}`.trim(),
       META_DESCRIPTION_LENGTH,
@@ -184,81 +184,81 @@ export function buildCampaignJsonLd(
   meta: PageMeta,
   origin = SITE_ORIGIN,
 ) {
-    const campaignUrl = `${origin}${campaignPagePath(data.campaign.id)}`;
-    const breadcrumbs = [
-        {
+  const campaignUrl = `${origin}${campaignPagePath(data.campaign.id)}`;
+  const breadcrumbs = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Kampánykörút",
+      item: `${origin}/`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: t("campaignPage.breadcrumbHub"),
+      item: `${origin}/campaigns`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: data.campaign.label,
+      item: campaignUrl,
+    },
+    ...(data.side
+      ? [
+          {
             "@type": "ListItem",
-            position: 1,
-            name: "Kampánykörút",
-            item: `${origin}/`,
-        },
-        {
-            "@type": "ListItem",
-            position: 2,
-            name: t("campaignPage.breadcrumbHub"),
-            item: `${origin}/campaigns`,
-        },
-        {
-            "@type": "ListItem",
-            position: 3,
-            name: data.campaign.label,
-            item: campaignUrl,
-        },
-        ...(data.side
-            ? [
-                {
-                    "@type": "ListItem",
-                    position: 4,
-                    name: data.side.candidates.map((c) => c.label).join(" / "),
-                    item: `${origin}${meta.path}`,
-                },
-            ]
-            : []),
-    ];
+            position: 4,
+            name: data.side.candidates.map((c) => c.label).join(" / "),
+            item: `${origin}${meta.path}`,
+          },
+        ]
+      : []),
+  ];
 
-    const cleanGameName = data.side
-        ? `${data.campaign.label} – ${data.side.candidates.map((c) => c.label).join(" / ")} (${data.side.label})`
-        : data.campaign.label;
+  const cleanGameName = data.side
+    ? `${data.campaign.label} – ${data.side.candidates.map((c) => c.label).join(" / ")} (${data.side.label})`
+    : data.campaign.label;
 
-    const characters = data.side
-        ? data.side.candidates.map((candidate) => ({
-            "@type": "Person",
-            name: candidate.label,
-        }))
-        : undefined;
+  const characters = data.side
+    ? data.side.candidates.map((candidate) => ({
+        "@type": "Person",
+        name: candidate.label,
+      }))
+    : undefined;
 
   return {
     "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "BreadcrumbList",
-                itemListElement: breadcrumbs,
-            },
-            {
-                "@type": "VideoGame",
-                name: cleanGameName,
-                description: meta.description,
-                url: `${origin}${meta.path}`,
-                image: `${origin}${meta.image}`,
-                inLanguage: "hu",
-                genre: ["Simulation", "Strategy"],
-                gamePlatform: "Web browser",
-                playMode: "SinglePlayer",
-                applicationCategory: "Game",
-                operatingSystem: "Web",
-                isPartOf: {
-                    "@type": "VideoGame",
-                    name: "Kampánykörút",
-                    url: `${origin}/`,
-                },
-                ...(characters
-                    ? {
-                        character: characters.length === 1 ? characters[0] : characters,
-                    }
-                    : {}),
-                offers: { "@type": "Offer", price: "0", priceCurrency: "HUF" },
-            },
-        ],
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs,
+      },
+      {
+        "@type": "VideoGame",
+        name: cleanGameName,
+        description: meta.description,
+        url: `${origin}${meta.path}`,
+        image: `${origin}${meta.image}`,
+        inLanguage: "hu",
+        genre: ["Simulation", "Strategy"],
+        gamePlatform: "Web browser",
+        playMode: "SinglePlayer",
+        applicationCategory: "Game",
+        operatingSystem: "Web",
+        isPartOf: {
+          "@type": "VideoGame",
+          name: "Kampánykörút",
+          url: `${origin}/`,
+        },
+        ...(characters
+          ? {
+              character: characters.length === 1 ? characters[0] : characters,
+            }
+          : {}),
+        offers: { "@type": "Offer", price: "0", priceCurrency: "HUF" },
+      },
+    ],
   };
 }
 

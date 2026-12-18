@@ -119,7 +119,7 @@ function cardHtml({ campaign, side }) {
 }
 
 function staticCardHtml({ bg, eyebrow, heading, subtitle, cta }) {
-    return `<!doctype html><html lang="hu"><head><meta charset="utf-8" /><style>
+  return `<!doctype html><html lang="hu"><head><meta charset="utf-8" /><style>
     @font-face { font-family: Montserrat; font-weight: 300 800; src: url(/fonts/montserrat-latin-ext.woff2) format("woff2"); unicode-range: U+0100-024F; }
     @font-face { font-family: Montserrat; font-weight: 300 800; src: url(/fonts/montserrat-latin.woff2) format("woff2"); }
     * { box-sizing: border-box; margin: 0; }
@@ -166,44 +166,44 @@ for (const dirent of await readdir(campaignsDir, { withFileTypes: true })) {
 let count = 0;
 
 if (!only || only === "static") {
-    const staticCards = [
-        {
-            out: "/og/home.jpg",
-            bg: "/parlament_night.webp",
-            eyebrow: "Magyar választási szimulátor",
-            heading: "Te vezeted a kampányt.",
-            subtitle:
-                "Ingyenes böngészős politikai játék valódi választókerületekkel és hiteles mandátumszámítással.",
-            cta: "Játssz ingyen",
-        },
-        {
-            out: "/og/about.jpg",
-            bg: "/about/classic-map.jpg",
-            eyebrow: "A játékról",
-            heading: "Így működik a Kampánykörút",
-            subtitle:
-                "Klasszikus és Stratégiai mód, hiteles mandátumszámítás és koalíciós tárgyalások.",
-            cta: "Kampány választása",
-        },
-        {
-            out: "/og/campaigns.jpg",
-            bg: "/images/1990_rendszervaltas/banner.webp",
-            eyebrow: "Kampánykörút",
-            heading: "Választási kampányok",
-            subtitle:
-                "Valódi magyar választások és alternatív történelmi kampányok – minden játszható oldalról.",
-            cta: "Kampányok böngészése",
-        },
-    ];
-    for (const card of staticCards) {
-        await page.goto(`${baseUrl}/`);
-        await page.setContent(staticCardHtml(card), { waitUntil: "networkidle" });
-        await page.evaluate(() => document.fonts.ready);
-        const out = path.join(publicDir, card.out);
-        await mkdir(path.dirname(out), { recursive: true });
-        await page.screenshot({ path: out, type: "jpeg", quality: 85 });
-        count++;
-    }
+  const staticCards = [
+    {
+      out: "/og/home.jpg",
+      bg: "/parlament_night.webp",
+      eyebrow: "Magyar választási szimulátor",
+      heading: "Te vezeted a kampányt.",
+      subtitle:
+        "Ingyenes böngészős politikai játék valódi választókerületekkel és hiteles mandátumszámítással.",
+      cta: "Játssz ingyen",
+    },
+    {
+      out: "/og/about.jpg",
+      bg: "/about/classic-map.jpg",
+      eyebrow: "A játékról",
+      heading: "Így működik a Kampánykörút",
+      subtitle:
+        "Klasszikus és Stratégiai mód, hiteles mandátumszámítás és koalíciós tárgyalások.",
+      cta: "Kampány választása",
+    },
+    {
+      out: "/og/campaigns.jpg",
+      bg: "/images/1990_rendszervaltas/banner.webp",
+      eyebrow: "Kampánykörút",
+      heading: "Választási kampányok",
+      subtitle:
+        "Valódi magyar választások és alternatív történelmi kampányok – minden játszható oldalról.",
+      cta: "Kampányok böngészése",
+    },
+  ];
+  for (const card of staticCards) {
+    await page.goto(`${baseUrl}/`);
+    await page.setContent(staticCardHtml(card), { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const out = path.join(publicDir, card.out);
+    await mkdir(path.dirname(out), { recursive: true });
+    await page.screenshot({ path: out, type: "jpeg", quality: 85 });
+    count++;
+  }
 }
 
 for (const campaign of campaigns) {

@@ -13,9 +13,9 @@ const DEFAULT_LANGUAGE: Language = "hu";
 const STORAGE_KEY = "language";
 
 function syncDocumentLang(lang: string) {
-    if (typeof document !== "undefined" && document.documentElement) {
-        document.documentElement.lang = lang;
-    }
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.lang = lang;
+  }
 }
 
 function readStoredLanguage(storage: StorageEngine<SessionKey>): Language {
@@ -34,7 +34,7 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
     hu: { translation: hu },
   },
-    lng: initialLanguage,
+  lng: initialLanguage,
   fallbackLng: DEFAULT_LANGUAGE,
   interpolation: { escapeValue: false },
 });
@@ -43,7 +43,7 @@ syncDocumentLang(initialLanguage);
 
 i18n.on("languageChanged", (lng) => {
   storage.setItem(STORAGE_KEY, lng, "localStorage");
-    syncDocumentLang(lng);
+  syncDocumentLang(lng);
 });
 
 export function setLanguage(lang: Language) {

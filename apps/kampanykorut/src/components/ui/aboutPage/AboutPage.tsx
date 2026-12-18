@@ -171,7 +171,7 @@ export function AboutPage() {
   const [isStartingRandom, setIsStartingRandom] = useState(false);
 
   const meta = useMemo(
-        () => buildAboutPageMeta(),
+    () => buildAboutPageMeta(),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [settings.language],
   );
@@ -189,28 +189,28 @@ export function AboutPage() {
     quickStart.start().finally(() => setIsStartingRandom(false));
   };
 
-    return (
-        <AboutPageView
-            campaigns={campaigns}
-            onChooseCampaign={chooseCampaign}
-            onRandomStart={randomStart}
-            isStartingRandom={isStartingRandom}
-        />
-    );
+  return (
+    <AboutPageView
+      campaigns={campaigns}
+      onChooseCampaign={chooseCampaign}
+      onRandomStart={randomStart}
+      isStartingRandom={isStartingRandom}
+    />
+  );
 }
 
 interface AboutPageViewProps {
-    campaigns: CampaignHeader[];
-    onChooseCampaign: (placement: "hero" | "footer") => () => void;
-    onRandomStart: (placement: "hero" | "footer") => () => void;
-    isStartingRandom?: boolean;
+  campaigns: CampaignHeader[];
+  onChooseCampaign: (placement: "hero" | "footer") => () => void;
+  onRandomStart: (placement: "hero" | "footer") => () => void;
+  isStartingRandom?: boolean;
 }
 
 export function AboutPageView({
-    campaigns,
-    onChooseCampaign,
-    onRandomStart,
-    isStartingRandom = false,
+  campaigns,
+  onChooseCampaign,
+  onRandomStart,
+  isStartingRandom = false,
 }: AboutPageViewProps) {
   const steps = list("aboutPage.how.steps");
 
@@ -251,8 +251,8 @@ export function AboutPageView({
                 {t("aboutPage.hero.description")}
               </p>
               <StartButtons
-                                onChoose={onChooseCampaign("hero")}
-                                onRandom={onRandomStart("hero")}
+                onChoose={onChooseCampaign("hero")}
+                onRandom={onRandomStart("hero")}
                 isStartingRandom={isStartingRandom}
               />
               <p className="text-sm text-slate-400">
@@ -448,7 +448,7 @@ export function AboutPageView({
           </section>
         )}
 
-                <LandingFaq />
+        <LandingFaq />
 
         <section className="relative isolate overflow-hidden border-t border-white/10">
           <div
@@ -466,8 +466,8 @@ export function AboutPageView({
               {t("aboutPage.cta.description")}
             </p>
             <StartButtons
-                            onChoose={onChooseCampaign("footer")}
-                            onRandom={onRandomStart("footer")}
+              onChoose={onChooseCampaign("footer")}
+              onRandom={onRandomStart("footer")}
               isStartingRandom={isStartingRandom}
             />
             <p className="text-sm text-slate-400">
@@ -476,7 +476,7 @@ export function AboutPageView({
           </div>
         </section>
       </main>
-            <LandingFooter campaigns={campaigns} />
+      <LandingFooter campaigns={campaigns} />
     </div>
   );
 }

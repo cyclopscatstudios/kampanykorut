@@ -10,7 +10,7 @@ import { CampaignCard } from "./CampaignCard";
 import type { Campaign } from "./types";
 import { MARQUEE_COPIES, useMarquee } from "./useMarquee";
 
-const emptySubscribe = () => () => { };
+const emptySubscribe = () => () => {};
 
 interface CampaignsSectionProps {
   campaigns: Campaign[];
@@ -22,11 +22,11 @@ export function CampaignsSection({
   onOpenCampaign,
 }: CampaignsSectionProps) {
   const trackRef = useRef<HTMLUListElement>(null);
-    const isClient = useSyncExternalStore(
-        emptySubscribe,
-        () => true,
-        () => false,
-    );
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const marquee = useMarquee(trackRef, campaigns.length);
 
   if (campaigns.length === 0) {
@@ -34,8 +34,8 @@ export function CampaignsSection({
   }
 
   const sortedCampaigns = sortCampaigns(campaigns, "year");
-    const copies = isClient ? MARQUEE_COPIES : 1;
-    const loop = Array.from({ length: copies }, () => sortedCampaigns).flat();
+  const copies = isClient ? MARQUEE_COPIES : 1;
+  const loop = Array.from({ length: copies }, () => sortedCampaigns).flat();
 
   return (
     <section
@@ -44,17 +44,17 @@ export function CampaignsSection({
       aria-label={t("landing.campaigns.heading")}
     >
       <div className="mx-auto mb-5 flex max-w-6xl items-center justify-between gap-4 px-6">
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <Heading level={2} color="white">
-                        {t("landing.campaigns.heading")}
-                    </Heading>
-                    <Link
-                        to={CAMPAIGNS_HUB_PATH}
-                        className="text-sm font-bold text-blue-400 hover:text-blue-300"
-                    >
-                        {t("landing.campaigns.allLink")} →
-                    </Link>
-                </div>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <Heading level={2} color="white">
+            {t("landing.campaigns.heading")}
+          </Heading>
+          <Link
+            to={CAMPAIGNS_HUB_PATH}
+            className="text-sm font-bold text-blue-400 hover:text-blue-300"
+          >
+            {t("landing.campaigns.allLink")} →
+          </Link>
+        </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button
             variant="secondary"

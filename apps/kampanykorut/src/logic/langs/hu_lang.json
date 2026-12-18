@@ -616,123 +616,52 @@
       "pause": "Automatikus lapozás megállítása",
       "play": "Automatikus lapozás indítása"
     },
-    "bugReporter": {
-        "title": "Hiba bejelentése",
-        "report": "Jelentés",
-        "sending": "Küldés…",
-        "close": "Bezárás",
-        "warningText": "A cím, a leírás és a lépések nyilvánosan megjelennek a GitHubon, ezért ne írj bele személyes adatot.",
-        "tooltip": "A bejelentésből egy nyilvános GitHub issue lesz. GitHub-fiók nem kell hozzá.",
-        "emailHelper": "Erre a címre szólunk, ha a hibát kijavítottuk. Másra nem használjuk.",
-        "fallback": "Bejelentés GitHubon",
-        "placeholder": {
-            "title": "Írd le röviden a problémát",
-            "description": "Mi történt? Mit vártál helyette?",
-            "steps": "1. Menj oda...\n2. Kattints a...\n3. Megjelenik a hibaüzenet...",
-            "email": "pelda@email.hu"
+    "highlights": {
+      "heading": "Így működik a választási szimulátor",
+      "moreLink": "Részletes bemutató a játékról",
+      "items": [
+        {
+          "title": "Valódi választókerületek",
+          "body": "Korszakhoz hű egyéni választókerületek, többmandátumos körzetek és fővárosi kerületek — interaktív térképen tervezed a kampánykörutadat."
         },
-        "label": {
-            "title": "Cím",
-            "description": "Leírás",
-            "steps": "A hiba reprodukálásának lépései",
-            "email": "Email cím (nem kötelező)"
+        {
+          "title": "Hiteles mandátumszámítás",
+          "body": "Egyéni, listás és győzteskompenzációs mandátumok, kétfordulós visszalépési alku és választás utáni koalíciós tárgyalás."
         },
-        "success": {
-            "message": "Köszönjük, a bejelentést rögzítettük.",
-            "messageWithIssue": "Köszönjük, a bejelentést rögzítettük (#{{issueNumber}}).",
-            "emailSent": "Küldtünk egy levelet, a benne lévő gombbal kérhetsz értesítést a javításról."
+        {
+          "title": "Klasszikus és Stratégiai mód",
+          "body": "Gyors kérdés-válasz kampányok mobilon is, vagy mélyebb pártépítés fókuszfával, régiós ügyekkel és korabeli hírlappal."
         },
-        "error": {
-            "failed": "A bejelentést most nem sikerült elküldeni. Próbáld újra, vagy jelentsd be közvetlenül a GitHubon (ehhez GitHub-fiók kell).",
-            "unavailable": "A hibabejelentés most nem érhető el. Jelentsd be közvetlenül a GitHubon (ehhez GitHub-fiók kell)."
+        {
+          "title": "Történelmi és alternatív kampányok",
+          "body": "Valódi magyar országgyűlési és önkormányzati választások, valamint alternatív történelmi forgatókönyvek, minden játszható oldalról."
         }
+      ]
     },
-    "warning": {
-        "lowResolution": {
-            "label": "Ez a képernyőméret még nem támogatott",
-            "description": "Úgy tűnik, kisebb felbontású eszközről – valószínűleg mobilról – használod az oldalt. A mobilos verzió egyelőre nem teljesentámogatott, ezért néhány funkciót szándékosan elrejtettünk. A teljesjátékélményhez kérjük, nyisd meg az oldalt asztali gépen vagy laptopon."
+    "faq": {
+      "heading": "Gyakori kérdések",
+      "items": [
+        {
+          "q": "Ingyenes a Kampánykörút, és kell hozzá regisztráció?",
+          "a": "A Kampánykörút teljesen ingyenes, nyílt forráskódú választási szimulátor. Regisztráció és letöltés nélkül, közvetlenül a böngészőben fut, az állásodat pedig automatikusan menti."
+        },
+        {
+          "q": "Milyen választási kampányok játszhatók a játékban?",
+          "a": "Valódi magyar országgyűlési és főpolgármester-választások, valamint alternatív történelmi forgatókönyvek is játszhatók különböző korszakokból és több párt oldaláról. Az aktuális kínálatot a Kampányok oldalon találod."
+        },
+        {
+          "q": "Hogyan számolja a játék a mandátumokat?",
+          "a": "Minden kampány a saját korszakának választási rendszerét használja: egyfordulós és kétfordulós vegyes rendszert (egyéni, listás és kompenzációs mandátumokkal), arányos D’Hondt-rendszert, illetve egyfordulós főpolgármester-választást."
+        },
+        {
+          "q": "Telefonon is játszható a választási szimulátor?",
+          "a": "Igen. A klasszikus módú kampányok mobilon is kényelmesen végigjátszhatók, a bővebb stratégiai módú kampányok pedig nagyobb képernyőn nyújtják a legjobb élményt."
+        },
+        {
+          "q": "Hasonlít a The Campaign Trail-re?",
+          "a": "Igen, a Kampánykörút a The Campaign Trail műfajából merít, de kifejezetten a magyar választási rendszerekre, hazai választókerületekre és a magyar politikatörténetre épül, kiegészítve fókuszfával, hírlappal és koalíciós tárgyalásokkal."
         }
-    },
-    "landing": {
-        "hero": {
-            "kicker": "Magyar választási szimulátor",
-            "heading": "Te vezeted a kampányt.",
-            "description": "Válassz történelmi, jelenkori vagy alternatív történelmi magyar választást, dönts körzetről körzetre, és nézd meg, hány mandátumot hoz a választás éjszakája. Ingyenes böngészős politikai játék, regisztráció nélkül.",
-            "chooseCampaign": "Kampány választása",
-            "randomStart": "Véletlen kampány",
-            "aboutLink": "Hogyan működik a játék?",
-            "randomStartHint": "A Véletlen kampány egy klasszikus kampányt indít véletlenszerű oldallal.",
-            "continue": "Folytatás",
-            "continueDetail": "{{campaign}} · {{turn}} forduló után",
-            "menu": "Menü",
-            "campaigns": "Kampányok",
-            "news": "Hírek",
-            "mapAlt": "Magyarország választókerületi térképe a játékban",
-            "mapCaption": "Valódi választókerületek, a magyar választási rendszer szerint számolt mandátumok."
-        },
-        "campaigns": {
-            "heading": "Elérhető kampányok",
-            "allLink": "Összes kampány",
-            "previous": "Előző kampányok",
-            "next": "Következő kampányok",
-            "pause": "Automatikus lapozás megállítása",
-            "play": "Automatikus lapozás indítása"
-        },
-        "highlights": {
-            "heading": "Így működik a választási szimulátor",
-            "moreLink": "Részletes bemutató a játékról",
-            "items": [
-                {
-                    "title": "Valódi választókerületek",
-                    "body": "Korszakhoz hű egyéni választókerületek, többmandátumos körzetek és fővárosi kerületek — interaktív térképen tervezed a kampánykörutadat."
-                },
-                {
-                    "title": "Hiteles mandátumszámítás",
-                    "body": "Egyéni, listás és győzteskompenzációs mandátumok, kétfordulós visszalépési alku és választás utáni koalíciós tárgyalás."
-                },
-                {
-                    "title": "Klasszikus és Stratégiai mód",
-                    "body": "Gyors kérdés-válasz kampányok mobilon is, vagy mélyebb pártépítés fókuszfával, régiós ügyekkel és korabeli hírlappal."
-                },
-                {
-                    "title": "Történelmi és alternatív kampányok",
-                    "body": "Valódi magyar országgyűlési és önkormányzati választások, valamint alternatív történelmi forgatókönyvek, minden játszható oldalról."
-                }
-            ]
-        },
-        "faq": {
-            "heading": "Gyakori kérdések",
-            "items": [
-                {
-                    "q": "Ingyenes a Kampánykörút, és kell hozzá regisztráció?",
-                    "a": "A Kampánykörút teljesen ingyenes, nyílt forráskódú választási szimulátor. Regisztráció és letöltés nélkül, közvetlenül a böngészőben fut, az állásodat pedig automatikusan menti."
-                },
-                {
-                    "q": "Milyen választási kampányok játszhatók a játékban?",
-                    "a": "Valódi magyar országgyűlési és főpolgármester-választások, valamint alternatív történelmi forgatókönyvek is játszhatók különböző korszakokból és több párt oldaláról. Az aktuális kínálatot a Kampányok oldalon találod."
-                },
-                {
-                    "q": "Hogyan számolja a játék a mandátumokat?",
-                    "a": "Minden kampány a saját korszakának választási rendszerét használja: egyfordulós és kétfordulós vegyes rendszert (egyéni, listás és kompenzációs mandátumokkal), arányos D’Hondt-rendszert, illetve egyfordulós főpolgármester-választást."
-                },
-                {
-                    "q": "Telefonon is játszható a választási szimulátor?",
-                    "a": "Igen. A klasszikus módú kampányok mobilon is kényelmesen végigjátszhatók, a bővebb stratégiai módú kampányok pedig nagyobb képernyőn nyújtják a legjobb élményt."
-                },
-                {
-                    "q": "Hasonlít a The Campaign Trail-re?",
-                    "a": "Igen, a Kampánykörút a The Campaign Trail műfajából merít, de kifejezetten a magyar választási rendszerekre, hazai választókerületekre és a magyar politikatörténetre épül, kiegészítve fókuszfával, hírlappal és koalíciós tárgyalásokkal."
-                }
-            ]
-        },
-        "footer": "Kampánykörút — ingyenes, böngészőben futó magyar választási szimulátor.",
-        "footerNav": {
-            "label": "Oldalak",
-            "home": "Főoldal",
-            "about": "A játékról",
-            "news": "Hírek",
-            "campaigns": "Kampányok"
-        }
+      ]
     },
     "footer": "Kampánykörút — ingyenes, böngészőben futó magyar választási szimulátor.",
     "footerNav": {

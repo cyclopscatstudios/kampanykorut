@@ -77,16 +77,16 @@ export function ShareResultDialog({
     }
   };
 
-    const copyLink = async () => {
-        try {
-            await navigator.clipboard.writeText(`${card.shareText} ${card.shareUrl}`);
-            toaster(t("endResult.share.copied"), "Success");
-            onShared("copy");
-        } catch (error) {
-            log.warn("Copy share link failed", { error });
-            toaster(t("endResult.share.failed"), "Error");
-        }
-    };
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${card.shareText} ${card.shareUrl}`);
+      toaster(t("endResult.share.copied"), "Success");
+      onShared("copy");
+    } catch (error) {
+      log.warn("Copy share link failed", { error });
+      toaster(t("endResult.share.failed"), "Error");
+    }
+  };
 
   const download = () => {
     if (!previewUrl) return;
@@ -134,10 +134,10 @@ export function ShareResultDialog({
               <Button.Text>{t("endResult.share.native")}</Button.Text>
             </Button>
           )}
-                    <Button variant="secondary" onClick={copyLink} testId="shareCopyLink">
-                        <Button.Icon name="link-45deg" />
-                        <Button.Text>{t("endResult.share.copyLink")}</Button.Text>
-                    </Button>
+          <Button variant="secondary" onClick={copyLink} testId="shareCopyLink">
+            <Button.Icon name="link-45deg" />
+            <Button.Text>{t("endResult.share.copyLink")}</Button.Text>
+          </Button>
           <Button
             variant={canShareNative ? "secondary" : "primary"}
             onClick={download}

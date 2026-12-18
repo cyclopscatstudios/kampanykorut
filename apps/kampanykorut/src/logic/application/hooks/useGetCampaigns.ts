@@ -8,8 +8,8 @@ export interface CampaignHeader {
   id: string;
   label: string;
   description: string;
-    seoTitle?: string;
-    seoDescription?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   year: number;
   tags: string[];
   route: string;

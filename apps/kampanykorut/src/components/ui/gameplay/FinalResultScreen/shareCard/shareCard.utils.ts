@@ -102,11 +102,11 @@ const outcomeToStory = {
 } as const;
 
 export function buildShareUrl(
-    origin: string,
-    campaignId: string,
-    sideId?: string,
+  origin: string,
+  campaignId: string,
+  sideId?: string,
 ) {
-    const url = new URL(campaignPagePath(campaignId, sideId), origin);
+  const url = new URL(campaignPagePath(campaignId, sideId), origin);
   url.searchParams.set("utm_source", "result_card");
   url.searchParams.set("utm_medium", "share");
   url.searchParams.set("utm_campaign", campaignId);
@@ -195,7 +195,7 @@ export function buildShareCard({
       campaign: campaignTitle,
       article: hungarianArticle(campaignTitle),
     }),
-        shareUrl: buildShareUrl(origin, campaignId, playerPartyId),
+    shareUrl: buildShareUrl(origin, campaignId, playerPartyId),
     fileName: `kampanykorut-${slugify(campaignId)}-${base.outcome}.png`,
   };
 }

@@ -46,10 +46,10 @@ export function CampaignPage() {
     }
   };
 
-    const allFooterCampaigns = [data.campaign, ...(data.otherCampaigns ?? [])];
+  const allFooterCampaigns = [data.campaign, ...(data.otherCampaigns ?? [])];
 
   return (
-        <NewsPageLayout campaigns={allFooterCampaigns}>
+    <NewsPageLayout campaigns={allFooterCampaigns}>
       <CampaignPageView data={data} onStart={start} onBack={back} />
     </NewsPageLayout>
   );

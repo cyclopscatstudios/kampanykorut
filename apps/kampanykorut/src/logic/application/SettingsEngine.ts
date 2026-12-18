@@ -12,7 +12,7 @@ const log = createLogger("SettingsEngine");
 export class SettingsEngine extends Emitter<GameSettings> {
   private defaultSettings: GameSettings = {
     showAdvisorFeedback: true,
-        language: "hu",
+    language: "hu",
     analyticsEnabled: true,
   };
 
@@ -28,7 +28,7 @@ export class SettingsEngine extends Emitter<GameSettings> {
     const currentSettings = this.storage.getItem("settings", "localStorage");
     const settings = currentSettings
       ? JSON.parse(currentSettings)
-            : this.defaultSettings;
+      : this.defaultSettings;
     log.debug("Initializing settings with: ", settings);
     this.updateGameSettings(settings);
   }

@@ -47,7 +47,7 @@ export function MainMenu() {
       </div>
       <div className="w-full flex justify-center pt-8 px-4">
         <div className="flex flex-col items-center z-10">
-                    <img src={logo} alt="Kampánykörút" className="w-48 md:w-72 h-auto" />
+          <img src={logo} alt="Kampánykörút" className="w-48 md:w-72 h-auto" />
           <div
             className="cursor-pointer w-[300px] max-w-full md:w-full my-3 md:my-5"
             onClick={() =>

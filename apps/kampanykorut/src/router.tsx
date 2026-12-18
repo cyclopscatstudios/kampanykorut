@@ -75,12 +75,12 @@ export const router = createBrowserRouter([
         element: <NewsDetailPage />,
         errorElement: <ErrorPage />,
       },
-            {
-                path: CAMPAIGNS_HUB_PATH,
-                element: <CampaignsHubPage />,
-                loader: campaignsHubLoader,
-                errorElement: <ErrorPage />,
-            },
+      {
+        path: CAMPAIGNS_HUB_PATH,
+        element: <CampaignsHubPage />,
+        loader: campaignsHubLoader,
+        errorElement: <ErrorPage />,
+      },
       {
         path: `${CAMPAIGN_PAGE_PATH}/:campaignId/:sideId?`,
         element: <CampaignPage />,
