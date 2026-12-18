@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   describeGovernments,
   expectedFocusStatus,
+  FOCUS_TIMINGS,
   improveLine,
   isWinning,
   loadSide,
@@ -38,25 +39,28 @@ describe.each(files)("winning paths $name", ({ file }) => {
       "$name",
       (line) => {
         const side = loadSide(fixture.campaign, sideId, fixture.gameMode);
-        const result = side.playLine(line);
+        for (const timing of FOCUS_TIMINGS) {
+          const result = side.playLine(line, timing);
 
-        expect(result.missingAnswers).toEqual([]);
-        expect(result.focuses).toEqual(
-          line.focuses.map((id) => ({
-            id,
-            status: expectedFocusStatus(id, line),
-          })),
-        );
-        expect(describeGovernments(result.governments)).toEqual(
-          describeGovernments(line.governments),
-        );
-        if (line.event) {
-          expect(result.events).toContain(line.event);
-        }
-        if (line.strategy) {
-          expect(result.strategyMatches[line.strategy]).toBeGreaterThanOrEqual(
-            side.strategyTarget(line.strategy),
+          expect(result.missingAnswers, timing).toEqual([]);
+          expect(result.focuses, timing).toEqual(
+            line.focuses.map((id) => ({
+              id,
+              status: expectedFocusStatus(id, line),
+            })),
           );
+          expect(describeGovernments(result.governments), timing).toEqual(
+            describeGovernments(line.governments),
+          );
+          if (line.event) {
+            expect(result.events, timing).toContain(line.event);
+          }
+          if (line.strategy) {
+            expect(
+              result.strategyMatches[line.strategy],
+              timing,
+            ).toBeGreaterThanOrEqual(side.strategyTarget(line.strategy));
+          }
         }
       },
       60000,
@@ -82,7 +86,14 @@ describe.each(files)("winning paths $name", ({ file }) => {
                 line.strategy,
                 line,
               );
-          if (!isWinning(result, line.focuses, strategy, line)) {
+          const late = side.playLine(
+            { focuses: line.focuses, answers: result.answers },
+            "late",
+          );
+          if (
+            !isWinning(result, line.focuses, strategy, line) ||
+            !isWinning(late, line.focuses, strategy, line)
+          ) {
             lost.push(line.name);
             continue;
           }

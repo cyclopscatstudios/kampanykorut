@@ -19,6 +19,7 @@ import {
   autoSelectCompletedFocus,
   buildFocusOverview,
   canSelectFocus,
+  isFocusRequired,
   selectFocus,
 } from "@shared/domain/political/PoliticalFocus";
 import { getPlayerVoteKey } from "@shared/domain/results/ElectionType";
@@ -52,6 +53,10 @@ export interface Government {
   partners: string[];
   outcome: GovernmentOutcome;
 }
+
+// late: the focus is picked only when its branch deadline forces it.
+export const FOCUS_TIMINGS = ["early", "late"] as const;
+export type FocusTiming = (typeof FOCUS_TIMINGS)[number];
 
 export interface WinningLine {
   name: string;
@@ -166,6 +171,7 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
   function play(
     focuses: string[],
     pick: (questionId: string, options: string[]) => string | undefined,
+    timing: FocusTiming = "early",
   ): LineResult {
     let state: CampaignState = {
       ...engine.createInitialState(
@@ -179,6 +185,9 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
     const history: HistoryItem[] = [];
     const missingAnswers: string[] = [];
     const pickFocuses = () => {
+      if (timing === "late" && !isFocusRequired(state, config)) {
+        return;
+      }
       for (const focus of focuses) {
         if (canSelectFocus(state, config, focus)) {
           state = selectFocus(state, config, focus);
@@ -303,8 +312,10 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
       : undefined;
   }
 
-  const playLine = (line: Pick<WinningLine, "focuses" | "answers">) =>
-    play(line.focuses, (questionId) => line.answers[questionId]);
+  const playLine = (
+    line: Pick<WinningLine, "focuses" | "answers">,
+    timing?: FocusTiming,
+  ) => play(line.focuses, (questionId) => line.answers[questionId], timing);
 
   const strategyTarget = (id?: string) =>
     Math.max(
