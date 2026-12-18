@@ -64,6 +64,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": -1,
             "description": "Kövér László köre gyengeségnek tartja a felajánlást."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Magad állsz az elnökség elé, nem a hármas mögé."
           }
         ]
       },
@@ -85,6 +91,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": 1,
             "description": "A helyi vezetők szívesen ülnek újra egy asztalnál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "A saját embereiddel kezdesz, nem a hármaséval."
           }
         ]
       }
@@ -113,6 +125,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": -2,
             "description": "A régi központ munkatársai kiszorulnak a stábból."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 2,
+            "description": "A kampányt a saját csapatod viszi, nem a hármas."
           }
         ]
       },
@@ -128,6 +146,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": 1,
             "description": "Áder régi kapcsolatai újra mozgásba jönnek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": -1,
+            "description": "Áder emberei irányítják a kampányt."
           }
         ]
       },
@@ -155,6 +179,12 @@
             "relationId": "mdf_bizalom",
             "steps": -1,
             "description": "Az MDF-ben sokan Kövért Orbán emberének tartják."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Kövérrel a hármas ellenfelét hozod a stábba."
           }
         ]
       },
@@ -182,6 +212,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": -1,
             "description": "A mozgalmi szárny szerint unalmas lesz a kampány."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": -1,
+            "description": "Navracsics irodája írja a programodat."
           }
         ]
       }
@@ -231,6 +267,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": -3,
             "description": "A régi gárda megtorlásként éli meg a fegyelmit."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Magad rendezed a párt belső ügyét."
           }
         ]
       },
@@ -252,6 +294,12 @@
             "relationId": "kosa_tekintely",
             "steps": -1,
             "description": "Helyetted más rendezi az ügyet."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": -1,
+            "description": "Pokornira bízod, hogy rendet tegyen."
           }
         ]
       },
@@ -669,6 +717,12 @@
             "relationId": "kosa_tekintely",
             "steps": 1,
             "description": "Minden megyében személyesen ott vagy."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Az országjárás a te arcodat teszi ismertté."
           }
         ]
       },
@@ -711,6 +765,12 @@
             "relationId": "mdf_bizalom",
             "steps": 1,
             "description": "Az MDF mérsékelt arcokat lát."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": -1,
+            "description": "A hármassal együtt turnézol, ők állnak mögötted a színpadon."
           }
         ]
       },
@@ -732,6 +792,12 @@
             "relationId": "mdf_bizalom",
             "steps": 1,
             "description": "Az MDF szerint a Fidesznek van kormányzati tapasztalata."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Debrecen a te sikered, nem az övék."
           }
         ]
       }
@@ -940,6 +1006,12 @@
             "relationId": "mdf_bizalom",
             "steps": 1,
             "description": "Az MDF figyeli a távolodást."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Kimondod, hogy saját utad van."
           }
         ]
       },
@@ -1052,6 +1124,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": -1,
             "description": "A leváltott elnökök sértődötten távoznak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "A jelölteket te választod ki."
           }
         ]
       },
@@ -1067,6 +1145,12 @@
             "relationId": "kosa_tekintely",
             "steps": 1,
             "description": "A pártban szokatlan nyílt verseny dönt."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "A jelöltekről nem a hármas dönt."
           }
         ]
       },
@@ -1122,6 +1206,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": 1,
             "description": "A vita Orbánt újra a figyelem középpontjába állítja."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Vitára hívod Orbánt, a hármas nélkül."
           }
         ]
       },
@@ -1158,6 +1248,12 @@
             "relationId": "kosa_tekintely",
             "steps": -2,
             "description": "A sajtó szerint átadod a színpadot."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": -1,
+            "description": "A hármas szerint naiv vagy Orbánnal szemben."
           }
         ]
       },
@@ -1191,34 +1287,97 @@
     ]
   },
   {
-    "id": "fokusz_merseklet",
-    "label": "Fókusz: merseklet",
+    "id": "harmas_vacsora_viszonyok",
+    "label": "A hármas vacsorája (viszonyok)",
     "once": true,
     "conditions": [
       {
         "if": {
-          "type": "focus-selected",
-          "focusId": "merseklet"
+          "type": "answer-selected",
+          "questionId": "harmas_vacsora",
+          "answerId": "A"
         },
         "effects": [
           {
-            "type": "uniform-swing",
-            "params": {
-              "fidesz": 0.6,
-              "mszp": -0.6
-            }
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 2,
+            "description": "Saját tervvel ülsz le a hármassal."
           },
           {
             "type": "shift-relation",
-            "relationId": "orbanista_lojalitas",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "A párt látja, hogy van saját terved."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "harmas_vacsora",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
             "steps": -1,
-            "description": "A mozgalmi szárny szerint a párt túl óvatos."
+            "description": "A programot a hármas írja veled."
           },
           {
             "type": "shift-relation",
             "relationId": "mdf_bizalom",
             "steps": 1,
-            "description": "Az MDF figyelmesen hallgatja a mérsékelt hangot."
+            "description": "Navracsics mérsékelt programja tetszik az MDF-nek."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "harmas_vacsora",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "A kongresszusra hivatkozol, nem rájuk."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": 1,
+            "description": "A küldöttek melletted állnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "Az orbánisták szerint a kongresszus Orbánt akarja."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "harmas_vacsora",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Nem ülsz le velük."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kosa_tekintely",
+            "steps": -1,
+            "description": "A párt sértettségnek látja a távolmaradást."
           }
         ]
       }
@@ -1273,8 +1432,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "fidesz": 0.4,
-              "mszp": -0.2,
+              "fidesz": 0.6,
+              "mszp": -0.4,
               "szdsz": -0.2
             }
           },
@@ -1316,6 +1475,12 @@
             "relationId": "orbanista_lojalitas",
             "steps": -1,
             "description": "A kollektív vezetés hívei háttérbe szorulnak."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 1,
+            "description": "Nem a hármas, hanem te vezeted a kampányt."
           }
         ]
       }
@@ -1343,6 +1508,12 @@
             "relationId": "kosa_tekintely",
             "steps": -1,
             "description": "Csak egy vagy a sok közül."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": -1,
+            "description": "A döntéseket a hármas hozza."
           }
         ]
       }
@@ -1411,21 +1582,200 @@
     ]
   },
   {
-    "id": "fokusz_hallgatas",
-    "label": "Fókusz: hallgatas",
+    "id": "fokusz_leszamolas",
+    "label": "Fókusz: leszamolas",
     "once": true,
     "conditions": [
       {
         "if": {
           "type": "focus-selected",
-          "focusId": "hallgatas"
+          "focusId": "leszamolas"
         },
         "effects": [
+          {
+            "type": "set-relation",
+            "relationId": "harmas",
+            "tone": "bad",
+            "label": "Félreállítva",
+            "description": "Áder, Pokorni és Navracsics elveszíti a pozícióit."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "A régi gárda elégtételt kap."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -1,
+            "description": "Az MDF tisztogatást lát."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.5,
+              "mdf": -0.2,
+              "mszp": -0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fokusz_megbekeles",
+    "label": "Fókusz: megbekeles",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "megbekeles"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "harmas",
+            "steps": 3,
+            "description": "A hármas a lista élén marad."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "A régi gárda árulást lát a gesztusban."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.5,
+              "mdf": -0.2,
+              "mszp": -0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fokusz_tuzfal",
+    "label": "Fókusz: tuzfal",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "tuzfal"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 2,
+            "description": "Az MDF biztos lehet benned."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": -1,
+            "description": "Az orbánisták szerint elárultad a jobboldalt."
+          },
           {
             "type": "uniform-swing",
             "params": {
               "fidesz": 0.3,
-              "mszp": -0.3
+              "nemzeti_blokk": -0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fokusz_hidepites",
+    "label": "Fókusz: hidepites",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "hidepites"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 2,
+            "description": "A jobboldali tábor egyben marad."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": -2,
+            "description": "Az MDF elfordul tőled."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.5,
+              "nemzeti_blokk": -0.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fokusz_visszahivas",
+    "label": "Fókusz: visszahivas",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "visszahivas"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "orbanista_lojalitas",
+            "steps": 1,
+            "description": "A csalódott fideszesek visszanéznek."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 1.5,
+              "polgari_mozgalom": -1.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fokusz_kulonut",
+    "label": "Fókusz: kulonut",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-selected",
+          "focusId": "kulonut"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mdf_bizalom",
+            "steps": 1,
+            "description": "Az MDF értékeli a tiszta beszédet."
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.8,
+              "mszp": -0.8
             }
           }
         ]
@@ -1494,13 +1844,13 @@
           "and": [
             {
               "type": "turn",
-              "min": 8
+              "min": 8,
+              "max": 8
             },
             {
               "type": "candidate-rank",
               "candidateId": "fidesz",
-              "min": 2,
-              "minGapBehind": 0.02
+              "min": 2
             }
           ]
         },
@@ -1561,7 +1911,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 10
+              "min": 10,
+              "max": 11
             },
             {
               "type": "relation",
@@ -1584,7 +1935,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 10
+              "min": 10,
+              "max": 11
             },
             {
               "type": "relation",
@@ -1619,7 +1971,7 @@
           "and": [
             {
               "type": "turn",
-              "min": 9
+              "min": 12
             },
             {
               "or": [
@@ -1668,41 +2020,10 @@
             }
           },
           {
-            "type": "split-party",
-            "partyId": "jobbik",
-            "from": {
-              "jobbik_miep": 1
-            }
-          }
-        ]
-      }
-    ],
-    "announcement": {
-      "title": "Szétvált a Jobbik–MIÉP",
-      "icon": "scissors",
-      "major": true,
-      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A Jobbik ezentúl önállóan indul, a radikális tábor kettészakad. A sajtó a Fidesz sikeréről ír."
-    }
-  },
-  {
-    "id": "gazdatlan_aktivistak",
-    "label": "Előjel: gazdátlan aktivisták",
-    "once": true,
-    "conditions": [
-      {
-        "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 11
-            },
-            {
-              "type": "event-triggered",
-              "eventId": "miep_kivalas"
-            }
-          ]
-        },
-        "effects": [
+            "type": "merge-party",
+            "partyId": "jobbik_miep",
+            "into": "jobbik"
+          },
           {
             "type": "shift-relation",
             "relationId": "orbanista_lojalitas",
@@ -1713,9 +2034,10 @@
       }
     ],
     "announcement": {
-      "title": "Szervezet nélkül maradtak",
-      "icon": "person-x",
-      "body": "A szakítás után sok jobbikos és MIÉP-es aktivista nem tudja, kinek gyűjtsön ajánlószelvényt. Borsodban egy volt MIÉP-es szervező azt mondja: „Mi nem a Fideszre várunk, hanem egy vezérre.”"
+      "title": "Szétvált a Jobbik–MIÉP",
+      "icon": "scissors",
+      "major": true,
+      "body": "Csurka István bejelenti, hogy a MIÉP önálló listával indul. Vona Gábor szerint „a múlt elköszönt”. A Jobbik ezentúl önállóan indul, a radikális tábor kettészakad. Borsodban egy volt MIÉP-es szervező azt mondja: „Mi nem a Fideszre várunk, hanem egy vezérre.”"
     }
   },
   {
@@ -1725,8 +2047,18 @@
     "conditions": [
       {
         "if": {
-          "type": "turn",
-          "min": 12
+          "and": [
+            {
+              "type": "turn",
+              "min": 12
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "miep_kivalas"
+              }
+            }
+          ]
         },
         "effects": []
       }
@@ -1768,11 +2100,16 @@
           "and": [
             {
               "type": "turn",
-              "min": 15,
-              "max": 15
+              "min": 16,
+              "max": 16
             },
             {
               "or": [
+                {
+                  "type": "relation",
+                  "relationId": "harmas",
+                  "tone": ["tense", "bad"]
+                },
                 {
                   "type": "relation",
                   "relationId": "kosa_tekintely",
@@ -1837,6 +2174,13 @@
             "relationId": "mdf_bizalom",
             "steps": -3,
             "description": "Dávid Ibolya: Orbán Viktorral nincs közös út."
+          },
+          {
+            "type": "set-relation",
+            "relationId": "harmas",
+            "tone": "tense",
+            "label": "Megszégyenültek",
+            "description": "A hármas hívta vissza Orbánt, de ő nem felejtette el 2006-ot."
           }
         ]
       }
@@ -1845,7 +2189,7 @@
       "title": "A király visszatér",
       "icon": "award-fill",
       "major": true,
-      "body": "Február 1-jén a Fidesz rendkívüli kongresszusa Orbán Viktort választja miniszterelnök-jelöltnek. Kósa Lajos a jobboldal egységére hivatkozva elsőként szavaz rá. A KDNP még aznap este csatlakozik. Mostantól te vagy Orbán Viktor, és a kampányt neked kell befejezned."
+      "body": "Február 1-jén Áder János, Pokorni Zoltán és Navracsics Tibor egy budai vacsorán dönt: Orbán Viktor tér vissza. Kósa Lajos a sajtóból tudja meg. A Fidesz rendkívüli kongresszusa Orbánt választja miniszterelnök-jelöltnek, a KDNP még aznap este csatlakozik. Mostantól te vagy Orbán Viktor, és a kampányt neked kell befejezned."
     }
   },
   {
@@ -1859,8 +2203,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 15,
-              "max": 15
+              "min": 16,
+              "max": 16
             },
             {
               "not": {
@@ -1926,8 +2270,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 15,
-              "max": 15
+              "min": 16,
+              "max": 16
             },
             {
               "not": {
@@ -1948,9 +2292,13 @@
             "type": "split-party",
             "partyId": "nemzeti_blokk",
             "from": {
-              "jobbik_miep": 0.85,
               "fidesz": 0.04
             }
+          },
+          {
+            "type": "merge-party",
+            "partyId": "jobbik_miep",
+            "into": "nemzeti_blokk"
           },
           {
             "type": "uniform-swing",
@@ -1974,7 +2322,7 @@
       "title": "Orbán a radikálisok élén",
       "icon": "fire",
       "major": true,
-      "body": "Február 1-jén Orbán Viktor Csurka István és a jobbikos megyei vezetők között áll a pódiumon. A radikális tábor nagy része Nemzeti Egység néven, az ő vezetésével indul. Vona Gábor nem áll be mögé: a Jobbik maradéka önálló listát állít. A Fideszbe nem tudott visszatérni, ezért a radikális tábornak adott vezért. Az MDF-ben aggódnak, a KDNP hallgat."
+      "body": "Február 1-jén Orbán Viktor Csurka István és a jobbikos megyei vezetők között áll a pódiumon. A Jobbik és a MIÉP közös listája Nemzeti Egység néven, az ő vezetésével indul, Vona Gábor a második helyre kerül. A Fideszbe nem tudott visszatérni, ezért a radikális tábornak adott vezért. Az MDF-ben aggódnak, a KDNP hallgat."
     }
   },
   {
@@ -1989,6 +2337,10 @@
             {
               "type": "event-triggered",
               "eventId": "orban_blokk"
+            },
+            {
+              "type": "turn",
+              "min": 21
             },
             {
               "type": "relation",
@@ -2013,6 +2365,10 @@
             {
               "type": "event-triggered",
               "eventId": "polgari_mozgalom_alakul"
+            },
+            {
+              "type": "turn",
+              "min": 17
             },
             {
               "type": "relation",
@@ -3023,7 +3379,7 @@
             },
             {
               "type": "turn",
-              "min": 19
+              "min": 23
             },
             {
               "not": {
