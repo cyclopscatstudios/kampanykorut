@@ -2197,6 +2197,7 @@ const EVENT_ONLY_EFFECT_TYPES = new Set([
   "withdraw-candidate",
   "withdraw-district-candidates",
   "split-party",
+  "merge-party",
   "replace-player-candidate",
   "set-slogan",
   "shift-relation",
@@ -2233,6 +2234,8 @@ function checkEventEffects(
       checkDistrictWithdrawEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "split-party") {
       checkSplitEffect(ctx, file, effectPath, effect);
+    } else if (isObject(effect) && effect.type === "merge-party") {
+      checkMergeEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "replace-player-candidate") {
       const allowedCandidates = sideCandidates ?? ctx.playableCandidates;
       if (
@@ -2359,6 +2362,17 @@ function checkSplitEffect(
     }
   };
   checkShares(effect.from, `${path}/from`);
+  if (isObject(effect.from)) {
+    for (const [source, share] of Object.entries(effect.from)) {
+      if (share === 1 && !effect.fromByMegye) {
+        error(
+          "split-party-invalid",
+          `${path}/from/${source}`,
+          `taking every vote of "${source}" empties it: use merge-party`,
+        );
+      }
+    }
+  }
   if (effect.fromByMegye !== undefined) {
     if (!isObject(effect.fromByMegye)) {
       error(
@@ -2378,6 +2392,37 @@ function checkSplitEffect(
       }
       checkShares(shares, `${path}/fromByMegye/${megyekod}`);
     }
+  }
+}
+
+function checkMergeEffect(
+  ctx: Context,
+  file: string,
+  path: string,
+  effect: Json,
+) {
+  for (const key of ["partyId", "into"] as const) {
+    const id = effect[key];
+    if (typeof id !== "string" || !ctx.parties.has(id)) {
+      report(
+        ctx,
+        "error",
+        "unknown-candidate",
+        file,
+        `${path}/${key}`,
+        `${key} must be a party in parties (got "${String(id)}")`,
+      );
+    }
+  }
+  if (effect.partyId === effect.into) {
+    report(
+      ctx,
+      "error",
+      "effect-invalid",
+      file,
+      `${path}/into`,
+      "a party cannot merge into itself",
+    );
   }
 }
 
