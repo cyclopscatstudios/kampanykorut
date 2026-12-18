@@ -723,6 +723,59 @@
     ]
   },
   {
+    "id": "harmas_vacsora",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.2,
+              "mszp": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.3,
+              "mszp": -0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.2,
+              "mdf": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fidesz": 0.1,
+              "mszp": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "visszateres",
     "answers": [
       {
