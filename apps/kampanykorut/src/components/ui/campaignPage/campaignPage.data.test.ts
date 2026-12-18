@@ -61,6 +61,45 @@ describe("buildCampaignPageData", () => {
     ]);
   });
 
+  it("lists all playable candidates for a side", () => {
+    const multiCandidateConfig = {
+      ...electionConfig,
+      playableSides: [
+        {
+          id: "szdsz",
+          label: "SZDSZ",
+          description: "Párt leírás",
+          mainCandidates: [
+            { id: "kis_janos", label: "Kis János", description: "Bio 1" },
+            {
+              id: "tolgyessy_peter",
+              label: "Tölgyessy Péter",
+              description: "Bio 2",
+            },
+          ],
+          playableCandidates: ["kis_janos", "tolgyessy_peter"],
+        },
+      ],
+      electionAssets: [
+        {
+          id: "szdsz",
+          party_logo: "/images/szdsz.png",
+          candidateAssets: [
+            { id: "kis_janos", portrait: "/images/kj.png", slogan: "" },
+            { id: "tolgyessy_peter", portrait: "/images/tp.png", slogan: "" },
+          ],
+        },
+      ],
+    } as Pick<ElectionConfig, "playableSides" | "electionAssets">;
+
+    const data = buildCampaignPageData(campaign, multiCandidateConfig, "szdsz");
+
+    expect(data?.side?.candidates.map((c) => c.id)).toEqual([
+      "kis_janos",
+      "tolgyessy_peter",
+    ]);
+  });
+
   it("returns null for an unknown side", () => {
     expect(buildCampaignPageData(campaign, electionConfig, "nope")).toBeNull();
   });
@@ -74,8 +113,24 @@ describe("buildCampaignPageMeta", () => {
     expect(meta.path).toBe("/kampany/2024_budapest/lmp");
     expect(meta.image).toBe("/og/2024_budapest/lmp.jpg");
     expect(meta.title).toContain("Vitézy Dávid");
+    expect(meta.title).toContain("LMP");
     expect(meta.title).toContain(String(campaign.year));
     expect(meta.description.length).toBeLessThanOrEqual(161);
+  });
+
+  it("prefers seoTitle and seoDescription when provided on Hungarian pages", () => {
+    const data = buildCampaignPageData(
+      {
+        ...campaign,
+        seoTitle: "Egyedi SEO cím | Kampánykörút",
+        seoDescription: "Egyedi SEO leírás teszt.",
+      },
+      electionConfig,
+    )!;
+    const meta = buildCampaignPageMeta(data);
+
+    expect(meta.title).toBe("Egyedi SEO cím | Kampánykörút");
+    expect(meta.description).toBe("Egyedi SEO leírás teszt.");
   });
 });
 
@@ -132,6 +187,12 @@ describe("shipped campaign pages", () => {
   const published = buildCampaignCatalog(
     path.join(publicDir, "campaigns"),
   ).filter((c) => c.status === "published");
+
+  it("ships branded OG images for home, about, and campaigns hub pages", () => {
+    expect(existsSync(path.join(publicDir, "/og/home.jpg"))).toBe(true);
+    expect(existsSync(path.join(publicDir, "/og/about.jpg"))).toBe(true);
+    expect(existsSync(path.join(publicDir, "/og/campaigns.jpg"))).toBe(true);
+  });
 
   it.each(published.map((c) => [c.id, c]))(
     "%s has an OG image for the campaign and each side",

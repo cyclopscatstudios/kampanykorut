@@ -6,6 +6,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
+      href="/fonts/montserrat-latin-ext.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
       href="/fonts/montserrat-latin.woff2"
       as="font"
       type="font/woff2"
@@ -15,10 +22,10 @@
     <meta name="theme-color" content="#0f172a" />
     <meta name="robots" content="index, follow" />
 
-    <title>Kampánykörút – Magyar választási kampányszimulátor</title>
+    <title>Kampánykörút – Ingyenes magyar választási szimulátor játék</title>
     <meta
       name="description"
-      content="Ingyenes, böngészőben futó választási szimulációs játék. Hozz stratégiai döntéseket, alakítsd a pártok támogatottságát és a választás eredményét!"
+      content="Ingyenes, böngészős magyar választási szimulátor. Vezesd történelmi vagy jelenkori választások kampányait valódi választókerületeken, és nézd meg, hány mandátumot szerezhetsz!"
     />
     <link rel="canonical" href="https://kampanykorut.hu/" />
 
@@ -28,50 +35,69 @@
     <meta property="og:url" content="https://kampanykorut.hu/" />
     <meta
       property="og:title"
-      content="Kampánykörút – Magyar választási kampányszimulátor"
+      content="Kampánykörút – Ingyenes magyar választási szimulátor játék"
     />
     <meta
       property="og:description"
-      content="Kampánykörút: interaktív választási szimulációs játék. Hozz stratégiai döntéseket egy kampány során, és alakítsd a pártok támogatottságát és a választási eredményeket."
+      content="Ingyenes, böngészős magyar választási szimulátor. Vezesd történelmi vagy jelenkori választások kampányait valódi választókerületeken, és nézd meg, hány mandátumot szerezhetsz!"
     />
-    <meta
-      property="og:image"
-      content="https://kampanykorut.hu/parlament_night.jpg"
-    />
-    <meta property="og:image:width" content="2560" />
-    <meta property="og:image:height" content="1700" />
+    <meta property="og:image" content="https://kampanykorut.hu/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Kampánykörút – Magyar választási kampányszimulátor"
+      content="Kampánykörút – Ingyenes magyar választási szimulátor játék"
     />
     <meta
       name="twitter:description"
-      content="Kampánykörút: interaktív választási szimulációs játék. Hozz stratégiai döntéseket egy kampány során, és alakítsd a pártok támogatottságát és a választási eredményeket."
+      content="Ingyenes, böngészős magyar választási szimulátor. Vezesd történelmi vagy jelenkori választások kampányait valódi választókerületeken, és nézd meg, hány mandátumot szerezhetsz!"
     />
-    <meta
-      name="twitter:image"
-      content="https://kampanykorut.hu/parlament_night.jpg"
-    />
+    <meta name="twitter:image" content="https://kampanykorut.hu/og/home.jpg" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "VideoGame",
-        "name": "Kampánykörút",
-        "description": "Kampánykörút: interaktív választási szimulációs játék. Hozz stratégiai döntéseket egy kampány során, és alakítsd a pártok támogatottságát és a választási eredményeket.",
-        "url": "https://kampanykorut.hu/",
-        "image": "https://kampanykorut.hu/parlament_night.jpg",
-        "genre": "Simulation",
-        "inLanguage": "hu",
-        "applicationCategory": "Game",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "HUF"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Kampánykörút",
+            "url": "https://kampanykorut.hu/",
+            "inLanguage": ["hu", "en"]
+          },
+          {
+            "@type": "Organization",
+            "name": "Kampánykörút",
+            "url": "https://kampanykorut.hu/",
+            "logo": "https://kampanykorut.hu/apple-touch-icon.png",
+            "email": "hello@kampanykorut.hu",
+            "sameAs": ["https://github.com/cyclopscatstudios/kampanykorut"]
+          },
+          {
+            "@type": "VideoGame",
+            "name": "Kampánykörút",
+            "description": "Ingyenes, böngészős magyar választási szimulátor. Vezesd történelmi vagy jelenkori választások kampányait valódi választókerületeken, és nézd meg, hány mandátumot szerezhetsz!",
+            "url": "https://kampanykorut.hu/",
+            "image": "https://kampanykorut.hu/og/home.jpg",
+            "genre": ["Simulation", "Strategy"],
+            "gamePlatform": "Web browser",
+            "playMode": "SinglePlayer",
+            "inLanguage": ["hu", "en"],
+            "applicationCategory": "Game",
+            "operatingSystem": "Web",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Kampánykörút",
+              "url": "https://kampanykorut.hu/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "HUF"
+            }
+          }
+        ]
       }
     </script>
   </head>

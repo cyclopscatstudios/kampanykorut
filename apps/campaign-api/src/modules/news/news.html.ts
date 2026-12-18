@@ -9,6 +9,9 @@ const STRINGS = {
     locale: "hu-HU",
     ogLocale: "hu_HU",
     title: "Hírek",
+    campaigns: "Kampányok",
+    about: "A játékról",
+    privacy: "Adatvédelem",
     description: "Újdonságok, frissítések és új kampányok a Kampánykörútból.",
     all: "Mind",
     more: "További hírek →",
@@ -29,6 +32,9 @@ const STRINGS = {
     locale: "en-GB",
     ogLocale: "en_GB",
     title: "News",
+    campaigns: "Campaigns",
+    about: "About the game",
+    privacy: "Privacy",
     description: "Features, updates and new campaigns from Kampánykörút.",
     all: "All",
     more: "More news →",
@@ -48,7 +54,7 @@ const STRINGS = {
   },
 } satisfies Record<NewsLang, unknown>;
 
-const DEFAULT_IMAGE = "/parlament_night.jpg";
+const DEFAULT_IMAGE = "/og/home.jpg";
 
 const STYLES = `
 *{box-sizing:border-box}
@@ -172,16 +178,19 @@ ${options.robots ? `<meta name="robots" content="${options.robots}">` : ""}
 <meta property="og:description" content="${attr(description)}">
 <meta property="og:image" content="${attr(image)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${attr(title)}">
+<meta name="twitter:description" content="${attr(description)}">
+<meta name="twitter:image" content="${attr(image)}">
 ${options.head ?? ""}
 <style>${STYLES}</style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>Kampány<b>körút</b></span></a>
-<nav class="nav"><a href="${withLang(NEWS_PATH, lang)}">${t.title}</a><a class="play" href="/">${t.play}</a></nav>
+<nav class="nav"><a href="/campaigns">${t.campaigns}</a><a href="/about-the-game">${t.about}</a><a href="${withLang(NEWS_PATH, lang)}">${t.title}</a><a class="play" href="/">${t.play}</a></nav>
 </div></header>
 <main><div class="wrap">${body}</div></main>
-<footer><div class="wrap">${t.footer}</div></footer>
+<footer><div class="wrap"><div style="margin-bottom:.5rem"><a href="/">Kampánykörút</a> · <a href="/campaigns">${t.campaigns}</a> · <a href="/about-the-game">${t.about}</a> · <a href="${withLang(NEWS_PATH, lang)}">${t.title}</a> · <a href="/privacy">${t.privacy}</a></div>${t.footer}</div></footer>
 </body>
 </html>`;
 }
@@ -255,7 +264,7 @@ export function renderNewsDetailPage(options: {
     "@type": "NewsArticle",
     headline: news.title,
     description,
-    image: news.cover ? [absoluteUrl(siteUrl, news.cover.large16x9Url)] : [],
+    image: [absoluteUrl(siteUrl, news.cover?.large16x9Url ?? DEFAULT_IMAGE)],
     datePublished: news.publishedAt.toISOString(),
     dateModified: news.updatedAt.toISOString(),
     inLanguage: lang,
@@ -276,7 +285,7 @@ export function renderNewsDetailPage(options: {
     `<meta property="article:modified_time" content="${news.updatedAt.toISOString()}">`,
     news.cover
       ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">'
-      : "",
+      : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
     `<script type="application/ld+json">${jsonLd(structuredData)}</script>`,
   ].join("\n");
 

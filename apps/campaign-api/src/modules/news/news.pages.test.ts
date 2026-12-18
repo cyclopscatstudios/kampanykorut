@@ -64,6 +64,14 @@ describe("news pages", () => {
     expect(res.body).toContain(
       '<meta property="og:description" content="Saját kampányok, linkkel.">',
     );
+    expect(res.body).toContain(
+      '<meta name="twitter:title" content="Megérkezett a Mod-készítő – Kampánykörút">',
+    );
+    expect(res.body).toContain(
+      '<meta name="twitter:image" content="https://kampanykorut.hu/api/v1/assets/news/a/cover-16x9.webp">',
+    );
+    expect(res.body).toContain('href="/campaigns"');
+    expect(res.body).toContain('href="/about-the-game"');
     expect(res.body).toContain('<span class="badge">Új funkció</span>');
     expect(res.body).toContain("<p>Teljes szöveg.</p>");
     expect(res.body).toContain(

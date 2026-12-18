@@ -61,7 +61,7 @@ export interface AnalyticsEvents {
   result_share_opened: RunProperties & { outcome: CampaignOutcome };
   result_shared: RunProperties & {
     outcome: CampaignOutcome;
-    channel: "native" | "download";
+    channel: "native" | "download" | "copy";
   };
 }
 
@@ -90,6 +90,7 @@ export function getEntryPage(pathname: string): EntryPage {
   const [first] = pathname.split("/").filter(Boolean);
   switch (first) {
     case "kampany":
+    case "campaigns":
       return "campaign_page";
     case "news":
       return "news";

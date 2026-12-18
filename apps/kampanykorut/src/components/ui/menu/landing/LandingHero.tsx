@@ -1,3 +1,4 @@
+import { NEWS_PATH } from "@logic/application/news/newsPaths";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import classNames from "classnames";
@@ -5,6 +6,7 @@ import { t } from "i18next";
 import { Link } from "react-router-dom";
 import logo from "../../../../../../../brand-assets/svg/logo-horizontal-dark.svg";
 import { ABOUT_PAGE_PATH } from "../../aboutPage/AboutPage";
+import { CAMPAIGNS_HUB_PATH } from "../../campaignPage/campaignsHub.data";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const HERO_BACKGROUND = "/parlament_night.webp";
@@ -13,14 +15,6 @@ const MAP_PREVIEW = {
   width: 1040,
   height: 650,
 };
-
-function revealWhenLoaded(img: HTMLImageElement | null) {
-  if (!img || img.complete) return;
-  img.dataset.loading = "";
-  const reveal = () => delete img.dataset.loading;
-  img.addEventListener("load", reveal, { once: true });
-  img.addEventListener("error", reveal, { once: true });
-}
 
 export interface ContinueInfo {
   campaign: string;
@@ -65,12 +59,28 @@ export function LandingHero({
         />
         <nav className="flex items-center gap-4">
           <Link
+            to={CAMPAIGNS_HUB_PATH}
+            data-testid="landingCampaigns"
+            className="relative hidden items-center gap-1.5 rounded-sm text-sm font-bold text-slate-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue md:inline-flex"
+          >
+            <Icon name="grid-fill" color="currentColor" />
+            {t("landing.hero.campaigns")}
+          </Link>
+          <Link
             to={ABOUT_PAGE_PATH}
             data-testid="landingAbout"
             className="relative hidden items-center gap-1.5 rounded-sm text-sm font-bold text-slate-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue sm:inline-flex"
           >
             <Icon name="info-circle" color="currentColor" />
             {t("aboutPage.hero.kicker")}
+          </Link>
+          <Link
+            to={NEWS_PATH}
+            data-testid="landingNews"
+            className="relative hidden items-center gap-1.5 rounded-sm text-sm font-bold text-slate-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-blue md:inline-flex"
+          >
+            <Icon name="newspaper" color="currentColor" />
+            {t("landing.hero.news")}
           </Link>
           <Button
             variant="link"
@@ -87,6 +97,9 @@ export function LandingHero({
       <div className="mx-auto grid max-w-6xl items-center gap-10 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:pt-14">
         <div className="flex min-w-0 flex-col gap-6">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-balance text-white md:text-6xl">
+            <span className="mb-2 block text-sm font-semibold tracking-wider text-blue-300 uppercase md:text-base">
+              {t("landing.hero.kicker")}
+            </span>
             {t("landing.hero.heading")}
           </h1>
           <p className="max-w-xl text-lg text-pretty text-blue-50">
@@ -162,8 +175,8 @@ export function LandingHero({
             height={MAP_PREVIEW.height}
             alt={t("landing.hero.mapAlt")}
             fetchPriority="high"
-            ref={revealWhenLoaded}
-            className="h-auto w-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)] transition-[opacity,scale] duration-500 ease-out-strong data-loading:scale-[0.98] data-loading:opacity-0 motion-reduce:data-loading:scale-100"
+            decoding="async"
+            className="h-auto w-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
           />
           <figcaption className="text-sm text-slate-300">
             {t("landing.hero.mapCaption")}
