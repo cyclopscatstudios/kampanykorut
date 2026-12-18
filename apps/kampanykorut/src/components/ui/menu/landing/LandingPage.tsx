@@ -15,6 +15,7 @@ import { NewsSection } from "../../news/NewsSection";
 import { CampaignsSection } from "./CampaignsSection";
 import { LandingFooter } from "./LandingFooter";
 import { LandingHero } from "./LandingHero";
+import { LandingHighlights } from "./LandingHighlights";
 
 export function LandingPage() {
   const navigate = useNavigate();
@@ -66,27 +67,30 @@ export function LandingPage() {
   return (
     <div className="min-h-screen w-full bg-[#0f172a] text-slate-100">
       <NavigationBinder />
-      <LandingHero
-        onChooseCampaign={goToCampaignSelector}
-        onRandomStart={startRandomGame}
-        onRandomIntent={quickStart.prepare}
-        isStartingRandom={isStartingRandom}
-        onOpenMenu={openMenu}
-        continueInfo={
-          lastCampaign && {
-            campaign: lastCampaign.label,
-            turn: lastSession?.turn ?? 0,
+      <main>
+        <LandingHero
+          onChooseCampaign={goToCampaignSelector}
+          onRandomStart={startRandomGame}
+          onRandomIntent={quickStart.prepare}
+          isStartingRandom={isStartingRandom}
+          onOpenMenu={openMenu}
+          continueInfo={
+            lastCampaign && {
+              campaign: lastCampaign.label,
+              turn: lastSession?.turn ?? 0,
+            }
           }
-        }
-        onContinue={continueLastSession}
-      />
-      {!newsBelowCampaigns && <NewsSection />}
-      <CampaignsSection
-        campaigns={campaigns}
-        onOpenCampaign={trackCampaignOpened}
-      />
-      {newsBelowCampaigns && <NewsSection />}
-      <LandingFooter />
+          onContinue={continueLastSession}
+        />
+        {!newsBelowCampaigns && <NewsSection />}
+        <CampaignsSection
+          campaigns={campaigns}
+          onOpenCampaign={trackCampaignOpened}
+        />
+        <LandingHighlights />
+        {newsBelowCampaigns && <NewsSection />}
+      </main>
+      <LandingFooter campaigns={campaigns} />
     </div>
   );
 }

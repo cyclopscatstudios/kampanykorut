@@ -57,6 +57,15 @@ function parseListing(
   ) {
     fail("listing.tags must be an array of strings");
   }
+  if (listing.seoTitle !== undefined && typeof listing.seoTitle !== "string") {
+    fail("listing.seoTitle must be a string");
+  }
+  if (
+    listing.seoDescription !== undefined &&
+    typeof listing.seoDescription !== "string"
+  ) {
+    fail("listing.seoDescription must be a string");
+  }
   if (
     listing.thinCampaignBanner !== undefined &&
     typeof listing.thinCampaignBanner !== "string"
@@ -85,6 +94,10 @@ function parseListing(
     id: listing.id as string,
     label: listing.label as string,
     description: listing.description as string,
+    ...(listing.seoTitle ? { seoTitle: listing.seoTitle as string } : {}),
+    ...(listing.seoDescription
+      ? { seoDescription: listing.seoDescription as string }
+      : {}),
     year: listing.year as number,
     tags: listing.tags as string[],
     route,

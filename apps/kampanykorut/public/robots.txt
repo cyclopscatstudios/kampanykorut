@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /game/
+Disallow: /load-game
+Disallow: /settings
+Disallow: /new-game/
 
 Sitemap: https://kampanykorut.hu/sitemap.xml
 Sitemap: https://kampanykorut.hu/news/sitemap.xml
