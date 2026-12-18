@@ -210,16 +210,6 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
           : undefined
       }
     >
-      <div className="flex w-full h-[5px] overflow-hidden">
-        {config.electionConfig.parties.map((party) => (
-          <div
-            key={party.id}
-            className="flex-1"
-            style={{ backgroundColor: party.color }}
-            title={party.name}
-          />
-        ))}
-      </div>
       <CampaignIntroDialog
         open={isIntroOpen}
         intro={config.electionConfig.intro}

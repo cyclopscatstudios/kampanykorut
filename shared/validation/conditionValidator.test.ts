@@ -153,6 +153,25 @@ describe("validateCondition", () => {
     ]);
   });
 
+  it("checks a player-candidate condition against the playable candidates", () => {
+    const withPlayable = {
+      ...refs,
+      playerCandidateIds: new Set(["kis_janos"]),
+    };
+    expect(
+      codes(
+        { type: "player-candidate", candidateId: "kis_janos" },
+        withPlayable,
+      ),
+    ).toEqual([]);
+    expect(
+      codes({ type: "player-candidate", candidateId: "vitezy" }, withPlayable),
+    ).toEqual([]);
+    expect(
+      codes({ type: "player-candidate", candidateId: "nobody" }, withPlayable),
+    ).toEqual(["unknown-candidate@/if/candidateId"]);
+  });
+
   it("checks the focus of a focus-selected condition", () => {
     expect(codes({ type: "focus-selected", focusId: "without_kadar" })).toEqual(
       [],
@@ -169,6 +188,18 @@ describe("validateCondition", () => {
     expect(codes({ type: "coalition-partner", partyId: "vitezy" })).toEqual([]);
     expect(codes({ type: "coalition-partner", partyId: "nope" })).toEqual([
       "unknown-candidate@/if/partyId",
+    ]);
+  });
+
+  it("checks a list-threshold condition", () => {
+    expect(
+      codes({ type: "list-threshold", partyId: "vitezy", passed: false }),
+    ).toEqual([]);
+    expect(
+      codes({ type: "list-threshold", partyId: "nope", passed: "no" }),
+    ).toEqual([
+      "unknown-candidate@/if/partyId",
+      "condition-invalid@/if/passed",
     ]);
   });
 

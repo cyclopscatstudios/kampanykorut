@@ -1,0 +1,251 @@
+{
+  "cadence": {
+    "minTurns": 1,
+    "maxTurns": 2
+  },
+  "papers": [
+    {
+      "id": "nepszabadsag",
+      "name": "NÉPSZABADSÁG",
+      "subtitle": "Szocialista napilap"
+    },
+    {
+      "id": "magyar_nemzet",
+      "name": "Magyar Nemzet",
+      "subtitle": "Alapította: Pethő Sándor"
+    },
+    {
+      "id": "magyar_hirlap",
+      "name": "MAGYAR HÍRLAP",
+      "subtitle": "Politikai napilap"
+    },
+    {
+      "id": "mai_nap",
+      "name": "MAI NAP",
+      "subtitle": "FÜGGETLEN KÉPES HÍRLAP"
+    },
+    {
+      "id": "magyar_forum",
+      "name": "MAGYAR FÓRUM",
+      "subtitle": "AZ MDF ORSZÁGOS HETILAPJA"
+    }
+  ],
+  "items": [
+    {
+      "id": "duna_gate_ellenzek",
+      "paper": "magyar_nemzet",
+      "headline": "Még most is figyelik az ellenzéket",
+      "lead": "Az SZDSZ és a Fidesz sajtótájékoztatón mutatta be: az állambiztonság az új pártokról is gyűjtött adatokat.",
+      "image": "/images/1990_rendszervaltas/szdsz_fidesz_sajto.webp",
+      "when": {
+        "type": "turn",
+        "max": 3
+      }
+    },
+    {
+      "id": "belugyminiszter_lemond",
+      "paper": "magyar_hirlap",
+      "headline": "Lemondott a belügyminiszter",
+      "lead": "Horváth István távozik a lehallgatási botrány miatt. Az SZDSZ és a Fidesz Végvári őrnagy védelmére kel.",
+      "image": "/images/1990_rendszervaltas/horvath_istvan_lemond.webp",
+      "when": {
+        "type": "turn",
+        "min": 2,
+        "max": 5
+      }
+    },
+    {
+      "id": "nemzeti_csucs",
+      "paper": "magyar_nemzet",
+      "headline": "Nemzeti csúcs – két üres székkel",
+      "lead": "16 párt ül asztalhoz a Parlamentben Szűrös Mátyás és Németh Miklós hívására. Az SZDSZ és a Fidesz nem megy el.",
+      "image": "/images/1990_rendszervaltas/nemzeti_csucs.webp",
+      "when": {
+        "type": "turn",
+        "min": 4,
+        "max": 8
+      }
+    },
+    {
+      "id": "szdsz_erosodik",
+      "paper": "nepszabadsag",
+      "headline": "Erősödnek a szabad demokraták",
+      "lead": "A felmérések szerint néhány hónap alatt az élmezőnybe kerültek; szoros versenyt hoz a tavasz.",
+      "when": {
+        "type": "turn",
+        "min": 4,
+        "max": 8
+      }
+    },
+    {
+      "id": "vatikan",
+      "paper": "magyar_nemzet",
+      "headline": "Újra van nagykövetünk a Vatikánnál",
+      "lead": "Casaroli bíboros Budapesten aláírja a diplomáciai kapcsolatok helyreállítását.",
+      "image": "/images/1990_rendszervaltas/casaroli_biboros.webp",
+      "when": {
+        "type": "turn",
+        "min": 5,
+        "max": 9
+      }
+    },
+    {
+      "id": "kohl_antall",
+      "paper": "magyar_nemzet",
+      "headline": "Kohl kancellár fogadta Antall Józsefet",
+      "lead": "Az MDF elnöke a Konrad Adenauer Alapítványnál adott elő.",
+      "image": "/images/1990_rendszervaltas/antall_kohl.webp",
+      "when": {
+        "type": "turn",
+        "min": 7,
+        "max": 11
+      }
+    },
+    {
+      "id": "ikarusz",
+      "paper": "magyar_hirlap",
+      "headline": "Bajban az Ikarusz",
+      "lead": "Válságban a világhírű buszgyár; a privatizációs törvényről vitázik a Ház.",
+      "when": {
+        "type": "turn",
+        "min": 7,
+        "max": 11
+      }
+    },
+    {
+      "id": "csokolozo_plakat",
+      "paper": "mai_nap",
+      "headline": "Csókolózó plakát borzolja a kedélyeket",
+      "lead": "A Fidesz plakátja választást kínál: Brezsnyev és Honecker csókja vagy egy fiatal pár csókja.",
+      "image": "/images/1990_rendszervaltas/tessek_valasztani.webp",
+      "when": {
+        "type": "turn",
+        "min": 8,
+        "max": 12
+      }
+    },
+    {
+      "id": "csapatkivonas",
+      "paper": "magyar_hirlap",
+      "headline": "Aláírták: mennek az oroszok",
+      "lead": "Moszkvában szerződést írtak alá a 49 700 szovjet katona kivonásáról 1991 közepéig. Az első szerelvények március 12-én indulnak.",
+      "when": {
+        "type": "turn",
+        "min": 10,
+        "max": 14
+      }
+    },
+    {
+      "id": "litvania",
+      "paper": "nepszabadsag",
+      "headline": "Litvánia kiválik",
+      "lead": "A balti köztársaság a Szovjetunióból való kiválás útjára lép. Moszkva csapatokat vezényel a határra.",
+      "image": "/images/1990_rendszervaltas/litvania.webp",
+      "when": {
+        "type": "turn",
+        "min": 11,
+        "max": 15
+      }
+    },
+    {
+      "id": "utolso_ules",
+      "paper": "magyar_nemzet",
+      "headline": "Utolsó ülését tartotta a régi Ház",
+      "lead": "Az Országgyűlés befejezte munkáját. Az Alkotmánybíróság szerint a kamatadó alkotmányellenes.",
+      "when": {
+        "type": "turn",
+        "min": 12,
+        "max": 15
+      }
+    },
+    {
+      "id": "nincs_elo_adas",
+      "paper": "magyar_forum",
+      "headline": "Nem lesz élő adás március 15-én",
+      "lead": "A Televízió és a Rádió nem közvetíti egyenesben a nemzeti ünnep megemlékezéseit.",
+      "when": {
+        "type": "turn",
+        "min": 12,
+        "max": 14
+      },
+      "weight": 2
+    },
+    {
+      "id": "fekete_marcius",
+      "paper": "magyar_forum",
+      "headline": "Fekete március Marosvásárhelyen",
+      "lead": "Magyarellenes erőszak Erdélyben; Sütő András súlyosan megsebesült, Bostonban operálják.",
+      "image": "/images/1990_rendszervaltas/fekete_marcius.webp",
+      "when": {
+        "and": [
+          {
+            "type": "event-triggered",
+            "eventId": "marosvasarhely"
+          },
+          {
+            "type": "turn",
+            "max": 16
+          }
+        ]
+      },
+      "weight": 3
+    },
+    {
+      "id": "szavazott_az_orszag",
+      "paper": "nepszabadsag",
+      "headline": "Szavazott az ország",
+      "lead": "Négy évtized után először volt szabad választás. A legtöbb körzetben csak a második forduló dönt.",
+      "when": {
+        "type": "turn",
+        "min": 16,
+        "max": 17
+      },
+      "priority": "pinned"
+    },
+    {
+      "id": "hofi_tobbpart_rendszer",
+      "paper": "mai_nap",
+      "headline": "Többpártrendszer",
+      "lead": "Hofi Géza is megosztotta gondolatait az alakuló demokráciával kapcsolatban, a humorista szerint rendszer még nincs, de több párt már van.",
+      "image": "/images/1990_rendszervaltas/hofi_geza.webp",
+      "when": {
+        "type": "turn",
+        "min": 17,
+        "max": 21
+      }
+    },
+    {
+      "id": "aprilis_4",
+      "paper": "mai_nap",
+      "headline": "Április 4.? Idén nem ünnep!",
+      "lead": "Évtizedek óta először nem ünnepli az ország a „felszabadulás” napját.",
+      "when": {
+        "type": "turn",
+        "min": 19,
+        "max": 23
+      }
+    },
+    {
+      "id": "munkasor_vagyon",
+      "paper": "nepszabadsag",
+      "headline": "Kié lesz a munkásőrség vagyona?",
+      "lead": "Kihirdették a feloszlatott munkásőrség vagyonára kiírt pályázat eredményét.",
+      "when": {
+        "type": "turn",
+        "min": 18,
+        "max": 23
+      }
+    },
+    {
+      "id": "springer",
+      "paper": "magyar_hirlap",
+      "headline": "Felvásárolják a vidéki lapokat",
+      "lead": "Az Axel Springer sajtótájékoztatón felel a megyei lapok „bekebelezéséről”. Újságírók a valódi sajtószabadságért.",
+      "when": {
+        "type": "turn",
+        "min": 18,
+        "max": 24
+      }
+    }
+  ]
+}

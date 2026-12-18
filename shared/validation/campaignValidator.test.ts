@@ -1115,6 +1115,23 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("checks relation pacts", () => {
+      const check = (relation: object) =>
+        codes(validate(withPolitical(relationConfig(relation))));
+      expect(
+        check({
+          partyId: "party_b",
+          pact: { against: "party_a", when: { type: "turn", min: 1 } },
+        }),
+      ).toEqual([]);
+      expect(
+        check({ partyId: "party_b", pact: { against: "party_b" } }),
+      ).toEqual(["error:relation-invalid"]);
+      expect(check({ pact: { against: "party_a" } })).toEqual([
+        "error:relation-invalid",
+      ]);
+    });
+
     const relationConfig = (relation: object) => ({
       gameMode: "strategic",
       relationGroups: [{ id: "party", title: "Párton belül" }],
@@ -1600,6 +1617,55 @@ describe("validateCampaign", () => {
 
     it("rejects invalid gameModes on replace-player-candidate", () => {
       expect(issues("candidate_a_alt", { gameModes: ["invalid"] })).toEqual([
+        "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
+      ]);
+    });
+  });
+
+  describe("set-slogan event effect", () => {
+    const issues = (slogan: unknown, gameModes?: unknown) =>
+      validate((f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          {
+            id: "slogan_swap",
+            conditions: [
+              {
+                if: { type: "turn", min: 1 },
+                effects: [
+                  {
+                    type: "set-slogan",
+                    slogan,
+                    ...(gameModes !== undefined && { gameModes }),
+                  },
+                ],
+              },
+            ],
+          },
+        ];
+      }).map((d) => `${d.code}@${d.path}`);
+
+    it("accepts an existing public image path", () => {
+      expect(issues("/images/win.png")).toEqual([]);
+    });
+
+    it("rejects empty or non-string slogan values", () => {
+      expect(issues("")).toEqual([
+        "effect-invalid@/0/conditions/0/effects/0/slogan",
+      ]);
+      expect(issues(42)).toEqual([
+        "effect-invalid@/0/conditions/0/effects/0/slogan",
+      ]);
+    });
+
+    it("rejects a missing public image file", () => {
+      expect(issues("/images/missing-slogan.webp")).toEqual([
+        "asset-missing@/0/conditions/0/effects/0/slogan",
+      ]);
+    });
+
+    it("rejects invalid gameModes on set-slogan", () => {
+      expect(issues("/images/win.png", ["invalid"])).toEqual([
         "game-mode-invalid@/0/conditions/0/effects/0/gameModes",
       ]);
     });

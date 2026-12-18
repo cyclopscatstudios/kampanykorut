@@ -4,7 +4,10 @@ import {
   getSelectedFocusIds,
 } from "@shared/domain/engine/CampaignStateAccess";
 import { getIssuePosition, getIssues } from "@shared/domain/political/Issues";
-import { isMayoralElection } from "@shared/domain/results/ElectionType";
+import {
+  getParliamentaryConfig,
+  isMayoralElection,
+} from "@shared/domain/results/ElectionType";
 import {
   CampaignState,
   ConditionContext,
@@ -63,6 +66,16 @@ export function createConditionContext(
       .filter((r) => r.accepted)
       .map((r) => r.partyId),
     gameMode: gameMode ?? state.gameMode,
+    passesListThreshold: (partyId) => {
+      const passed = state.results?.twoRound?.thresholdParties;
+      if (passed) return passed.includes(partyId);
+      const share = state.results?.percentages.partyListResults[partyId];
+      const threshold =
+        getParliamentaryConfig(electionConfig)?.thresholdPercent;
+      return share === undefined || threshold === undefined
+        ? undefined
+        : share * 100 >= threshold;
+    },
     getIssuePosition: (issueId, party = state.playerSide?.partyId) => {
       const issue = getIssues(electionConfig).find((i) => i.id === issueId);
       return issue && party

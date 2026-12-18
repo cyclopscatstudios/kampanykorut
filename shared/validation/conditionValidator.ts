@@ -3,6 +3,7 @@ import { GAME_MODES, GameMode } from "@shared/types";
 export interface ConditionReferences {
   questions?: Map<string, Set<string>>;
   candidateIds?: Set<string>;
+  playerCandidateIds?: Set<string>;
   eventIds?: Set<string>;
   focusIds?: Set<string>;
   relationIds?: Set<string>;
@@ -199,7 +200,17 @@ function check(
       }
       return;
     case "player-candidate":
-      checkCandidate(condition.candidateId, refs, `${path}/candidateId`, issue);
+      checkCandidate(
+        condition.candidateId,
+        {
+          candidateIds:
+            refs.playerCandidateIds && refs.candidateIds
+              ? new Set([...refs.candidateIds, ...refs.playerCandidateIds])
+              : (refs.playerCandidateIds ?? refs.candidateIds),
+        },
+        `${path}/candidateId`,
+        issue,
+      );
       return;
     case "answer-selected": {
       const questionId = String(condition.questionId);
@@ -337,6 +348,16 @@ function check(
       return;
     case "coalition-partner":
       checkCandidate(condition.partyId, refs, `${path}/partyId`, issue);
+      return;
+    case "list-threshold":
+      checkCandidate(condition.partyId, refs, `${path}/partyId`, issue);
+      if (typeof condition.passed !== "boolean") {
+        issue(
+          "condition-invalid",
+          `${path}/passed`,
+          "passed must be a boolean",
+        );
+      }
       return;
     case "game-mode":
       if (

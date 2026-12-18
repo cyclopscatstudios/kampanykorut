@@ -17,6 +17,7 @@ export interface CampaignHeader {
   addedAt?: string;
   gameMode: GameMode;
   gameModes?: GameMode[];
+  defaultGameMode?: GameMode;
   sideGameModes?: Record<string, Record<string, GameMode[]>>;
 }
 

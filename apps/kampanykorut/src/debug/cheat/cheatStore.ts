@@ -1,6 +1,8 @@
 import { StorageEngine } from "@logic/application";
 import { useSyncExternalStore } from "react";
 import { container } from "tsyringe";
+import type { JumpOutcome } from "./autoPlay";
+import type { JumpStatus } from "./jump";
 
 export interface CheatSettings {
   enabled: boolean;
@@ -10,6 +12,8 @@ export interface CheatSettings {
   showEffects: boolean;
   followPath: boolean;
   selectedLines: Record<string, string>;
+  jumpOutcome: JumpOutcome;
+  lastJump?: JumpStatus;
 }
 
 const defaults: CheatSettings = {
@@ -20,6 +24,7 @@ const defaults: CheatSettings = {
   showEffects: false,
   followPath: false,
   selectedLines: {},
+  jumpOutcome: "win",
 };
 
 const listeners = new Set<() => void>();

@@ -58,7 +58,9 @@ function recordingApply() {
             ? e.candidateId
             : "partyId" in e
               ? e.partyId
-              : e.relationId,
+              : "slogan" in e
+                ? e.slogan
+                : e.relationId,
       ),
     );
     return { ...current };

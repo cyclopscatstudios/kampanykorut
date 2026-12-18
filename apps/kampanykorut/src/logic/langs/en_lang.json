@@ -310,7 +310,10 @@
       "requiredHint": "Decide on the Political situation page where you take the party, then you can move on.",
       "availableFrom": "You can choose a direction from turn {{turn}}.",
       "requiredBefore": "Choose a direction before turn {{turn}}, or you cannot move on.",
-      "open": "Choose a focus"
+      "open": "Choose a focus",
+      "pendingOn": "Depends on your choice in “{{branch}}”",
+      "pendingAfter": "After {{focus}}",
+      "pendingCount": "{{count}} new directions open"
     },
     "relations": {
       "new": "New"
@@ -606,7 +609,11 @@
       "mapCaption": "Real constituencies, seats counted under the Hungarian electoral system."
     },
     "campaigns": {
-      "heading": "Available campaigns"
+      "heading": "Available campaigns",
+      "previous": "Previous campaigns",
+      "next": "Next campaigns",
+      "pause": "Pause autoplay",
+      "play": "Start autoplay"
     },
     "footer": "Kampánykörút — a free election simulation that runs in your browser."
   },
@@ -664,6 +671,7 @@
     "finish": "Close the bargaining",
     "accepted": "Deal agreed",
     "rejected": "Turned down",
+    "pact": "Electoral pact",
     "noPartners": "None of your second-round rivals is a close party.",
     "firstRound": "First round",
     "bargainSubtitle": "Candidates can withdraw before the second round; nobody can take their place.",
@@ -737,8 +745,10 @@
       "canAsk": "You could also ask for",
       "canGive": "You could give in return",
       "stampAccepted": "Deal",
+      "stampPact": "Pact",
       "stampRejected": "Refused",
       "line": {
+        "pact": "The pact holds: wherever the common rival is still running, whoever trails steps aside.",
         "empty": "How can we help? Put what you want on the table.",
         "eager": "That's a fair offer. Shall we shake on it?",
         "leaning": "Worth considering… but what do we get in return?",
@@ -810,6 +820,40 @@
       "none": "No winning path for this side yet.",
       "pick": "Choose a path",
       "recommended": "Answer now:"
+    },
+    "jump": {
+      "label": "Jump",
+      "hint": "The game answers by itself towards the chosen outcome and stops at the chosen screen. It continues from the current position when it can, otherwise from a new game.",
+      "outcome": {
+        "win": {
+          "label": "Win",
+          "hint": "Answers lead towards a win (along the winning path when there is one)."
+        },
+        "lose": {
+          "label": "Lose",
+          "hint": "Answers lead towards a defeat."
+        },
+        "deadlock": {
+          "label": "Deadlock",
+          "hint": "Answers lead towards a deadlock: nobody has a majority."
+        }
+      },
+      "target": {
+        "secondRound": {
+          "label": "Runoff",
+          "hint": "Plays until the end of the first round: round summary and withdrawal bargaining."
+        },
+        "coalition": {
+          "label": "Coalition",
+          "hint": "Plays until the election and stops at the coalition talks."
+        },
+        "end": {
+          "label": "End",
+          "hint": "Plays the whole campaign (settling the coalition too) and jumps to the final result."
+        }
+      },
+      "closest": "This exact outcome did not come out, jumped to the closest result.",
+      "unreachable": "This screen is not reachable in this campaign right now."
     },
     "effect": {
       "none": "No effect",

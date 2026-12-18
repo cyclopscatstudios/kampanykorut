@@ -33,7 +33,8 @@ export function useAssets() {
 
   return {
     portrait: getAsset(candidate?.portrait) ?? "",
-    slogan: getAsset(candidate?.slogan) ?? "",
+    slogan:
+      getAsset(campaignState.playerSide?.slogan ?? candidate?.slogan) ?? "",
     party_logo:
       getAsset(
         gameConfig.electionAssets.find((asset) => asset.id === partyId)

@@ -71,14 +71,6 @@ export function ModeSwitch({
         <span id={labelId} className="text-[15px] font-bold text-slate-50">
           {t("campaignSelector.mode.switchLabel")}
         </span>
-        <span
-          className={classNames(
-            "text-xs font-medium",
-            strategic ? "text-purple-200" : "text-slate-400",
-          )}
-        >
-          {t("campaignSelector.mode.switchCaption")}
-        </span>
       </span>
       <Tooltip content={t("campaignSelector.mode.switchHint")}>
         <span

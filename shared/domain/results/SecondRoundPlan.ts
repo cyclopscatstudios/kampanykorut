@@ -315,7 +315,7 @@ export function getDealPartners(
   plan: DistrictPlan,
   deals: SecondRoundDeal[] = [],
 ): DealPartnerView[] {
-  const partners = new Set<string>();
+  const partners = new Set(deals.filter((d) => d.pact).map((d) => d.party));
   for (const d of playerRunoffs(results, player)) {
     for (const party of d.finalists) {
       if (party !== player && isDealPartner(player, party, transfers)) {

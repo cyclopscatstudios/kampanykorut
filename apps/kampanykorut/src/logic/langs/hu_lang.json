@@ -309,7 +309,10 @@
       "requiredHint": "A Politikai helyzet oldalon döntsd el, merre viszed a pártot, utána haladhatsz tovább.",
       "availableFrom": "Irányt {{article}} {{turn}}. körtől választhatsz.",
       "requiredBefore": "{{article}} {{turn}}. kör előtt válassz irányt, különben nem haladhatsz tovább.",
-      "open": "Fókusz választása"
+      "open": "Fókusz választása",
+      "pendingOn": "Az előző döntésedtől függ: „{{branch}}”",
+      "pendingAfter": "{{focus}} után",
+      "pendingCount": "{{count}} új irány nyílik"
     },
     "relations": {
       "new": "Új"
@@ -601,7 +604,11 @@
       "mapCaption": "Valódi választókerületek, a magyar választási rendszer szerint számolt mandátumok."
     },
     "campaigns": {
-      "heading": "Elérhető kampányok"
+      "heading": "Elérhető kampányok",
+      "previous": "Előző kampányok",
+      "next": "Következő kampányok",
+      "pause": "Automatikus lapozás megállítása",
+      "play": "Automatikus lapozás indítása"
     },
     "footer": "Kampánykörút — ingyenes, böngészőben futó választási szimuláció."
   },
@@ -659,6 +666,7 @@
     "finish": "Alku lezárása",
     "accepted": "Megállapodtatok",
     "rejected": "Elutasította",
+    "pact": "Választási paktum",
     "noPartners": "Egyik 2. fordulós ellenfeled sem közeli párt.",
     "firstRound": "1. forduló",
     "bargainSubtitle": "Visszalépni a 2. forduló előtt lehet, a helyedre más nem léphet.",
@@ -732,8 +740,10 @@
       "canAsk": "Kérhetsz még",
       "canGive": "Adhatsz cserébe",
       "stampAccepted": "Megállapodtunk",
+      "stampPact": "Paktum",
       "stampRejected": "Elutasítva",
       "line": {
+        "pact": "A paktum áll: ahol a közös ellenfél is versenyben van, az lép vissza, aki rosszabbul áll.",
         "empty": "Miben segíthetünk? Tegyétek az asztalra, amit kértek.",
         "eager": "Ez korrekt ajánlat. Kezet rá?",
         "leaning": "Megfontolandó… de mit kapunk mi cserébe?",
@@ -805,6 +815,40 @@
       "none": "Ehhez az oldalhoz még nincs győztes út.",
       "pick": "Válassz utat",
       "recommended": "Most ez a válasz:"
+    },
+    "jump": {
+      "label": "Ugrás",
+      "hint": "A játék magától válaszol a kiválasztott eredmény felé, és a kért képernyőnél megáll. A mostani állásból indul, ha onnan elérhető, különben új játékból.",
+      "outcome": {
+        "win": {
+          "label": "Győzelem",
+          "hint": "A válaszok a győzelem felé visznek (ha van, a győztes út szerint)."
+        },
+        "lose": {
+          "label": "Vereség",
+          "hint": "A válaszok a vereség felé visznek."
+        },
+        "deadlock": {
+          "label": "Patt",
+          "hint": "A válaszok a patthelyzet felé visznek: senkinek nincs többsége."
+        }
+      },
+      "target": {
+        "secondRound": {
+          "label": "Alku",
+          "hint": "Az első forduló végéig játszik: fordulóközi összegzés és visszalépési alku."
+        },
+        "coalition": {
+          "label": "Koalíció",
+          "hint": "A választás végéig játszik, és a koalíciós tárgyalásnál áll meg."
+        },
+        "end": {
+          "label": "Vége",
+          "hint": "Végigjátssza a kampányt (a koalíciót is lezárja), és a végeredményre ugrik."
+        }
+      },
+      "closest": "Pontosan ez az eredmény nem jött ki, a legközelebbi állásra ugrottam.",
+      "unreachable": "Ez a képernyő ennél a kampánynál most nem érhető el."
     },
     "effect": {
       "none": "Nincs hatása",

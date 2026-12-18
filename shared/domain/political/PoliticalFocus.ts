@@ -24,7 +24,14 @@ export interface FocusView {
   selectable: boolean;
 }
 
-export type FocusBranchState = "decided" | "open" | "upcoming";
+export type FocusBranchState = "decided" | "open" | "upcoming" | "pending";
+
+// A later branch that depends on a choice not made yet: one path per focus
+// of the deciding branch that leads somewhere.
+export interface PendingFocusPath {
+  after: Pick<FocusView, "id" | "title" | "icon">;
+  count: number;
+}
 
 export interface FocusBranchView {
   id: string;
@@ -32,6 +39,7 @@ export interface FocusBranchView {
   state: FocusBranchState;
   revisable: boolean;
   focuses: FocusView[];
+  pending?: { branchTitle?: string; paths: PendingFocusPath[] };
   availableFromTurn?: number;
   requiredBeforeTurn?: number;
 }
@@ -342,9 +350,43 @@ export function buildFocusOverview(
     };
   };
 
+  const allBranches = getFocusBranches(config);
+  const branchOf = (focusId: string) =>
+    allBranches.find((b) => b.focuses.includes(focusId));
   const branches: FocusBranchView[] = [];
-  for (const branch of getFocusBranches(config)) {
+  for (const branch of allBranches) {
     if (!isOnPath(branch, selectedIds)) {
+      const deciding = branch.requires ? branchOf(branch.requires) : undefined;
+      const focus = branch.requires ? focuses.get(branch.requires) : undefined;
+      if (
+        !deciding ||
+        !focus ||
+        !isOnPath(deciding, selectedIds) ||
+        getChoice(deciding, selectedIds)
+      ) {
+        continue;
+      }
+      const path = {
+        after: { id: focus.id, title: focus.title, icon: focus.icon },
+        count: branch.focuses.length,
+      };
+      const group = branches.find(
+        (b) => b.state === "pending" && b.id === `pending-${deciding.id}`,
+      );
+      if (group) {
+        group.pending!.paths.push(path);
+        if (group.title !== branch.title) group.title = undefined;
+        continue;
+      }
+      branches.push({
+        id: `pending-${deciding.id}`,
+        title: branch.title,
+        state: "pending",
+        revisable: false,
+        availableFromTurn: branch.availableFromTurn,
+        focuses: [],
+        pending: { branchTitle: deciding.title, paths: [path] },
+      });
       continue;
     }
     const choice = getChoice(branch, selectedIds);
