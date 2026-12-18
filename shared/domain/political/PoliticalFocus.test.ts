@@ -315,4 +315,45 @@ describe("PoliticalFocus", () => {
     expect(canSelectFocus({ ...state, turn: 1 }, flat, "b")).toBe(false);
     expect(isFocusRequired(stateWith(), flat)).toBe(false);
   });
+
+  it("opens a branch only after the event it waits for", () => {
+    const eventConfig = {
+      ...config,
+      politicalConfig: {
+        ...config.politicalConfig,
+        focusBranches: [
+          { id: "kadar", focuses: ["with_kadar", "without_kadar"] },
+          {
+            id: "after_pact",
+            requiresEvent: "pact",
+            focuses: ["workers", "peasants"],
+          },
+          {
+            id: "after_split",
+            requiresEvent: "split",
+            focuses: ["purge", "amnesty"],
+          },
+        ],
+      },
+    } as typeof config;
+    const ids = (state: CampaignState) =>
+      buildFocusOverview(state, eventConfig, []).branches.map((b) => b.id);
+    const chosen = {
+      ...selectFocus(stateWith({ turn: 2 }), eventConfig, "with_kadar"),
+      turn: 4,
+    };
+    expect(ids(chosen)).toEqual(["kadar"]);
+    expect(canSelectFocus(chosen, eventConfig, "workers")).toBe(false);
+
+    const afterPact: CampaignState = {
+      ...chosen,
+      campaignEvents: {
+        triggeredEventIds: ["pact"],
+        pendingAnnouncementIds: [],
+      },
+    };
+    expect(ids(afterPact)).toEqual(["kadar", "after_pact"]);
+    expect(canSelectFocus(afterPact, eventConfig, "workers")).toBe(true);
+    expect(canSelectFocus(afterPact, eventConfig, "purge")).toBe(false);
+  });
 });
