@@ -63,6 +63,62 @@
     ]
   },
   {
+    "id": "gazdasag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.6,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.1,
+              "szdsz": 0.1,
+              "mszp": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2,
+              "fkgp": -0.3,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "mszp": -0.2,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "partidentitas",
     "answers": [
       {
@@ -372,62 +428,6 @@
             "type": "turnout-change",
             "params": {
               "mdf": -0.01
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gazdasag",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.6,
-              "szdsz": -0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": -0.1,
-              "szdsz": 0.1,
-              "mszp": 0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "C",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.2,
-              "fkgp": -0.3,
-              "szdsz": 0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "D",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.4,
-              "mszp": -0.2,
-              "szdsz": 0.1
             }
           }
         ]
@@ -1558,6 +1558,110 @@
     ]
   },
   {
+    "id": "egyuttmukodes_hatarai",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3,
+              "szdsz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.2,
+              "szdsz": 0.2,
+              "fkgp": 0.1,
+              "kdnp": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paktum_hatarai",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.1,
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "jobbkozep_jeloltek",
     "answers": [
       {
@@ -1972,110 +2076,6 @@
             "type": "uniform-swing",
             "params": {
               "mdf": 0.1
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "egyuttmukodes_hatarai",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.4,
-              "szdsz": -0.1
-            }
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.3,
-              "szdsz": 0.1
-            }
-          }
-        ]
-      },
-      {
-        "id": "C",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.4
-            }
-          }
-        ]
-      },
-      {
-        "id": "D",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": -0.2,
-              "szdsz": 0.2,
-              "fkgp": 0.1,
-              "kdnp": 0.1
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "paktum_hatarai",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.1,
-              "szdsz": 0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.3
-            }
-          }
-        ]
-      },
-      {
-        "id": "C",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "D",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "mdf": 0.2
             }
           }
         ]

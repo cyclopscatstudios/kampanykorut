@@ -23,6 +23,29 @@
     ]
   },
   {
+    "id": "gazdasag",
+    "title": "Gazdasági átmenet",
+    "question": "Állami vállalatok vezetői a saját cégüket privatizálják, nő az infláció, sokan féltik a munkahelyüket. A kisgazdák a földek 1947-es tulajdonviszonyok szerinti visszaadását követelik. Mit ígérsz?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Fokozatos privatizációt ígérsz, leállítod a vállalatvezetők spontán privatizációját, a régi tulajdonosoknak részleges kárpótlást adnál."
+      },
+      {
+        "id": "B",
+        "label": "Gyors, nyugati tőkére épülő privatizációt ígérsz, és vállalod az átmeneti nehézségeket."
+      },
+      {
+        "id": "C",
+        "label": "A kisgazdák mellé állsz: a földet a régi tulajdonosoknak adnád vissza."
+      },
+      {
+        "id": "D",
+        "label": "Szociális piacgazdaságot ígérsz: a munkahelyek védelme előbb jön, mint a privatizáció tempója."
+      }
+    ]
+  },
+  {
     "id": "partidentitas",
     "title": "Pártidentitás",
     "question": "Az MDF a lakiteleki találkozóból nőtt ki, és ma népi-nemzeti, kereszténydemokrata és nemzeti-liberális tagjai is vannak. A programírásnál mindegyik irányzat a saját hangsúlyait kéri. Mi kerüljön előre?",
@@ -134,29 +157,6 @@
       {
         "id": "D",
         "label": "Megkéred, hogy a kampány idejére hallgasson."
-      }
-    ]
-  },
-  {
-    "id": "gazdasag",
-    "title": "Gazdasági átmenet",
-    "question": "Állami vállalatok vezetői a saját cégüket privatizálják, nő az infláció, sokan féltik a munkahelyüket. A kisgazdák a földek 1947-es tulajdonviszonyok szerinti visszaadását követelik. Mit ígérsz?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Fokozatos privatizációt ígérsz, leállítod a vállalatvezetők spontán privatizációját, a régi tulajdonosoknak részleges kárpótlást adnál."
-      },
-      {
-        "id": "B",
-        "label": "Gyors, nyugati tőkére épülő privatizációt ígérsz, és vállalod az átmeneti nehézségeket."
-      },
-      {
-        "id": "C",
-        "label": "A kisgazdák mellé állsz: a földet a régi tulajdonosoknak adnád vissza."
-      },
-      {
-        "id": "D",
-        "label": "Szociális piacgazdaságot ígérsz: a munkahelyek védelme előbb jön, mint a privatizáció tempója."
       }
     ]
   },
@@ -698,6 +698,65 @@
     ]
   },
   {
+    "id": "egyuttmukodes_hatarai",
+    "title": "Az együttműködés határai",
+    "question": "A sajtó azt kérdezi: lesz-e nagykoalíció az MDF és az SZDSZ között, ha egyik sem szerez többséget? A kisgazdák és a KDNP is figyelik a választ. Mit mondasz?",
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "nagykoalicio"
+      }
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kizárod: a polgári pártokkal kormányoznál, az SZDSZ helye ellenzékben van."
+      },
+      {
+        "id": "B",
+        "label": "Nyitva hagyod: a kétharmados törvényekhez úgyis meg kell egyezni."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondod, koalícióról csak a választók döntése után beszélsz."
+      },
+      {
+        "id": "D",
+        "label": "Nyilvánosan nagykoalíciót ajánlasz az SZDSZ-nek."
+      }
+    ]
+  },
+  {
+    "id": "paktum_hatarai",
+    "title": "Meddig tart a paktum?",
+    "question": "Az újságírók azt kérdezik: mi lesz a paktummal a választás után? Kormányoz-e együtt az MDF és az SZDSZ?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "nagykoalicio"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod: közös kormányt akartok, a kétharmados törvényeket együtt hozzátok meg."
+      },
+      {
+        "id": "B",
+        "label": "Azt mondod, a paktum a régi rendszer lebontásáról szól, a kormányról a választás után döntetek."
+      },
+      {
+        "id": "C",
+        "label": "Kijelented, hogy a paktum a második fordulóval lejár."
+      },
+      {
+        "id": "D",
+        "label": "Az MDF vezette kormányba hívod az SZDSZ-t, Antall miniszterelnökségével."
+      }
+    ]
+  },
+  {
     "id": "jobbkozep_jeloltek",
     "title": "Közös jelöltek",
     "question": "Megvannak a visszalépések. A szoros körzetekben most az a kérdés, hogyan álljon a három párt egy jelölt mögé. Mit javasolsz?",
@@ -930,70 +989,10 @@
     ]
   },
   {
-    "id": "egyuttmukodes_hatarai",
-    "title": "Az együttműködés határai",
-    "question": "A sajtó azt kérdezi: lesz-e nagykoalíció az MDF és az SZDSZ között, ha egyik sem szerez többséget? A kisgazdák és a KDNP is figyelik a választ. Mit mondasz?",
-    "round": 2,
-    "visibleIf": {
-      "not": {
-        "type": "focus-selected",
-        "focusId": "nagykoalicio"
-      }
-    },
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Kizárod: a polgári pártokkal kormányoznál, az SZDSZ helye ellenzékben van."
-      },
-      {
-        "id": "B",
-        "label": "Nyitva hagyod: a kétharmados törvényekhez úgyis meg kell egyezni."
-      },
-      {
-        "id": "C",
-        "label": "Azt mondod, koalícióról csak a választók döntése után beszélsz."
-      },
-      {
-        "id": "D",
-        "label": "Nyilvánosan nagykoalíciót ajánlasz az SZDSZ-nek."
-      }
-    ]
-  },
-  {
-    "id": "paktum_hatarai",
-    "title": "Meddig tart a paktum?",
-    "question": "Az újságírók azt kérdezik: mi lesz a paktummal a választás után? Kormányoz-e együtt az MDF és az SZDSZ?",
-    "round": 2,
-    "gameModes": ["strategic"],
-    "visibleIf": {
-      "type": "focus-selected",
-      "focusId": "nagykoalicio"
-    },
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Kimondod: közös kormányt akartok, a kétharmados törvényeket együtt hozzátok meg."
-      },
-      {
-        "id": "B",
-        "label": "Azt mondod, a paktum a régi rendszer lebontásáról szól, a kormányról a választás után döntetek."
-      },
-      {
-        "id": "C",
-        "label": "Kijelented, hogy a paktum a második fordulóval lejár."
-      },
-      {
-        "id": "D",
-        "label": "Az MDF vezette kormányba hívod az SZDSZ-t, Antall miniszterelnökségével."
-      }
-    ]
-  },
-  {
     "id": "tabor_egyben",
     "title": "A tábor egyben tartása",
     "question": "A párt keményebb hangjai szerint túl engedékeny vagy az SZDSZ-szel szemben, a mérsékeltek szerint a Magyar Fórum ügye ártott. Hogyan tartod egyben a tábort?",
     "round": 2,
-    "gameModes": ["classic"],
     "possibleAnswers": [
       {
         "id": "A",
@@ -1011,7 +1010,29 @@
         "id": "D",
         "label": "Nem foglalkozol vele, a vitát a választás utánra halasztod."
       }
-    ]
+    ],
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "jobbkozep_kormany"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "nemzeti_egyseg"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "kozos_program"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "nyitott_ajto"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "tevevita",
@@ -1042,7 +1063,6 @@
     "title": "Utolsó napok, részvétel",
     "question": "A második fordulóban sokan otthon maradhatnak, mert úgy érzik, az első már mindent eldöntött. Hogyan mozgósítod újra a szavazóidat?",
     "round": 2,
-    "gameModes": ["classic"],
     "possibleAnswers": [
       {
         "id": "A",
@@ -1060,7 +1080,29 @@
         "id": "D",
         "label": "A biztos győzelem hangulatát erősíted."
       }
-    ]
+    ],
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "jobbkozep_kormany"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "nemzeti_egyseg"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "kozos_program"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "nyitott_ajto"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "valasztas_napja",
