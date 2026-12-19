@@ -23,6 +23,29 @@
     ]
   },
   {
+    "id": "gazdasag",
+    "title": "Gazdasági átmenet",
+    "question": "Az MDF és az MSZP azzal ijesztget, hogy az SZDSZ sokkterápiát akar: gyors privatizációt, bezáró gyárakat, munkanélküliséget. Hogyan beszélsz az átalakulásról?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kimondod, hogy gyors privatizáció kell, mert minden halogatott év többe kerül."
+      },
+      {
+        "id": "B",
+        "label": "Szociális hálót ígérsz az átalakulás mellé: munkanélküli-segély, átképzés."
+      },
+      {
+        "id": "C",
+        "label": "Azt ígéred, hogy a működő gyárakat nem engeditek bezárni."
+      },
+      {
+        "id": "D",
+        "label": "Bemutatod a gazdasági szakértőid részletes programját."
+      }
+    ]
+  },
+  {
     "id": "partidentitas",
     "title": "Pártidentitás",
     "question": "A választók sokszor összekeverik az új pártokat. Az MDF a nyugodt erőt hirdeti, a Fidesz a fiatalságot, a kisgazdák a földet. Miben más az SZDSZ?",
@@ -165,29 +188,6 @@
       {
         "id": "D",
         "label": "Nem reagálsz, a programról beszélsz tovább."
-      }
-    ]
-  },
-  {
-    "id": "gazdasag",
-    "title": "Gazdasági átmenet",
-    "question": "Az MDF és az MSZP azzal ijesztget, hogy az SZDSZ sokkterápiát akar: gyors privatizációt, bezáró gyárakat, munkanélküliséget. Hogyan beszélsz az átalakulásról?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Kimondod, hogy gyors privatizáció kell, mert minden halogatott év többe kerül."
-      },
-      {
-        "id": "B",
-        "label": "Szociális hálót ígérsz az átalakulás mellé: munkanélküli-segély, átképzés."
-      },
-      {
-        "id": "C",
-        "label": "Azt ígéred, hogy a működő gyárakat nem engeditek bezárni."
-      },
-      {
-        "id": "D",
-        "label": "Bemutatod a gazdasági szakértőid részletes programját."
       }
     ]
   },
@@ -708,6 +708,30 @@
     ]
   },
   {
+    "id": "visszalepesek",
+    "title": "Visszalépések",
+    "question": "Kedd estig kell bejelenteni, ki lép vissza a második fordulóban. A Fidesz jelöltjei sok körzetben harmadikak, a ti jelöltjeitek néhol mögöttük állnak. Mi az elv?",
+    "round": 2,
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Mindenhol az lép vissza, aki rosszabbul áll: a liberális jelölt nyerjen."
+      },
+      {
+        "id": "B",
+        "label": "Csak a Fidesszel alkuszol, de mindenhol a saját jelöltjeidnek kéred az elsőbbséget."
+      },
+      {
+        "id": "C",
+        "label": "A kisgazdákkal is alkuszol néhány vidéki körzetről."
+      },
+      {
+        "id": "D",
+        "label": "Sehol nem lépsz vissza: mindenhol a saját jelöltedet támogatod."
+      }
+    ]
+  },
+  {
     "id": "kis_elvek",
     "title": "Elvek vagy alku",
     "question": "A koalíciós találgatások idején egy újságíró megkérdezi: meddig mehet el az SZDSZ a kormányért? Engedne-e az elveiből egy koalíciós partner kedvéért?",
@@ -719,16 +743,10 @@
           "candidateId": "kis_janos"
         },
         {
-          "or": [
-            {
-              "type": "game-mode",
-              "mode": "classic"
-            },
-            {
-              "type": "focus-selected",
-              "focusId": "arnyekkormany"
-            }
-          ]
+          "not": {
+            "type": "focus-selected",
+            "focusId": "videki_korut"
+          }
         }
       ]
     },
@@ -763,16 +781,10 @@
           "candidateId": "tolgyessy_peter"
         },
         {
-          "or": [
-            {
-              "type": "game-mode",
-              "mode": "classic"
-            },
-            {
-              "type": "focus-selected",
-              "focusId": "arnyekkormany"
-            }
-          ]
+          "not": {
+            "type": "focus-selected",
+            "focusId": "videki_korut"
+          }
         }
       ]
     },
@@ -883,30 +895,6 @@
     ]
   },
   {
-    "id": "visszalepesek",
-    "title": "Visszalépések",
-    "question": "Kedd estig kell bejelenteni, ki lép vissza a második fordulóban. A Fidesz jelöltjei sok körzetben harmadikak, a ti jelöltjeitek néhol mögöttük állnak. Mi az elv?",
-    "round": 2,
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Mindenhol az lép vissza, aki rosszabbul áll: a liberális jelölt nyerjen."
-      },
-      {
-        "id": "B",
-        "label": "Csak a Fidesszel alkuszol, de mindenhol a saját jelöltjeidnek kéred az elsőbbséget."
-      },
-      {
-        "id": "C",
-        "label": "A kisgazdákkal is alkuszol néhány vidéki körzetről."
-      },
-      {
-        "id": "D",
-        "label": "Sehol nem lépsz vissza: mindenhol a saját jelöltedet támogatod."
-      }
-    ]
-  },
-  {
     "id": "kis_tevevita",
     "title": "Antall–Kis vita",
     "question": "Április 4., a nagy televíziós vita Antall Józseffel. Az ország fele nézi. Mire építed a vitát?",
@@ -967,7 +955,6 @@
     "title": "Utolsó napok, részvétel",
     "question": "Sokan úgy gondolják, az első forduló már eldöntötte a választást. A mérések szerint a második fordulóban kevesebben mennek el. Hogyan mozgósítasz?",
     "round": 2,
-    "gameModes": ["classic"],
     "possibleAnswers": [
       {
         "id": "A",
@@ -985,7 +972,21 @@
         "id": "D",
         "label": "Az utolsó napon nagygyűlést tartasz Budapesten."
       }
-    ]
+    ],
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "arnyekkormany"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "videki_korut"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "valasztas_napja",
