@@ -21,6 +21,48 @@
     ]
   },
   {
+    "questionId": "partidentitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Gyűjtőpárt vagyunk, és ez az erőnk. Senki nem érzi úgy, hogy kiszorult, és a bizonytalanok is megtalálják a helyüket."
+      },
+      {
+        "answerId": "B",
+        "text": "A vallásos szavazók egy részét elhozzuk a KDNP-től. A városi középosztály viszont kicsit távolabb kerül."
+      },
+      {
+        "answerId": "C",
+        "text": "Vidéken ez otthonos hang, a kisgazdáktól is hozhat szavazókat. A nagyvárosokban viszont régiesnek hat."
+      },
+      {
+        "answerId": "D",
+        "text": "Az SZDSZ-től elhozunk néhány szavazót, de a vidéki és vallásos tábor úgy érzi, rólunk szól a program, nem róluk."
+      }
+    ]
+  },
+  {
+    "questionId": "jelszo",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A választók biztonságot keresnek, és ez a plakát pontosan ezt adja. Az SZDSZ fiatalos lendületével szemben mi vagyunk a felnőttek."
+      },
+      {
+        "answerId": "B",
+        "text": "Szép és ünnepélyes, de minden párt használja a nemzeti színeket. Nem különböztet meg minket."
+      },
+      {
+        "answerId": "C",
+        "text": "Sokan nevetnek rajta, és ez mozgósít. De ez a kampány már az SZDSZ és a Fidesz terepe."
+      },
+      {
+        "answerId": "D",
+        "text": "A fiatalok rá se néznek, mert a Fidesz plakátjai frissebbek. A saját szavazóinknak pedig túl hangos."
+      }
+    ]
+  },
+  {
     "questionId": "atmenet",
     "answers": [
       {
@@ -63,27 +105,6 @@
     ]
   },
   {
-    "questionId": "partidentitas",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "Gyűjtőpárt vagyunk, és ez az erőnk. Senki nem érzi úgy, hogy kiszorult, és a bizonytalanok is megtalálják a helyüket."
-      },
-      {
-        "answerId": "B",
-        "text": "A vallásos szavazók egy részét elhozzuk a KDNP-től. A városi középosztály viszont kicsit távolabb kerül."
-      },
-      {
-        "answerId": "C",
-        "text": "Vidéken ez otthonos hang, a kisgazdáktól is hozhat szavazókat. A nagyvárosokban viszont régiesnek hat."
-      },
-      {
-        "answerId": "D",
-        "text": "Az SZDSZ-től elhozunk néhány szavazót, de a vidéki és vallásos tábor úgy érzi, rólunk szól a program, nem róluk."
-      }
-    ]
-  },
-  {
     "questionId": "belso_hangok",
     "answers": [
       {
@@ -122,27 +143,6 @@
       {
         "answerId": "D",
         "text": "A félelmeket jól csillapítja, az MSZP-től is elhoz szavazókat. A reformerek szerint viszont túl óvatos."
-      }
-    ]
-  },
-  {
-    "questionId": "jelszo",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "A választók biztonságot keresnek, és ez a plakát pontosan ezt adja. Az SZDSZ fiatalos lendületével szemben mi vagyunk a felnőttek."
-      },
-      {
-        "answerId": "B",
-        "text": "Szép és ünnepélyes, de minden párt használja a nemzeti színeket. Nem különböztet meg minket."
-      },
-      {
-        "answerId": "C",
-        "text": "Sokan nevetnek rajta, és ez mozgósít. De ez a kampány már az SZDSZ és a Fidesz terepe."
-      },
-      {
-        "answerId": "D",
-        "text": "A fiatalok rá se néznek, mert a Fidesz plakátjai frissebbek. A saját szavazóinknak pedig túl hangos."
       }
     ]
   },
@@ -206,6 +206,90 @@
       {
         "answerId": "D",
         "text": "A nagyvárosokban kicsit erősödünk, de a saját vidéki körzeteinkben kiürül a terep."
+      }
+    ]
+  },
+  {
+    "questionId": "polgari_korzetek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Vidéken ez sok szavazatot hoz a blokknak, de néhány körzetben a kisgazdák viszik el a mandátumot."
+      },
+      {
+        "answerId": "B",
+        "text": "Az első fordulóban mindenki a saját erejét méri, a másodikban együtt megyünk. Tiszta alku."
+      },
+      {
+        "answerId": "C",
+        "text": "Több szavazat az MDF-nek, de a kisgazdák úgy érzik, csak a nevüket akartuk."
+      },
+      {
+        "answerId": "D",
+        "text": "A városi szavazók megnyugszanak, a kisgazdák viszont megsértődnek. Vidéken ez fájni fog."
+      }
+    ]
+  },
+  {
+    "questionId": "polgari_nagygyules",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A kép erős: három párt, egy kormány. A városban lesz, aki ezt sokallja."
+      },
+      {
+        "answerId": "B",
+        "text": "Óvatos, de működik. A kisgazdák észrevették, hogy a földről hallgattunk."
+      },
+      {
+        "answerId": "C",
+        "text": "A partnerek értik az üzenetet: Antall nem akar velük egy képen lenni."
+      },
+      {
+        "answerId": "D",
+        "text": "Megőriztük a mozgásteret, de a blokk egyelőre csak papíron létezik."
+      }
+    ]
+  },
+  {
+    "questionId": "paktum_bejelentes",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az ország most látja először együtt a két nagy ellenzéki pártot. Az MSZP-nek ez rossz hír."
+      },
+      {
+        "answerId": "B",
+        "text": "Józan, betartható ígéret. A második fordulóban ez sok körzetet eldönthet."
+      },
+      {
+        "answerId": "C",
+        "text": "Kíméltük a saját táborunkat, de Kis János nem ezt beszélte meg velünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Az ilyesmi kiszivárog. Ha a tagság a lapokból tudja meg, az rosszabb lesz."
+      }
+    ]
+  },
+  {
+    "questionId": "paktum_tagsag",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Fárasztó hét volt, de a megyei vezetők többsége maradt. Csurka egyelőre csak morog."
+      },
+      {
+        "answerId": "B",
+        "text": "Az SZDSZ elégedett. Csurka viszont nem az az ember, aki ezt szó nélkül hagyja."
+      },
+      {
+        "answerId": "C",
+        "text": "A tagság megnyugodott, Kis János kevésbé. A paktum kisebb lett, mint amit bejelentettünk."
+      },
+      {
+        "answerId": "D",
+        "text": "A hallgatást a vidéki szervezetek gőgnek veszik. A Magyar Fórum hangosabb lesz."
       }
     ]
   },
@@ -357,6 +441,27 @@
     ]
   },
   {
+    "questionId": "apak_kivalt",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Tiszta beszéd. Csurka már nem a mi emberünk, és ezt most mindenki látja."
+      },
+      {
+        "answerId": "B",
+        "text": "Formailag igaz, de az SZDSZ ennél többet várt a szövetségesétől."
+      },
+      {
+        "answerId": "C",
+        "text": "Néhány kiábrándult Csurka-hívet visszahozhat, de a paktum megsínyli."
+      },
+      {
+        "answerId": "D",
+        "text": "A paktum most igazán élesben működött. A vidéki tagság egy része ezt is sokallja."
+      }
+    ]
+  },
+  {
     "questionId": "szovetsegesek",
     "answers": [
       {
@@ -374,6 +479,27 @@
       {
         "answerId": "D",
         "text": "Büszke válasz, de egyedül nem lesz többségünk. A kisgazdák és a KDNP szavazói most nem miattunk mennek el szavazni."
+      }
+    ]
+  },
+  {
+    "questionId": "paktum_szovetsegesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A vidéki szavazók meghallják. Kis János kevésbé örül, de ezt ki fogja bírni."
+      },
+      {
+        "answerId": "B",
+        "text": "Megkerüljük a pártvezetőket. Vörös Vince ezt nem fogja elfelejteni."
+      },
+      {
+        "answerId": "C",
+        "text": "A templomba járók felé nyitottunk, a kisgazdák felé nem."
+      },
+      {
+        "answerId": "D",
+        "text": "Kívülről erős kép, a falvakban viszont az SZDSZ neve nem nyit ajtót."
       }
     ]
   },
@@ -399,6 +525,174 @@
     ]
   },
   {
+    "questionId": "jobbkozep_jeloltek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A szavazók egy csapatot látnak. Ez a második fordulóban sokat ér."
+      },
+      {
+        "answerId": "B",
+        "text": "A helyi kisgazdák látják, hogy komolyan vesszük őket."
+      },
+      {
+        "answerId": "C",
+        "text": "Kényelmes, de a szavazók nem fogják tudni, kire szavazzanak."
+      },
+      {
+        "answerId": "D",
+        "text": "A partnerek ezt egyirányú utcának látják."
+      }
+    ]
+  },
+  {
+    "questionId": "jobbkozep_miniszterek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Biztató, de nem köt meg. A partnerek elégedettek."
+      },
+      {
+        "answerId": "B",
+        "text": "Kész csapatot mutattunk. Ez az SZDSZ szakértői kormányára adott válasz."
+      },
+      {
+        "answerId": "C",
+        "text": "Óvatos válasz, a partnerek még várnak."
+      },
+      {
+        "answerId": "D",
+        "text": "Erőt mutattunk, de a partnereink ezt a kormányalakításnál fel fogják hozni."
+      }
+    ]
+  },
+  {
+    "questionId": "csurka_korut",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A falusi gyűléseken telt házak vannak. Aki otthon maradt, most eljöhet."
+      },
+      {
+        "answerId": "B",
+        "text": "Nagy tömeg, nagy visszhang. A városi szavazóink egy része elhúzódik."
+      },
+      {
+        "answerId": "C",
+        "text": "Fontos ügy, de ezek a körzetek nem itt dőlnek el."
+      },
+      {
+        "answerId": "D",
+        "text": "Biztonságos, de akkor minek adtuk neki a hajrát?"
+      }
+    ]
+  },
+  {
+    "questionId": "csurka_hangja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Két hang, egy üzenet. Ez így működik."
+      },
+      {
+        "answerId": "B",
+        "text": "A tábor lelkes, de az SZDSZ is mozgósít ellenünk."
+      },
+      {
+        "answerId": "C",
+        "text": "Kevesebb botrány, de Csurka sértetten beszél."
+      },
+      {
+        "answerId": "D",
+        "text": "Két külön kampány fut, és a választók nem tudják, melyik az igazi MDF."
+      }
+    ]
+  },
+  {
+    "questionId": "kozos_program_tartalom",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez az, amiben a két párt egyetért. Az MSZP-nek nehéz hetei lesznek."
+      },
+      {
+        "answerId": "B",
+        "text": "Kormányzásra kész program. A külföld is figyel."
+      },
+      {
+        "answerId": "C",
+        "text": "Itt a legnagyobb a különbség köztünk. A szakértők napokig vitáznak."
+      },
+      {
+        "answerId": "D",
+        "text": "Senkit nem kötöttünk meg, de így nincs is mit bemutatni."
+      }
+    ]
+  },
+  {
+    "questionId": "kozos_program_bemutatas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Történelmi kép. A konzervatív szavazók egy része azonban nem így képzelte."
+      },
+      {
+        "answerId": "B",
+        "text": "Kevésbé látványos, de mindenkihez eljut."
+      },
+      {
+        "answerId": "C",
+        "text": "Mindkét tábor azt hallja, amit akar. A közös program így kevésbé közös."
+      },
+      {
+        "answerId": "D",
+        "text": "Ha nem mutatjuk be, a választók nem tudnak róla."
+      }
+    ]
+  },
+  {
+    "questionId": "nyitott_ajto_kisgazdak",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Udvarias, komoly gesztus. Mindkét párt válaszolt."
+      },
+      {
+        "answerId": "B",
+        "text": "A szavazóik meghallották. A pártvezetők még bizalmatlanok."
+      },
+      {
+        "answerId": "C",
+        "text": "Következetes, de a kapu, amit nyitva hagytunk, így csak résnyire áll."
+      },
+      {
+        "answerId": "D",
+        "text": "A kisgazdák elégedettek, az SZDSZ dühös. Ezt nehéz lesz kimagyarázni."
+      }
+    ]
+  },
+  {
+    "questionId": "nyitott_ajto_szdsz",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Igaz és védhető. Kis János szerint viszont kitértünk."
+      },
+      {
+        "answerId": "B",
+        "text": "Megnyugtattuk őket, és a kisgazdák felé is nyitva maradt az ajtó."
+      },
+      {
+        "answerId": "C",
+        "text": "Ezzel a kisgazdáknak üzentünk, de az SZDSZ-t elveszíthetjük."
+      },
+      {
+        "answerId": "D",
+        "text": "A hallgatás is válasz. Az SZDSZ ezt rosszul fogadta."
+      }
+    ]
+  },
+  {
     "questionId": "egyuttmukodes_hatarai",
     "answers": [
       {
@@ -416,6 +710,27 @@
       {
         "answerId": "D",
         "text": "Ezzel a saját táborunkat zavarjuk össze. A kisgazdák és a KDNP úgy érzik, hogy hátba szúrtuk őket."
+      }
+    ]
+  },
+  {
+    "questionId": "paktum_hatarai",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ennél egyértelműbb nem lehetett volna. A konzervatív szavazóink egy része elbizonytalanodik."
+      },
+      {
+        "answerId": "B",
+        "text": "Kiegyensúlyozott válasz, senkit nem riasztottunk el."
+      },
+      {
+        "answerId": "C",
+        "text": "A saját táborunk megnyugodott. Az SZDSZ szerint csak eszköz voltak nekünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Az ajánlat komoly, a feltétel is az. Kis János ezt tárgyalási alapnak tekinti."
       }
     ]
   },

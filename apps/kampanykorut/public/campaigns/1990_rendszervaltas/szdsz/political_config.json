@@ -11,18 +11,13 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "jelszo",
-            "answerId": "A"
-          },
-          {
-            "type": "answer-selected",
             "questionId": "partidentitas",
             "answerId": "D"
           },
           {
             "type": "answer-selected",
-            "questionId": "gazdasag",
-            "answerId": "D"
+            "questionId": "jelszo",
+            "answerId": "A"
           }
         ]
       }
@@ -37,17 +32,12 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "jelszo",
+            "questionId": "partidentitas",
             "answerId": "B"
           },
           {
             "type": "answer-selected",
-            "questionId": "duna_gate",
-            "answerId": "C"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "atmenet",
+            "questionId": "jelszo",
             "answerId": "B"
           }
         ]
@@ -63,18 +53,13 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "jeloltek_multja",
+            "questionId": "atmenet",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "allambiztonsag",
             "answerId": "A"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "kis_igazsagtetel",
-            "answerId": "C"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "tolgyessy_kerekasztal",
-            "answerId": "C"
           }
         ]
       }
@@ -89,23 +74,22 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "jeloltek_multja",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "jeloltek_multja",
+            "questionId": "atmenet",
             "answerId": "C"
           },
           {
-            "type": "answer-selected",
-            "questionId": "kis_igazsagtetel",
-            "answerId": "A"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "tolgyessy_alkotmany",
-            "answerId": "C"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "allambiztonsag",
+                "answerId": "C"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "allambiztonsag",
+                "answerId": "D"
+              }
+            ]
           }
         ]
       }
@@ -119,24 +103,32 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "kozos_program",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "liberalis_jeloltek",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "liberalis_jeloltek",
+                "answerId": "B"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "masodik_fordulo_terv",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "fidesz_kiszolas",
-            "answerId": "A"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "visszalepesek",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "liberalis_kampany",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "liberalis_kampany",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       }
@@ -150,14 +142,32 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "szovetsegesek",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "hid_targyalas",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "hid_targyalas",
+                "answerId": "B"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "szovetsegesek",
-            "answerId": "B"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "hid_videk",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "hid_videk",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       }
@@ -172,18 +182,36 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "tolgyessy_arnyekkormany",
-            "answerId": "A"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "tolgyessy_arnyekkormany",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
             "questionId": "kis_elvek",
             "answerId": "B"
+          },
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "tolgyessy_arnyekkormany",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "tolgyessy_arnyekkormany",
+                "answerId": "B"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "arnyekkormany_program",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "arnyekkormany_program",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       }
@@ -195,9 +223,36 @@
       "summary": "A választás vidéken dől el",
       "description": "Korai még a kormányzásról beszélni, a választás korántsem dőlt el. A kampány hajrájában járd be a vidéki körzeteket, találkozz a helyiekkel, és mutasd meg, hogy az SZDSZ nem csupán a nagyvárosi értelmiség pártja. Minden megszerzett mandátum közelebb vihet a kormányalakításhoz.",
       "completeWhen": {
-        "type": "answer-selected",
-        "questionId": "reszvetel",
-        "answerId": "B"
+        "or": [
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "videki_utvonal",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "videki_utvonal",
+                "answerId": "B"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "videki_forumok",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "videki_forumok",
+                "answerId": "B"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -206,29 +261,29 @@
       "id": "arculat",
       "title": "Milyen párt legyen az SZDSZ?",
       "focuses": ["tudjuk", "merjuk"],
-      "availableFromTurn": 1,
-      "requiredBeforeTurn": 1
+      "availableFromTurn": 2,
+      "requiredBeforeTurn": 2
     },
     {
       "id": "mult",
       "title": "Mit kezdesz a régi rendszerrel?",
       "focuses": ["nyitott_aktak", "nincs_boszorkanyuldozes"],
       "availableFromTurn": 4,
-      "requiredBeforeTurn": 6
+      "requiredBeforeTurn": 4
     },
     {
       "id": "szovetseg",
       "title": "Kire építesz?",
       "focuses": ["liberalis_blokk", "polgari_hid"],
       "availableFromTurn": 9,
-      "requiredBeforeTurn": 11
+      "requiredBeforeTurn": 9
     },
     {
       "id": "hajra",
       "title": "Hogyan zárod a kampányt?",
       "focuses": ["arnyekkormany", "videki_korut"],
-      "availableFromTurn": 16,
-      "requiredBeforeTurn": 18
+      "availableFromTurn": 20,
+      "requiredBeforeTurn": 20
     }
   ],
   "relationGroups": [

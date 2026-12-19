@@ -23,6 +23,52 @@
     ]
   },
   {
+    "id": "partidentitas",
+    "title": "Pártidentitás",
+    "question": "A választók sokszor összekeverik az új pártokat. Az MDF a nyugodt erőt hirdeti, a Fidesz a fiatalságot, a kisgazdák a földet. Miben más az SZDSZ?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A szabadságjogok pártjaként mutatkozol be: szólás, sajtó, gyülekezés."
+      },
+      {
+        "id": "B",
+        "label": "A kommunizmussal való teljes szakítás pártja leszel."
+      },
+      {
+        "id": "C",
+        "label": "A nyugati jólétet ígéred: piacgazdaság, vállalkozás, európai bérek."
+      },
+      {
+        "id": "D",
+        "label": "A szakértelem pártja leszel: nálatok vannak a közgazdászok, a jogászok és a programok."
+      }
+    ]
+  },
+  {
+    "id": "jelszo",
+    "title": "Kampányarc, jelszó",
+    "question": "Kész a plakátterv: egyszerű, tipográfiai, Times betűs. Már csak azt kell eldönteni, melyik üzenet kerüljön középre.",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "„Tudjuk”: a szakértelem és a felkészültség."
+      },
+      {
+        "id": "B",
+        "label": "„Merjük”: a bátorság és a következetes rendszerváltás."
+      },
+      {
+        "id": "C",
+        "label": "A szabadság."
+      },
+      {
+        "id": "D",
+        "label": "A jólét."
+      }
+    ]
+  },
+  {
     "id": "atmenet",
     "title": "A rendszerváltás lezárása",
     "question": "A választók egy része úgy érzi, a rendszerváltás már megtörtént: van köztársaság, szabad választás, többpártrendszer. Te azt mondod, az átmenet még nem teljes. Mivel érvelsz?",
@@ -69,32 +115,13 @@
     ]
   },
   {
-    "id": "partidentitas",
-    "title": "Pártidentitás",
-    "question": "A választók sokszor összekeverik az új pártokat. Az MDF a nyugodt erőt hirdeti, a Fidesz a fiatalságot, a kisgazdák a földet. Miben más az SZDSZ?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "A szabadságjogok pártjaként mutatkozol be: szólás, sajtó, gyülekezés."
-      },
-      {
-        "id": "B",
-        "label": "A kommunizmussal való teljes szakítás pártja leszel."
-      },
-      {
-        "id": "C",
-        "label": "A nyugati jólétet ígéred: piacgazdaság, vállalkozás, európai bérek."
-      },
-      {
-        "id": "D",
-        "label": "A szakértelem pártja leszel: nálatok vannak a közgazdászok, a jogászok és a programok."
-      }
-    ]
-  },
-  {
     "id": "kis_politikus",
     "title": "Politikus leszek?",
     "question": "Korábban azt mondtad, nem leszel hivatásos politikus. Egy riporter most ezt idézi, és megkérdezi, miniszterelnök lennél-e, ha az SZDSZ nyer. Mit válaszolsz?",
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -112,16 +139,16 @@
         "id": "D",
         "label": "Kitérsz: előbb nyerjen a párt, utána beszéljetek a posztokról."
       }
-    ],
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "kis_janos"
-    }
+    ]
   },
   {
     "id": "tolgyessy_arc",
     "title": "A párt arca, de nem elnöke",
     "question": "Te vezeted az országos listát, de a párt elnöke Kis János. A sajtó azt írja, az SZDSZ két irányból beszél. Hogyan reagálsz?",
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -139,11 +166,7 @@
         "id": "D",
         "label": "Nem reagálsz, a programról beszélsz tovább."
       }
-    ],
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "tolgyessy_peter"
-    }
+    ]
   },
   {
     "id": "gazdasag",
@@ -169,32 +192,13 @@
     ]
   },
   {
-    "id": "jelszo",
-    "title": "Kampányarc, jelszó",
-    "question": "Kész a plakátterv: egyszerű, tipográfiai, Times betűs. Már csak azt kell eldönteni, melyik üzenet kerüljön középre.",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "„Tudjuk”: a szakértelem és a felkészültség."
-      },
-      {
-        "id": "B",
-        "label": "„Merjük”: a bátorság és a következetes rendszerváltás."
-      },
-      {
-        "id": "C",
-        "label": "A szabadság."
-      },
-      {
-        "id": "D",
-        "label": "A jólét."
-      }
-    ]
-  },
-  {
     "id": "kis_beszelo",
     "title": "Beszélő és szamizdat",
     "question": "A televízió portréfilmet forgat rólad. A szerkesztő azt kérdezi, mennyit mutassatok a szamizdat évekből: a Beszélőből, a házkutatásokból, az állásvesztésből.",
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -212,16 +216,16 @@
         "id": "D",
         "label": "Nem akarsz magadról beszélni, a stábot a programhoz irányítod."
       }
-    ],
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "kis_janos"
-    }
+    ]
   },
   {
     "id": "tolgyessy_kerekasztal",
     "title": "A kerekasztal jogásza",
     "question": "Te tárgyaltál az Ellenzéki Kerekasztalnál. Egy tévériporter megkérdezi: ha te is ott ültél, miért nem írta alá az SZDSZ a szeptemberi megállapodást?",
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -239,16 +243,26 @@
         "id": "D",
         "label": "Más témára térsz: a jövő fontosabb a tárgyalások részleteinél."
       }
-    ],
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "tolgyessy_peter"
-    }
+    ]
   },
   {
     "id": "jeloltallitas",
     "title": "Jelöltállítás",
     "question": "Budapesten és a nagyvárosokban erős a szervezetetek, de sok falusi körzetben még jelöltetek sincs. Hogyan töltöd fel a listát?",
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "liberalis_blokk"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "polgari_hid"
+          }
+        ]
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -272,6 +286,20 @@
     "id": "helyi_szervezetek",
     "title": "Helyi szervezetek",
     "question": "A helyi SZDSZ-csoportok lelkesek, de mindegyik mást akar. Van, aki tüntetést szervez, van, aki lakossági fórumot. Mennyi szabadságot kapnak?",
+    "visibleIf": {
+      "not": {
+        "or": [
+          {
+            "type": "focus-selected",
+            "focusId": "liberalis_blokk"
+          },
+          {
+            "type": "focus-selected",
+            "focusId": "polgari_hid"
+          }
+        ]
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -288,6 +316,118 @@
       {
         "id": "D",
         "label": "Szakértőket küldesz vidékre, hogy lakossági fórumokat tartsanak."
+      }
+    ]
+  },
+  {
+    "id": "liberalis_jeloltek",
+    "title": "Közös jelöltek a Fidesszel",
+    "question": "Megállapodtál a Fidesz vezetőivel, hogy a két liberális párt együtt készül. Március elejéig le kell adni a jelöltek ajánlószelvényeit. Hogyan osztjátok el a körzeteket?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "liberalis_blokk"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Ahol egyikőtök sem erős, közös jelöltet állítotok."
+      },
+      {
+        "id": "B",
+        "label": "Az egyetemi városokban a Fidesz jelöltjei kapnak előnyt, máshol az SZDSZ-éi."
+      },
+      {
+        "id": "C",
+        "label": "Mindenhol saját jelöltet állítasz, a visszalépésekről később döntötök."
+      },
+      {
+        "id": "D",
+        "label": "A Fidesz csak listát állít, a körzeteket az SZDSZ viszi."
+      }
+    ]
+  },
+  {
+    "id": "liberalis_kampany",
+    "title": "Közös kampány",
+    "question": "A Fidesz aktivistái és az SZDSZ helyi csoportjai közös rendezvényeket javasolnak. A Fidesz attól tart, hogy az SZDSZ árnyékába kerül. Mit ajánlasz?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "liberalis_blokk"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Közös fórumokat tartotok az egyetemeken és a nagyvárosokban, felváltva beszéltek."
+      },
+      {
+        "id": "B",
+        "label": "Közös aktivistahálózatot építetek, de mindkét párt a saját plakátjaival kampányol."
+      },
+      {
+        "id": "C",
+        "label": "A Fidesz szónokait a saját gyűléseidre hívod meg."
+      },
+      {
+        "id": "D",
+        "label": "Külön kampányoltok, a közös munka a választás után kezdődik."
+      }
+    ]
+  },
+  {
+    "id": "hid_targyalas",
+    "title": "Tárgyalás a kisgazdákkal",
+    "question": "Vörös Vince fogad a kisgazdák székházában. A földkérdés miatt bizalmatlanok, de vidéken nélkülük nincs többség. Mivel kezded?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "polgari_hid"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Elismered, hogy a földkérdést rendezni kell, a módjáról a választás után tárgyaltok."
+      },
+      {
+        "id": "B",
+        "label": "Közös vidéki fórumokat ajánlasz a szövetkezetek jövőjéről."
+      },
+      {
+        "id": "C",
+        "label": "A Fidesz vezetőit is magaddal viszed a tárgyalásra."
+      },
+      {
+        "id": "D",
+        "label": "Csak a második fordulós visszalépésekről tárgyalsz."
+      }
+    ]
+  },
+  {
+    "id": "hid_videk",
+    "title": "Vidéki jelöltek",
+    "question": "Sok falusi körzetben még jelöltetek sincs, és márciusig le kell adni az ajánlószelvényeket. A kisgazdák felajánlják, hogy ahol ők erősek, az SZDSZ ne állítson jelöltet. Mit felelsz?",
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "polgari_hid"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Elfogadod, cserébe a kisgazdák a városokban lépnek hátrébb."
+      },
+      {
+        "id": "B",
+        "label": "Helyi tekintélyeket indítasz, és a második fordulóra közös megállapodást kötsz a kisgazdákkal."
+      },
+      {
+        "id": "C",
+        "label": "Ismert budapesti értelmiségieket indítasz a vidéki körzetekben."
+      },
+      {
+        "id": "D",
+        "label": "Vidéken csak listát állítasz."
       }
     ]
   },
@@ -341,6 +481,10 @@
     "id": "kis_igazsagtetel",
     "title": "Igazságtétel",
     "question": "Egy fórumon megkérdezik: megbüntetik-e a régi rendszer bűnöseit, ha az SZDSZ kormányra kerül? A teremben 56-osok és fiatal munkások is ülnek.",
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -358,16 +502,16 @@
         "id": "D",
         "label": "Független bizottság felállítását javaslod, amely feltárja a múltat."
       }
-    ],
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "kis_janos"
-    }
+    ]
   },
   {
     "id": "tolgyessy_alkotmany",
     "title": "Alkotmány",
     "question": "Egy jogi szaklap interjút kér tőled az új alkotmányos rendről. A kérdés: milyen parlamentet és kormányt akar az SZDSZ?",
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -385,11 +529,7 @@
         "id": "D",
         "label": "Népszavazást a nagy kérdésekben, ahogy novemberben is."
       }
-    ],
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "tolgyessy_peter"
-    }
+    ]
   },
   {
     "id": "nemzetpolitika",
@@ -441,6 +581,7 @@
     "id": "masodik_fordulo_terv",
     "title": "Erőforrások a második fordulóra",
     "question": "Lezárult az első forduló. A körzetek többségében második forduló lesz, de a pénz és az aktivisták ideje véges. Hová teszed a kampány erejét a következő két hétben?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -458,13 +599,13 @@
         "id": "D",
         "label": "Budapest megtartására koncentrálsz."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "eldurvulo_kampany",
     "title": "Apák és fiúk",
     "question": "A Magyar Fórum közli az „Apák és fiúk” című írást, amely a párt vezetőit és a családjukat támadja. Sokan antiszemita felhangot hallanak benne. Hogyan reagálsz?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -482,13 +623,19 @@
         "id": "D",
         "label": "Nem reagálsz, a programodról beszélsz tovább."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "szovetsegesek",
     "title": "A földkérdés",
     "question": "A kisgazdák szerint a második fordulóban segíthetnének egymásnak, és a választás után akár közös kormány is lehet. A feltételük a föld: az 1947-es birtokviszonyok alapján vissza akarják adni a földet. Mit felelsz?",
+    "round": 2,
+    "visibleIf": {
+      "not": {
+        "type": "focus-selected",
+        "focusId": "liberalis_blokk"
+      }
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -506,23 +653,17 @@
         "id": "D",
         "label": "A választás utánra halasztod a tárgyalást."
       }
-    ],
-    "round": 2,
-    "visibleIf": {
-      "not": {
-        "type": "focus-selected",
-        "focusId": "liberalis_blokk"
-      }
-    }
+    ]
   },
   {
     "id": "kozos_program",
     "title": "Közös program",
+    "question": "A liberális blokk komolyra fordul: a Fidesz vezetői közös kormányprogramot javasolnak, de féltik a saját arculatukat. A kisgazdák nélkül csak együtt lehet többségetek. Mit ajánlasz?",
+    "round": 2,
     "visibleIf": {
       "type": "focus-selected",
       "focusId": "liberalis_blokk"
     },
-    "question": "A liberális blokk komolyra fordul: a Fidesz vezetői közös kormányprogramot javasolnak, de féltik a saját arculatukat. A kisgazdák nélkül csak együtt lehet többségetek. Mit ajánlasz?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -540,13 +681,13 @@
         "id": "D",
         "label": "Laza szövetség marad: mindenki a saját programjával kampányol."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "fidesz_kiszolas",
     "title": "A Fidesz kiszólása",
     "question": "A Fidesz egyik fiatal vezetője egy nagygyűlésen gúnyolódik a kisgazdák földprogramján és a „nagyapák pártján”. A kisgazdák magyarázatot követelnek tőled. Mit teszel?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -564,37 +705,33 @@
         "id": "D",
         "label": "Hallgatsz, és várod, hogy az ügy elüljön."
       }
-    ],
-    "round": 2
-  },
-  {
-    "id": "visszalepesek",
-    "title": "Visszalépések",
-    "question": "Kedd estig kell bejelenteni, ki lép vissza a második fordulóban. A Fidesz jelöltjei sok körzetben harmadikak, a ti jelöltjeitek néhol mögöttük állnak. Mi az elv?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Mindenhol az lép vissza, aki rosszabbul áll: a liberális jelölt nyerjen."
-      },
-      {
-        "id": "B",
-        "label": "Csak a Fidesszel alkuszol, de mindenhol a saját jelöltjeidnek kéred az elsőbbséget."
-      },
-      {
-        "id": "C",
-        "label": "A kisgazdákkal is alkuszol néhány vidéki körzetről."
-      },
-      {
-        "id": "D",
-        "label": "Sehol nem lépsz vissza: mindenhol a saját jelöltedet támogatod."
-      }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "kis_elvek",
     "title": "Elvek vagy alku",
     "question": "A koalíciós találgatások idején egy újságíró megkérdezi: meddig mehet el az SZDSZ a kormányért? Engedne-e az elveiből egy koalíciós partner kedvéért?",
+    "round": 2,
+    "visibleIf": {
+      "and": [
+        {
+          "type": "player-candidate",
+          "candidateId": "kis_janos"
+        },
+        {
+          "or": [
+            {
+              "type": "game-mode",
+              "mode": "classic"
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "arnyekkormany"
+            }
+          ]
+        }
+      ]
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -612,17 +749,33 @@
         "id": "D",
         "label": "Nyitva hagyod: előbb a választók döntsenek."
       }
-    ],
-    "round": 2,
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "kis_janos"
-    }
+    ]
   },
   {
     "id": "tolgyessy_arnyekkormany",
     "title": "Szakértői kormány",
     "question": "A stábod azt javasolja, hogy mutasd be, kik lennének a miniszterek, ha az SZDSZ nyer. Megmutatná, hogy van csapat. De minden név újabb támadási felület.",
+    "round": 2,
+    "visibleIf": {
+      "and": [
+        {
+          "type": "player-candidate",
+          "candidateId": "tolgyessy_peter"
+        },
+        {
+          "or": [
+            {
+              "type": "game-mode",
+              "mode": "classic"
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "arnyekkormany"
+            }
+          ]
+        }
+      ]
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -640,17 +793,128 @@
         "id": "D",
         "label": "Vársz: a koalíciós tárgyalások előtt nem osztod ki a posztokat."
       }
-    ],
+    ]
+  },
+  {
+    "id": "arnyekkormany_program",
+    "title": "Az első száz nap",
+    "question": "A stáb azt javasolja, hogy a hajrában mutasd be, mit tenne az SZDSZ-kormány az első száz napban. Mi kerüljön előre?",
     "round": 2,
+    "gameModes": ["strategic"],
     "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "tolgyessy_peter"
-    }
+      "type": "focus-selected",
+      "focusId": "arnyekkormany"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Az infláció megfékezése és a privatizáció szabályai."
+      },
+      {
+        "id": "B",
+        "label": "A sajtószabadság, az önkormányzati törvény és az alkotmánybíróság."
+      },
+      {
+        "id": "C",
+        "label": "Az állambiztonsági akták megnyitása."
+      },
+      {
+        "id": "D",
+        "label": "Semmi konkrétat: a választók a csapatra szavazzanak."
+      }
+    ]
+  },
+  {
+    "id": "videki_utvonal",
+    "title": "Vidéki körút",
+    "question": "A második forduló két hetére a vidéki körzetekbe indulsz. Hol kezded?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "videki_korut"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Ahol az SZDSZ-jelölt az MDF-es mögött második lett."
+      },
+      {
+        "id": "B",
+        "label": "Az alföldi mezővárosokban, ahol a kisgazdák is erősek."
+      },
+      {
+        "id": "C",
+        "label": "A megyeszékhelyeken, a legnagyobb tereken."
+      },
+      {
+        "id": "D",
+        "label": "Mégis Budapesten maradsz, ott több a szavazó."
+      }
+    ]
+  },
+  {
+    "id": "videki_forumok",
+    "title": "Falusi fórumok",
+    "question": "A falusi fórumokon az emberek a téeszek, a föld és a munkahelyek sorsáról kérdeznek. A budapesti kampány nyelve itt nem működik. Mit mondasz?",
+    "round": 2,
+    "gameModes": ["strategic"],
+    "visibleIf": {
+      "type": "focus-selected",
+      "focusId": "videki_korut"
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A téeszek tagjainak tulajdonrészt ígérsz a közös vagyonból."
+      },
+      {
+        "id": "B",
+        "label": "A helyi jelöltjeidet engeded beszélni, te csak a kérdésekre válaszolsz."
+      },
+      {
+        "id": "C",
+        "label": "A szabadságjogokról és a rendszerváltásról beszélsz, mint Budapesten."
+      },
+      {
+        "id": "D",
+        "label": "Gazdasági számokkal érvelsz a privatizáció mellett."
+      }
+    ]
+  },
+  {
+    "id": "visszalepesek",
+    "title": "Visszalépések",
+    "question": "Kedd estig kell bejelenteni, ki lép vissza a második fordulóban. A Fidesz jelöltjei sok körzetben harmadikak, a ti jelöltjeitek néhol mögöttük állnak. Mi az elv?",
+    "round": 2,
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Mindenhol az lép vissza, aki rosszabbul áll: a liberális jelölt nyerjen."
+      },
+      {
+        "id": "B",
+        "label": "Csak a Fidesszel alkuszol, de mindenhol a saját jelöltjeidnek kéred az elsőbbséget."
+      },
+      {
+        "id": "C",
+        "label": "A kisgazdákkal is alkuszol néhány vidéki körzetről."
+      },
+      {
+        "id": "D",
+        "label": "Sehol nem lépsz vissza: mindenhol a saját jelöltedet támogatod."
+      }
+    ]
   },
   {
     "id": "kis_tevevita",
     "title": "Antall–Kis vita",
     "question": "Április 4., a nagy televíziós vita Antall Józseffel. Az ország fele nézi. Mire építed a vitát?",
+    "round": 2,
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "kis_janos"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -668,17 +932,17 @@
         "id": "D",
         "label": "Antall támadására: Pozsgay, Lakitelek, a régi rendszerrel kötött alkuk."
       }
-    ],
-    "round": 2,
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "kis_janos"
-    }
+    ]
   },
   {
     "id": "tolgyessy_tevevita",
     "title": "Antall–Tölgyessy vita",
     "question": "A televízió két jogászt ültet le egymással szemben: Antall Józsefet és téged. Az ország fele nézi. Mire építed a vitát?",
+    "round": 2,
+    "visibleIf": {
+      "type": "player-candidate",
+      "candidateId": "tolgyessy_peter"
+    },
     "possibleAnswers": [
       {
         "id": "A",
@@ -696,17 +960,14 @@
         "id": "D",
         "label": "A kormányképességre: kik vannak mögötted, és mit csinálnak az első száz napban."
       }
-    ],
-    "round": 2,
-    "visibleIf": {
-      "type": "player-candidate",
-      "candidateId": "tolgyessy_peter"
-    }
+    ]
   },
   {
     "id": "reszvetel",
     "title": "Utolsó napok, részvétel",
     "question": "Sokan úgy gondolják, az első forduló már eldöntötte a választást. A mérések szerint a második fordulóban kevesebben mennek el. Hogyan mozgósítasz?",
+    "round": 2,
+    "gameModes": ["classic"],
     "possibleAnswers": [
       {
         "id": "A",
@@ -724,13 +985,13 @@
         "id": "D",
         "label": "Az utolsó napon nagygyűlést tartasz Budapesten."
       }
-    ],
-    "round": 2
+    ]
   },
   {
     "id": "valasztas_napja",
     "title": "A választás napja",
     "question": "Április 8., zárnak az urnák. Este beszédet mondasz a párt székházában, és az egész ország figyel. Mit mondasz?",
+    "round": 2,
     "possibleAnswers": [
       {
         "id": "A",
@@ -748,7 +1009,6 @@
         "id": "D",
         "label": "A Fidesszel közösen lépsz a színpadra."
       }
-    ],
-    "round": 2
+    ]
   }
 ]

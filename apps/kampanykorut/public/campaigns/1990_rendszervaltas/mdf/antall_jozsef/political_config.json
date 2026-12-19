@@ -10,23 +10,23 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "jelszo",
-            "answerId": "A"
-          },
-          {
             "or": [
               {
                 "type": "answer-selected",
-                "questionId": "televizio",
+                "questionId": "partidentitas",
                 "answerId": "A"
               },
               {
                 "type": "answer-selected",
-                "questionId": "televizio",
-                "answerId": "B"
+                "questionId": "partidentitas",
+                "answerId": "D"
               }
             ]
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "jelszo",
+            "answerId": "A"
           }
         ]
       }
@@ -55,8 +55,8 @@
           },
           {
             "type": "answer-selected",
-            "questionId": "nemzetpolitika",
-            "answerId": "A"
+            "questionId": "jelszo",
+            "answerId": "B"
           }
         ]
       }
@@ -70,19 +70,32 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "jeloltek_multja",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "atmenet",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "atmenet",
+                "answerId": "B"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "mszp_orokseg",
-            "answerId": "A"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "mszp_orokseg",
-            "answerId": "B"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "allambiztonsag",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "allambiztonsag",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       }
@@ -97,13 +110,22 @@
         "or": [
           {
             "type": "answer-selected",
-            "questionId": "jeloltek_multja",
-            "answerId": "B"
+            "questionId": "atmenet",
+            "answerId": "C"
           },
           {
-            "type": "answer-selected",
-            "questionId": "mszp_orokseg",
-            "answerId": "C"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "allambiztonsag",
+                "answerId": "C"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "allambiztonsag",
+                "answerId": "D"
+              }
+            ]
           }
         ]
       }
@@ -117,31 +139,30 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "jeloltallitas",
-            "answerId": "D"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "elso_fordulo",
-            "answerId": "D"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "polgari_korzetek",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "polgari_korzetek",
+                "answerId": "B"
+              }
+            ]
           },
           {
             "or": [
               {
                 "type": "answer-selected",
-                "questionId": "szovetsegesek",
+                "questionId": "polgari_nagygyules",
                 "answerId": "A"
               },
               {
                 "type": "answer-selected",
-                "questionId": "szovetsegesek",
+                "questionId": "polgari_nagygyules",
                 "answerId": "B"
-              },
-              {
-                "type": "answer-selected",
-                "questionId": "szovetsegesek",
-                "answerId": "C"
               }
             ]
           }
@@ -184,27 +205,50 @@
             "or": [
               {
                 "type": "answer-selected",
-                "questionId": "egyuttmukodes_hatarai",
-                "answerId": "B"
+                "questionId": "paktum_bejelentes",
+                "answerId": "A"
               },
               {
                 "type": "answer-selected",
-                "questionId": "egyuttmukodes_hatarai",
-                "answerId": "D"
+                "questionId": "paktum_bejelentes",
+                "answerId": "B"
               }
             ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "duna_gate",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "paktum_tagsag",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "paktum_tagsag",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "eldurvulo_kampany",
-        "answerId": "C"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "szdsz_ultimatum",
+            "answerId": "B"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "szdsz_ultimatum",
+            "answerId": "C"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "szdsz_ultimatum",
+            "answerId": "D"
+          }
+        ]
       },
       "failEffects": [
         {
@@ -225,14 +269,32 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "visszalepesek",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "jobbkozep_jeloltek",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "jobbkozep_jeloltek",
+                "answerId": "B"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "visszalepesek",
-            "answerId": "B"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "jobbkozep_miniszterek",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "jobbkozep_miniszterek",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       }
@@ -246,14 +308,32 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "tabor_egyben",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "csurka_korut",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "csurka_korut",
+                "answerId": "B"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "tabor_egyben",
-            "answerId": "B"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "csurka_hangja",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "csurka_hangja",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       }
@@ -267,30 +347,39 @@
       "completeWhen": {
         "or": [
           {
-            "type": "answer-selected",
-            "questionId": "tevevita",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "kozos_program_tartalom",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "kozos_program_tartalom",
+                "answerId": "B"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "tevevita",
-            "answerId": "C"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "kozos_program_bemutatas",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "kozos_program_bemutatas",
+                "answerId": "B"
+              }
+            ]
           }
         ]
       },
       "failWhen": {
-        "or": [
-          {
-            "type": "answer-selected",
-            "questionId": "tevevita",
-            "answerId": "D"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "eldurvulo_kampany",
-            "answerId": "D"
-          }
-        ]
+        "type": "answer-selected",
+        "questionId": "tevevita",
+        "answerId": "D"
       },
       "failEffects": [
         {
@@ -309,9 +398,36 @@
       "summary": "Döntés csak a választás után",
       "description": "A koalíció kérdésére a választók adják meg a választ. Egyelőre összpontosíts az MDF választási előnyének biztosítására, hogy a kormányalakítás feltételeit te diktálhasd.",
       "completeWhen": {
-        "type": "answer-selected",
-        "questionId": "egyuttmukodes_hatarai",
-        "answerId": "C"
+        "or": [
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "nyitott_ajto_kisgazdak",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nyitott_ajto_kisgazdak",
+                "answerId": "B"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "nyitott_ajto_szdsz",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nyitott_ajto_szdsz",
+                "answerId": "B"
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -320,38 +436,38 @@
       "id": "arculat",
       "title": "Milyen párt legyen az MDF?",
       "focuses": ["nyugodt_ero", "nemzeti_megujulas"],
-      "availableFromTurn": 1,
-      "requiredBeforeTurn": 1
+      "availableFromTurn": 2,
+      "requiredBeforeTurn": 2
     },
     {
       "id": "mult",
       "title": "Mit kezdesz a régi rendszerrel?",
       "focuses": ["kerekasztal_utja", "elszamoltatas"],
       "availableFromTurn": 4,
-      "requiredBeforeTurn": 6
+      "requiredBeforeTurn": 4
     },
     {
       "id": "szovetseg",
       "title": "Kire építesz?",
       "focuses": ["polgari_blokk", "nagykoalicio"],
       "availableFromTurn": 9,
-      "requiredBeforeTurn": 11
+      "requiredBeforeTurn": 9
     },
     {
       "id": "hajra_polgari",
       "title": "Hogyan zárod a kampányt?",
       "focuses": ["jobbkozep_kormany", "nemzeti_egyseg"],
       "requires": "polgari_blokk",
-      "availableFromTurn": 16,
-      "requiredBeforeTurn": 18
+      "availableFromTurn": 20,
+      "requiredBeforeTurn": 20
     },
     {
       "id": "hajra_nagykoalicio",
       "title": "Hogyan zárod a kampányt?",
       "focuses": ["kozos_program", "nyitott_ajto"],
       "requires": "nagykoalicio",
-      "availableFromTurn": 16,
-      "requiredBeforeTurn": 18
+      "availableFromTurn": 20,
+      "requiredBeforeTurn": 20
     }
   ],
   "relationGroups": [
@@ -769,7 +885,7 @@
       "id": "ket_jobboldal",
       "title": "Két jobboldal",
       "icon": "scissors",
-      "body": "Csurka István hívei saját pártot alapítottak. A parlamentben két nemzeti párt ül, és a vita köztük a kormányzás minden napját elkíséri.",
+      "body": "Csurka István és hívei a Magyar Út listájával indultak. A parlamentben két nemzeti párt ül, és a vita köztük a kormányzás minden napját elkíséri.",
       "when": {
         "and": [
           {
@@ -788,12 +904,31 @@
       "title": "Csurka nélkül",
       "icon": "person-x-fill",
       "outcomes": ["coalition", "weak-coalition"],
-      "body": "Antall József kizárta Csurka Istvánt, és megtartotta a szövetséget az SZDSZ-szel. Az MDF kisebb lett, de a nagykoalíció áll, és a rendszerváltás a két párt közös programja szerint halad.",
+      "body": "Antall József kizárta Csurka Istvánt, és megtartotta a szövetséget az SZDSZ-szel. Az MDF kisebb lett, de a nagykoalíció áll. Csurka a választás után megalapítja a Magyar Út pártot, és a következő választáson már ellenfélként indul.",
       "when": {
         "and": [
           {
             "type": "coalition-partner",
             "partyId": "szdsz"
+          },
+          {
+            "type": "answer-selected",
+            "questionId": "szdsz_ultimatum",
+            "answerId": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "magyar_ut_part",
+      "title": "A Magyar Út",
+      "icon": "flag-fill",
+      "body": "Csurka István a választás után megalapítja a Magyar Út pártot. Az MDF vidéken elveszítette a tábor egy részét, és a következő választáson két nemzeti párt verseng ugyanazokért a szavazókért.",
+      "when": {
+        "and": [
+          {
+            "type": "game-mode",
+            "mode": "strategic"
           },
           {
             "type": "answer-selected",
