@@ -261,15 +261,15 @@
       "id": "arculat",
       "title": "Milyen párt legyen az SZDSZ?",
       "focuses": ["tudjuk", "merjuk"],
-      "availableFromTurn": 2,
-      "requiredBeforeTurn": 2
+      "availableFromTurn": 3,
+      "requiredBeforeTurn": 3
     },
     {
       "id": "mult",
       "title": "Mit kezdesz a régi rendszerrel?",
       "focuses": ["nyitott_aktak", "nincs_boszorkanyuldozes"],
-      "availableFromTurn": 4,
-      "requiredBeforeTurn": 4
+      "availableFromTurn": 5,
+      "requiredBeforeTurn": 5
     },
     {
       "id": "szovetseg",
@@ -282,8 +282,8 @@
       "id": "hajra",
       "title": "Hogyan zárod a kampányt?",
       "focuses": ["arnyekkormany", "videki_korut"],
-      "availableFromTurn": 20,
-      "requiredBeforeTurn": 20
+      "availableFromTurn": 21,
+      "requiredBeforeTurn": 21
     }
   ],
   "relationGroups": [

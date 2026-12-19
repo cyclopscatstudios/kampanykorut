@@ -21,6 +21,27 @@
     ]
   },
   {
+    "questionId": "gazdasag",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Őszinte, a közgazdászok szerint igaz is. De aki a munkahelyét félti, az most megijed."
+      },
+      {
+        "answerId": "B",
+        "text": "Jó egyensúly. Megmutatjuk, hogy a szabadság nem jelent magára hagyást."
+      },
+      {
+        "answerId": "C",
+        "text": "Népszerű, de nehéz lesz betartani. A szakértőink ezt nem fogják szeretni."
+      },
+      {
+        "answerId": "D",
+        "text": "Ez a mi erősségünk. Egy dolgunk van: érthetően elmondani."
+      }
+    ]
+  },
+  {
     "questionId": "partidentitas",
     "answers": [
       {
@@ -143,27 +164,6 @@
       {
         "answerId": "D",
         "text": "A pletyka ettől nem múlik el, de legalább nem mi tápláljuk."
-      }
-    ]
-  },
-  {
-    "questionId": "gazdasag",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "Őszinte, a közgazdászok szerint igaz is. De aki a munkahelyét félti, az most megijed."
-      },
-      {
-        "answerId": "B",
-        "text": "Jó egyensúly. Megmutatjuk, hogy a szabadság nem jelent magára hagyást."
-      },
-      {
-        "answerId": "C",
-        "text": "Népszerű, de nehéz lesz betartani. A szakértőink ezt nem fogják szeretni."
-      },
-      {
-        "answerId": "D",
-        "text": "Ez a mi erősségünk. Egy dolgunk van: érthetően elmondani."
       }
     ]
   },
@@ -567,6 +567,27 @@
     ]
   },
   {
+    "questionId": "visszalepesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Igazságos és érthető. Így a Fidesz is bízhat bennünk."
+      },
+      {
+        "answerId": "B",
+        "text": "Sok körzetet nyerhetünk, de a Fidesz nem szereti, ha kistestvérként bánunk vele."
+      },
+      {
+        "answerId": "C",
+        "text": "Új partner, új körzetek. A Fidesz figyeli, kivel tárgyalunk."
+      },
+      {
+        "answerId": "D",
+        "text": "Büszke, de magányos döntés. A második fordulót szövetségesek nélkül nehéz megnyerni."
+      }
+    ]
+  },
+  {
     "questionId": "kis_elvek",
     "answers": [
       {
@@ -668,27 +689,6 @@
       {
         "answerId": "D",
         "text": "A teremben sokan a munkahelyüket féltik. A számok ezt nem oszlatták el."
-      }
-    ]
-  },
-  {
-    "questionId": "visszalepesek",
-    "answers": [
-      {
-        "answerId": "A",
-        "text": "Igazságos és érthető. Így a Fidesz is bízhat bennünk."
-      },
-      {
-        "answerId": "B",
-        "text": "Sok körzetet nyerhetünk, de a Fidesz nem szereti, ha kistestvérként bánunk vele."
-      },
-      {
-        "answerId": "C",
-        "text": "Új partner, új körzetek. A Fidesz figyeli, kivel tárgyalunk."
-      },
-      {
-        "answerId": "D",
-        "text": "Büszke, de magányos döntés. A második fordulót szövetségesek nélkül nehéz megnyerni."
       }
     ]
   },

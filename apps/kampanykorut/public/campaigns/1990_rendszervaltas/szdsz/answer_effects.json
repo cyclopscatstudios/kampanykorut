@@ -55,6 +55,60 @@
     ]
   },
   {
+    "id": "gazdasag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "mszp": 0.1,
+              "vp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.3,
+              "mszp": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "mszp": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.3,
+              "mdf": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "partidentitas",
     "answers": [
       {
@@ -360,60 +414,6 @@
             "type": "uniform-swing",
             "params": {
               "szdsz": 0.1
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gazdasag",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.2,
-              "mszp": 0.1,
-              "vp": -0.1
-            }
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.3,
-              "mszp": -0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "C",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.2,
-              "mszp": -0.1
-            }
-          }
-        ]
-      },
-      {
-        "id": "D",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.3,
-              "mdf": -0.1
             }
           }
         ]
@@ -1373,6 +1373,58 @@
     ]
   },
   {
+    "id": "visszalepesek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "fidesz": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2,
+              "fkgp": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.1,
+              "fidesz": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kis_elvek",
     "answers": [
       {
@@ -1616,58 +1668,6 @@
             "type": "uniform-swing",
             "params": {
               "szdsz": 0.1
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "visszalepesek",
-    "answers": [
-      {
-        "id": "A",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.2,
-              "fidesz": 0.1
-            }
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.2
-            }
-          }
-        ]
-      },
-      {
-        "id": "C",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.2,
-              "fkgp": 0.1
-            }
-          }
-        ]
-      },
-      {
-        "id": "D",
-        "effects": [
-          {
-            "type": "uniform-swing",
-            "params": {
-              "szdsz": 0.1,
-              "fidesz": -0.1
             }
           }
         ]
