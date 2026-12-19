@@ -6,116 +6,116 @@ Az út neve az ág, amelyre a játék a fordulóponton fut. A `*` jelű fókusz 
 
 ## MDF: Antall József
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Belső hangok · 7. Gazdasági átmenet · 8. Televízió, ismertség · 9. Polgári blokk: körzetek · 10. Közös nagygyűlés · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Eldurvuló kampány · 18. Szövetségesek · 19. Visszalépések · 20. Közös jelöltek · 21. A polgári kormány · 22. Az együttműködés határai · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Belső hangok · 8. Televízió, ismertség · 9. Polgári blokk: körzetek · 10. Közös nagygyűlés · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Eldurvuló kampány · 18. Szövetségesek · 19. Visszalépések · 20. Az együttműködés határai · 21. Közös jelöltek · 22. A polgári kormány · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                                    | Partner                                                               | Válaszok                       |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------ |
-| Nyugodt erő → Békés átmenet → Polgári blokk → Jobbközép kormány       | önálló többség                                                        | `BAABA AABCA AAAAC ACAAA AAAA` |
-| Nyugodt erő → Elszámoltatás → Polgári blokk → Jobbközép kormány       | önálló többség                                                        | `BAABC AABCA AAAAC AAAAA AAAB` |
-| Nemzeti megújulás → Békés átmenet → Polgári blokk → Jobbközép kormány | önálló többség                                                        | `BCABA AABCB AAAAC AAAAA BAAD` |
-| Nemzeti megújulás → Elszámoltatás → Polgári blokk → Jobbközép kormány | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BBABC AABCA AAAAC AAABA AAAD` |
+| Nyugodt erő → Békés átmenet → Polgári blokk → Jobbközép kormány       | önálló többség                                                        | `BAAAB AABCA AAAAC ACAAA AAAA` |
+| Nyugodt erő → Elszámoltatás → Polgári blokk → Jobbközép kormány       | önálló többség                                                        | `BAAAB CABCA AAAAC AAAAA AAAB` |
+| Nemzeti megújulás → Békés átmenet → Polgári blokk → Jobbközép kormány | önálló többség                                                        | `BACAB AABCB AAAAC AAAAA ABAD` |
+| Nemzeti megújulás → Elszámoltatás → Polgári blokk → Jobbközép kormány | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BABAB CABCA AAAAC AAABA AAAD` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Belső hangok · 7. Gazdasági átmenet · 8. Televízió, ismertség · 9. Polgári blokk: körzetek · 10. Közös nagygyűlés · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Eldurvuló kampány · 18. Szövetségesek · 19. Visszalépések · 20. Csurka vidéki körútja · 21. Két hang · 22. Az együttműködés határai · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Belső hangok · 8. Televízió, ismertség · 9. Polgári blokk: körzetek · 10. Közös nagygyűlés · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Eldurvuló kampány · 18. Szövetségesek · 19. Visszalépések · 20. Az együttműködés határai · 21. Csurka vidéki körútja · 22. Két hang · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                                 | Partner                                                               | Válaszok                       |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------ |
-| Nyugodt erő → Békés átmenet → Polgári blokk → Nemzeti egység       | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BAABA AABCA AAAAC ACAAA AAAA` |
-| Nyugodt erő → Elszámoltatás → Polgári blokk → Nemzeti egység       | önálló többség                                                        | `BAABC AABCB AAAAC AAAAA AAAD` |
-| Nemzeti megújulás → Békés átmenet → Polgári blokk → Nemzeti egység | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BCABA AABCA AAAAC AAAAA AAAD` |
-| Nemzeti megújulás → Elszámoltatás → Polgári blokk → Nemzeti egység | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BBABC AABCA AAAAC AAAAA AAAB` |
+| Nyugodt erő → Békés átmenet → Polgári blokk → Nemzeti egység       | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BAAAB AABCA AAAAC ACAAA AAAA` |
+| Nyugodt erő → Elszámoltatás → Polgári blokk → Nemzeti egység       | önálló többség                                                        | `BAAAB CABCB AAAAC AAAAA AAAD` |
+| Nemzeti megújulás → Békés átmenet → Polgári blokk → Nemzeti egység | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BACAB AABCA AAAAC AAAAA AAAD` |
+| Nemzeti megújulás → Elszámoltatás → Polgári blokk → Nemzeti egység | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BABAB CABCA AAAAC AAAAA AAAB` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Belső hangok · 7. Gazdasági átmenet · 8. Televízió, ismertség · 9. Az antikommunista paktum · 10. Árulást kiáltanak · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Az SZDSZ ultimátuma · 18. A kisgazda szavazók · 19. Visszalépések · 20. A közös program · 21. A program bemutatása · 22. Meddig tart a paktum? · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Belső hangok · 8. Televízió, ismertség · 9. Az antikommunista paktum · 10. Árulást kiáltanak · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Az SZDSZ ultimátuma · 18. A kisgazda szavazók · 19. Visszalépések · 20. Meddig tart a paktum? · 21. A közös program · 22. A program bemutatása · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                                                                | Partner        | Válaszok                       |
 | ------------------------------------------------------------------------------------------------- | -------------- | ------------------------------ |
-| Nyugodt erő → Békés átmenet → Antikommunista paktum → Közös program                               | önálló többség | `BAABA AABBC AAAAC ACABB CBAD` |
-| Nyugodt erő → Elszámoltatás → Antikommunista paktum → Közös program                               | önálló többség | `BAABD AABAA AAAAC ACABA CAAD` |
-| Nemzeti megújulás → Békés átmenet → Antikommunista paktum → Közös program                         | Kis János      | `BBABA AABBB AAAAC AAABA CBAB` |
-| Nemzeti megújulás → Elszámoltatás → Antikommunista paktum → Közös program                         | Kis János      | `BBABD AABAC AAAAC AAAAA AAAA` |
-| Az MSZP a küszöb alatt: Nyugodt erő → Elszámoltatás → Antikommunista paktum → Közös program       | önálló többség | `BAACA AABBC AAAAC ACAAA BBAA` |
-| Az MSZP a küszöb alatt: Nemzeti megújulás → Elszámoltatás → Antikommunista paktum → Közös program | Kis János      | `BCABD AABBC AAAAC AAAAA CBAD` |
+| Nyugodt erő → Békés átmenet → Antikommunista paktum → Közös program                               | önálló többség | `BAAAB AABBC AAAAC ACABB BCAD` |
+| Nyugodt erő → Elszámoltatás → Antikommunista paktum → Közös program                               | önálló többség | `BAAAB DABAA AAAAC ACABA ACAD` |
+| Nemzeti megújulás → Békés átmenet → Antikommunista paktum → Közös program                         | Kis János      | `BABAB AABBB AAAAC AAABB ACAB` |
+| Nemzeti megújulás → Elszámoltatás → Antikommunista paktum → Közös program                         | Kis János      | `BABAB DABAC AAAAC AAAAA AAAA` |
+| Az MSZP a küszöb alatt: Nyugodt erő → Elszámoltatás → Antikommunista paktum → Közös program       | önálló többség | `BAAAC AABBC AAAAC ACAAB ABAA` |
+| Az MSZP a küszöb alatt: Nemzeti megújulás → Elszámoltatás → Antikommunista paktum → Közös program | Kis János      | `BACAB DABBC AAAAC AAAAB ACAD` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Belső hangok · 7. Gazdasági átmenet · 8. Televízió, ismertség · 9. Az antikommunista paktum · 10. Árulást kiáltanak · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Az SZDSZ ultimátuma · 18. A kisgazda szavazók · 19. Visszalépések · 20. Visszaút a kisgazdákhoz · 21. Válasz az SZDSZ-nek · 22. Meddig tart a paktum? · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Belső hangok · 8. Televízió, ismertség · 9. Az antikommunista paktum · 10. Árulást kiáltanak · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. MSZP és állampárti örökség · 14. Nyugat, nemzetpolitika · 15. Első forduló, március 25. · 16. Az első forduló után · 17. Az SZDSZ ultimátuma · 18. A kisgazda szavazók · 19. Visszalépések · 20. Meddig tart a paktum? · 21. Visszaút a kisgazdákhoz · 22. Válasz az SZDSZ-nek · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                                       | Partner                                                               | Válaszok                       |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------ |
-| Nyugodt erő → Békés átmenet → Antikommunista paktum → Nyitott ajtó       | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BAABA AABBA AAAAC ACAAA AAAA` |
-| Nyugodt erő → Elszámoltatás → Antikommunista paktum → Nyitott ajtó       | önálló többség                                                        | `BAABD AABAA AAAAC ACAAA ABAA` |
-| Nemzeti megújulás → Békés átmenet → Antikommunista paktum → Nyitott ajtó | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BBABA AABCA AAAAC ACAAA ABAB` |
-| Nemzeti megújulás → Elszámoltatás → Antikommunista paktum → Nyitott ajtó | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BBACA AABAA AAAAC ACAAA ABAB` |
+| Nyugodt erő → Békés átmenet → Antikommunista paktum → Nyitott ajtó       | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BAAAB AABBA AAAAC ACAAA AAAA` |
+| Nyugodt erő → Elszámoltatás → Antikommunista paktum → Nyitott ajtó       | önálló többség                                                        | `BAAAB DABAA AAAAC ACAAB AAAA` |
+| Nemzeti megújulás → Békés átmenet → Antikommunista paktum → Nyitott ajtó | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BABAB AABCA AAAAC ACAAB AAAB` |
+| Nemzeti megújulás → Elszámoltatás → Antikommunista paktum → Nyitott ajtó | Vörös Vince vagy Vörös Vince + Keresztes Sándor vagy Keresztes Sándor | `BABAC AABAA AAAAC ACAAB AAAB` |
 
 ## SZDSZ: Kis János
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Politikus leszek? · 7. Gazdasági átmenet · 8. Beszélő és szamizdat · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Elvek vagy alku · 21. Az első száz nap · 22. Visszalépések · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Politikus leszek? · 8. Beszélő és szamizdat · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Elvek vagy alku · 22. Az első száz nap · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                             | Partner      | Válaszok                       |
 | -------------------------------------------------------------- | ------------ | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BBABB ABABA ADBAA ACACB AACA` |
-| Tudjuk → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BBACB ADAAA BCBAC ACACB AACA` |
-| Merjük → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BBBBB ABAAA ABCAC ACACB AACA` |
-| Merjük → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BBBCB ABAAA BDBAC ACACB AACA` |
+| Tudjuk → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BBBAB BAABA ADBAA ACACA BACA` |
+| Tudjuk → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BDBAC BAAAA BCBAC ACACA BACA` |
+| Merjük → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BBBBB BAAAA ABCAC ACACA BACA` |
+| Merjük → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BBBBC BAAAA BDBAC ACACA BACA` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Politikus leszek? · 7. Gazdasági átmenet · 8. Beszélő és szamizdat · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Vidéki körút · 21. Falusi fórumok · 22. Visszalépések · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Politikus leszek? · 8. Beszélő és szamizdat · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Vidéki körút · 22. Falusi fórumok · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                            | Partner      | Válaszok                       |
 | ------------------------------------------------------------- | ------------ | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BDABB ADAAA ADBAB ACACA AACA` |
-| Tudjuk → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBACB ABAAA BDBAB ACACA AACA` |
-| Merjük → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BBBBB ADAAA ABBAB ACACA AACA` |
-| Merjük → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBBCB ABAAA BDBAB ACACA AACA` |
+| Tudjuk → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BDDAB BAAAA ADBAB ACACA AACA` |
+| Tudjuk → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBBAC BAAAA BDBAB ACACA AACA` |
+| Merjük → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BDBBB BAAAA ABBAB ACACA AACA` |
+| Merjük → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBBBC BAAAA BDBAB ACACA AACA` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Politikus leszek? · 7. Gazdasági átmenet · 8. Beszélő és szamizdat · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Elvek vagy alku · 21. Az első száz nap · 22. Visszalépések · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Politikus leszek? · 8. Beszélő és szamizdat · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Elvek vagy alku · 22. Az első száz nap · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                         | Partner     | Válaszok                       |
 | ---------------------------------------------------------- | ----------- | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BDABB ABAAB ADBAA ACBCB ACCA` |
-| Tudjuk → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBACB ABAAA BBBAA ACBCB ACCA` |
-| Merjük → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBBBB ABAAB ACCAA ACBCB ACCA` |
-| Merjük → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBBCB ABAAA BDBAC ACBCB ACCA` |
+| Tudjuk → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBDAB BAAAB ADBAA ACBCC BACA` |
+| Tudjuk → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBBAC BAAAA BBBAA ACBCC BACA` |
+| Merjük → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBBBB BAAAB ACCAA ACBCC BACA` |
+| Merjük → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBBBC BAAAA BDBAC ACBCC BACA` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. Politikus leszek? · 7. Gazdasági átmenet · 8. Beszélő és szamizdat · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Vidéki körút · 21. Falusi fórumok · 22. Visszalépések · 23. Antall–Kis vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. Politikus leszek? · 8. Beszélő és szamizdat · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Igazságtétel · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Vidéki körút · 22. Falusi fórumok · 23. Antall–Kis vita · 24. A választás napja
 
 | Út                                                        | Partner     | Válaszok                       |
 | --------------------------------------------------------- | ----------- | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BDABB ABAAA ADBAB ACBCA ACCA` |
-| Tudjuk → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BBACB ADAAB BDBAB ACBCA ACCA` |
-| Merjük → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBBBB ABAAB ADBAD ACBCA ACCA` |
-| Merjük → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BDBCB ADAAB BDBAB ACBCA ACCA` |
+| Tudjuk → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBDAB BAAAA ADBAB ACBCC AACA` |
+| Tudjuk → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BDBAC BAAAB BDBAB ACBCC AACA` |
+| Merjük → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBBBB BAAAB ADBAD ACBCC AACA` |
+| Merjük → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BDDBC BAAAB BDBAB ACBCC AACA` |
 
 ## SZDSZ: Tölgyessy Péter
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. A párt arca, de nem elnöke · 7. Gazdasági átmenet · 8. A kerekasztal jogásza · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Szakértői kormány · 21. Az első száz nap · 22. Visszalépések · 23. Antall–Tölgyessy vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. A párt arca, de nem elnöke · 8. A kerekasztal jogásza · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Szakértői kormány · 22. Az első száz nap · 23. Antall–Tölgyessy vita · 24. A választás napja
 
 | Út                                                             | Partner      | Válaszok                       |
 | -------------------------------------------------------------- | ------------ | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BDABA BDBCA ABBAA BCACA ACBA` |
-| Tudjuk → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BBACB BDBBA BDBAC BCACA ACBA` |
-| Merjük → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BBBBB BDBAA ADDAD BCACA ACBA` |
-| Merjük → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BBACB BBBAA BDDAD BCACA ACBA` |
+| Tudjuk → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BDDAB ABBCA ABBAA BCACC AABA` |
+| Tudjuk → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BDBAC BBBBA BDBAC BCACC AABA` |
+| Merjük → Nincs bocsánat → Liberális blokk → Árnyékkormány      | Orbán Viktor | `BDBBB BBBAA ADDAD BCACC AABA` |
+| Merjük → Jogállami elégtétel → Liberális blokk → Árnyékkormány | Orbán Viktor | `BBBAC BBBAA BDDAD BCACC AABA` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. A párt arca, de nem elnöke · 7. Gazdasági átmenet · 8. A kerekasztal jogásza · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Vidéki körút · 21. Falusi fórumok · 22. Visszalépések · 23. Antall–Tölgyessy vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. A párt arca, de nem elnöke · 8. A kerekasztal jogásza · 9. Közös jelöltek a Fidesszel · 10. Közös kampány · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. Közös program · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Vidéki körút · 22. Falusi fórumok · 23. Antall–Tölgyessy vita · 24. A választás napja
 
 | Út                                                            | Partner      | Válaszok                       |
 | ------------------------------------------------------------- | ------------ | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BBABB ABBAA ADAAB ACACA AABA` |
-| Tudjuk → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBABC ADBCA BDBAB ACACA AABA` |
-| Merjük → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BDBBB BBBAA ADBAB ACACA AABA` |
-| Merjük → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBBCB ABBAA BBBAB ACACA AABA` |
+| Tudjuk → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BBBAB BABAA ADAAB ACACA AABA` |
+| Tudjuk → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BDBAB CABCA BDBAB ACACA AABA` |
+| Merjük → Nincs bocsánat → Liberális blokk → Vidéki körút      | Orbán Viktor | `BBDBB BBBAA ADBAB ACACA AABA` |
+| Merjük → Jogállami elégtétel → Liberális blokk → Vidéki körút | Orbán Viktor | `BBBBC BABAA BBBAB ACACA AABA` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. A párt arca, de nem elnöke · 7. Gazdasági átmenet · 8. A kerekasztal jogásza · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Szakértői kormány · 21. Az első száz nap · 22. Visszalépések · 23. Antall–Tölgyessy vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. A párt arca, de nem elnöke · 8. A kerekasztal jogásza · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Szakértői kormány · 22. Az első száz nap · 23. Antall–Tölgyessy vita · 24. A választás napja
 
 | Út                                                         | Partner     | Válaszok                       |
 | ---------------------------------------------------------- | ----------- | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBABB ABBAB ADAAA ACBCA ACBA` |
-| Tudjuk → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBACB ABBAB BDAAA ACBCA ACBA` |
-| Merjük → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBBBB ABBAB ADAAA ACBCA ACBA` |
-| Merjük → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BDBCB ABBAB BDAAA ACBCA ACBA` |
+| Tudjuk → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBBAB BABAB ADAAA ACBCC AABA` |
+| Tudjuk → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBBAC BABAB BDAAA ACBCC AABA` |
+| Merjük → Nincs bocsánat → Polgári híd → Árnyékkormány      | Vörös Vince | `BBBBB BABAB ADAAA ACBCC AABA` |
+| Merjük → Jogállami elégtétel → Polgári híd → Árnyékkormány | Vörös Vince | `BBDBC BABAB BDAAA ACBCC AABA` |
 
-1. Duna-gate · 2. Pártidentitás · 3. Kampányarc, jelszó · 4. A rendszerváltás lezárása · 5. Állambiztonsági múlt · 6. A párt arca, de nem elnöke · 7. Gazdasági átmenet · 8. A kerekasztal jogásza · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Vidéki körút · 21. Falusi fórumok · 22. Visszalépések · 23. Antall–Tölgyessy vita · 24. A választás napja
+1. Duna-gate · 2. Gazdasági átmenet · 3. Pártidentitás · 4. Kampányarc, jelszó · 5. A rendszerváltás lezárása · 6. Állambiztonsági múlt · 7. A párt arca, de nem elnöke · 8. A kerekasztal jogásza · 9. Tárgyalás a kisgazdákkal · 10. Vidéki jelöltek · 11. A jelöltek múltja · 12. Média, nyilvánosság · 13. Alkotmány · 14. Marosvásárhely után · 15. Első forduló, március 25. · 16. Erőforrások a második fordulóra · 17. Apák és fiúk · 18. A földkérdés · 19. A Fidesz kiszólása · 20. Visszalépések · 21. Vidéki körút · 22. Falusi fórumok · 23. Antall–Tölgyessy vita · 24. A választás napja
 
 | Út                                                        | Partner     | Válaszok                       |
 | --------------------------------------------------------- | ----------- | ------------------------------ |
-| Tudjuk → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBABB ABBAA ADAAB ACBCA ACBA` |
-| Tudjuk → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BDACB ABBAA BDAAB ACBCA ACBA` |
-| Merjük → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBBBB ABBAB ADAAB ACBCA ACBA` |
-| Merjük → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BBBCB ABBAA BDAAB ACBCA ACBA` |
+| Tudjuk → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBBAB BABAA ADAAB ACBCC AABA` |
+| Tudjuk → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BBDAC BABAA BDAAB ACBCC AABA` |
+| Merjük → Nincs bocsánat → Polgári híd → Vidéki körút      | Vörös Vince | `BBBBB BABAB ADAAB ACBCC AABA` |
+| Merjük → Jogállami elégtétel → Polgári híd → Vidéki körút | Vörös Vince | `BBBBC BABAA BDAAB ACBCC AABA` |
