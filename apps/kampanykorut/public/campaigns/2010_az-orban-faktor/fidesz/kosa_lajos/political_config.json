@@ -2,43 +2,6 @@
   "gameMode": "strategic",
   "focuses": [
     {
-      "id": "merseklet",
-      "title": "Mérsékelt gyűjtőpárt",
-      "icon": "shield-check",
-      "summary": "Kormányváltás nyugodt hangon",
-      "description": "A válságban kormányképes, higgadt alternatívát kínálsz. A bizonytalan és az MDF-hez húzó szavazóknak szól; a mozgalmi szárny szerint túl óvatos.",
-      "completeWhen": {
-        "and": [
-          {
-            "type": "turn",
-            "min": 12
-          },
-          {
-            "type": "relation",
-            "relationId": "mdf_bizalom",
-            "tone": ["good", "calm"]
-          },
-          {
-            "type": "candidate-support",
-            "candidateId": "fidesz",
-            "operator": ">=",
-            "value": 0.34
-          }
-        ]
-      },
-      "failEffects": [
-        {
-          "type": "uniform-swing",
-          "params": {
-            "fidesz": -1.5,
-            "mszp": 1,
-            "jobbik_miep": 0.5,
-            "jobbik": 0.5
-          }
-        }
-      ]
-    },
-    {
       "id": "nemzeti_fordulat",
       "title": "Nemzeti fordulat",
       "icon": "flag-fill",
@@ -84,8 +47,8 @@
       "id": "polgari_centrum",
       "title": "Polgári centrum",
       "icon": "bank",
-      "summary": "Szövetség a mérsékelt jobboldallal",
-      "description": "Az MDF-fel együtt építed újra a polgári oldalt. A második fordulóban ez sokat érhet, a régi gárda azonban idegennek érzi.",
+      "summary": "Kormányváltás nyugodt hangon, az MDF-fel",
+      "description": "Higgadt, kormányképes alternatívát kínálsz, és az MDF-fel együtt építed újra a polgári oldalt. A bizonytalan szavazóknak szól, a második fordulóban sokat érhet, a régi gárda azonban idegennek érzi.",
       "completeWhen": {
         "and": [
           {
@@ -93,9 +56,28 @@
             "min": 12
           },
           {
-            "type": "relation",
-            "relationId": "mdf_bizalom",
-            "tone": ["good"]
+            "or": [
+              {
+                "type": "relation",
+                "relationId": "mdf_bizalom",
+                "tone": ["good"]
+              },
+              {
+                "and": [
+                  {
+                    "type": "relation",
+                    "relationId": "mdf_bizalom",
+                    "tone": ["calm"]
+                  },
+                  {
+                    "type": "candidate-support",
+                    "candidateId": "fidesz",
+                    "operator": ">=",
+                    "value": 0.34
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -114,7 +96,7 @@
       "title": "Kósa a vezér",
       "icon": "person-badge",
       "summary": "Egy arc, egy hang",
-      "description": "A kampány rád épül, a döntéseket te hozod. Ha megerősödsz, a párt kiáll mögötted; a háttérbe szorított régi vezetők figyelnek.",
+      "description": "A kampány rád épül, a döntéseket te hozod, nem a hármas. Ha megerősödsz, a párt kiáll mögötted; Áder, Pokorni és Navracsics figyel.",
       "completeWhen": {
         "and": [
           {
@@ -142,10 +124,10 @@
     },
     {
       "id": "kollektiv_vezetes",
-      "title": "Kollektív vezetés",
+      "title": "A hármas kormányoz",
       "icon": "people",
-      "summary": "Pokorni, Áder, Navracsics, Kövér együtt",
-      "description": "A párt nagyjai közösen viszik a kampányt. A belső béke megmarad, de a választók nem látnak egyértelmű vezetőt.",
+      "summary": "Áder, Pokorni és Navracsics dönt",
+      "description": "A puccsot szervező hármas viszi a kampányt, te vagy az arca. A belső béke megmarad, de a választók nem látnak vezért, és ha meggyengülsz, ők döntenek a helyedről.",
       "completeWhen": {
         "and": [
           {
@@ -233,22 +215,168 @@
       ]
     },
     {
-      "id": "hallgatas",
-      "title": "Csak az MSZP",
-      "icon": "bullseye",
-      "summary": "A radikálisokról nem beszél",
-      "description": "A kampány egyetlen ellenfele a kormánypárt. A radikálisokkal nem foglalkozol, ők maradnak, ahol vannak.",
+      "id": "leszamolas",
+      "title": "Leszámolás",
+      "icon": "hammer",
+      "summary": "A puccsolók félreállítása",
+      "description": "Áder, Pokorni és Navracsics elveszíti a pozícióit, a párt újra egy kézben van. A régi gárda ünnepel, a mérsékelt szavazók és az MDF megijednek.",
       "completeWhen": {
         "and": [
           {
             "type": "turn",
-            "min": 14
+            "min": 20
+          },
+          {
+            "type": "relation",
+            "relationId": "orbanista_lojalitas",
+            "tone": ["good"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "mszp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "megbekeles",
+      "title": "Megbékélés",
+      "icon": "people",
+      "summary": "A hármas a listán marad",
+      "description": "Megbocsátasz a puccsolóknak, és a lista élén hagyod őket. A párt szélesebb lesz, de a régi gárda árulást lát benne.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 20
+          },
+          {
+            "type": "relation",
+            "relationId": "harmas",
+            "tone": ["good", "calm"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "mszp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuzfal",
+      "title": "Tűzfal",
+      "icon": "shield-check",
+      "summary": "Semmi közös a Nemzeti Egységgel",
+      "description": "Kimondod, hogy Orbán radikális blokkjával sem most, sem a választás után nem működsz együtt. Az MDF és a KDNP biztos lehet benned, a jobboldali szavazók egy része viszont Orbán felé néz.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 20
+          },
+          {
+            "type": "relation",
+            "relationId": "mdf_bizalom",
+            "tone": ["good", "calm"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "nemzeti_blokk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hidepites",
+      "title": "Hídépítés",
+      "icon": "signpost-split",
+      "summary": "Helyi alkuk Orbán blokkjával",
+      "description": "A második fordulóra körzeti megállapodást keresel a Nemzeti Egységgel. A jobboldali tábor egyben marad, az MDF viszont elfordul.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 20
+          },
+          {
+            "type": "relation",
+            "relationId": "orbanista_lojalitas",
+            "tone": ["good", "calm"]
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "mszp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "visszahivas",
+      "title": "Visszahívás",
+      "icon": "arrow-counterclockwise",
+      "summary": "A Mozgalom szavazóinak visszacsábítása",
+      "description": "Egyesülést ajánlasz a Polgári Mozgalomnak, és a csalódott fideszeseket hazahívod. Ha sikerül, a jobboldal újra egy pártra szavaz; ha nem, Orbán erősebb lesz.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 20
           },
           {
             "type": "candidate-support",
-            "candidateId": "mszp",
+            "candidateId": "polgari_mozgalom",
             "operator": "<=",
-            "value": 0.35
+            "value": 0.16
+          }
+        ]
+      },
+      "failEffects": [
+        {
+          "type": "uniform-swing",
+          "params": {
+            "fidesz": -1,
+            "polgari_mozgalom": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulonut",
+      "title": "Különút",
+      "icon": "compass",
+      "summary": "Mindkét oldal ellen",
+      "description": "Sem a Mozgalommal, sem az MSZP-vel nem alkuszol: önálló többséget kérsz a választóktól. Tiszta beszéd, kevés szövetséges.",
+      "completeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 20
+          },
+          {
+            "type": "candidate-support",
+            "candidateId": "fidesz",
+            "operator": ">=",
+            "value": 0.3
           }
         ]
       },
@@ -267,7 +395,7 @@
     {
       "id": "irany",
       "title": "Merre tovább?",
-      "focuses": ["merseklet", "nemzeti_fordulat", "polgari_centrum"],
+      "focuses": ["polgari_centrum", "nemzeti_fordulat"],
       "availableFromTurn": 1,
       "requiredBeforeTurn": 1
     },
@@ -281,9 +409,33 @@
     {
       "id": "radikalisok",
       "title": "Mit kezdesz a radikálisokkal?",
-      "focuses": ["nyilt_harc", "ekveres", "hallgatas"],
-      "availableFromTurn": 7,
-      "requiredBeforeTurn": 9
+      "focuses": ["nyilt_harc", "ekveres"],
+      "availableFromTurn": 12,
+      "requiredBeforeTurn": 12
+    },
+    {
+      "id": "orban_utan_fidesz",
+      "title": "Mit kezdesz a puccsolókkal?",
+      "focuses": ["leszamolas", "megbekeles"],
+      "requiresEvent": "orban_fidesz",
+      "availableFromTurn": 17,
+      "requiredBeforeTurn": 19
+    },
+    {
+      "id": "orban_utan_blokk",
+      "title": "Hogyan állsz Orbán blokkjához?",
+      "focuses": ["tuzfal", "hidepites"],
+      "requiresEvent": "orban_blokk",
+      "availableFromTurn": 17,
+      "requiredBeforeTurn": 19
+    },
+    {
+      "id": "orban_utan_mozgalom",
+      "title": "Mit kezdesz a Polgári Mozgalommal?",
+      "focuses": ["visszahivas", "kulonut"],
+      "requiresEvent": "polgari_mozgalom_alakul",
+      "availableFromTurn": 17,
+      "requiredBeforeTurn": 19
     }
   ],
   "relationGroups": [
@@ -327,6 +479,21 @@
         "calm": "Fegyelmezettek",
         "tense": "Kivárnak",
         "bad": "Orbánt várják"
+      }
+    },
+    {
+      "id": "harmas",
+      "name": "A hármas (Áder, Pokorni, Navracsics)",
+      "groupId": "fidesz_belul",
+      "icon": "people",
+      "tone": "tense",
+      "label": "Rájuk szorulsz",
+      "description": "Ők buktatták meg Orbánt, és ők tettek jelöltté. Amíg rájuk szorulsz, ők döntenek a sorsodról.",
+      "labels": {
+        "good": "Önálló vagy",
+        "calm": "Egyensúly",
+        "tense": "Rájuk szorulsz",
+        "bad": "A kezükben vagy"
       }
     },
     {

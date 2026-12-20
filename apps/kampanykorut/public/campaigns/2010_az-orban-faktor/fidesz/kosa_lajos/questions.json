@@ -2,7 +2,7 @@
   {
     "id": "vereseg_masnapja",
     "title": "A vereség másnapja",
-    "question": "Az MSZP 37 százalékkal megnyerte a 2009. júniusi európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második lett, a Jobbik–MIÉP 17 százalékot kapott. Másnap az elnökség téged kér fel miniszterelnök-jelöltnek. Mi az első lépésed?",
+    "question": "Az MSZP 37 százalékkal megnyerte a 2009. júniusi európai parlamenti választást, a Fidesz–KDNP 32 százalékkal ismét csak második lett, a Jobbik–MIÉP 17 százalékot kapott. Másnap Áder János, Pokorni Zoltán és Navracsics Tibor, akik 2006-ban Orbán Viktort is megbuktatták, téged kérnek fel miniszterelnök-jelöltnek. Mi az első lépésed?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -25,7 +25,7 @@
   {
     "id": "kampanyvezetes",
     "title": "Ki vezeti a kampányt?",
-    "question": "Az elnökség rád bízza, ki irányítsa a tíz hónapos kampányt. Pokorni Zoltán pártelnök egyensúlyt kér, Kövér László a régi gárdát ajánlja. Kire bízod a kampánystábot?",
+    "question": "Az elnökség rád bízza, ki irányítsa a tíz hónapos kampányt. A hármas a saját embereit ajánlja: Áder a megyei hálózatát, Navracsics a programirodáját. Kövér László a régi gárdát. Kire bízod a kampánystábot?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -48,7 +48,7 @@
   {
     "id": "kover_biralat",
     "title": "Kövér üzenete",
-    "question": "Kövér László egy vidéki fórumon azt mondja: „A pártnak programja van, vezére nincs.” A mondatot másnap minden újság idézi. Hogyan kezeled Kövért?",
+    "question": "Kövér László egy vidéki fórumon azt mondja: „A pártnak programja van, vezére nincs. A jelöltet a hármas tartja zsinóron.” A mondatot másnap minden újság idézi. Hogyan kezeled Kövért?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -207,29 +207,6 @@
     ]
   },
   {
-    "id": "csurka_vona",
-    "title": "Csurka és Vona",
-    "question": "Novemberben Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Beleszólsz a radikálisok vitájába?",
-    "possibleAnswers": [
-      {
-        "id": "A",
-        "label": "Csurkát idős nemzeti politikusként méltatom."
-      },
-      {
-        "id": "B",
-        "label": "Fideszes szervezőket küldök a MIÉP helyi vezetőihez."
-      },
-      {
-        "id": "C",
-        "label": "Nem szólok bele."
-      },
-      {
-        "id": "D",
-        "label": "Azt mondom, mindkét párt alkalmatlan a kormányzásra."
-      }
-    ]
-  },
-  {
     "id": "devizahitelek",
     "title": "A devizahitelesek",
     "question": "A svájci frank árfolyama új csúcson, százezrek törlesztőrészlete nő. A Fidesz-frakció javaslatot készít. Mit nyújtatsz be?",
@@ -255,7 +232,7 @@
   {
     "id": "bkv_botrany",
     "title": "A BKV-ügy",
-    "question": "Decemberre kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a sajtó szerint a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
+    "question": "Novemberre kiderül, hogy a fővárosi közlekedési vállalat vezetői milliós végkielégítéseket kaptak, a sajtó szerint a nyomok MSZP-s városvezetőkhöz vezetnek. Hogyan használod a kampányban?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -276,9 +253,32 @@
     ]
   },
   {
+    "id": "csurka_vona",
+    "title": "Csurka és Vona",
+    "question": "Decemberben Csurka István nyílt levélben támadja Vona Gábort: a Jobbik elfoglalja a MIÉP listahelyeit. Vona szerint a MIÉP a múlt. A sajtó a te véleményedet kérdezi. Beleszólsz a radikálisok vitájába?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Csurkát idős nemzeti politikusként méltatom."
+      },
+      {
+        "id": "B",
+        "label": "Fideszes szervezőket küldök a MIÉP helyi vezetőihez."
+      },
+      {
+        "id": "C",
+        "label": "Nem szólok bele."
+      },
+      {
+        "id": "D",
+        "label": "Azt mondom, mindkét párt alkalmatlan a kormányzásra."
+      }
+    ]
+  },
+  {
     "id": "kosa_orban",
     "title": "Kósa vagy Orbán?",
-    "question": "A jobboldali lapok cikksorozatban hasonlítanak össze Orbán Viktorral. Az egyik címlap: „Hol van a vezér?” Mit kezdesz az összehasonlítással?",
+    "question": "A jobboldali lapok cikksorozatban hasonlítanak össze Orbán Viktorral. Az egyik címlap: „A hármas bábja. Hol van a vezér?” Mit kezdesz az összehasonlítással?",
     "possibleAnswers": [
       {
         "id": "A",
@@ -341,6 +341,29 @@
       {
         "id": "D",
         "label": "Hirdetésekben figyelmeztetek Orbán visszatérésére."
+      }
+    ]
+  },
+  {
+    "id": "harmas_vacsora",
+    "title": "A hármas vacsorája",
+    "question": "Január végén Áder János, Pokorni Zoltán és Navracsics Tibor vacsorára hív egy budai étterembe. Orbán beszéde után azt kérdezik, el tudod-e még vinni a pártot a választásig. Mit mondasz nekik?",
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Bemutatom a saját kampánytervemet, és csak támogatást kérek tőlük."
+      },
+      {
+        "id": "B",
+        "label": "Felajánlom, hogy a kormányprogramot közösen írjuk meg."
+      },
+      {
+        "id": "C",
+        "label": "Azt mondom, a jelöltségről a kongresszus dönt."
+      },
+      {
+        "id": "D",
+        "label": "Nem megyek el, a kampánystábbal ülök le helyette."
       }
     ]
   },

@@ -1,0 +1,737 @@
+[
+  {
+    "questionId": "vereseg_masnapja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Egységes jobboldalt mutattunk, a radikális szavazók egy része felénk fordul. Dávid Ibolya viszont már másnap azt mondja, hogy a szélsőjobbal is szóba állunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Kormányváltó hang, a megyei elnökök elégedettek. A vereségről nem beszéltél, és ma ezt senki sem kérte számon."
+      },
+      {
+        "answerId": "C",
+        "text": "Az elnökség megerősített, és látták, hogy magad állsz eléjük. A választók ebből annyit hallottak, hogy a Fidesz megint veszített."
+      },
+      {
+        "answerId": "D",
+        "text": "A megyei elnökök a saját embereiknek tekintenek, és nem a hármas asztalánál kezdtél. Budapesten kevesen figyeltek fel rá."
+      }
+    ]
+  },
+  {
+    "questionId": "kampanyvezetes",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Végre a saját csapatod viszi a kampányt, ezt a hármas is megértette. A régi központ emberei viszont sértődötten pakolnak, és ezt nem felejtik el."
+      },
+      {
+        "answerId": "B",
+        "text": "Áder hálózata gyorsan mozgásba jön, a megyékben működik a gépezet. Csak ne lepődj meg, ha a fontos döntések nem a te asztalodon születnek."
+      },
+      {
+        "answerId": "C",
+        "text": "A régi gárda boldog, a radikálisok felé is jobb a hangunk. A sajtó szerint viszont Kövér a valódi kampányfőnök, és nem te."
+      },
+      {
+        "answerId": "D",
+        "text": "Komoly, kormányképes programunk lesz, az MDF is így látja. A mozgalmi szárny már most unatkozik, és a programot Navracsics irodája írja."
+      }
+    ]
+  },
+  {
+    "questionId": "kover_biralat",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nem hagytad szó nélkül, ez erőt mutat. Kövér hívei viszont most már személyes sértésnek veszik."
+      },
+      {
+        "answerId": "B",
+        "text": "Mindenki látja, ki az úr a pártban. Csakhogy a régi gárda megtorlást kiált, és néhány szavazónk jobbra néz."
+      },
+      {
+        "answerId": "C",
+        "text": "Kövér megnyugszik, a vita lecseng. Azt viszont a pártban mindenki tudja, hogy nem te rendezted el, hanem Pokorni."
+      },
+      {
+        "answerId": "D",
+        "text": "Kövér jövője mostantól a győzelmünkhöz kötődik, és Semjén is üdvözli a gesztust. Hogy ki vezeti a pártot, arra ez nem válasz."
+      }
+    ]
+  },
+  {
+    "questionId": "garda_itelet",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az MDF végre azt hallja, amit akart, a kormány kérdése pedig ellenünk fordult. A radikális tábor viszont összezárt, a Jobbik erősebb lett."
+      },
+      {
+        "answerId": "B",
+        "text": "Biztonságos válasz, senkit sem bántottunk meg vele. Hasznunk sincs belőle, a hét témáját mások vitték el."
+      },
+      {
+        "answerId": "C",
+        "text": "Visszafordítottuk a kérdést a kormányra, és a radikális szavazók egy része is felénk billent. Dávid Ibolya kitérésnek tartja."
+      },
+      {
+        "answerId": "D",
+        "text": "Higgadt, kormányzóképes hang, az MDF is értékeli. A Jobbik és a MIÉP közben azon vitatkozik, ki reagáljon helyettük."
+      }
+    ]
+  },
+  {
+    "questionId": "valsagkezeles",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A vállalkozók szeretik, és az MDF gazdasági szavazóinak egy része is felénk mozdul. A válság miatt aggódóknak ez még kevés."
+      },
+      {
+        "answerId": "B",
+        "text": "Százezrek ügye, és a Jobbik elől is elvittük a témát. Ez most az egyik legjobb lapunk volt."
+      },
+      {
+        "answerId": "C",
+        "text": "Az MDF felelős ellenzéki politikát lát. A saját táborunk viszont meghátrálásnak érzi, és a választóknak sem lett világos, miben vagyunk mások."
+      },
+      {
+        "answerId": "D",
+        "text": "Erős lépés, a kormány védekezik, a régi aktivisták aláírást gyűjtenek. Az MDF viszont felelőtlenségnek tartja, ezt még visszahallod."
+      }
+    ]
+  },
+  {
+    "questionId": "polgari_korok",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A körök tagjai megtapsoltak, és a régi szavazók közül többen hazatérnek. Csak a tapsból ne gondold, hogy már téged követnek."
+      },
+      {
+        "answerId": "B",
+        "text": "Szervezett, lelkes emberek kerülnek a kampányba. Kérdés, kit hallgatnak majd: téged vagy a saját vezetőiket."
+      },
+      {
+        "answerId": "C",
+        "text": "Világos jel, hogy a saját pártodat építed, az MDF is észrevette. A régi aktivisták viszont kirekesztve érzik magukat, és ezt a Jobbik ki fogja használni."
+      },
+      {
+        "answerId": "D",
+        "text": "Kimaradtunk a vitából, de a körök hallgatásnak veszik a hallgatást. A régi gárda hűsége ettől nem lesz erősebb."
+      }
+    ]
+  },
+  {
+    "questionId": "kdnp_igenyek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A KDNP biztonságban érzi magát, Semjén hűséges marad. Az MDF szerint viszont a KDNP Orbán embereit hozza, és ez nekünk sem olcsó."
+      },
+      {
+        "answerId": "B",
+        "text": "Ésszerű kompromisszum, Semjén elfogadta. Senki sem lett túl boldog, de senki sem sértődött meg."
+      },
+      {
+        "answerId": "C",
+        "text": "Semjén elégedett, de a párt szerint túl sokat ígértél, és az MDF háttéralkut gyanít."
+      },
+      {
+        "answerId": "D",
+        "text": "Keménynek mutattad magad, az MDF is felkapta a fejét. Semjén viszont megsértődött, és a KDNP saját utat kezdett keresni."
+      }
+    ]
+  },
+  {
+    "questionId": "mdf_ajanlat",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az MDF most már partnerként tekint ránk, ez a második fordulóban sokat érhet. A régi gárda viszont árulásnak tartja a feltételeket."
+      },
+      {
+        "answerId": "B",
+        "text": "A tárgyalás folytatódik, kötelezettséget nem vállaltunk. Az MDF megvárja, mire jutunk a szoros körzetekben."
+      },
+      {
+        "answerId": "C",
+        "text": "Az MDF szavazóinak egy része valóban felénk mozdul. Dávid Ibolya viszont megalázónak tartja a választ, és ezt meg fogjuk fizetni."
+      },
+      {
+        "answerId": "D",
+        "text": "Több MDF-es szavazó is átjön a jelöltekkel. Dávid Ibolya szerint szét akarjuk szedni a pártját, a szövetségről egyelőre ne is álmodj."
+      }
+    ]
+  },
+  {
+    "questionId": "kosa_orszagjaras",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Fárasztó volt, de minden megyében láttak, és ez a te arcod lett, nem a hármasé. Jól indult a bemutatkozás."
+      },
+      {
+        "answerId": "B",
+        "text": "Az arcod ismertté vált, a tévé gyorsan hat. A falvakban viszont kevésbé jutott el hozzánk."
+      },
+      {
+        "answerId": "C",
+        "text": "Erős csapatot mutattunk, az MDF is mérsékelt arcokat lát. A választók viszont a színpadon a hármast látták, és nem a jelöltet."
+      },
+      {
+        "answerId": "D",
+        "text": "A polgármesteri eredményeid meggyőzőek, a kormányzási tapasztalat a mi oldalunkon van. Nem a leghangosabb bemutatkozás, de a te sikered."
+      }
+    ]
+  },
+  {
+    "questionId": "devizahitelek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Ez a legerősebb ajánlat az asztalon, százezrek figyelnek ránk, és a Jobbik szavazói közül is sokan. Az MDF szerint a bankrendszert veszélyeztetjük."
+      },
+      {
+        "answerId": "B",
+        "text": "Népszerű lépés, az MDF szavazói közül is tetszik néhánynak. A bankok ellenségként fognak kezelni."
+      },
+      {
+        "answerId": "C",
+        "text": "Az MDF felelős hangot lát. Az adósok viszont azt hallották, hogy előbb a bankokkal ülünk le."
+      },
+      {
+        "answerId": "D",
+        "text": "Emberi és érthető ajánlat, sokan hálásak. A törlesztőrészletek viszont ettől nem csökkennek."
+      }
+    ]
+  },
+  {
+    "questionId": "bkv_botrany",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Komoly, kormányzásra kész válasz, az MDF is megszavazza. A botrányból így is elég sok ragad a kormányra."
+      },
+      {
+        "answerId": "B",
+        "text": "Mindenki erről beszél, a kormány súlyos sebet kapott. A harsány hang a radikálisoknak is kedvez, és az MDF szerint a szélsőjobbnak dolgozunk."
+      },
+      {
+        "answerId": "C",
+        "text": "Higgadt, kormányzóképes politikusnak tűnsz. A téma viszont lassan kicsúszik a kezünkből."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF-fel együtt léptünk fel, és mindkettőnknek jól jött. A kormány nehéz hetet élt meg."
+      }
+    ]
+  },
+  {
+    "questionId": "csurka_vona",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A MIÉP-es szavazók egy része felénk fordul, a radikálisok szövetsége gyengült. Dávid Ibolya viszont felháborodott a gesztuson."
+      },
+      {
+        "answerId": "B",
+        "text": "Csendben dolgoztunk, a MIÉP helyi vezetői megnyíltak felénk. A radikális egység repedezik, és ehhez nem kellett nyilatkoznunk."
+      },
+      {
+        "answerId": "C",
+        "text": "Kimaradtunk a vitából. A radikálisok magukban marakodnak, de ebből most semmit sem nyertünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF egyetért, néhány szavazó felénk is mozdul. A közös ellenfél viszont összezárta a Jobbikot és a MIÉP-et."
+      }
+    ]
+  },
+  {
+    "questionId": "kosa_orban",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A saját utadat járod, ezt a hármas is tudomásul vette. A régi gárda viszont sértésnek veszi a mondatot, és lesz, aki nem felejti el."
+      },
+      {
+        "answerId": "B",
+        "text": "Az orbánisták megnyugszanak, néhány radikális szavazó is visszajön. Csak hát így Orbán árnyékában maradsz."
+      },
+      {
+        "answerId": "C",
+        "text": "Nem hátráltál meg, ezt sokan értékelik. A jobboldali sajtó viszont most már ellenünk ír, és ez a szavazókon is látszik."
+      },
+      {
+        "answerId": "D",
+        "text": "A cikkek válasz nélkül maradtak, és a kérdés is a levegőben maradt."
+      }
+    ]
+  },
+  {
+    "questionId": "jeloltallitas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A régi helyi vezetők elégedettek, a gépezet működik. A pártban mindenki látta, hogy nem tudtad átvinni az akaratodat."
+      },
+      {
+        "answerId": "B",
+        "text": "A saját jelöltjeid indulnak, és ezt te döntötted el. A leváltott elnökök sértődötten távoznak, néhányan majd másnál keresnek helyet."
+      },
+      {
+        "answerId": "C",
+        "text": "Nyílt verseny, friss jelöltek, és nem a hármas döntött. Szokatlan a pártban, de jó képet mutat rólunk."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF most már komolyan vesz minket. A helyi fideszesek viszont felháborodtak, és a KDNP is helyeket követel."
+      }
+    ]
+  },
+  {
+    "questionId": "orban_beszede",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nem féltél az összevetéstől, és a hármas nélkül léptél. Csak tudd, hogy ezzel Orbánt is visszahoztad a figyelem középpontjába."
+      },
+      {
+        "answerId": "B",
+        "text": "Visszaterelted a kampányt a kormányváltásra. Orbánról ma nem mi beszéltünk."
+      },
+      {
+        "answerId": "C",
+        "text": "Az orbánisták ünnepelnek, és a radikális szavazók közül is többen visszanéznek ránk. A sajtó szerint viszont átadod a színpadot."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF örül a határozott hangnak. A régi gárda viszont ellenségnek érzi magát, és a kampány most Orbánról szól, nem rólad."
+      }
+    ]
+  },
+  {
+    "questionId": "harmas_vacsora",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Saját tervvel ültél le velük, és ezt nem csak ők vették észre. A hármas most tudja, hogy van önálló jelöltjük."
+      },
+      {
+        "answerId": "B",
+        "text": "Erősebb program lesz belőle, az MDF-nek is tetszik. A hármas viszont megint a kezében tartja a tollat."
+      },
+      {
+        "answerId": "C",
+        "text": "A küldöttekre hivatkoztál, nem rájuk. Az orbánisták szerint viszont a kongresszus nem téged akar."
+      },
+      {
+        "answerId": "D",
+        "text": "Nem ültél le velük, ezt megjegyezték. A pártban sokan sértettségnek látják a távolmaradást."
+      }
+    ]
+  },
+  {
+    "questionId": "visszateres",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Gesztus a pártnak, Kósa vidéken még sokat ér. A keménymag szerint viszont neki nincs helye a stábban."
+      },
+      {
+        "answerId": "B",
+        "text": "A régi gárda elégedett, a helyzet tiszta. Kósa szavazóiból viszont ezzel nem nyertünk sokat."
+      },
+      {
+        "answerId": "C",
+        "text": "Egységes listát mutattunk, ez megnyugtatja a bizonytalanokat. Akik Kósa mögött álltak, ők is maradnak."
+      },
+      {
+        "answerId": "D",
+        "text": "A teremben ülők értik az üzenetet. A választók viszont kicsinyességet látnak, és ez nem jó kezdet."
+      }
+    ]
+  },
+  {
+    "questionId": "orban_blokk_valasz",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nem hagytad, hogy Orbán írja a napirendet. A választók azt látták, hogy mi a kormányváltásra készülünk, ez sokat ért."
+      },
+      {
+        "answerId": "B",
+        "text": "Az MDF egyetért, a kormány szavazói közül is többen felénk néznek. Csakhogy a Nemzeti Egységet ezzel ismertebbé tettük."
+      },
+      {
+        "answerId": "C",
+        "text": "Az orbánisták szerint jó irányba mentünk, de a szavazók egy része most Orbánhoz pártolt. Dávid Ibolya szerint kezet nyújtottunk a szélsőjobbnak."
+      },
+      {
+        "answerId": "D",
+        "text": "A bizonytalan tagok maradnak. Nem látványos, de a pártot egyben tartottuk."
+      }
+    ]
+  },
+  {
+    "questionId": "mozgalom_valasz",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Világos, ki vezeti a Fideszt. A régi gárda viszont tisztogatást lát, és a Mozgalom is kap belőle hírverést."
+      },
+      {
+        "answerId": "B",
+        "text": "A megyei elnökök többsége marad, és a Mozgalomtól is visszanyertünk embereket. Fárasztó munka volt, de megérte."
+      },
+      {
+        "answerId": "C",
+        "text": "Orbán nyilvánosan visszautasított, és a szavazók egy része vele ment. Az MDF szerint a Fidesz Orbán felé hátrál."
+      },
+      {
+        "answerId": "D",
+        "text": "A kormányváltásról beszéltünk, nem a belső vitáról. A Mozgalom kérdése közben nyitva maradt."
+      }
+    ]
+  },
+  {
+    "questionId": "semjen_feltetelei",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A KDNP hálásan sorakozik fel. A fideszes képviselők viszont a saját listahelyüket féltik."
+      },
+      {
+        "answerId": "B",
+        "text": "Ésszerű ajánlat, a választók fegyelmezett pártot látnak. Semjén sértetten fogadta el."
+      },
+      {
+        "answerId": "C",
+        "text": "Elhalasztottuk a vitát. A KDNP biztosítékot akart, ezt nem kapta meg."
+      },
+      {
+        "answerId": "D",
+        "text": "Erős vezetőt mutattál, a választók ezt szeretik. A KDNP viszont úgy érzi, csak eszköz."
+      }
+    ]
+  },
+  {
+    "questionId": "kdnp_sorsa",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az MDF most elhiszi, hogy szakítottunk Orbánnal. A KDNP saját listán indul, és a szavazóink egy részét is viszi."
+      },
+      {
+        "answerId": "B",
+        "text": "Semjén ultimátumnak érzi, az MDF félmegoldásnak. Időt nyertünk, de senkit sem győztünk meg."
+      },
+      {
+        "answerId": "C",
+        "text": "A KDNP marad, a szavazók nem láttak vitát. Az MDF szerint viszont nem szakítottunk Orbánnal, és ezt a második fordulóban megérezzük."
+      },
+      {
+        "answerId": "D",
+        "text": "A KDNP marad, az orbánisták örülnek. Az MDF szerint viszont Orbán szövetségeseit jutalmazzuk, velük nehéz lesz tárgyalni."
+      }
+    ]
+  },
+  {
+    "questionId": "atallok",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Saját üzenettel jelentünk meg, a Mozgalomtól is visszanyertünk szavazókat. Drága volt, de a kampányt mi diktáltuk."
+      },
+      {
+        "answerId": "B",
+        "text": "Az ingadozók maradnak, és ez szavazatokban is látszik. A sajtó szerint viszont vásároljuk a hűséget."
+      },
+      {
+        "answerId": "C",
+        "text": "A kormány szavazói közül néhányan figyeltek, de a jobboldalon Orbán mártír lett. A Mozgalom erősödött, és a régi gárda ezt nem bocsátja meg."
+      },
+      {
+        "answerId": "D",
+        "text": "A kormányváltásról beszéltünk. Az átállások folytatódnak, de nem kaptak tőlünk több figyelmet."
+      }
+    ]
+  },
+  {
+    "questionId": "david_ibolya_uzenete",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az MDF szavazói közül sokan átjönnek. Dávid Ibolya pártjában viszont mindenki erről beszél, a második fordulóban ne számíts rájuk."
+      },
+      {
+        "answerId": "B",
+        "text": "Az MDF-ben néhányan elgondolkodnak, de ez nekünk most körzeteket és szavazatokat ér."
+      },
+      {
+        "answerId": "C",
+        "text": "Kimaradtunk a vitából. Az MDF szavazói maguktól döntenek."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF szavazói közül sokan meghallják a levelet. Dávid Ibolya szerint a feje fölött szólítottad meg a tagjait."
+      }
+    ]
+  },
+  {
+    "questionId": "mdf_targyalas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Komoly ajánlat, az MDF partnerként kezel minket. A második fordulóban ez körzeteket érhet."
+      },
+      {
+        "answerId": "B",
+        "text": "Az MDF nem akar beolvadni, ezt rossz néven vették. Néhány szavazójuk azért átjött."
+      },
+      {
+        "answerId": "C",
+        "text": "Szűk, de biztos megállapodás. Az MDF elfogadja, többet most nem kérünk."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF szavazóinak egy része meghallotta. Dávid Ibolya viszont kudarcnak érzi a tárgyalást, a második fordulóban nem segít."
+      }
+    ]
+  },
+  {
+    "questionId": "szorongatott_mdf",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az MDF szavazóinak egy része átjött, de a párt nem akar beolvadni. Dávid Ibolya rossz néven vette."
+      },
+      {
+        "answerId": "B",
+        "text": "Komoly ajánlat, az MDF partnerként kezel minket. A második fordulóban ez körzeteket érhet."
+      },
+      {
+        "answerId": "C",
+        "text": "Az MDF szavazóinak egy része meghallotta. Dávid Ibolya viszont kudarcnak érzi a tárgyalást, a második fordulóban nem segít."
+      },
+      {
+        "answerId": "D",
+        "text": "Együtt léptünk fel, az MDF hálás. A közös ellenséggé tett Mozgalom viszont ebből is erősödött."
+      }
+    ]
+  },
+  {
+    "questionId": "valsagprogram",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A vállalkozók és az MDF szakértői is elégedettek. Akit a munkanélküliség fenyeget, az ebből keveset ért."
+      },
+      {
+        "answerId": "B",
+        "text": "Erős, egyszerű ígéret, mindenki megérti. Ez most a legjobb kampányüzenetünk."
+      },
+      {
+        "answerId": "C",
+        "text": "Népszerű a válság sújtotta szavazók között. Az MDF viszont felelőtlenségnek tartja."
+      },
+      {
+        "answerId": "D",
+        "text": "Szakmailag rendben van, és a vállalkozók szeretik. Nagy tömegeket nem mozgatott meg."
+      }
+    ]
+  },
+  {
+    "questionId": "gyurcsany_tamadasa",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Visszafordítottuk a kérdést: a válság a jelenlegi kormányé. Ez működött."
+      },
+      {
+        "answerId": "B",
+        "text": "Nem mentünk bele a vitába, a vidéki fórumok jól sikerültek. A parlamenti csatát viszont Gyurcsány nyerte."
+      },
+      {
+        "answerId": "C",
+        "text": "Új arcokat láttak a választók, az MDF szavazói közül is figyeltek ránk. A régi gárda szerint felesleges volt a bocsánatkérés."
+      },
+      {
+        "answerId": "D",
+        "text": "A tábor feltüzelve, a radikális szavazók is felénk néznek. Az MDF szerint viszont utcára visszük a politikát."
+      }
+    ]
+  },
+  {
+    "questionId": "orban_tamadasa",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nem engedted, hogy Orbán körül forogjon a kampány. A választók a kormányváltásról hallottak, ez sokat ért."
+      },
+      {
+        "answerId": "B",
+        "text": "Az orbánisták izgatottan várják a vitát, és ezzel a Nemzeti Egységet is megerősítettük. Orbán szereti a nagy színpadot."
+      },
+      {
+        "answerId": "C",
+        "text": "Kellemetlen történetek, de Orbán szavazói nem pártolnak el tőle. A régi gárda viszont ezt nem bocsátja meg."
+      },
+      {
+        "answerId": "D",
+        "text": "Világos üzenet, a jobboldali szavazók megértették. Az MDF is egyetért."
+      }
+    ]
+  },
+  {
+    "questionId": "orban_ajanlata",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Világos, ki vezeti a Fideszt, és a szavazók is ezt látták. Orbán ezt nem felejti el."
+      },
+      {
+        "answerId": "B",
+        "text": "A maradék orbánisták reménykednek, de a szavazóink közül többen a Mozgalomhoz igazolnak. Az MDF is megtudta."
+      },
+      {
+        "answerId": "C",
+        "text": "Orbán ajánlata most mindenki előtt van. A régi gárda árulásnak tartja, de a szavazók inkább nekünk hisznek."
+      },
+      {
+        "answerId": "D",
+        "text": "Nem adtunk neki nagyobb hírverést. A kormányváltás témájánál maradtunk."
+      }
+    ]
+  },
+  {
+    "questionId": "tevevita",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Jól ment, a kettes vitában te voltál a kormányváltás arca. A kisebb pártok kimaradtak."
+      },
+      {
+        "answerId": "B",
+        "text": "A kisebb pártok örültek, az MDF is szóhoz jutott. A nagy csatát viszont nem vívtuk meg."
+      },
+      {
+        "answerId": "C",
+        "text": "Gyurcsány üres székről beszélt. A terepen jó napunk volt, de a vitát elengedtük."
+      },
+      {
+        "answerId": "D",
+        "text": "Az erős terepünkön vitáztunk. Gyurcsány nehezen tudott más témát behozni."
+      }
+    ]
+  },
+  {
+    "questionId": "kampanyzaras",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Nagy, látványos zárás, a tábor felszabadultan ment haza. Ez mozgósít."
+      },
+      {
+        "answerId": "B",
+        "text": "Fárasztó nap, de a szoros körzetekben számít minden ember."
+      },
+      {
+        "answerId": "C",
+        "text": "Jó gesztus a vidéknek, de országosan kevesebben látták."
+      },
+      {
+        "answerId": "D",
+        "text": "Nem volt nagy kép, de a mozgósítás működik."
+      }
+    ]
+  },
+  {
+    "questionId": "elso_fordulo_utan",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Lendületes üzenet, a tábor elhiszi a győzelmet. Két hétig ezt kell fenntartanunk."
+      },
+      {
+        "answerId": "B",
+        "text": "Széles hang, az MDF szavazói közül is többen figyeltek ránk."
+      },
+      {
+        "answerId": "C",
+        "text": "Higgadt maradtál, az MDF is értékelte. A saját táborunk lelkesebb mondatot várt."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF és az LMP szavazóinak egy része meghallotta. Dávid Ibolya szerint viszont a szavazóit csábítjuk."
+      }
+    ]
+  },
+  {
+    "questionId": "visszalepesek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Az MDF komolyan vette az ajánlatot, ez körzeteket érhet. Az alkudozás viszont időbe került."
+      },
+      {
+        "answerId": "B",
+        "text": "Körzetenként gyorsan haladtunk. Az MDF szerint viszont a szélsőjobbal alkudozunk."
+      },
+      {
+        "answerId": "C",
+        "text": "Minden jelöltünk versenyben maradt, ez erőt sugároz. Az MDF elutasításnak vette."
+      },
+      {
+        "answerId": "D",
+        "text": "A megyei elnökök ismerik a terepet, de így nincs országos képünk."
+      }
+    ]
+  },
+  {
+    "questionId": "mozgositas",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A szoros körzetekben ez a leghatékonyabb pénz. Sokan elmentek szavazni, akik maradtak volna otthon."
+      },
+      {
+        "answerId": "B",
+        "text": "Mindenhol láttak, de a szoros körzetekben kevésbé volt érezhető."
+      },
+      {
+        "answerId": "C",
+        "text": "Vidéken sokan elmentek szavazni, akik maradtak volna otthon. Jó döntés volt."
+      },
+      {
+        "answerId": "D",
+        "text": "Az MDF örül a közös plakátoknak, és ez a második fordulóban segíthet. Saját mozgósításra kevesebb jutott."
+      }
+    ]
+  },
+  {
+    "questionId": "utolso_het",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Gyors válasz volt, de így a felvétel egész nap téma maradt."
+      },
+      {
+        "answerId": "B",
+        "text": "Nem adtunk neki levegőt, a felvétel hamar lecsengett. A mozgósítás ment tovább."
+      },
+      {
+        "answerId": "C",
+        "text": "Jogilag rendben van, a téma pár napra lecsillapodott."
+      },
+      {
+        "answerId": "D",
+        "text": "Visszalőttünk, az MSZP is védekezésre kényszerült. Az SZDSZ ebből is profitált valamennyit."
+      }
+    ]
+  }
+]

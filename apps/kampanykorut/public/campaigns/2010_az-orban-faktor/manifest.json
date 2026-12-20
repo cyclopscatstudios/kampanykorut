@@ -24,6 +24,8 @@
         "kosa_lajos": {
           "questions": "fidesz/kosa_lajos/questions.json",
           "answerEffect": "fidesz/kosa_lajos/answer_effects.json",
+          "advisorFeedback": "fidesz/kosa_lajos/advisor_feedback.json",
+          "advisorFeedbackAssets": "fidesz/kosa_lajos/advisor_feedback_assets.json",
           "politicalConfig": "fidesz/kosa_lajos/political_config.json",
           "campaignEvents": "fidesz/kosa_lajos/campaign_events.json",
           "endResults": "fidesz/kosa_lajos/end_results.json"
