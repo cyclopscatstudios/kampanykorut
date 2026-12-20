@@ -48,7 +48,7 @@ export function NegotiationTable({
   districts: DistrictPoligon[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
-    const isDesktop = useMediaQuery("(min-width: 768px)");
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const { width = 0 } = useResizeObserver({
     ref: ref as RefObject<HTMLDivElement>,
   });
@@ -171,7 +171,7 @@ export function NegotiationTable({
             width={mapWidth}
             height={mapHeight}
             controls={false}
-                        locked={!isDesktop}
+            locked={!isDesktop}
             className="!border-0 !bg-transparent"
           />
         )}

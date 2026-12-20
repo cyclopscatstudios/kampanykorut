@@ -63,11 +63,11 @@ export function CampaignSelectorMenuList({
   const [strategic, setStrategic] = useState(false);
   const { goToMainMenu, goToSideSelector } = useNavigation();
   const isDesktop = useMediaQuery("(min-width: 768px)");
-    const detailRef = useRef<HTMLDivElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }, [selectedId]);
+  useEffect(() => {
+    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedId]);
 
   const handleSort = useCallback(
     (value: CampaignSort) => {
@@ -181,10 +181,10 @@ export function CampaignSelectorMenuList({
                   className={isSelected ? "rounded-b-none" : undefined}
                 />
                 {isSelected && (
-                                    <div
-                                        ref={detailRef}
-                                        className="flex flex-col gap-2.5 rounded-b-md border border-t-0 border-blue-400 bg-blue-400/6 p-3"
-                                    >
+                  <div
+                    ref={detailRef}
+                    className="flex flex-col gap-2.5 rounded-b-md border border-t-0 border-blue-400 bg-blue-400/6 p-3"
+                  >
                     <img
                       src={campaignImageUrl(campaign, campaign.campaignBanner)}
                       alt={campaign.label}

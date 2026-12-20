@@ -80,11 +80,11 @@ export function BargainingStep({
 }) {
   const [view, setView] = useState<"map" | "list" | "table">("map");
   const [table, setTable] = useState<string>();
-    const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const sit = (id: string) => {
     setTable(id);
     setView("table");
-        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const seated = plan.partners.find((p) => p.party === table);
   const party = lookup(parties);
@@ -94,10 +94,10 @@ export function BargainingStep({
     <div className="flex flex-col text-slate-50" data-testid="bargainingPanel">
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_340px]">
         <section
-                    ref={sectionRef}
+          ref={sectionRef}
           className={classNames(CARD, "flex min-w-0 flex-col p-3 md:p-4")}
         >
-                    <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {(["map", "list"] as const).map((mode) => (
               <Button
                 key={mode}
