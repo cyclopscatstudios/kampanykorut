@@ -26,6 +26,8 @@ export interface FocusBranch {
   title?: string;
   focuses: string[];
   requires?: string;
+  // The branch belongs to the path on which this campaign event has run.
+  requiresEvent?: string;
   availableFromTurn?: number;
   requiredBeforeTurn?: number;
 }
