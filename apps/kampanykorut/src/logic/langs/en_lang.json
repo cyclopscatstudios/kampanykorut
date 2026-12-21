@@ -1075,5 +1075,17 @@
     "bugHint": "Found a bug? Report it on GitHub",
     "privacy": "Privacy",
     "privacyHint": "Privacy notice"
+  },
+  "campaignAction": {
+    "focusCompleted": "Focus completed: {{focus}}",
+    "opponent": "Main rival",
+    "final": "Final decision: the home stretch starts with it.",
+    "pick": "Pick one",
+    "confirm": "I choose: {{option}}",
+    "tone": {
+      "good": "You start ahead",
+      "even": "Even",
+      "bad": "They start ahead"
+    }
   }
 }

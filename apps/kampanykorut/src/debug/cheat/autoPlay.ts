@@ -6,6 +6,7 @@ import {
   buildCoalitionView,
   type CampaignEngine,
   canSelectFocus,
+  chooseAction,
   createConditionCheck,
   type EndResultStory,
   forPlayerSide,
@@ -17,6 +18,7 @@ import {
   getMajorityThresholds,
   getMajorityType,
   getParliamentaryConfig,
+  getPendingAction,
   getPlanWithdrawals,
   getPlayerVoteKey,
   getRecommendedPlan,
@@ -295,7 +297,36 @@ function pickGreedy(ids: string[], score: (id: string) => number) {
   return best;
 }
 
+function pickAction(
+  state: CampaignState,
+  config: CampaignConfig,
+  policy: Policy,
+): CampaignState {
+  const action = getPendingAction(state, config);
+  if (!action) {
+    return state;
+  }
+  const option =
+    action.options.find((o) => policy.line?.focuses.includes(o.id)) ??
+    action.options[policy.focusIndex % action.options.length];
+  return chooseAction(state, config, action.id, option.id);
+}
+
 function pickFocus(
+  state: CampaignState,
+  config: CampaignConfig,
+  policy: Policy,
+  outcome: JumpOutcome,
+): CampaignState {
+  return pickFocusBranch(
+    pickAction(state, config, policy),
+    config,
+    policy,
+    outcome,
+  );
+}
+
+function pickFocusBranch(
   state: CampaignState,
   config: CampaignConfig,
   policy: Policy,

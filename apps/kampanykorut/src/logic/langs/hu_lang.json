@@ -1070,5 +1070,17 @@
     "bugHint": "Hibát találtál? Jelentsd be a GitHubon",
     "privacy": "Adatvédelem",
     "privacyHint": "Adatkezelési tájékoztató"
+  },
+  "campaignAction": {
+    "focusCompleted": "Teljesült fókusz: {{focus}}",
+    "opponent": "Fő ellenfél",
+    "final": "Végleges döntés: ezzel indul a hajrá.",
+    "pick": "Válassz egyet",
+    "confirm": "Döntök: {{option}}",
+    "tone": {
+      "good": "Te indulsz előnyből",
+      "even": "Kiegyenlített",
+      "bad": "Ő indul előnyből"
+    }
   }
 }

@@ -91,6 +91,13 @@ function evaluateLeaf(
       return context.selectedFocusIds?.includes(condition.focusId) ?? false;
     case "focus-status":
       return context.focusOutcomes?.[condition.focusId] === condition.status;
+    case "action-selected": {
+      const chosen = context.chosenActions?.[condition.actionId];
+      return (
+        chosen !== undefined &&
+        (condition.optionId === undefined || chosen === condition.optionId)
+      );
+    }
     case "meter": {
       const meter = context.getMeter?.(condition.meterId);
       if (!meter) {

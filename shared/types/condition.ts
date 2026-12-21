@@ -74,6 +74,12 @@ export type MeterCondition = {
   outcome?: MeterOutcome | "open";
 };
 
+export type ActionSelectedCondition = {
+  type: "action-selected";
+  actionId: string;
+  optionId?: string;
+};
+
 export type RelationCondition = {
   type: "relation";
   relationId: string;
@@ -115,6 +121,7 @@ export type LeafCondition =
   | FocusSelectedCondition
   | FocusStatusCondition
   | MeterCondition
+  | ActionSelectedCondition
   | RelationCondition
   | CoalitionPartnerCondition
   | IssuePositionCondition
@@ -138,6 +145,7 @@ export interface ConditionContext {
   selectedFocusIds?: string[];
   focusOutcomes?: Record<string, FocusOutcome>;
   getMeter?(meterId: string): MeterState | undefined;
+  chosenActions?: Record<string, string>;
   getRelationTone?(relationId: string): RelationTone | undefined;
   getIssuePosition?(issueId: string, party?: string): number | undefined;
   coalitionPartnerIds?: string[];

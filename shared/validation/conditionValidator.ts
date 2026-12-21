@@ -8,6 +8,7 @@ export interface ConditionReferences {
   focusIds?: Set<string>;
   relationIds?: Set<string>;
   meterIds?: Set<string>;
+  actionOptions?: Map<string, Set<string>>;
   issueIds?: Set<string>;
 }
 
@@ -301,6 +302,35 @@ function check(
         );
       }
       return;
+    case "action-selected": {
+      if (typeof condition.actionId !== "string") {
+        issue(
+          "condition-invalid",
+          `${path}/actionId`,
+          "actionId must be a string",
+        );
+        return;
+      }
+      const options = refs.actionOptions?.get(condition.actionId);
+      if (refs.actionOptions && !options) {
+        issue(
+          "unknown-action",
+          `${path}/actionId`,
+          `unknown action "${condition.actionId}"`,
+        );
+      } else if (
+        condition.optionId !== undefined &&
+        (typeof condition.optionId !== "string" ||
+          (options && !options.has(condition.optionId)))
+      ) {
+        issue(
+          "unknown-action",
+          `${path}/optionId`,
+          `unknown option "${String(condition.optionId)}" of action "${condition.actionId}"`,
+        );
+      }
+      return;
+    }
     case "meter": {
       if (typeof condition.meterId !== "string") {
         issue(

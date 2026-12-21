@@ -51,6 +51,11 @@ export interface AnalyticsEvents {
     majority_type: "simple" | "supermajority" | null;
     turns: number;
   };
+  campaign_action_chosen: RunProperties & {
+    action_id: string;
+    option_id: string;
+    turn: number;
+  };
   coalition_resolved: RunProperties & {
     government: "coalition" | "weak-coalition" | "failed";
     offered: string[];

@@ -10,6 +10,7 @@ export * from "./engine/EffectApplier";
 export * from "./engine/GameMode";
 export * from "./engine/PollsterEngine";
 export * from "./engine/VoterEnvironment";
+export * from "./political/CampaignActions";
 export * from "./political/Coalition";
 export * from "./political/Issues";
 export * from "./political/Meters";

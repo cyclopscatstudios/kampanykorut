@@ -13,6 +13,7 @@ import {
   shouldOpenEdition,
 } from "@logic/view/Newspaper";
 import {
+  getPendingAction,
   getPendingAnnouncement,
   hasCapitalInset,
   isAwaitingSecondRound,
@@ -32,6 +33,7 @@ import { CampaignIntroDialog } from "../campaignIntro/CampaignIntroDialog";
 import { NewspaperButton } from "../newspaper/NewspaperButton";
 import { NewspaperDialog } from "../newspaper/NewspaperDialog";
 import { AdvisorModal } from "./AdvisorModal";
+import { CampaignActionDialog } from "./CampaignActionDialog";
 import { EventAnnouncementDialog } from "./EventAnnouncementDialog";
 import { GameChrome } from "./GameChrome";
 import { GameView } from "./GameView";
@@ -55,6 +57,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     secondRoundPlan,
     startSecondRound,
     acknowledgeAnnouncement,
+    chooseCampaignAction,
     markNewspaperRead,
     markIntroSeen,
     getMapDataByPolls,
@@ -94,6 +97,14 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
       ? getPendingAnnouncement(state, config.campaignEvents)
       : undefined;
 
+  const pendingAction =
+    !flow.pendingAdvisor &&
+    !isIntroOpen &&
+    !pendingAnnouncement &&
+    flow.currentView === "MapView"
+      ? getPendingAction(state, config)
+      : undefined;
+
   const isFinaleAcknowledged =
     state.isEnded && flow.currentView === "MapView" && !pendingAnnouncement;
   useEffect(() => {
@@ -130,6 +141,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !isAwaitingSecondRound(state) &&
     !flow.pendingAdvisor &&
     !pendingAnnouncement &&
+    !pendingAction &&
     !isIntroOpen &&
     flow.currentView === "MapView";
 
@@ -232,6 +244,16 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
           pendingAnnouncement &&
           acknowledgeAnnouncement(pendingAnnouncement.eventId)
         }
+      />
+      <CampaignActionDialog
+        action={pendingAction}
+        focusTitle={
+          config.politicalConfig?.focuses?.find(
+            (f) => f.id === pendingAction?.afterFocus,
+          )?.title
+        }
+        parties={config.electionConfig.parties}
+        onChoose={chooseCampaignAction}
       />
       <NewspaperDialog
         open={isArrivalOpen || isArchiveOpen}

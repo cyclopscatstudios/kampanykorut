@@ -9,6 +9,10 @@ import { EffectApplier } from "@shared/domain/engine/EffectApplier";
 import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
 import { VoterEnvironment } from "@shared/domain/engine/VoterEnvironment";
 import {
+  chooseAction,
+  getPendingAction,
+} from "@shared/domain/political/CampaignActions";
+import {
   buildCoalitionResult,
   buildCoalitionView,
   getGovernmentOutcome,
@@ -183,6 +187,13 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
         if (canSelectFocus(state, config, focus)) {
           state = selectFocus(state, config, focus);
         }
+      }
+      const action = getPendingAction(state, config);
+      if (action) {
+        const option =
+          action.options.find((o) => focuses.includes(o.id)) ??
+          action.options[0];
+        state = chooseAction(state, config, action.id, option.id);
       }
       state = engine.refreshCurrentQuestion(state, history, electionConfig);
     };
