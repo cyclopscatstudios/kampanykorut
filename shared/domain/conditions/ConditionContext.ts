@@ -59,6 +59,8 @@ export function createConditionContext(
     playerCandidateId: state.playerSide?.candidateId,
     triggeredEventIds: getCampaignEventState(state).triggeredEventIds,
     selectedFocusIds: getSelectedFocusIds(state),
+    focusOutcomes: state.politicalDashboard?.focusOutcomes,
+    getMeter: (meterId) => state.politicalDashboard?.meters?.[meterId],
     getRelationTone: (relationId) =>
       state.politicalDashboard?.relations?.[relationId]?.tone ??
       relations.find((r) => r.id === relationId)?.tone,

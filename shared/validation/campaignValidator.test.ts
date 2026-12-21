@@ -1284,6 +1284,83 @@ describe("validateCampaign", () => {
       ).toEqual(["warning:relation-labels-incomplete"]);
     });
 
+    it("accepts meters, their changes and conditions, and reports bad ones", () => {
+      const war = {
+        id: "war",
+        title: "Esély a háborúra",
+        description: "A válság végén sorsolás dönt.",
+      };
+      const withEvent =
+        (effects: object[], condition: object) => (f: Files) => {
+          file(f, "manifest.json").files.campaignEvents = "events.json";
+          f["events.json"] = [
+            { id: "e", conditions: [{ if: condition, effects }] },
+          ];
+        };
+      expect(
+        validate((f) => {
+          withPolitical({ gameMode: "strategic", meters: [war] })(f);
+          withEvent(
+            [
+              { type: "set-meter", meterId: "war", value: 60 },
+              { type: "shift-meter", meterId: "war", delta: -15 },
+              { type: "resolve-meter", meterId: "war" },
+            ],
+            { type: "meter", meterId: "war", min: 50, outcome: "open" },
+          )(f);
+        }),
+      ).toEqual([]);
+
+      expect(
+        codes(
+          validate((f) => {
+            withPolitical({
+              gameMode: "strategic",
+              meters: [war, { ...war, min: 100 }],
+            })(f);
+            withEvent(
+              [
+                { type: "shift-meter", meterId: "peace", delta: 0 },
+                { type: "set-meter", meterId: "war" },
+              ],
+              { type: "meter", meterId: "war", outcome: "boom" },
+            )(f);
+          }),
+        ),
+      ).toEqual([
+        "error:condition-invalid",
+        "error:unknown-meter",
+        "error:meter-invalid",
+        "error:meter-invalid",
+        "error:meter-invalid",
+        "error:meter-invalid",
+      ]);
+    });
+
+    it("checks branches that wait for a completed focus", () => {
+      const tree = (branch: object) => ({
+        gameMode: "strategic",
+        focuses: ["a", "b", "c", "d"].map((id) => ({
+          id,
+          title: id,
+          summary: id,
+          description: id,
+        })),
+        focusBranches: [
+          { id: "first", focuses: ["a", "b"] },
+          { id: "second", focuses: ["c", "d"], ...branch },
+        ],
+      });
+      expect(
+        validate(
+          withPolitical(tree({ requires: "a", requiresCompleted: true })),
+        ),
+      ).toEqual([]);
+      expect(
+        codes(validate(withPolitical(tree({ requiresCompleted: true })))),
+      ).toEqual(["error:focus-branch-invalid"]);
+    });
+
     it("reports a config that is not an object", () => {
       expect(codes(validate(withPolitical([])))).toEqual([
         "error:political-config-invalid",

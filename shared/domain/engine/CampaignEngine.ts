@@ -9,6 +9,7 @@ import {
   pickQuestionVariants,
 } from "@shared/domain/conditions/QuestionEligibility";
 import { resolveIssueStance } from "@shared/domain/political/Issues";
+import { applyMeterEffects } from "@shared/domain/political/Meters";
 import { getFailedFocusEffects } from "@shared/domain/political/PoliticalFocus";
 import { setRelations } from "@shared/domain/political/PoliticalRelations";
 import {
@@ -64,6 +65,7 @@ import {
   GameSettings,
   HistoryItem,
   IssueStanceParams,
+  MeterEffect,
   PartyListData,
   PartyListVotes,
   PoliticalConfig,
@@ -105,6 +107,8 @@ import { AGGREGATE_POLLSTER_ID, PollsterEngine } from "./PollsterEngine";
 const log = createLogger("CampaignEngine");
 
 export class CampaignEngine {
+  random: () => number = Math.random;
+
   constructor(
     private readonly initialCandidateData: CandidateListData[],
     private readonly questions: RawQuestion[],
@@ -1031,6 +1035,7 @@ export class CampaignEngine {
     let current = state;
     let batch: RawEffect[] = [];
     const relations: RelationEffect[] = [];
+    const meters: MeterEffect[] = [];
     const flush = () => {
       current = this.applyRawEffects(current, batch);
       batch = [];
@@ -1074,6 +1079,12 @@ export class CampaignEngine {
         effect.type === "shift-relation"
       ) {
         relations.push(effect);
+      } else if (
+        effect.type === "set-meter" ||
+        effect.type === "shift-meter" ||
+        effect.type === "resolve-meter"
+      ) {
+        meters.push(effect);
       } else if (effect.type === EffectType.IssueStance) {
         flush();
         current = this.applyIssueStances(
@@ -1087,11 +1098,18 @@ export class CampaignEngine {
     }
     flush();
 
+    const political = (target: CampaignState) =>
+      applyMeterEffects(
+        setRelations(target, relations, this.relations),
+        meters,
+        this.politicalConfig?.meters,
+        this.random,
+      );
     if (current === state) {
-      return setRelations(state, relations, this.relations);
+      return political(state);
     }
     return {
-      ...setRelations(current, relations, this.relations),
+      ...political(current),
       ...this.calculateResults(
         current.candidateListData,
         current.partyListData,

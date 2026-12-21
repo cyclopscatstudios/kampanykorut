@@ -57,6 +57,28 @@ export interface ShiftRelationEffect {
 
 export type RelationEffect = SetRelationEffect | ShiftRelationEffect;
 
+export interface SetMeterEffect {
+  type: "set-meter";
+  meterId: string;
+  value: number;
+}
+
+export interface ShiftMeterEffect {
+  type: "shift-meter";
+  meterId: string;
+  delta: number;
+}
+
+export interface ResolveMeterEffect {
+  type: "resolve-meter";
+  meterId: string;
+}
+
+export type MeterEffect =
+  | SetMeterEffect
+  | ShiftMeterEffect
+  | ResolveMeterEffect;
+
 export type CampaignEventEffect =
   | RawEffect
   | ((
@@ -66,6 +88,7 @@ export type CampaignEventEffect =
       | ReplacePlayerCandidateEffect
       | SetSloganEffect
       | RelationEffect
+      | MeterEffect
     ) &
       GameModeScoped);
 

@@ -11,6 +11,7 @@ import {
 import {
   autoSelectCompletedFocus,
   buildFocusOverview,
+  buildMeterViews,
   buildRelationGroups,
   forPlayerSide,
   getFocuses,
@@ -213,6 +214,7 @@ export function PoliticalDashboardPage() {
             <OverviewTab
               overview={overview}
               focus={focusOverview}
+              meters={buildMeterViews(state, config)}
               onOpenFocuses={() => setTab("focuses")}
             />
           )}
