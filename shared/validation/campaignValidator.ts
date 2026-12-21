@@ -7,6 +7,8 @@ import {
 } from "@shared/domain/engine/GameMode";
 import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
+  ACTION_TONES,
+  ActionTone,
   CandidateStatus,
   Condition,
   GAME_MODES,
@@ -93,6 +95,7 @@ interface Context {
   focusIds: Set<string>;
   relationIds: Set<string>;
   meterIds: Set<string>;
+  actionOptions: Map<string, Set<string>>;
   dormantParties: Set<string>;
 }
 
@@ -845,6 +848,7 @@ function buildConditionRefs(
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,
     meterIds: ctx.meterIds,
+    actionOptions: ctx.actionOptions,
     issueIds: ctx.issueIds,
   };
 }
@@ -2431,6 +2435,119 @@ function checkMeters(ctx: Context, file: string, data: Json) {
   });
 }
 
+function checkActions(ctx: Context, file: string, data: Json) {
+  if (data.actions === undefined) {
+    return;
+  }
+  const invalid = (path: string, message: string) =>
+    report(ctx, "error", "action-invalid", file, path, message);
+  if (!Array.isArray(data.actions)) {
+    invalid("/actions", "actions must be an array");
+    return;
+  }
+  const seen = new Set<string>();
+  const afterFocuses = new Set<string>();
+  data.actions.forEach((action, i) => {
+    const path = `/actions/${i}`;
+    if (!isObject(action)) {
+      invalid(path, "action must be an object");
+      return;
+    }
+    for (const key of ["id", "title"] as const) {
+      if (typeof action[key] !== "string" || !action[key]) {
+        invalid(`${path}/${key}`, `${key} must be a non-empty string`);
+      }
+    }
+    if (typeof action.id === "string") {
+      if (seen.has(action.id)) {
+        invalid(`${path}/id`, `duplicate action id "${action.id}"`);
+      }
+      seen.add(action.id);
+    }
+    if (
+      typeof action.afterFocus !== "string" ||
+      !ctx.focusIds.has(action.afterFocus)
+    ) {
+      invalid(
+        `${path}/afterFocus`,
+        `unknown focus "${String(action.afterFocus)}"`,
+      );
+    } else if (afterFocuses.has(action.afterFocus)) {
+      invalid(
+        `${path}/afterFocus`,
+        `focus "${action.afterFocus}" already opens another action`,
+      );
+    } else {
+      afterFocuses.add(action.afterFocus);
+    }
+    if (!Array.isArray(action.options) || action.options.length < 2) {
+      invalid(`${path}/options`, "options must list at least two choices");
+      return;
+    }
+    const optionIds = new Set<string>();
+    action.options.forEach((option, j) => {
+      const optionPath = `${path}/options/${j}`;
+      if (!isObject(option)) {
+        invalid(optionPath, "option must be an object");
+        return;
+      }
+      for (const key of [
+        "id",
+        "title",
+        "caption",
+        "description",
+        "imageUri",
+      ] as const) {
+        if (typeof option[key] !== "string" || !option[key]) {
+          invalid(`${optionPath}/${key}`, `${key} must be a non-empty string`);
+        }
+      }
+      if (typeof option.id === "string") {
+        if (optionIds.has(option.id)) {
+          invalid(`${optionPath}/id`, `duplicate option id "${option.id}"`);
+        }
+        optionIds.add(option.id);
+      }
+      if (typeof option.imageUri === "string" && option.imageUri) {
+        checkPublicAsset(ctx, file, `${optionPath}/imageUri`, option.imageUri);
+      }
+      if (
+        option.tone !== undefined &&
+        !ACTION_TONES.includes(option.tone as ActionTone)
+      ) {
+        invalid(
+          `${optionPath}/tone`,
+          `tone must be one of ${ACTION_TONES.join(", ")}`,
+        );
+      }
+      const opponent = option.opponent;
+      if (opponent === undefined) {
+        return;
+      }
+      if (!isObject(opponent)) {
+        invalid(`${optionPath}/opponent`, "opponent must be an object");
+        return;
+      }
+      if (typeof opponent.name !== "string" || !opponent.name) {
+        invalid(
+          `${optionPath}/opponent/name`,
+          "name must be a non-empty string",
+        );
+      }
+      if (
+        opponent.partyId !== undefined &&
+        (typeof opponent.partyId !== "string" ||
+          !ctx.parties.has(opponent.partyId))
+      ) {
+        invalid(
+          `${optionPath}/opponent/partyId`,
+          `unknown party "${String(opponent.partyId)}"`,
+        );
+      }
+    });
+  });
+}
+
 function checkRelationId(
   ctx: Context,
   file: string,
@@ -2993,6 +3110,7 @@ function checkPoliticalConfig(
   }
   checkRelations(ctx, file, data);
   checkMeters(ctx, file, data);
+  checkActions(ctx, file, data);
   checkFocusBranches(ctx, file, data);
   const refs = buildConditionRefs(ctx, questions, eventIds);
   checkCoalition(ctx, file, data, refs);
@@ -3417,6 +3535,21 @@ function collectPoliticalIds(ctx: Context, data: unknown) {
   collect(data.focuses, ctx.focusIds);
   collect(data.relations, ctx.relationIds);
   collect(data.meters, ctx.meterIds);
+  if (Array.isArray(data.actions)) {
+    data.actions.filter(isObject).forEach((action) => {
+      if (typeof action.id === "string") {
+        ctx.actionOptions.set(
+          action.id,
+          new Set(
+            (Array.isArray(action.options) ? action.options : [])
+              .filter(isObject)
+              .map((option) => option.id)
+              .filter((id): id is string => typeof id === "string"),
+          ),
+        );
+      }
+    });
+  }
 }
 
 function checkRelationStanding(
@@ -3701,6 +3834,7 @@ export function validateCampaign(
     focusIds: new Set(),
     relationIds: new Set(),
     meterIds: new Set(),
+    actionOptions: new Map(),
     issueIds: new Set(),
     dormantParties: new Set(),
   };

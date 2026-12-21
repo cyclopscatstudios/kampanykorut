@@ -1337,6 +1337,88 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("checks actions and conditions on their options", () => {
+      const option = (id: string) => ({
+        id,
+        title: id,
+        caption: "c",
+        description: "d",
+        imageUri: "/images/win.png",
+        opponent: { name: "Deák Ferenc", partyId: "party_b" },
+        tone: "even",
+      });
+      const political = (action: object) => ({
+        gameMode: "strategic",
+        focuses: [{ id: "f", title: "f", summary: "f", description: "f" }],
+        actions: [
+          {
+            id: "rush",
+            title: "Merre?",
+            afterFocus: "f",
+            options: [option("a"), option("b")],
+            ...action,
+          },
+        ],
+      });
+      const withEvent = (condition: object) => (f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          {
+            id: "e",
+            conditions: [
+              {
+                if: condition,
+                effects: [{ type: "uniform-swing", params: { party_a: 1 } }],
+              },
+            ],
+          },
+        ];
+      };
+      expect(
+        validate((f) => {
+          withPolitical(political({}))(f);
+          withEvent({
+            type: "action-selected",
+            actionId: "rush",
+            optionId: "a",
+          })(f);
+        }),
+      ).toEqual([]);
+      expect(
+        codes(
+          validate((f) => {
+            withPolitical(
+              political({
+                afterFocus: "x",
+                options: [
+                  option("a"),
+                  {
+                    ...option("a"),
+                    imageUri: "/images/nope.png",
+                    tone: "great",
+                    opponent: { name: "", partyId: "nobody" },
+                  },
+                ],
+              }),
+            )(f);
+            withEvent({
+              type: "action-selected",
+              actionId: "rush",
+              optionId: "c",
+            })(f);
+          }),
+        ),
+      ).toEqual([
+        "error:unknown-action",
+        "error:action-invalid",
+        "error:action-invalid",
+        "error:asset-missing",
+        "error:action-invalid",
+        "error:action-invalid",
+        "error:action-invalid",
+      ]);
+    });
+
     it("checks early endings and county status changes", () => {
       const withEffects = (effects: object[]) => (f: Files) => {
         file(f, "manifest.json").files.campaignEvents = "events.json";

@@ -12,6 +12,7 @@ import {
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
+  chooseAction,
   createConditionCheck,
   forPlayerSide,
   getGameMode,
@@ -267,6 +268,31 @@ export function useElectionState(campaignId: string) {
     saveSession("campaignState", next);
   };
 
+  const chooseCampaignAction = (actionId: string, optionId: string) => {
+    const chosen = chooseAction(
+      gameState,
+      forPlayerSide(config, gameState.playerSide),
+      actionId,
+      optionId,
+    );
+    if (chosen === gameState) {
+      return;
+    }
+    commitState(
+      campaignEngine.refreshCurrentQuestion(
+        chosen,
+        currentHistory ?? [],
+        config.electionConfig,
+      ),
+    );
+    track("campaign_action_chosen", {
+      ...runProperties,
+      action_id: actionId,
+      option_id: optionId,
+      turn: gameState.turn,
+    });
+  };
+
   const markNewspaperAsRead = () => {
     const next = markNewspaperRead(gameState);
     if (next === gameState) {
@@ -374,6 +400,7 @@ export function useElectionState(campaignId: string) {
     startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
+    chooseCampaignAction,
     markNewspaperRead: markNewspaperAsRead,
     markIntroSeen: markIntroAsSeen,
     getMapDataByPolls: getListDataByPollProjection,

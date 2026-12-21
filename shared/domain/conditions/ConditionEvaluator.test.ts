@@ -378,6 +378,31 @@ describe("evaluateCondition", () => {
   });
 });
 
+describe("action-selected condition", () => {
+  const ctx = context({ chosenActions: { rush: "limited" } });
+
+  it("checks the chosen option, or only that a choice was made", () => {
+    expect(
+      evaluateCondition(
+        { type: "action-selected", actionId: "rush", optionId: "limited" },
+        ctx,
+      ),
+    ).toBe(true);
+    expect(
+      evaluateCondition(
+        { type: "action-selected", actionId: "rush", optionId: "strong" },
+        ctx,
+      ),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "action-selected", actionId: "rush" }, ctx),
+    ).toBe(true);
+    expect(
+      evaluateCondition({ type: "action-selected", actionId: "crown" }, ctx),
+    ).toBe(false);
+  });
+});
+
 describe("focus-status and meter conditions", () => {
   const ctx = context({
     focusOutcomes: { republic: "completed", unicameral: "failed" },

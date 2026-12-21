@@ -91,6 +91,35 @@ export interface MeterState {
   outcome?: MeterOutcome;
 }
 
+export type ActionTone = "good" | "even" | "bad";
+
+export const ACTION_TONES: readonly ActionTone[] = ["good", "even", "bad"];
+
+export interface ActionOpponent {
+  name: string;
+  partyId?: string;
+  initials?: string;
+  color?: string;
+}
+
+export interface CampaignActionOption {
+  id: string;
+  title: string;
+  caption: string;
+  description: string;
+  imageUri: string;
+  opponent?: ActionOpponent;
+  tone?: ActionTone;
+}
+
+// A one-off, final choice that pops up as soon as `afterFocus` completes.
+export interface CampaignAction {
+  id: string;
+  title: string;
+  afterFocus: string;
+  options: CampaignActionOption[];
+}
+
 export interface PoliticalConfig {
   gameMode?: GameMode;
   gameModes?: GameMode[];
@@ -99,6 +128,7 @@ export interface PoliticalConfig {
   relationGroups?: RelationGroup[];
   relations?: Relation[];
   meters?: Meter[];
+  actions?: CampaignAction[];
   coalition?: CoalitionConfig;
   epilogues?: Epilogue[];
 }
@@ -168,6 +198,7 @@ export interface PoliticalDashboardState {
   seenFocusStatus?: string;
   focusOutcomes?: Record<string, FocusOutcome>;
   meters?: Record<string, MeterState>;
+  actions?: Record<string, { optionId: string; chosenAtTurn: number }>;
 }
 
 export type FocusStatus =
