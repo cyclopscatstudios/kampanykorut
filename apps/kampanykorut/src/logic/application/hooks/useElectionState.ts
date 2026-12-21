@@ -17,6 +17,7 @@ import {
   getGameMode,
   getParliamentaryConfig,
   getPlayerVoteKey,
+  getSeatedElectionConfig,
   getVisibleParties,
   needsCoalitionOffer,
 } from "@shared/domain";
@@ -206,20 +207,22 @@ export function useElectionState(campaignId: string) {
     const finalResults = getFinalResults();
     trackOnce(sessionId, "campaign_finished", {
       ...runProperties,
-      outcome: finalResults?.mayoralResult
-        ? getMayoralCampaignOutcome(
-            finalResults.mayoralResult.outcome,
-            playerCandidateId,
-          )
-        : getCampaignOutcome(
-            finalResults?.winnerParty?.party,
-            Boolean(finalResults?.winnerParty?.hasMajority),
-            playerSideId,
-            needsCoalitionOffer(
-              gameState,
-              forPlayerSide(config, gameState.playerSide),
+      outcome: gameState.earlyEnd
+        ? "early_end"
+        : finalResults?.mayoralResult
+          ? getMayoralCampaignOutcome(
+              finalResults.mayoralResult.outcome,
+              playerCandidateId,
+            )
+          : getCampaignOutcome(
+              finalResults?.winnerParty?.party,
+              Boolean(finalResults?.winnerParty?.hasMajority),
+              playerSideId,
+              needsCoalitionOffer(
+                gameState,
+                forPlayerSide(config, gameState.playerSide),
+              ),
             ),
-          ),
       majority_type: finalResults?.winnerParty?.majorityType ?? null,
       turns: gameState.turn,
     });
@@ -289,7 +292,9 @@ export function useElectionState(campaignId: string) {
   const getFinalResults = () => {
     return campaignEngine.getFinalResults(
       gameState,
-      getParliamentaryConfig(config.electionConfig)?.allSeats,
+      getParliamentaryConfig(
+        getSeatedElectionConfig(config.electionConfig, gameState),
+      )?.allSeats,
     );
   };
 

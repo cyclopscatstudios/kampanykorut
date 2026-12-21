@@ -6,6 +6,7 @@ import {
   getEndResultStory,
   getMajorityType,
   getParliamentaryConfig,
+  getSeatedElectionConfig,
 } from "@shared/domain";
 import type {
   CampaignConfig,
@@ -233,8 +234,9 @@ function buildParliamentary(
   );
   const sideConfig = forPlayerSide(config, state.playerSide);
   const allSeats =
-    getParliamentaryConfig(config.electionConfig)?.allSeats ??
-    mandates.reduce((sum, m) => sum + m.totalSeats, 0);
+    getParliamentaryConfig(
+      getSeatedElectionConfig(config.electionConfig, state),
+    )?.allSeats ?? mandates.reduce((sum, m) => sum + m.totalSeats, 0);
   const noWinner = getMajorityType(winner.totalSeats, allSeats) === null;
   const finalOutcome = buildFinalOutcome(state, sideConfig, history);
   const outcome = storyToOutcome(

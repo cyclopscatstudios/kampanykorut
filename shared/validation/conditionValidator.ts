@@ -7,6 +7,7 @@ export interface ConditionReferences {
   eventIds?: Set<string>;
   focusIds?: Set<string>;
   relationIds?: Set<string>;
+  meterIds?: Set<string>;
   issueIds?: Set<string>;
 }
 
@@ -19,6 +20,8 @@ export interface ConditionIssue {
 const OPERATORS = ["<", "<=", ">", ">="];
 const STATUSES = ["active", "inactive", "dormant"];
 const TONES = ["good", "calm", "tense", "bad"];
+const FOCUS_OUTCOMES = ["completed", "failed"];
+const METER_OUTCOMES = ["hit", "miss", "open"];
 const COMBINATORS = ["and", "or", "not"] as const;
 
 type Json = Record<string, unknown>;
@@ -273,6 +276,76 @@ function check(
         );
       }
       return;
+    case "focus-status":
+      if (typeof condition.focusId !== "string") {
+        issue(
+          "condition-invalid",
+          `${path}/focusId`,
+          "focusId must be a string",
+        );
+      } else if (refs.focusIds && !refs.focusIds.has(condition.focusId)) {
+        issue(
+          "unknown-focus",
+          `${path}/focusId`,
+          `unknown focus "${condition.focusId}"`,
+        );
+      }
+      if (
+        typeof condition.status !== "string" ||
+        !FOCUS_OUTCOMES.includes(condition.status)
+      ) {
+        issue(
+          "condition-invalid",
+          `${path}/status`,
+          `status must be one of ${FOCUS_OUTCOMES.join(", ")}`,
+        );
+      }
+      return;
+    case "meter": {
+      if (typeof condition.meterId !== "string") {
+        issue(
+          "condition-invalid",
+          `${path}/meterId`,
+          "meterId must be a string",
+        );
+      } else if (refs.meterIds && !refs.meterIds.has(condition.meterId)) {
+        issue(
+          "unknown-meter",
+          `${path}/meterId`,
+          `unknown meter "${condition.meterId}"`,
+        );
+      }
+      const { min, max, outcome } = condition;
+      if (min === undefined && max === undefined && outcome === undefined) {
+        issue("condition-invalid", path, "meter needs min, max or outcome");
+      }
+      for (const [key, value] of Object.entries({ min, max })) {
+        if (
+          value !== undefined &&
+          (typeof value !== "number" || !Number.isFinite(value))
+        ) {
+          issue(
+            "condition-invalid",
+            `${path}/${key}`,
+            `${key} must be a number`,
+          );
+        }
+      }
+      if (typeof min === "number" && typeof max === "number" && min > max) {
+        issue("condition-invalid", path, "min must not exceed max");
+      }
+      if (
+        outcome !== undefined &&
+        (typeof outcome !== "string" || !METER_OUTCOMES.includes(outcome))
+      ) {
+        issue(
+          "condition-invalid",
+          `${path}/outcome`,
+          `outcome must be one of ${METER_OUTCOMES.join(", ")}`,
+        );
+      }
+      return;
+    }
     case "issue-position": {
       if (typeof condition.issueId !== "string") {
         issue(

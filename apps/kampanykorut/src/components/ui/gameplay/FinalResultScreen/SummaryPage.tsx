@@ -6,6 +6,7 @@ import {
   getEndResultStory,
   getMajorityType,
   getParliamentaryConfig,
+  getSeatedElectionConfig,
 } from "@shared/domain";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import { FinalResults, Mandate, RawParty } from "@shared/types";
@@ -16,6 +17,7 @@ import { useMediaQuery } from "usehooks-ts";
 import { Heading } from "../../Heading";
 import { ImageWrapper } from "../ImageWrapper";
 import { ParliamentHemicycle, type Party } from "../ParliamentHemicycle";
+import { EarlyEndSummary } from "./EarlyEndSummary";
 import { EpilogueCard, GovernmentOutcomeBadge } from "./GovernmentSummary";
 
 export function SummaryPage({ results }: { results: FinalResults }) {
@@ -33,8 +35,12 @@ export function SummaryPage({ results }: { results: FinalResults }) {
   );
 
   const allSeats =
-    getParliamentaryConfig(currentConfig?.electionConfig)?.allSeats ??
-    results.mandates.reduce((sum, m) => sum + m.totalSeats, 0);
+    getParliamentaryConfig(
+      getSeatedElectionConfig(
+        currentConfig?.electionConfig,
+        campaignState ?? undefined,
+      ),
+    )?.allSeats ?? results.mandates.reduce((sum, m) => sum + m.totalSeats, 0);
   const noWinner = getMajorityType(winner.totalSeats, allSeats) === null;
 
   const playerSideId = campaignState?.playerSide?.partyId;
@@ -70,6 +76,16 @@ export function SummaryPage({ results }: { results: FinalResults }) {
       buildPartiesFromResults(results, currentConfig?.electionConfig.parties),
     [results, currentConfig?.electionConfig.parties],
   );
+
+  if (campaignState?.earlyEnd && currentConfig) {
+    return (
+      <EarlyEndSummary
+        state={campaignState}
+        config={currentConfig}
+        asset={sideEndResults?.earlyEndings?.[campaignState.earlyEnd.endingId]}
+      />
+    );
+  }
 
   return (
     <>

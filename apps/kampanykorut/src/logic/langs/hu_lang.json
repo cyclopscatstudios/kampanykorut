@@ -258,6 +258,12 @@
         },
         "ctaButton": "Játssz ingyen →"
       }
+    },
+    "earlyEnd": {
+      "label": "A kampány véget ért",
+      "title": "A választás elmaradt",
+      "remaining_one": "{{count}} körrel a vége előtt",
+      "remaining_other": "{{count}} körrel a vége előtt"
     }
   },
   "gameHeader": {
@@ -276,6 +282,10 @@
     "turn": "{{turn}}. forduló",
     "overview": "Áttekintés",
     "progress": "Kampány állása",
+    "meter": {
+      "hit": "Bekövetkezett",
+      "miss": "Elmaradt"
+    },
     "latestEvent": "Legutóbbi esemény",
     "empty": {
       "title": "Még csend van",
@@ -313,6 +323,7 @@
       "requiredBefore": "{{article}} {{turn}}. kör előtt válassz irányt, különben nem haladhatsz tovább.",
       "open": "Fókusz választása",
       "pendingOn": "Az előző döntésedtől függ: „{{branch}}”",
+      "afterCompletion": "Irányt akkor választhatsz, ha teljesül ez: {{focus}}.",
       "pendingAfter": "{{focus}} után",
       "pendingCount": "{{count}} új irány nyílik"
     },
