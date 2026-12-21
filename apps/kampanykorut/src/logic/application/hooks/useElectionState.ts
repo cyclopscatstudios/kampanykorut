@@ -21,10 +21,12 @@ import {
   getSeatedElectionConfig,
   getVisibleParties,
   needsCoalitionOffer,
+  resolveActionTones,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import {
   Answer,
+  CampaignAction,
   CampaignState,
   Decision,
   District,
@@ -268,6 +270,20 @@ export function useElectionState(campaignId: string) {
     saveSession("campaignState", next);
   };
 
+  const resolveAction = (action: CampaignAction) => {
+    const sideConfig = forPlayerSide(config, gameState.playerSide);
+    return resolveActionTones(
+      action,
+      createConditionCheck(
+        gameState,
+        currentHistory ?? [],
+        config.electionConfig,
+        sideConfig.politicalConfig?.relations,
+        getGameMode(sideConfig, gameState),
+      ),
+    );
+  };
+
   const chooseCampaignAction = (actionId: string, optionId: string) => {
     const chosen = chooseAction(
       gameState,
@@ -401,6 +417,7 @@ export function useElectionState(campaignId: string) {
     getFinalResults,
     acknowledgeAnnouncement,
     chooseCampaignAction,
+    resolveAction,
     markNewspaperRead: markNewspaperAsRead,
     markIntroSeen: markIntroAsSeen,
     getMapDataByPolls: getListDataByPollProjection,

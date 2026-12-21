@@ -556,7 +556,42 @@
             "name": "Görgei Artúr",
             "partyId": "honved"
           },
-          "tone": "even"
+          "tone": "even",
+          "toneWhen": [
+            {
+              "when": {
+                "and": [
+                  {
+                    "type": "focus-selected",
+                    "focusId": "regi_torvenyek"
+                  },
+                  {
+                    "or": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "gorgei_kerese",
+                        "answerId": "A"
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "gorgei_kerese",
+                        "answerId": "B"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "tone": "good"
+            },
+            {
+              "when": {
+                "type": "focus-status",
+                "focusId": "kiterjesztett_valasztojog",
+                "status": "completed"
+              },
+              "tone": "bad"
+            }
+          ]
         },
         {
           "id": "korlatozott_elnok",
@@ -568,7 +603,17 @@
             "name": "Batthyány Lajos",
             "partyId": "alkotmanyos"
           },
-          "tone": "good"
+          "tone": "good",
+          "toneWhen": [
+            {
+              "when": {
+                "type": "focus-status",
+                "focusId": "kiterjesztett_valasztojog",
+                "status": "completed"
+              },
+              "tone": "bad"
+            }
+          ]
         }
       ]
     },
@@ -662,6 +707,79 @@
             "partyId": "honved"
           },
           "tone": "bad"
+        }
+      ]
+    }
+  ],
+  "races": [
+    {
+      "id": "elnokvalasztas",
+      "title": "Elnökválasztás",
+      "icon": "person-badge-fill",
+      "description": "A köztársaság elnökét a nép közvetlenül választja, az országgyűlési választással egy napon. Az elnökválasztás eredménye nem függ a parlamenti többségtől.",
+      "activeWhen": {
+        "and": [
+          {
+            "type": "turn",
+            "min": 15
+          },
+          {
+            "type": "action-selected",
+            "actionId": "elnok_hatalma"
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "kossuth",
+          "name": "Kossuth Lajos",
+          "initials": "KL",
+          "partyId": "fuggetlensegi",
+          "player": true,
+          "support": {
+            "fuggetlensegi": 1.0,
+            "radikalis": 0.9,
+            "nemzetisegi": 0.3,
+            "bekepart": 0.25,
+            "konzervativ": 0.15,
+            "kozeppart": 0.3
+          }
+        },
+        {
+          "id": "gorgei",
+          "name": "Görgei Artúr",
+          "initials": "GA",
+          "partyId": "honved",
+          "when": {
+            "type": "action-selected",
+            "actionId": "elnok_hatalma",
+            "optionId": "eros_elnok"
+          },
+          "support": {
+            "honved": 1.0,
+            "konzervativ": 0.7,
+            "bekepart": 0.6,
+            "nemzetisegi": 0.5,
+            "kozeppart": 0.3
+          }
+        },
+        {
+          "id": "batthyany",
+          "name": "Batthyány Lajos",
+          "initials": "BL",
+          "partyId": "alkotmanyos",
+          "when": {
+            "type": "action-selected",
+            "actionId": "elnok_hatalma",
+            "optionId": "korlatozott_elnok"
+          },
+          "support": {
+            "alkotmanyos": 2.0,
+            "konzervativ": 0.4,
+            "bekepart": 0.6,
+            "nemzetisegi": 0.5,
+            "kozeppart": 0.4
+          }
         }
       ]
     }
@@ -946,19 +1064,94 @@
       "id": "koztarsasag_elnoke",
       "title": "A köztársaság elnöke",
       "icon": "person-badge-fill",
-      "body": "Az új országgyűlés többsége mögötted áll, és az elnökválasztáson is te győzöl. Kossuth Lajos a független Magyar Köztársaság első elnöke.",
+      "body": "Az elnökválasztáson te győzöl, és az új országgyűlés többsége is mögötted áll. Kossuth Lajos a független Magyar Köztársaság első elnöke, a kormány a te programodat hajtja végre.",
       "outcomes": ["single-majority", "coalition", "weak-coalition"],
       "when": {
-        "or": [
+        "type": "race",
+        "raceId": "elnokvalasztas",
+        "outcome": "won"
+      }
+    },
+    {
+      "id": "elnok_ellenzeki_tobbseggel",
+      "title": "Elnök ellenzéki többséggel",
+      "icon": "person-badge",
+      "body": "A nép téged választ elnöknek, az országgyűlés többségét azonban Deák szerzi meg. A köztársaság első évei a két hatalmi ág alkujáról szólnak, minden törvényért meg kell küzdened.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "type": "race",
+        "raceId": "elnokvalasztas",
+        "outcome": "won"
+      }
+    },
+    {
+      "id": "gorgei_elnok",
+      "title": "Görgei elnök, Kossuth-többség",
+      "icon": "shield-fill",
+      "body": "Görgei Artúr nyeri az elnökválasztást, és ő nevezi ki a minisztereket. Az országgyűlés többsége a tiéd, így minden költségvetésről veled kell megegyeznie. A tábornok és a kormányzó ismét egymásra van utalva.",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "race",
+            "raceId": "elnokvalasztas",
+            "outcome": "lost"
+          },
           {
             "type": "action-selected",
             "actionId": "elnok_hatalma",
             "optionId": "eros_elnok"
+          }
+        ]
+      }
+    },
+    {
+      "id": "batthyany_elnok",
+      "title": "Batthyány elnök, Kossuth-kormány",
+      "icon": "person-badge-fill",
+      "body": "Batthyány Lajos lesz a köztársaság elnöke, az országot ő képviseli. A kormányt az országgyűlés többségével te alakítod. Az első felelős miniszterelnök és a kormányzó ismét együtt vezeti az országot.",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "race",
+            "raceId": "elnokvalasztas",
+            "outcome": "lost"
           },
           {
             "type": "action-selected",
             "actionId": "elnok_hatalma",
             "optionId": "korlatozott_elnok"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kettos_vereseg",
+      "title": "Kettős vereség",
+      "icon": "x-octagon-fill",
+      "body": "Az elnökválasztást és az országgyűlési választást is elveszíted. A köztársaság, amelyet kikiáltottál, megmarad, de már mások vezetik.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "and": [
+          {
+            "type": "race",
+            "raceId": "elnokvalasztas",
+            "outcome": "lost"
+          },
+          {
+            "or": [
+              {
+                "type": "action-selected",
+                "actionId": "elnok_hatalma",
+                "optionId": "eros_elnok"
+              },
+              {
+                "type": "action-selected",
+                "actionId": "elnok_hatalma",
+                "optionId": "korlatozott_elnok"
+              }
+            ]
           }
         ]
       }

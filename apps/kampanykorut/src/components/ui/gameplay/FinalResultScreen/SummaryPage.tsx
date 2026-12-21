@@ -2,6 +2,7 @@ import { ConfigEngine, StateEngine } from "@logic/application";
 import { getMajorityStatus } from "@logic/view/SeatCountView";
 import {
   buildFinalOutcome,
+  buildRaceViews,
   forPlayerSide,
   getEndResultStory,
   getMajorityType,
@@ -19,6 +20,7 @@ import { ImageWrapper } from "../ImageWrapper";
 import { ParliamentHemicycle, type Party } from "../ParliamentHemicycle";
 import { EarlyEndSummary } from "./EarlyEndSummary";
 import { EpilogueCard, GovernmentOutcomeBadge } from "./GovernmentSummary";
+import { RaceOutcomeBadge } from "./RaceResult";
 
 export function SummaryPage({ results }: { results: FinalResults }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -62,6 +64,11 @@ export function SummaryPage({ results }: { results: FinalResults }) {
         : undefined,
     [campaignState, currentConfig, campaignStateEngine],
   );
+
+  const race =
+    campaignState && currentConfig
+      ? buildRaceViews(campaignState, currentConfig)[0]
+      : undefined;
 
   const story = getEndResultStory(
     finalOutcome?.outcome,
@@ -128,6 +135,7 @@ export function SummaryPage({ results }: { results: FinalResults }) {
           </div>
           <div className="flex basis-full flex-col gap-4 md:basis-1/2">
             {finalOutcome && <GovernmentOutcomeBadge outcome={finalOutcome} />}
+            {race && <RaceOutcomeBadge race={race} />}
             {finalOutcome?.epilogue && (
               <EpilogueCard epilogue={finalOutcome.epilogue} />
             )}

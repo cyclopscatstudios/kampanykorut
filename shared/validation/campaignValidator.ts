@@ -102,6 +102,7 @@ interface Context {
   focusIds: Set<string>;
   relationIds: Set<string>;
   meterIds: Set<string>;
+  raceCandidates: Map<string, Set<string>>;
   actionOptions: Map<string, Set<string>>;
   dormantParties: Set<string>;
 }
@@ -855,6 +856,7 @@ function buildConditionRefs(
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,
     meterIds: ctx.meterIds,
+    raceIds: new Set(ctx.raceCandidates.keys()),
     actionOptions: ctx.actionOptions,
     issueIds: ctx.issueIds,
   };
@@ -2217,6 +2219,7 @@ const EVENT_ONLY_EFFECT_TYPES = new Set([
   "set-meter",
   "shift-meter",
   "resolve-meter",
+  "shift-race",
   "end-campaign",
   "set-county-status",
 ]);
@@ -2317,6 +2320,8 @@ function checkEventEffects(
         effect.type === "resolve-meter")
     ) {
       checkMeterEffect(ctx, file, effectPath, effect);
+    } else if (isObject(effect) && effect.type === "shift-race") {
+      checkRaceEffect(ctx, file, effectPath, effect);
     } else if (isObject(effect) && effect.type === "end-campaign") {
       if (typeof effect.endingId !== "string" || !effect.endingId) {
         report(
@@ -2397,6 +2402,147 @@ function checkMeterEffect(
   }
 }
 
+function checkRaceEffect(
+  ctx: Context,
+  file: string,
+  path: string,
+  effect: Json,
+) {
+  const candidates =
+    typeof effect.raceId === "string"
+      ? ctx.raceCandidates.get(effect.raceId)
+      : undefined;
+  if (!candidates) {
+    report(
+      ctx,
+      "error",
+      "unknown-race",
+      file,
+      `${path}/raceId`,
+      `unknown race "${String(effect.raceId)}"`,
+    );
+  } else if (
+    typeof effect.candidateId !== "string" ||
+    !candidates.has(effect.candidateId)
+  ) {
+    report(
+      ctx,
+      "error",
+      "unknown-race",
+      file,
+      `${path}/candidateId`,
+      `unknown candidate "${String(effect.candidateId)}" of race "${String(effect.raceId)}"`,
+    );
+  }
+  if (
+    typeof effect.delta !== "number" ||
+    !Number.isFinite(effect.delta) ||
+    effect.delta === 0
+  ) {
+    report(
+      ctx,
+      "error",
+      "race-invalid",
+      file,
+      `${path}/delta`,
+      "delta must be a non-zero number",
+    );
+  }
+}
+
+function checkRaces(
+  ctx: Context,
+  file: string,
+  data: Json,
+  refs: ConditionRefs,
+) {
+  if (data.races === undefined) {
+    return;
+  }
+  const invalid = (path: string, message: string) =>
+    report(ctx, "error", "race-invalid", file, path, message);
+  if (!Array.isArray(data.races)) {
+    invalid("/races", "races must be an array");
+    return;
+  }
+  const seen = new Set<string>();
+  data.races.forEach((race, i) => {
+    const path = `/races/${i}`;
+    if (!isObject(race)) {
+      invalid(path, "race must be an object");
+      return;
+    }
+    for (const key of ["id", "title", "description"] as const) {
+      if (typeof race[key] !== "string" || !race[key]) {
+        invalid(`${path}/${key}`, `${key} must be a non-empty string`);
+      }
+    }
+    if (typeof race.id === "string") {
+      if (seen.has(race.id)) {
+        invalid(`${path}/id`, `duplicate race id "${race.id}"`);
+      }
+      seen.add(race.id);
+    }
+    checkConditionField(ctx, file, race.activeWhen, refs, `${path}/activeWhen`);
+    if (!Array.isArray(race.candidates) || race.candidates.length < 2) {
+      invalid(`${path}/candidates`, "candidates must list at least two");
+      return;
+    }
+    const ids = new Set<string>();
+    let players = 0;
+    race.candidates.forEach((candidate, j) => {
+      const at = `${path}/candidates/${j}`;
+      if (!isObject(candidate)) {
+        invalid(at, "candidate must be an object");
+        return;
+      }
+      for (const key of ["id", "name"] as const) {
+        if (typeof candidate[key] !== "string" || !candidate[key]) {
+          invalid(`${at}/${key}`, `${key} must be a non-empty string`);
+        }
+      }
+      if (typeof candidate.id === "string") {
+        if (ids.has(candidate.id)) {
+          invalid(`${at}/id`, `duplicate candidate id "${candidate.id}"`);
+        }
+        ids.add(candidate.id);
+      }
+      if (candidate.player === true) {
+        players++;
+      }
+      if (
+        candidate.partyId !== undefined &&
+        (typeof candidate.partyId !== "string" ||
+          !ctx.parties.has(candidate.partyId))
+      ) {
+        invalid(
+          `${at}/partyId`,
+          `unknown party "${String(candidate.partyId)}"`,
+        );
+      }
+      if (!isObject(candidate.support)) {
+        invalid(`${at}/support`, "support must map parties to weights");
+      } else {
+        for (const [partyId, weight] of Object.entries(candidate.support)) {
+          if (!ctx.parties.has(partyId)) {
+            invalid(`${at}/support/${partyId}`, `unknown party "${partyId}"`);
+          }
+          if (!isFiniteNumber(weight) || weight < 0) {
+            invalid(
+              `${at}/support/${partyId}`,
+              "weight must be a non-negative number",
+            );
+          }
+        }
+      }
+      checkConditionField(ctx, file, candidate.when, refs, `${at}/when`);
+    });
+    if (players !== 1) {
+      invalid(`${path}/candidates`, "exactly one candidate must be the player");
+    }
+  });
+}
+
 function checkMeters(ctx: Context, file: string, data: Json) {
   if (data.meters === undefined) {
     return;
@@ -2442,7 +2588,12 @@ function checkMeters(ctx: Context, file: string, data: Json) {
   });
 }
 
-function checkActions(ctx: Context, file: string, data: Json) {
+function checkActions(
+  ctx: Context,
+  file: string,
+  data: Json,
+  refs: ConditionRefs,
+) {
   if (data.actions === undefined) {
     return;
   }
@@ -2526,6 +2677,29 @@ function checkActions(ctx: Context, file: string, data: Json) {
           `${optionPath}/tone`,
           `tone must be one of ${ACTION_TONES.join(", ")}`,
         );
+      }
+      if (option.toneWhen !== undefined) {
+        if (!Array.isArray(option.toneWhen)) {
+          invalid(`${optionPath}/toneWhen`, "toneWhen must be an array");
+        } else {
+          option.toneWhen.forEach((entry, k) => {
+            const at = `${optionPath}/toneWhen/${k}`;
+            if (
+              !isObject(entry) ||
+              !ACTION_TONES.includes(entry.tone as ActionTone)
+            ) {
+              invalid(
+                `${at}/tone`,
+                `tone must be one of ${ACTION_TONES.join(", ")}`,
+              );
+            }
+            if (!isObject(entry) || entry.when === undefined) {
+              invalid(`${at}/when`, "when is required");
+            } else {
+              checkConditionField(ctx, file, entry.when, refs, `${at}/when`);
+            }
+          });
+        }
       }
       const opponent = option.opponent;
       if (opponent === undefined) {
@@ -3117,9 +3291,10 @@ function checkPoliticalConfig(
   }
   checkRelations(ctx, file, data);
   checkMeters(ctx, file, data);
-  checkActions(ctx, file, data);
-  checkFocusBranches(ctx, file, data);
   const refs = buildConditionRefs(ctx, questions, eventIds);
+  checkActions(ctx, file, data, refs);
+  checkFocusBranches(ctx, file, data);
+  checkRaces(ctx, file, data, refs);
   checkCoalition(ctx, file, data, refs);
   checkEpilogues(ctx, file, data, refs);
   checkRelationPacts(ctx, file, data, refs);
@@ -3542,6 +3717,21 @@ function collectPoliticalIds(ctx: Context, data: unknown) {
   collect(data.focuses, ctx.focusIds);
   collect(data.relations, ctx.relationIds);
   collect(data.meters, ctx.meterIds);
+  if (Array.isArray(data.races)) {
+    data.races.filter(isObject).forEach((race) => {
+      if (typeof race.id === "string") {
+        ctx.raceCandidates.set(
+          race.id,
+          new Set(
+            (Array.isArray(race.candidates) ? race.candidates : [])
+              .filter(isObject)
+              .map((c) => c.id)
+              .filter((id): id is string => typeof id === "string"),
+          ),
+        );
+      }
+    });
+  }
   if (Array.isArray(data.actions)) {
     data.actions.filter(isObject).forEach((action) => {
       if (typeof action.id === "string") {
@@ -3841,6 +4031,7 @@ export function validateCampaign(
     focusIds: new Set(),
     relationIds: new Set(),
     meterIds: new Set(),
+    raceCandidates: new Map(),
     actionOptions: new Map(),
     issueIds: new Set(),
     dormantParties: new Set(),

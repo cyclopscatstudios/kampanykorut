@@ -58,6 +58,7 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     startSecondRound,
     acknowledgeAnnouncement,
     chooseCampaignAction,
+    resolveAction,
     markNewspaperRead,
     markIntroSeen,
     getMapDataByPolls,
@@ -97,13 +98,14 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
       ? getPendingAnnouncement(state, config.campaignEvents)
       : undefined;
 
-  const pendingAction =
+  const nextAction =
     !flow.pendingAdvisor &&
     !isIntroOpen &&
     !pendingAnnouncement &&
     flow.currentView === "MapView"
       ? getPendingAction(state, config)
       : undefined;
+  const pendingAction = nextAction && resolveAction(nextAction);
 
   const isFinaleAcknowledged =
     state.isEnded && flow.currentView === "MapView" && !pendingAnnouncement;

@@ -1,4 +1,9 @@
-import { CampaignAction, CampaignConfig, CampaignState } from "@shared/types";
+import {
+  CampaignAction,
+  CampaignConfig,
+  CampaignState,
+  Condition,
+} from "@shared/types";
 
 export function getActions(
   config: Pick<CampaignConfig, "politicalConfig"> | undefined,
@@ -51,5 +56,19 @@ export function chooseAction(
         [actionId]: { optionId, chosenAtTurn: state.turn },
       },
     },
+  };
+}
+
+export function resolveActionTones(
+  action: CampaignAction,
+  check: (condition: Condition) => boolean,
+): CampaignAction {
+  return {
+    ...action,
+    options: action.options.map((option) => {
+      const { toneWhen, ...rest } = option;
+      const matched = toneWhen?.find((entry) => check(entry.when));
+      return matched ? { ...rest, tone: matched.tone } : rest;
+    }),
   };
 }

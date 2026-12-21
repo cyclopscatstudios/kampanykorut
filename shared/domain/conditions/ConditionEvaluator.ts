@@ -110,6 +110,23 @@ function evaluateLeaf(
           (meter.outcome ?? "open") === condition.outcome)
       );
     }
+    case "race": {
+      const race = context.getRace?.(condition.raceId);
+      const share =
+        race?.playerId !== undefined ? race.shares?.[race.playerId] : undefined;
+      if (share === undefined) {
+        return false;
+      }
+      const won = Object.entries(race?.shares ?? {}).every(
+        ([id, other]) => id === race?.playerId || other < share,
+      );
+      return (
+        (condition.min === undefined || share >= condition.min) &&
+        (condition.max === undefined || share <= condition.max) &&
+        (condition.outcome === undefined ||
+          condition.outcome === (won ? "won" : "lost"))
+      );
+    }
     case "issue-position": {
       const position = context.getIssuePosition?.(
         condition.issueId,

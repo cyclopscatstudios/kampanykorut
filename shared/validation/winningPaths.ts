@@ -32,8 +32,10 @@ import { MayoralResultCalculator } from "@shared/domain/results/MayoralResultCal
 import { ResultModifier } from "@shared/domain/results/ResultModifier";
 import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTransformer/CandidateWithdrawalTransformer";
 import type {
+  CampaignConfig,
   CampaignState,
   Decision,
+  ElectionConfig,
   GameMode,
   GovernmentOutcome,
   HistoryItem,
@@ -171,7 +173,11 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
 
   function play(
     focuses: string[],
-    pick: (questionId: string, options: string[]) => string | undefined,
+    pick: (
+      questionId: string,
+      options: string[],
+      state: CampaignState,
+    ) => string | undefined,
     actions: string[] = [],
   ): LineResult {
     let state: CampaignState = {
@@ -205,7 +211,7 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
     while (!state.isEnded) {
       const question = state.currentQuestion!;
       const options = question.possibleAnswers.map((a) => a.id);
-      let answerId = pick(question.id, options);
+      let answerId = pick(question.id, options, state);
       if (!answerId || !options.includes(answerId)) {
         missingAnswers.push(question.id);
         answerId = options[0];
@@ -331,7 +337,17 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
       ),
     );
 
-  return { play, playLine, party: playerKey, strategyTarget };
+  return {
+    play,
+    playLine,
+    party: playerKey,
+    strategyTarget,
+    config: { politicalConfig, electionConfig } as Pick<
+      CampaignConfig,
+      "politicalConfig" | "electionConfig"
+    >,
+    electionConfig: electionConfig as ElectionConfig,
+  };
 }
 
 const govKey = (g: Government) => `${g.outcome}:${g.partners.join("+")}`;

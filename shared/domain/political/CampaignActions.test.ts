@@ -1,5 +1,9 @@
-import { CampaignAction, CampaignState } from "@shared/types";
-import { chooseAction, getPendingAction } from "./CampaignActions";
+import { CampaignAction, CampaignState, Condition } from "@shared/types";
+import {
+  chooseAction,
+  getPendingAction,
+  resolveActionTones,
+} from "./CampaignActions";
 
 const option = (id: string) => ({
   id,
@@ -53,5 +57,39 @@ describe("CampaignActions", () => {
   it("ignores an unknown option", () => {
     const state = withOutcome("completed");
     expect(chooseAction(state, config, "rush", "none")).toBe(state);
+  });
+
+  it("lets the first matching condition set the tone", () => {
+    const toned: CampaignAction = {
+      ...rush,
+      options: [
+        {
+          ...option("strong"),
+          tone: "even",
+          toneWhen: [
+            {
+              when: { type: "event-triggered", eventId: "debt" },
+              tone: "good",
+            },
+            { when: { type: "event-triggered", eventId: "rift" }, tone: "bad" },
+          ],
+        },
+        option("limited"),
+      ],
+    };
+    const check = (fired: string[]) => (condition: Condition) =>
+      "type" in condition &&
+      condition.type === "event-triggered" &&
+      fired.includes(condition.eventId);
+
+    const tones = (fired: string[]) =>
+      resolveActionTones(toned, check(fired)).options.map((o) => o.tone);
+
+    expect(tones([])).toEqual(["even", undefined]);
+    expect(tones(["rift"])).toEqual(["bad", undefined]);
+    expect(tones(["debt", "rift"])).toEqual(["good", undefined]);
+    expect(resolveActionTones(toned, check([])).options[0]).not.toHaveProperty(
+      "toneWhen",
+    );
   });
 });

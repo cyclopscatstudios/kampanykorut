@@ -110,7 +110,8 @@
       "statistics": "Statistics",
       "history": "History",
       "achivements": "Badges",
-      "districts": "Districts"
+      "districts": "Districts",
+      "race": "Presidential race"
     },
     "actions": {
       "replay": "Play again",
@@ -265,6 +266,16 @@
       "title": "The election never took place",
       "remaining_one": "{{count}} turn before the end",
       "remaining_other": "{{count}} turns before the end"
+    },
+    "race": {
+      "won": "You won",
+      "lost": "You lost",
+      "elected": "✓ Elected",
+      "margin": "Margin: {{margin}} points",
+      "regions": "By region",
+      "regionsWon": "You lead in {{won}} of {{total}} regions",
+      "seceded": "{{region}}: seceded, did not vote",
+      "regionsHint": "Each cell has the colour of the region's winner; the number is your share. Seceded regions are grey."
     }
   },
   "gameHeader": {
@@ -330,6 +341,14 @@
     },
     "relations": {
       "new": "New"
+    },
+    "race": {
+      "lead": "You lead",
+      "tight": "Neck and neck",
+      "behind": "Behind",
+      "versus": "vs",
+      "trend": "since the last map",
+      "chip": "{{title}}, estimate: {{player}} {{playerShare}}%, {{rival}} {{rivalShare}}%. Click to open the overview."
     }
   },
   "gameMenuBar": {

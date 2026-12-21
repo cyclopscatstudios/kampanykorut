@@ -2,8 +2,11 @@ import { StateEngine } from "@logic/application";
 import { useSettings } from "@logic/application/hooks/useSettings";
 import { Navigation } from "@logic/application/navigation/Navigation";
 import { hasDashboardNews } from "@logic/view/PoliticalDashboard";
+import type { RaceView } from "@shared/domain";
 import {
   AGGREGATE_POLLSTER_ID,
+  buildRaceViews,
+  forPlayerSide,
   getTotalTurns,
   isStrategicMode,
   PollsterEngine,
@@ -21,6 +24,7 @@ import { useMediaQuery } from "usehooks-ts";
 import logo from "../../../../../../brand-assets/svg/logo-mark.svg";
 import { useNavigation } from "../../../hooks/navigationHook";
 import { PoliticalStatusButton } from "../dashboard/PoliticalStatusButton";
+import { RaceChip } from "../dashboard/RaceChip";
 import { Menu, MenuItem, SubMenu } from "../Menu";
 import { BugReporterButton } from "./BugReporter/BugReporterButton";
 import { CampaignBadge } from "./CampaignBadge";
@@ -82,6 +86,10 @@ export function GameHeader({
     onResumeQuestion,
     pollsters,
     hidePollsters: endResultsScreen,
+    race:
+      state && config && !endResultsScreen
+        ? buildRaceViews(state, forPlayerSide(config, state.playerSide))[0]
+        : undefined,
     politicalStatus:
       state && config && isStrategicMode(config, state) && !endResultsScreen
         ? {
@@ -176,6 +184,7 @@ interface HeaderContentProps {
   onResumeQuestion?: () => void;
   pollsters: ReturnType<PollsterEngine["getPollsters"]>;
   hidePollsters: boolean;
+  race?: RaceView;
   politicalStatus?: {
     hasUnseenEvents: boolean;
     onOpen: () => void;
@@ -215,6 +224,7 @@ function NarrowHeader({
   handlePollsterChange,
   pollsters,
   hidePollsters,
+  race,
   politicalStatus,
   onResumeQuestion,
 }: HeaderContentProps) {
@@ -257,6 +267,9 @@ function NarrowHeader({
           <div className="flex items-center gap-1">
             {politicalStatus && (
               <PoliticalStatusButton {...politicalStatus} size="small" />
+            )}
+            {race && (
+              <RaceChip race={race} onOpen={politicalStatus?.onOpen} compact />
             )}
             {onResumeQuestion && (
               <ResumeQuestionButton onClick={onResumeQuestion} labeled />
@@ -348,6 +361,7 @@ function WideHeader({
   handlePollsterChange,
   pollsters,
   hidePollsters,
+  race,
   politicalStatus,
   onResumeQuestion,
 }: HeaderContentProps) {
@@ -422,11 +436,12 @@ function WideHeader({
         )}
       </div>
       {state && config && (
-        <div className="text-center">
+        <div className="flex items-center gap-2 text-center">
           <TurnBadge
             currentTurn={state.turn}
             turns={getTotalTurns(state, config)}
           />
+          {race && <RaceChip race={race} onOpen={politicalStatus?.onOpen} />}
         </div>
       )}
       <div className="flex items-center justify-center gap-2">

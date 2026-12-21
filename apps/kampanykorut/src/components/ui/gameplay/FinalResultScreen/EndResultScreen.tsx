@@ -1,6 +1,7 @@
 import { StateEngine } from "@logic/application/StateEngine";
 import { getRunProperties } from "@logic/infra/posthog/events";
 import { track } from "@logic/infra/posthog/track";
+import { buildRaceViews, forPlayerSide } from "@shared/domain";
 import { createLogger } from "@shared/logger/logger";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import { FinalResults } from "@shared/types";
@@ -21,6 +22,7 @@ import {
 import { ElectionMap } from "./ElectionMap";
 import { MayoralDistrictTable } from "./MayoralDistricts";
 import { MayoralSummaryPage } from "./MayoralSummaryPage";
+import { RaceResultPage } from "./RaceResult";
 import { buildShareCard, ShareCardData } from "./shareCard/shareCard.utils";
 import { ShareResultDialog } from "./shareCard/ShareResultDialog";
 import { Achievements } from "./Statistics/Achievements";
@@ -67,9 +69,16 @@ const mayoralScreens = [
 
 const earlyEndScreens = [screens[0], screens[3]] as const;
 
+const raceScreen = {
+  id: "race",
+  label: "endResult.menuBar.race",
+  icon: "person-badge-fill",
+} as const;
+
 type ActiveScreen =
   | (typeof screens)[number]["id"]
-  | (typeof mayoralScreens)[number]["id"];
+  | (typeof mayoralScreens)[number]["id"]
+  | typeof raceScreen.id;
 
 export function FinalResultScreen() {
   const { results, config } = useLoaderData();
@@ -84,11 +93,17 @@ export function FinalResultScreen() {
   const { goToCampaignSelector } = useNavigation();
   const state = stateEngine.getCampaignState();
   const mayoralResult = results.mayoralResult;
+  const sideConfig = forPlayerSide(config, state?.playerSide);
+  const race = state?.earlyEnd
+    ? undefined
+    : state && buildRaceViews(state, sideConfig)[0];
   const visibleScreens = state?.earlyEnd
     ? earlyEndScreens
     : mayoralResult
       ? mayoralScreens
-      : screens;
+      : race
+        ? [screens[0], raceScreen, ...screens.slice(1)]
+        : screens;
   const campaignId = state?.activeCampaignId;
   const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
   const openShare = () => {
@@ -219,6 +234,9 @@ export function FinalResultScreen() {
               <Achievements state={state} config={config} />
             )}
             {activeScreen === "summaryPage" && summary}
+            {activeScreen === "race" && race && state && (
+              <RaceResultPage race={race} state={state} config={sideConfig} />
+            )}
             {activeScreen === "electionMap" && (
               <ElectionMap config={config} mayoralResult={mayoralResult} />
             )}

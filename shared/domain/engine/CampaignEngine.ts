@@ -12,6 +12,7 @@ import { resolveIssueStance } from "@shared/domain/political/Issues";
 import { applyMeterEffects } from "@shared/domain/political/Meters";
 import { getFailedFocusEffects } from "@shared/domain/political/PoliticalFocus";
 import { setRelations } from "@shared/domain/political/PoliticalRelations";
+import { applyRaceEffects, recordRaces } from "@shared/domain/political/Races";
 import {
   getParliamentaryConfig,
   isMayoralElection,
@@ -82,6 +83,7 @@ import {
   Relation,
   RelationEffect,
   SecondRoundDeal,
+  ShiftRaceEffect,
   SplitPartyEffect,
   Strategy,
   StrategyReward,
@@ -346,7 +348,7 @@ export class CampaignEngine {
       { questionId: decision.questionId, answerId: decision.answerId },
     ];
 
-    const afterEvents = this.eventEngine.run(
+    const afterEventsRun = this.eventEngine.run(
       filterByGameMode(this.campaignEvents ?? [], mode),
       answered,
       answers,
@@ -355,6 +357,11 @@ export class CampaignEngine {
         this.applyEventEffects(current, effects, electionConfig),
       this.relations,
       mode,
+    );
+    const afterEvents = this.recordRaces(
+      afterEventsRun,
+      answers,
+      electionConfig,
     );
 
     const position = this.getQuestionPosition(
@@ -716,10 +723,13 @@ export class CampaignEngine {
   }
 
   refreshCurrentQuestion(
-    state: CampaignState,
+    current: CampaignState,
     answers: Pick<HistoryItem, "questionId" | "answerId">[],
     electionConfig?: ElectionConfig,
   ): CampaignState {
+    const state = electionConfig
+      ? this.recordRaces(current, answers, electionConfig)
+      : current;
     if (
       state.isEnded ||
       !state.currentQuestion ||
@@ -1050,6 +1060,18 @@ export class CampaignEngine {
     };
   }
 
+  private recordRaces(
+    state: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    return recordRaces(
+      state,
+      { politicalConfig: this.politicalConfig, electionConfig },
+      answers,
+    );
+  }
+
   private applyEventEffects(
     state: CampaignState,
     allEffects: CampaignEventEffect[],
@@ -1060,6 +1082,7 @@ export class CampaignEngine {
     let batch: RawEffect[] = [];
     const relations: RelationEffect[] = [];
     const meters: MeterEffect[] = [];
+    const races: ShiftRaceEffect[] = [];
     const flush = () => {
       current = this.applyRawEffects(current, batch);
       batch = [];
@@ -1119,6 +1142,8 @@ export class CampaignEngine {
         effect.type === "resolve-meter"
       ) {
         meters.push(effect);
+      } else if (effect.type === "shift-race") {
+        races.push(effect);
       } else if (effect.type === EffectType.IssueStance) {
         flush();
         current = this.applyIssueStances(
@@ -1133,11 +1158,14 @@ export class CampaignEngine {
     flush();
 
     const political = (target: CampaignState) =>
-      applyMeterEffects(
-        setRelations(target, relations, this.relations),
-        meters,
-        this.politicalConfig?.meters,
-        this.random,
+      applyRaceEffects(
+        applyMeterEffects(
+          setRelations(target, relations, this.relations),
+          meters,
+          this.politicalConfig?.meters,
+          this.random,
+        ),
+        races,
       );
     if (current === state) {
       return political(state);

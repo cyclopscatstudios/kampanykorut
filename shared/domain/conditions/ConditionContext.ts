@@ -61,6 +61,7 @@ export function createConditionContext(
     selectedFocusIds: getSelectedFocusIds(state),
     focusOutcomes: state.politicalDashboard?.focusOutcomes,
     getMeter: (meterId) => state.politicalDashboard?.meters?.[meterId],
+    getRace: (raceId) => state.politicalDashboard?.races?.[raceId],
     chosenActions: Object.fromEntries(
       Object.entries(state.politicalDashboard?.actions ?? {}).map(
         ([actionId, { optionId }]) => [actionId, optionId],

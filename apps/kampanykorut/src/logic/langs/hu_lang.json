@@ -109,7 +109,8 @@
       "statistics": "Statisztikák",
       "history": "Előzmények",
       "achivements": "Jelvények",
-      "districts": "Kerületek"
+      "districts": "Kerületek",
+      "race": "Elnök­választás"
     },
     "actions": {
       "replay": "Újrajátszás",
@@ -264,6 +265,16 @@
       "title": "A választás elmaradt",
       "remaining_one": "{{count}} körrel a vége előtt",
       "remaining_other": "{{count}} körrel a vége előtt"
+    },
+    "race": {
+      "won": "Megnyerted",
+      "lost": "Elvesztetted",
+      "elected": "✓ Megválasztva",
+      "margin": "Különbség: {{margin}} százalékpont",
+      "regions": "Régiók szerint",
+      "regionsWon": "{{won}} / {{total}} régióban vezetsz",
+      "seceded": "{{region}}: kivált, nem szavazott",
+      "regionsHint": "A cella a régió nyertesének színe, a szám a te szavazataránya. A kivált régiók szürkék."
     }
   },
   "gameHeader": {
@@ -329,6 +340,14 @@
     },
     "relations": {
       "new": "Új"
+    },
+    "race": {
+      "lead": "Vezetsz",
+      "tight": "Fej fej mellett",
+      "behind": "Hátrányban",
+      "versus": "vs",
+      "trend": "az előző térkép óta",
+      "chip": "{{title}}, becslés: {{player}} {{playerShare}}%, {{rival}} {{rivalShare}}%. Kattintásra az áttekintés nyílik."
     }
   },
   "gameMenuBar": {

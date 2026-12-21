@@ -3120,6 +3120,535 @@
     }
   },
   {
+    "id": "gorgei_jelolt_elnokvalasztas",
+    "label": "Elnökválasztás: A tábornok jelöltsége",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honved_szavazatok_elnokvalasztas",
+    "label": "Elnökválasztás: A honvédek szavazatai",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabornok_vagy_politikus_elnokvalasztas",
+    "label": "Elnökválasztás: Tábornok vagy politikus?",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidfo_elnokvalasztas",
+    "label": "Elnökválasztás: A komáromi hídfő",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batthyany_bejelentes_elnokvalasztas",
+    "label": "Elnökválasztás: Batthyány indul",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konzervativok_dontese_elnokvalasztas",
+    "label": "Elnökválasztás: A konzervatívok döntése",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fogsag_emleke_elnokvalasztas",
+    "label": "Elnökválasztás: A fogság emléke",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_lajos_vitaja_elnokvalasztas",
+    "label": "Elnökválasztás: Két Lajos vitája",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kozeppart_egykamaras",
     "label": "Széchenyi középpártja",
     "once": true,

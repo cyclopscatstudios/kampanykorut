@@ -2,23 +2,27 @@ import type {
   DashboardOverview,
   PublicEvent,
 } from "@logic/view/PoliticalDashboard";
-import type { FocusOverview, MeterView } from "@shared/domain";
+import type { FocusOverview, MeterView, RaceView } from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import { t } from "i18next";
 import { Emblem, HoverDetail, Tile } from "./DashboardTile";
 import { FocusEmblem } from "./FocusEmblem";
 import { focusStatusStyle } from "./focusStatusStyle";
+import { RaceMatchup } from "./RaceMatchup";
+import { standingStyle } from "./raceStyle";
 
 export function OverviewTab({
   overview,
   focus,
   meters = [],
+  races = [],
   onOpenFocuses,
 }: {
   overview: DashboardOverview;
   focus?: FocusOverview;
   meters?: MeterView[];
+  races?: RaceView[];
   onOpenFocuses: () => void;
 }) {
   return (
@@ -29,6 +33,9 @@ export function OverviewTab({
       {focus && focus.branches.length > 0 && (
         <FocusTile focus={focus} onOpenFocuses={onOpenFocuses} />
       )}
+      {races.map((race) => (
+        <RaceTile key={race.id} race={race} />
+      ))}
       {meters.map((meter) => (
         <MeterTile key={meter.id} meter={meter} />
       ))}
@@ -117,6 +124,44 @@ function MeterTile({ meter }: { meter: MeterView }) {
         {meter.outcome && (
           <span className="text-sm font-bold text-slate-200">
             {t(`politicalDashboard.meter.${meter.outcome}`)}
+          </span>
+        )}
+      </Tile>
+    </HoverDetail>
+  );
+}
+
+function RaceTile({ race }: { race: RaceView }) {
+  const trend = race.trend ?? 0;
+  return (
+    <HoverDetail
+      id={`race-${race.id}`}
+      detail={race.description}
+      className="md:col-span-2"
+    >
+      <Tile
+        label={race.title}
+        className="bg-amber-400/6 shadow-[inset_0_0_0_1px_rgba(253,230,138,0.3)]"
+      >
+        <span
+          data-testid={`race-${race.id}`}
+          className={`inline-flex h-7 items-center rounded-full px-3 text-xs font-bold ${standingStyle[race.standing]}`}
+        >
+          {t(`politicalDashboard.race.${race.standing}`)}
+        </span>
+        <RaceMatchup race={race} />
+        {race.trend !== undefined && (
+          <span className="text-sm text-slate-300">
+            <span
+              className={
+                trend >= 0
+                  ? "font-bold text-green-300"
+                  : "font-bold text-red-300"
+              }
+            >
+              {`${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend).toLocaleString("hu-HU")}`}
+            </span>{" "}
+            {t("politicalDashboard.race.trend")}
           </span>
         )}
       </Tile>
