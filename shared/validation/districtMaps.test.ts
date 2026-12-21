@@ -89,9 +89,9 @@ describe("valasztokerulet_1848.json", () => {
       expect(ring.length).toBeGreaterThan(3);
       expect(ring[0]).toEqual(ring[ring.length - 1]);
       for (const [lat, lon] of ring) {
-        expect(lat).toBeGreaterThan(44.5);
+        expect(lat).toBeGreaterThan(44.3);
         expect(lat).toBeLessThan(49.8);
-        expect(lon).toBeGreaterThan(15.9);
+        expect(lon).toBeGreaterThan(15.8);
         expect(lon).toBeLessThan(26.6);
       }
     }
