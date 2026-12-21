@@ -8,6 +8,7 @@ import {
 } from "@shared/domain/engine/GameMode";
 import { getParliamentaryConfig } from "@shared/domain/results/ElectionType";
 import { getMajorityThresholds } from "@shared/domain/results/Majority";
+import { getSeatedElectionConfig } from "@shared/domain/results/Secession";
 import { isProportionalElection } from "@shared/domain/results/ProportionalSeatCalculator";
 import { isTwoRoundMixedElection } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
@@ -78,7 +79,9 @@ export function getMaxStrongCoalitionPartners(
 }
 
 function getSeatSetup(state: CampaignState, config: CoalitionConfig) {
-  const parliamentary = getParliamentaryConfig(config.electionConfig);
+  const parliamentary = getParliamentaryConfig(
+    getSeatedElectionConfig(config.electionConfig, state),
+  );
   const twoRound = isTwoRoundMixedElection(parliamentary);
   if (
     !(
@@ -186,7 +189,7 @@ export function needsCoalitionOffer(
   state: CampaignState,
   config: CoalitionConfig,
 ): boolean {
-  if (!state.isEnded || state.coalition) {
+  if (!state.isEnded || state.coalition || state.earlyEnd) {
     return false;
   }
   const view = buildCoalitionView(state, config);

@@ -259,6 +259,12 @@
         },
         "ctaButton": "Play for free →"
       }
+    },
+    "earlyEnd": {
+      "label": "The campaign is over",
+      "title": "The election never took place",
+      "remaining_one": "{{count}} turn before the end",
+      "remaining_other": "{{count}} turns before the end"
     }
   },
   "gameHeader": {

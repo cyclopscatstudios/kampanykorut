@@ -62,7 +62,9 @@ function recordingApply() {
                 ? e.slogan
                 : "meterId" in e
                   ? e.meterId
-                  : e.relationId,
+                  : "relationId" in e
+                    ? e.relationId
+                    : e.type,
       ),
     );
     return { ...current };

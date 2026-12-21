@@ -6,6 +6,7 @@ export interface EndResultProps {
   playerSideVictory: Asset;
   deadlock: Asset;
   playerSideDefeatBy?: Record<string, Asset>;
+  earlyEndings?: Record<string, Asset>;
 }
 
 export interface Asset {

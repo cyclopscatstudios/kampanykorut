@@ -74,6 +74,19 @@ export interface ResolveMeterEffect {
   meterId: string;
 }
 
+// Ends the campaign at once, without an election. The ending's text is in
+// the side's end results under `earlyEndings`.
+export interface EndCampaignEffect {
+  type: "end-campaign";
+  endingId: string;
+}
+
+export interface SetCountyStatusEffect {
+  type: "set-county-status";
+  megyekods: number[];
+  status: "seceded" | "active";
+}
+
 export type MeterEffect =
   | SetMeterEffect
   | ShiftMeterEffect
@@ -89,6 +102,8 @@ export type CampaignEventEffect =
       | SetSloganEffect
       | RelationEffect
       | MeterEffect
+      | EndCampaignEffect
+      | SetCountyStatusEffect
     ) &
       GameModeScoped);
 

@@ -2206,6 +2206,8 @@ const EVENT_ONLY_EFFECT_TYPES = new Set([
   "set-meter",
   "shift-meter",
   "resolve-meter",
+  "end-campaign",
+  "set-county-status",
 ]);
 
 function checkEventEffects(
@@ -2304,8 +2306,48 @@ function checkEventEffects(
         effect.type === "resolve-meter")
     ) {
       checkMeterEffect(ctx, file, effectPath, effect);
+    } else if (isObject(effect) && effect.type === "end-campaign") {
+      if (typeof effect.endingId !== "string" || !effect.endingId) {
+        report(
+          ctx,
+          "error",
+          "effect-invalid",
+          file,
+          `${effectPath}/endingId`,
+          "endingId must be a non-empty string",
+        );
+      }
+    } else if (isObject(effect) && effect.type === "set-county-status") {
+      checkCountyStatusEffect(ctx, file, effectPath, effect);
     } else {
       checkEffect(ctx, file, effectPath, effect);
+    }
+  });
+}
+
+function checkCountyStatusEffect(
+  ctx: Context,
+  file: string,
+  path: string,
+  effect: Json,
+) {
+  const invalid = (at: string, message: string) =>
+    report(ctx, "error", "effect-invalid", file, at, message);
+  if (effect.status !== "seceded" && effect.status !== "active") {
+    invalid(`${path}/status`, 'status must be "seceded" or "active"');
+  }
+  if (!Array.isArray(effect.megyekods) || effect.megyekods.length === 0) {
+    invalid(`${path}/megyekods`, "megyekods must be a non-empty array");
+    return;
+  }
+  const known = new Set(
+    [...ctx.districts].map((key) => Number(key.split("-")[0])),
+  );
+  effect.megyekods.forEach((code, i) => {
+    if (typeof code !== "number" || !Number.isInteger(code)) {
+      invalid(`${path}/megyekods/${i}`, "megyekod must be an integer");
+    } else if (known.size > 0 && !known.has(code)) {
+      invalid(`${path}/megyekods/${i}`, `unknown megyekod ${code}`);
     }
   });
 }
