@@ -95,7 +95,8 @@ export function GameView({
   // The seat count is the reveal of the election night, so unlike the generic
   // counting animation it is shown on mobile too.
   const skipVoteCounting =
-    currentView === "VoteCountingView" && !isDesktop && !seatCountView;
+    currentView === "VoteCountingView" &&
+    (state.earlyEnd !== undefined || (!isDesktop && !seatCountView));
   const completeVoteCounting = useEffectEvent(onVoteCountingComplete);
   useEffect(() => {
     if (skipVoteCounting) {

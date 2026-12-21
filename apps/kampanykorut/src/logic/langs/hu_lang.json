@@ -258,6 +258,12 @@
         },
         "ctaButton": "Játssz ingyen →"
       }
+    },
+    "earlyEnd": {
+      "label": "A kampány véget ért",
+      "title": "A választás elmaradt",
+      "remaining_one": "{{count}} körrel a vége előtt",
+      "remaining_other": "{{count}} körrel a vége előtt"
     }
   },
   "gameHeader": {

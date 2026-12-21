@@ -1337,6 +1337,34 @@ describe("validateCampaign", () => {
       ]);
     });
 
+    it("checks early endings and county status changes", () => {
+      const withEffects = (effects: object[]) => (f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          { id: "e", conditions: [{ if: { type: "turn", min: 1 }, effects }] },
+        ];
+      };
+      expect(
+        validate(
+          withEffects([
+            { type: "set-county-status", megyekods: [1], status: "seceded" },
+            { type: "end-campaign", endingId: "war" },
+          ]),
+        ),
+      ).toEqual([]);
+      expect(
+        codes(
+          validate(
+            withEffects([
+              { type: "set-county-status", megyekods: [9], status: "gone" },
+              { type: "set-county-status", megyekods: [] },
+              { type: "end-campaign" },
+            ]),
+          ),
+        ),
+      ).toEqual(Array(5).fill("error:effect-invalid"));
+    });
+
     it("checks branches that wait for a completed focus", () => {
       const tree = (branch: object) => ({
         gameMode: "strategic",

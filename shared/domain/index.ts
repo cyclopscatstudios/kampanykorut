@@ -23,6 +23,7 @@ export * from "./results/ProportionalSeatCalculator";
 export * from "./results/ResultModifier";
 export * from "./results/ResultModifier.utils";
 export * from "./results/ResultTransformer";
+export * from "./results/Secession";
 export * from "./results/SecondRoundPlan";
 export * from "./results/TwoRound";
 export * from "./results/TwoRoundMixedCalculator";
