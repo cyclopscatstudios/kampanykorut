@@ -89,6 +89,27 @@ function evaluateLeaf(
       return context.triggeredEventIds.includes(condition.eventId);
     case "focus-selected":
       return context.selectedFocusIds?.includes(condition.focusId) ?? false;
+    case "focus-status":
+      return context.focusOutcomes?.[condition.focusId] === condition.status;
+    case "action-selected": {
+      const chosen = context.chosenActions?.[condition.actionId];
+      return (
+        chosen !== undefined &&
+        (condition.optionId === undefined || chosen === condition.optionId)
+      );
+    }
+    case "meter": {
+      const meter = context.getMeter?.(condition.meterId);
+      if (!meter) {
+        return false;
+      }
+      return (
+        (condition.min === undefined || meter.value >= condition.min) &&
+        (condition.max === undefined || meter.value <= condition.max) &&
+        (condition.outcome === undefined ||
+          (meter.outcome ?? "open") === condition.outcome)
+      );
+    }
     case "issue-position": {
       const position = context.getIssuePosition?.(
         condition.issueId,

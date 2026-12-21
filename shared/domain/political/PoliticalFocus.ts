@@ -9,6 +9,7 @@ import {
   CampaignState,
   Condition,
   FocusBranch,
+  FocusOutcome,
   FocusStatus,
   PoliticalFocus,
   RawEffect,
@@ -40,6 +41,7 @@ export interface FocusBranchView {
   revisable: boolean;
   focuses: FocusView[];
   pending?: { branchTitle?: string; paths: PendingFocusPath[] };
+  waitingFor?: Pick<FocusView, "id" | "title" | "icon">;
   availableFromTurn?: number;
   requiredBeforeTurn?: number;
 }
@@ -77,8 +79,39 @@ function getChoice(branch: FocusBranch, selectedIds: string[]) {
   return branch.focuses.find((id) => selectedIds.includes(id));
 }
 
-function isOnPath(branch: FocusBranch, selectedIds: string[]) {
-  return branch.requires === undefined || selectedIds.includes(branch.requires);
+type FocusOutcomes = Record<string, FocusOutcome>;
+
+function getFocusOutcomes(
+  state: Pick<CampaignState, "politicalDashboard">,
+): FocusOutcomes {
+  return state.politicalDashboard?.focusOutcomes ?? {};
+}
+
+function isOnPath(
+  branch: FocusBranch,
+  selectedIds: string[],
+  outcomes: FocusOutcomes,
+) {
+  if (branch.requires === undefined) {
+    return true;
+  }
+  return (
+    selectedIds.includes(branch.requires) &&
+    (!branch.requiresCompleted || outcomes[branch.requires] === "completed")
+  );
+}
+
+function isWaitingForCompletion(
+  branch: FocusBranch,
+  selectedIds: string[],
+  outcomes: FocusOutcomes,
+) {
+  return (
+    branch.requiresCompleted === true &&
+    branch.requires !== undefined &&
+    selectedIds.includes(branch.requires) &&
+    outcomes[branch.requires] === undefined
+  );
 }
 
 export function getCurrentBranch(
@@ -86,10 +119,69 @@ export function getCurrentBranch(
   config: BranchConfig,
 ): FocusBranch | undefined {
   const selectedIds = getSelectedFocusIds(state);
-  return getFocusBranches(config).find(
-    (branch) =>
-      isOnPath(branch, selectedIds) && !getChoice(branch, selectedIds),
+  const outcomes = getFocusOutcomes(state);
+  for (const branch of getFocusBranches(config)) {
+    if (isWaitingForCompletion(branch, selectedIds, outcomes)) {
+      return undefined;
+    }
+    if (
+      isOnPath(branch, selectedIds, outcomes) &&
+      !getChoice(branch, selectedIds)
+    ) {
+      return branch;
+    }
+  }
+  return undefined;
+}
+
+export function getFocusOutcome(
+  state: Pick<CampaignState, "politicalDashboard">,
+  focusId: string,
+): FocusOutcome | undefined {
+  return getFocusOutcomes(state)[focusId];
+}
+
+// Completion and failure are kept once seen, so a branch opened by a
+// completed focus stays open whatever the support figures do later.
+export function recordFocusOutcomes(
+  state: CampaignState,
+  config: FocusConfig,
+  answers: Answers,
+): CampaignState {
+  const outcomes = getFocusOutcomes(state);
+  const pending = getSelectedFocusIds(state).filter(
+    (id) => outcomes[id] === undefined,
   );
+  if (pending.length === 0) {
+    return state;
+  }
+  const holds = createConditionCheck(
+    state,
+    answers,
+    config.electionConfig,
+    config.politicalConfig?.relations,
+    getStateGameMode(state, config.politicalConfig),
+  );
+  const focuses = new Map(getFocuses(config).map((f) => [f.id, f]));
+  const recorded: FocusOutcomes = {};
+  for (const id of pending) {
+    const focus = focuses.get(id);
+    const status = focus ? getChosenStatus(focus, holds) : "selected";
+    if (status === "completed" || status === "failed") {
+      recorded[id] = status;
+    }
+  }
+  if (Object.keys(recorded).length === 0) {
+    return state;
+  }
+  return {
+    ...state,
+    politicalDashboard: {
+      ...state.politicalDashboard,
+      seenEventIds: state.politicalDashboard?.seenEventIds ?? [],
+      focusOutcomes: { ...outcomes, ...recorded },
+    },
+  };
 }
 
 function getRevisableBranch(
@@ -228,6 +320,13 @@ export function selectFocus(
   const dashboard = { ...state.politicalDashboard };
   delete dashboard.selectedFocusId;
   delete dashboard.focusLocked;
+  if (dashboard.focusOutcomes) {
+    dashboard.focusOutcomes = Object.fromEntries(
+      Object.entries(dashboard.focusOutcomes).filter(([id]) =>
+        kept.includes(id),
+      ),
+    );
+  }
   return {
     ...state,
     politicalDashboard: {
@@ -240,17 +339,18 @@ export function selectFocus(
 }
 
 export function autoSelectCompletedFocus(
-  state: CampaignState,
+  initial: CampaignState,
   config: FocusConfig,
   answers: Answers,
 ): CampaignState {
   if (
-    state.isEnded ||
-    getStateGameMode(state, config.politicalConfig) !== "strategic" ||
+    initial.isEnded ||
+    getStateGameMode(initial, config.politicalConfig) !== "strategic" ||
     getFocuses(config).length === 0
   ) {
-    return state;
+    return initial;
   }
+  const state = recordFocusOutcomes(initial, config, answers);
   const holds = createConditionCheck(
     state,
     answers,
@@ -323,6 +423,7 @@ export function buildFocusOverview(
   answers: Answers,
 ): FocusOverview {
   const selectedIds = getSelectedFocusIds(state);
+  const outcomes = getFocusOutcomes(state);
   const holds = createConditionCheck(
     state,
     answers,
@@ -355,13 +456,34 @@ export function buildFocusOverview(
     allBranches.find((b) => b.focuses.includes(focusId));
   const branches: FocusBranchView[] = [];
   for (const branch of allBranches) {
-    if (!isOnPath(branch, selectedIds)) {
+    if (isWaitingForCompletion(branch, selectedIds, outcomes)) {
+      const focus = focuses.get(branch.requires!);
+      branches.push({
+        id: branch.id,
+        title: branch.title,
+        state: "upcoming",
+        revisable: false,
+        availableFromTurn: branch.availableFromTurn,
+        requiredBeforeTurn: branch.requiredBeforeTurn,
+        waitingFor: focus && {
+          id: focus.id,
+          title: focus.title,
+          icon: focus.icon,
+        },
+        focuses: branch.focuses.flatMap((id) => {
+          const waiting = focuses.get(id);
+          return waiting ? [toView(waiting, "upcoming")] : [];
+        }),
+      });
+      continue;
+    }
+    if (!isOnPath(branch, selectedIds, outcomes)) {
       const deciding = branch.requires ? branchOf(branch.requires) : undefined;
       const focus = branch.requires ? focuses.get(branch.requires) : undefined;
       if (
         !deciding ||
         !focus ||
-        !isOnPath(deciding, selectedIds) ||
+        !isOnPath(deciding, selectedIds, outcomes) ||
         getChoice(deciding, selectedIds)
       ) {
         continue;

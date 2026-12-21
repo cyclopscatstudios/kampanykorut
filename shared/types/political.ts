@@ -26,6 +26,9 @@ export interface FocusBranch {
   title?: string;
   focuses: string[];
   requires?: string;
+  // Opens only once the `requires` focus has completed; a failed one keeps
+  // the branch closed for good.
+  requiresCompleted?: boolean;
   availableFromTurn?: number;
   requiredBeforeTurn?: number;
 }
@@ -66,6 +69,57 @@ export interface Relation extends RelationStanding {
   pact?: { against: string; when?: Condition };
 }
 
+export type FocusOutcome = "completed" | "failed";
+
+// A visible 0–100 gauge, such as the chance of war. Event effects move it, and
+// `resolve-meter` draws against it once with the roll stored when it started.
+export interface Meter {
+  id: string;
+  title: string;
+  description: string;
+  icon?: IconName;
+  min?: number;
+  max?: number;
+}
+
+export type MeterOutcome = "hit" | "miss";
+
+export interface MeterState {
+  value: number;
+  roll: number;
+  changedAtTurn: number;
+  outcome?: MeterOutcome;
+}
+
+export type ActionTone = "good" | "even" | "bad";
+
+export const ACTION_TONES: readonly ActionTone[] = ["good", "even", "bad"];
+
+export interface ActionOpponent {
+  name: string;
+  partyId?: string;
+  initials?: string;
+  color?: string;
+}
+
+export interface CampaignActionOption {
+  id: string;
+  title: string;
+  caption: string;
+  description: string;
+  imageUri: string;
+  opponent?: ActionOpponent;
+  tone?: ActionTone;
+}
+
+// A one-off, final choice that pops up as soon as `afterFocus` completes.
+export interface CampaignAction {
+  id: string;
+  title: string;
+  afterFocus: string;
+  options: CampaignActionOption[];
+}
+
 export interface PoliticalConfig {
   gameMode?: GameMode;
   gameModes?: GameMode[];
@@ -73,6 +127,8 @@ export interface PoliticalConfig {
   focusBranches?: FocusBranch[];
   relationGroups?: RelationGroup[];
   relations?: Relation[];
+  meters?: Meter[];
+  actions?: CampaignAction[];
   coalition?: CoalitionConfig;
   epilogues?: Epilogue[];
 }
@@ -140,6 +196,9 @@ export interface PoliticalDashboardState {
   >;
   seenRelationIds?: string[];
   seenFocusStatus?: string;
+  focusOutcomes?: Record<string, FocusOutcome>;
+  meters?: Record<string, MeterState>;
+  actions?: Record<string, { optionId: string; chosenAtTurn: number }>;
 }
 
 export type FocusStatus =

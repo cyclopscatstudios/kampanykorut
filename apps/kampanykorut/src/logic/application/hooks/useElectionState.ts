@@ -12,11 +12,13 @@ import {
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
+  chooseAction,
   createConditionCheck,
   forPlayerSide,
   getGameMode,
   getParliamentaryConfig,
   getPlayerVoteKey,
+  getSeatedElectionConfig,
   getVisibleParties,
   needsCoalitionOffer,
 } from "@shared/domain";
@@ -206,20 +208,22 @@ export function useElectionState(campaignId: string) {
     const finalResults = getFinalResults();
     trackOnce(sessionId, "campaign_finished", {
       ...runProperties,
-      outcome: finalResults?.mayoralResult
-        ? getMayoralCampaignOutcome(
-            finalResults.mayoralResult.outcome,
-            playerCandidateId,
-          )
-        : getCampaignOutcome(
-            finalResults?.winnerParty?.party,
-            Boolean(finalResults?.winnerParty?.hasMajority),
-            playerSideId,
-            needsCoalitionOffer(
-              gameState,
-              forPlayerSide(config, gameState.playerSide),
+      outcome: gameState.earlyEnd
+        ? "early_end"
+        : finalResults?.mayoralResult
+          ? getMayoralCampaignOutcome(
+              finalResults.mayoralResult.outcome,
+              playerCandidateId,
+            )
+          : getCampaignOutcome(
+              finalResults?.winnerParty?.party,
+              Boolean(finalResults?.winnerParty?.hasMajority),
+              playerSideId,
+              needsCoalitionOffer(
+                gameState,
+                forPlayerSide(config, gameState.playerSide),
+              ),
             ),
-          ),
       majority_type: finalResults?.winnerParty?.majorityType ?? null,
       turns: gameState.turn,
     });
@@ -264,6 +268,31 @@ export function useElectionState(campaignId: string) {
     saveSession("campaignState", next);
   };
 
+  const chooseCampaignAction = (actionId: string, optionId: string) => {
+    const chosen = chooseAction(
+      gameState,
+      forPlayerSide(config, gameState.playerSide),
+      actionId,
+      optionId,
+    );
+    if (chosen === gameState) {
+      return;
+    }
+    commitState(
+      campaignEngine.refreshCurrentQuestion(
+        chosen,
+        currentHistory ?? [],
+        config.electionConfig,
+      ),
+    );
+    track("campaign_action_chosen", {
+      ...runProperties,
+      action_id: actionId,
+      option_id: optionId,
+      turn: gameState.turn,
+    });
+  };
+
   const markNewspaperAsRead = () => {
     const next = markNewspaperRead(gameState);
     if (next === gameState) {
@@ -289,7 +318,9 @@ export function useElectionState(campaignId: string) {
   const getFinalResults = () => {
     return campaignEngine.getFinalResults(
       gameState,
-      getParliamentaryConfig(config.electionConfig)?.allSeats,
+      getParliamentaryConfig(
+        getSeatedElectionConfig(config.electionConfig, gameState),
+      )?.allSeats,
     );
   };
 
@@ -369,6 +400,7 @@ export function useElectionState(campaignId: string) {
     startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
+    chooseCampaignAction,
     markNewspaperRead: markNewspaperAsRead,
     markIntroSeen: markIntroAsSeen,
     getMapDataByPolls: getListDataByPollProjection,

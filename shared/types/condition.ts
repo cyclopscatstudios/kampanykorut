@@ -1,5 +1,11 @@
 import { CandidateStatus } from "./campaign";
-import type { GameMode, RelationTone } from "./political";
+import type {
+  FocusOutcome,
+  GameMode,
+  MeterOutcome,
+  MeterState,
+  RelationTone,
+} from "./political";
 
 export type ComparisonOperator = "<" | "<=" | ">" | ">=";
 
@@ -54,6 +60,26 @@ export type FocusSelectedCondition = {
   focusId: string;
 };
 
+export type FocusStatusCondition = {
+  type: "focus-status";
+  focusId: string;
+  status: FocusOutcome;
+};
+
+export type MeterCondition = {
+  type: "meter";
+  meterId: string;
+  min?: number;
+  max?: number;
+  outcome?: MeterOutcome | "open";
+};
+
+export type ActionSelectedCondition = {
+  type: "action-selected";
+  actionId: string;
+  optionId?: string;
+};
+
 export type RelationCondition = {
   type: "relation";
   relationId: string;
@@ -93,6 +119,9 @@ export type LeafCondition =
   | PlayerCandidateCondition
   | EventTriggeredCondition
   | FocusSelectedCondition
+  | FocusStatusCondition
+  | MeterCondition
+  | ActionSelectedCondition
   | RelationCondition
   | CoalitionPartnerCondition
   | IssuePositionCondition
@@ -114,6 +143,9 @@ export interface ConditionContext {
   playerCandidateId?: string;
   triggeredEventIds: string[];
   selectedFocusIds?: string[];
+  focusOutcomes?: Record<string, FocusOutcome>;
+  getMeter?(meterId: string): MeterState | undefined;
+  chosenActions?: Record<string, string>;
   getRelationTone?(relationId: string): RelationTone | undefined;
   getIssuePosition?(issueId: string, party?: string): number | undefined;
   coalitionPartnerIds?: string[];

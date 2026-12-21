@@ -259,6 +259,12 @@
         },
         "ctaButton": "Play for free →"
       }
+    },
+    "earlyEnd": {
+      "label": "The campaign is over",
+      "title": "The election never took place",
+      "remaining_one": "{{count}} turn before the end",
+      "remaining_other": "{{count}} turns before the end"
     }
   },
   "gameHeader": {
@@ -277,6 +283,10 @@
     "turn": "Turn {{turn}}",
     "overview": "Overview",
     "progress": "Campaign progress",
+    "meter": {
+      "hit": "It happened",
+      "miss": "Averted"
+    },
     "latestEvent": "Latest event",
     "empty": {
       "title": "All quiet so far",
@@ -314,6 +324,7 @@
       "requiredBefore": "Choose a direction before turn {{turn}}, or you cannot move on.",
       "open": "Choose a focus",
       "pendingOn": "Depends on your choice in “{{branch}}”",
+      "afterCompletion": "You can choose a direction once this is completed: {{focus}}.",
       "pendingAfter": "After {{focus}}",
       "pendingCount": "{{count}} new directions open"
     },
@@ -1064,5 +1075,17 @@
     "bugHint": "Found a bug? Report it on GitHub",
     "privacy": "Privacy",
     "privacyHint": "Privacy notice"
+  },
+  "campaignAction": {
+    "focusCompleted": "Focus completed: {{focus}}",
+    "opponent": "Main rival",
+    "final": "Final decision: the home stretch starts with it.",
+    "pick": "Pick one",
+    "confirm": "I choose: {{option}}",
+    "tone": {
+      "good": "You start ahead",
+      "even": "Even",
+      "bad": "They start ahead"
+    }
   }
 }

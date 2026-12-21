@@ -65,6 +65,8 @@ const mayoralScreens = [
   screens[3],
 ] as const;
 
+const earlyEndScreens = [screens[0], screens[3]] as const;
+
 type ActiveScreen =
   | (typeof screens)[number]["id"]
   | (typeof mayoralScreens)[number]["id"];
@@ -82,7 +84,11 @@ export function FinalResultScreen() {
   const { goToCampaignSelector } = useNavigation();
   const state = stateEngine.getCampaignState();
   const mayoralResult = results.mayoralResult;
-  const visibleScreens = mayoralResult ? mayoralScreens : screens;
+  const visibleScreens = state?.earlyEnd
+    ? earlyEndScreens
+    : mayoralResult
+      ? mayoralScreens
+      : screens;
   const campaignId = state?.activeCampaignId;
   const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
   const openShare = () => {

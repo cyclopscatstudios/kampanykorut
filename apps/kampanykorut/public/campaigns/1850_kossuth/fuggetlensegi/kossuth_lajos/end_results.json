@@ -1,0 +1,28 @@
+{
+  "playerSideVictory": {
+    "title": "Kossuth győzelme",
+    "subtitle": "A Függetlenségi Párt vezeti az első független országgyűlést",
+    "description": "A Függetlenségi Párt nyerte az első független országgyűlési választást. A győzelem pártja a béke idején is többséget kapott, és Kossuth Lajos vezetheti az országot az új alkotmány útján.",
+    "imageUri": "/images/1850_kossuth/kossuth_gyozelem.webp"
+  },
+  "playerSideDefeat": {
+    "title": "Ellenzékben a győztesek",
+    "subtitle": "Deák Ferenc alakít kormányt",
+    "description": "A Függetlenségi Párt elvesztette az első független országgyűlési választást. A szabadságharc vezetője átadja a hatalmat, és ellenzékből figyeli, mit kezd a béke kormánya a győzelemmel.",
+    "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+  },
+  "deadlock": {
+    "title": "Elmaradt a többség",
+    "subtitle": "Nincs kormányképes többség",
+    "description": "Egyik párt sem szerzett többséget, és nem jött létre koalíció sem. Az új országgyűlés első heteit a pártok alkudozása tölti ki, Kossuth rendkívüli hatalma pedig ideiglenesen tovább él.",
+    "imageUri": "/images/1850_kossuth/kossuth_patthelyzet.webp"
+  },
+  "earlyEndings": {
+    "masodik_szabadsagharc": {
+      "title": "A második szabadságharc",
+      "subtitle": "A választás elmarad",
+      "description": "Az osztrák csapatok átlépték a Lajtát, a köztársaságnak ismét fegyverrel kell megvédenie a függetlenségét. A választást elhalasztják, Kossuth kormányzó újra a honvédsereg élén áll. Hogy a háború mivel végződik, azt ez a kampány már nem dönti el.",
+      "imageUri": "/images/1850_kossuth/masodik_szabadsagharc.webp"
+    }
+  }
+}

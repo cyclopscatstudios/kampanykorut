@@ -9,6 +9,10 @@ import { EffectApplier } from "@shared/domain/engine/EffectApplier";
 import { PollsterEngine } from "@shared/domain/engine/PollsterEngine";
 import { VoterEnvironment } from "@shared/domain/engine/VoterEnvironment";
 import {
+  chooseAction,
+  getPendingAction,
+} from "@shared/domain/political/CampaignActions";
+import {
   buildCoalitionResult,
   buildCoalitionView,
   getGovernmentOutcome,
@@ -57,6 +61,8 @@ export interface WinningLine {
   name: string;
   side: string;
   focuses: string[];
+  // Options picked on the action screens that pop up after a focus.
+  actions?: string[];
   strategy?: string;
   // A campaign event the line must trigger, e.g. the branch of a turning point.
   event?: string;
@@ -166,6 +172,7 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
   function play(
     focuses: string[],
     pick: (questionId: string, options: string[]) => string | undefined,
+    actions: string[] = [],
   ): LineResult {
     let state: CampaignState = {
       ...engine.createInitialState(
@@ -183,6 +190,13 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
         if (canSelectFocus(state, config, focus)) {
           state = selectFocus(state, config, focus);
         }
+      }
+      const action = getPendingAction(state, config);
+      if (action) {
+        const option =
+          action.options.find((o) => actions.includes(o.id)) ??
+          action.options[0];
+        state = chooseAction(state, config, action.id, option.id);
       }
       state = engine.refreshCurrentQuestion(state, history, electionConfig);
     };
@@ -304,8 +318,10 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
       : undefined;
   }
 
-  const playLine = (line: Pick<WinningLine, "focuses" | "answers">) =>
-    play(line.focuses, (questionId) => line.answers[questionId]);
+  const playLine = (
+    line: Pick<WinningLine, "focuses" | "answers" | "actions">,
+  ) =>
+    play(line.focuses, (questionId) => line.answers[questionId], line.actions);
 
   const strategyTarget = (id?: string) =>
     Math.max(
@@ -322,7 +338,7 @@ const govKey = (g: Government) => `${g.outcome}:${g.partners.join("+")}`;
 
 export type LineGoal = Pick<
   WinningLine,
-  "event" | "noGovernment" | "unfinished"
+  "event" | "noGovernment" | "unfinished" | "actions"
 >;
 
 export const expectedFocusStatus = (id: string, goal: LineGoal = {}) =>
@@ -384,7 +400,11 @@ export function improveLine(
       (r.seats[side.party] ?? 0)
     );
   };
-  let best = side.play(focuses, (q, options) => start[q] ?? options[0]);
+  let best = side.play(
+    focuses,
+    (q, options) => start[q] ?? options[0],
+    goal.actions,
+  );
   let bestScore = score(best);
   for (let round = 0; round < rounds; round++) {
     const base = best;
@@ -395,6 +415,7 @@ export function improveLine(
         const candidate = side.play(
           focuses,
           (q, options) => answers[q] ?? options[0],
+          goal.actions,
         );
         const candidateScore = score(candidate);
         if (candidateScore > bestScore) {
@@ -465,11 +486,16 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
         q.title,
       ]),
     );
+    const political = sideFiles.politicalConfig
+      ? read(sideFiles.politicalConfig)
+      : {};
     const focuses = new Map<string, string>(
-      (sideFiles.politicalConfig
-        ? read(sideFiles.politicalConfig).focuses
-        : []
-      ).map((f: { id: string; title: string }) => [f.id, f.title]),
+      [
+        ...(political.focuses ?? []),
+        ...(political.actions ?? []).flatMap(
+          (a: { options: unknown[] }) => a.options,
+        ),
+      ].map((f: { id: string; title: string }) => [f.id, f.title]),
     );
     const strategies = new Map<string, string>(
       (sideFiles.campaignStrategies
@@ -507,7 +533,7 @@ export function renderWinningPaths(fixture: WinningPathsFile): string {
       );
       for (const line of lines) {
         const path = line.focuses.length
-          ? line.focuses
+          ? [...line.focuses, ...(line.actions ?? [])]
               .map(
                 (f) =>
                   `${focuses.get(f) ?? f}${line.unfinished?.includes(f) ? "*" : ""}`,

@@ -7,6 +7,8 @@ import {
 } from "@shared/domain/engine/GameMode";
 import { DEFAULT_TWO_ROUND_RULES } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
+  ACTION_TONES,
+  ActionTone,
   CandidateStatus,
   Condition,
   GAME_MODES,
@@ -56,7 +58,14 @@ const EFFECT_TYPES = [
   "issue-stance",
 ];
 
-const DISTRICT_MAPS = ["2011", "2024", "budapest-districts", "1945", "1990"];
+const DISTRICT_MAPS = [
+  "2011",
+  "2024",
+  "budapest-districts",
+  "1945",
+  "1990",
+  "1848",
+];
 
 const ELECTION_TYPES = [
   "parliamentary",
@@ -92,6 +101,8 @@ interface Context {
   eventIds: Set<string>;
   focusIds: Set<string>;
   relationIds: Set<string>;
+  meterIds: Set<string>;
+  actionOptions: Map<string, Set<string>>;
   dormantParties: Set<string>;
 }
 
@@ -843,6 +854,8 @@ function buildConditionRefs(
     eventIds,
     focusIds: ctx.focusIds,
     relationIds: ctx.relationIds,
+    meterIds: ctx.meterIds,
+    actionOptions: ctx.actionOptions,
     issueIds: ctx.issueIds,
   };
 }
@@ -2201,6 +2214,11 @@ const EVENT_ONLY_EFFECT_TYPES = new Set([
   "set-slogan",
   "shift-relation",
   "set-relation",
+  "set-meter",
+  "shift-meter",
+  "resolve-meter",
+  "end-campaign",
+  "set-county-status",
 ]);
 
 function checkEventEffects(
@@ -2292,9 +2310,248 @@ function checkEventEffects(
     } else if (isObject(effect) && effect.type === "set-relation") {
       checkRelationId(ctx, file, effectPath, effect);
       checkRelationStanding(ctx, file, effectPath, effect);
+    } else if (
+      isObject(effect) &&
+      (effect.type === "set-meter" ||
+        effect.type === "shift-meter" ||
+        effect.type === "resolve-meter")
+    ) {
+      checkMeterEffect(ctx, file, effectPath, effect);
+    } else if (isObject(effect) && effect.type === "end-campaign") {
+      if (typeof effect.endingId !== "string" || !effect.endingId) {
+        report(
+          ctx,
+          "error",
+          "effect-invalid",
+          file,
+          `${effectPath}/endingId`,
+          "endingId must be a non-empty string",
+        );
+      }
+    } else if (isObject(effect) && effect.type === "set-county-status") {
+      checkCountyStatusEffect(ctx, file, effectPath, effect);
     } else {
       checkEffect(ctx, file, effectPath, effect);
     }
+  });
+}
+
+function checkCountyStatusEffect(
+  ctx: Context,
+  file: string,
+  path: string,
+  effect: Json,
+) {
+  const invalid = (at: string, message: string) =>
+    report(ctx, "error", "effect-invalid", file, at, message);
+  if (effect.status !== "seceded" && effect.status !== "active") {
+    invalid(`${path}/status`, 'status must be "seceded" or "active"');
+  }
+  if (!Array.isArray(effect.megyekods) || effect.megyekods.length === 0) {
+    invalid(`${path}/megyekods`, "megyekods must be a non-empty array");
+    return;
+  }
+  const known = new Set(
+    [...ctx.districts].map((key) => Number(key.split("-")[0])),
+  );
+  effect.megyekods.forEach((code, i) => {
+    if (typeof code !== "number" || !Number.isInteger(code)) {
+      invalid(`${path}/megyekods/${i}`, "megyekod must be an integer");
+    } else if (known.size > 0 && !known.has(code)) {
+      invalid(`${path}/megyekods/${i}`, `unknown megyekod ${code}`);
+    }
+  });
+}
+
+function checkMeterEffect(
+  ctx: Context,
+  file: string,
+  path: string,
+  effect: Json,
+) {
+  const invalid = (at: string, message: string) =>
+    report(ctx, "error", "meter-invalid", file, at, message);
+  if (typeof effect.meterId !== "string" || !ctx.meterIds.has(effect.meterId)) {
+    report(
+      ctx,
+      "error",
+      "unknown-meter",
+      file,
+      `${path}/meterId`,
+      `unknown meter "${String(effect.meterId)}"`,
+    );
+  }
+  if (
+    effect.type === "set-meter" &&
+    (typeof effect.value !== "number" || !Number.isFinite(effect.value))
+  ) {
+    invalid(`${path}/value`, "value must be a number");
+  }
+  if (
+    effect.type === "shift-meter" &&
+    (typeof effect.delta !== "number" ||
+      !Number.isFinite(effect.delta) ||
+      effect.delta === 0)
+  ) {
+    invalid(`${path}/delta`, "delta must be a non-zero number");
+  }
+}
+
+function checkMeters(ctx: Context, file: string, data: Json) {
+  if (data.meters === undefined) {
+    return;
+  }
+  const invalid = (path: string, message: string) =>
+    report(ctx, "error", "meter-invalid", file, path, message);
+  if (!Array.isArray(data.meters)) {
+    invalid("/meters", "meters must be an array");
+    return;
+  }
+  const seen = new Set<string>();
+  data.meters.forEach((meter, i) => {
+    const path = `/meters/${i}`;
+    if (!isObject(meter)) {
+      invalid(path, "meter must be an object");
+      return;
+    }
+    for (const key of ["id", "title", "description"] as const) {
+      if (typeof meter[key] !== "string" || !meter[key]) {
+        invalid(`${path}/${key}`, `${key} must be a non-empty string`);
+      }
+    }
+    if (typeof meter.id === "string") {
+      if (seen.has(meter.id)) {
+        invalid(`${path}/id`, `duplicate meter id "${meter.id}"`);
+      }
+      seen.add(meter.id);
+    }
+    for (const key of ["min", "max"] as const) {
+      const value = meter[key];
+      if (
+        value !== undefined &&
+        (typeof value !== "number" || !Number.isFinite(value))
+      ) {
+        invalid(`${path}/${key}`, `${key} must be a number`);
+      }
+    }
+    const min = typeof meter.min === "number" ? meter.min : 0;
+    const max = typeof meter.max === "number" ? meter.max : 100;
+    if (min >= max) {
+      invalid(path, "min must be below max");
+    }
+  });
+}
+
+function checkActions(ctx: Context, file: string, data: Json) {
+  if (data.actions === undefined) {
+    return;
+  }
+  const invalid = (path: string, message: string) =>
+    report(ctx, "error", "action-invalid", file, path, message);
+  if (!Array.isArray(data.actions)) {
+    invalid("/actions", "actions must be an array");
+    return;
+  }
+  const seen = new Set<string>();
+  const afterFocuses = new Set<string>();
+  data.actions.forEach((action, i) => {
+    const path = `/actions/${i}`;
+    if (!isObject(action)) {
+      invalid(path, "action must be an object");
+      return;
+    }
+    for (const key of ["id", "title"] as const) {
+      if (typeof action[key] !== "string" || !action[key]) {
+        invalid(`${path}/${key}`, `${key} must be a non-empty string`);
+      }
+    }
+    if (typeof action.id === "string") {
+      if (seen.has(action.id)) {
+        invalid(`${path}/id`, `duplicate action id "${action.id}"`);
+      }
+      seen.add(action.id);
+    }
+    if (
+      typeof action.afterFocus !== "string" ||
+      !ctx.focusIds.has(action.afterFocus)
+    ) {
+      invalid(
+        `${path}/afterFocus`,
+        `unknown focus "${String(action.afterFocus)}"`,
+      );
+    } else if (afterFocuses.has(action.afterFocus)) {
+      invalid(
+        `${path}/afterFocus`,
+        `focus "${action.afterFocus}" already opens another action`,
+      );
+    } else {
+      afterFocuses.add(action.afterFocus);
+    }
+    if (!Array.isArray(action.options) || action.options.length < 2) {
+      invalid(`${path}/options`, "options must list at least two choices");
+      return;
+    }
+    const optionIds = new Set<string>();
+    action.options.forEach((option, j) => {
+      const optionPath = `${path}/options/${j}`;
+      if (!isObject(option)) {
+        invalid(optionPath, "option must be an object");
+        return;
+      }
+      for (const key of [
+        "id",
+        "title",
+        "caption",
+        "description",
+        "imageUri",
+      ] as const) {
+        if (typeof option[key] !== "string" || !option[key]) {
+          invalid(`${optionPath}/${key}`, `${key} must be a non-empty string`);
+        }
+      }
+      if (typeof option.id === "string") {
+        if (optionIds.has(option.id)) {
+          invalid(`${optionPath}/id`, `duplicate option id "${option.id}"`);
+        }
+        optionIds.add(option.id);
+      }
+      if (typeof option.imageUri === "string" && option.imageUri) {
+        checkPublicAsset(ctx, file, `${optionPath}/imageUri`, option.imageUri);
+      }
+      if (
+        option.tone !== undefined &&
+        !ACTION_TONES.includes(option.tone as ActionTone)
+      ) {
+        invalid(
+          `${optionPath}/tone`,
+          `tone must be one of ${ACTION_TONES.join(", ")}`,
+        );
+      }
+      const opponent = option.opponent;
+      if (opponent === undefined) {
+        return;
+      }
+      if (!isObject(opponent)) {
+        invalid(`${optionPath}/opponent`, "opponent must be an object");
+        return;
+      }
+      if (typeof opponent.name !== "string" || !opponent.name) {
+        invalid(
+          `${optionPath}/opponent/name`,
+          "name must be a non-empty string",
+        );
+      }
+      if (
+        opponent.partyId !== undefined &&
+        (typeof opponent.partyId !== "string" ||
+          !ctx.parties.has(opponent.partyId))
+      ) {
+        invalid(
+          `${optionPath}/opponent/partyId`,
+          `unknown party "${String(opponent.partyId)}"`,
+        );
+      }
+    });
   });
 }
 
@@ -2757,6 +3014,16 @@ function checkFocusBranches(ctx: Context, file: string, data: Json) {
         "requires must name a focus of an earlier branch",
       );
     }
+    if (
+      branch.requiresCompleted !== undefined &&
+      (typeof branch.requiresCompleted !== "boolean" ||
+        branch.requires === undefined)
+    ) {
+      invalid(
+        `${path}/requiresCompleted`,
+        "requiresCompleted must be a boolean beside requires",
+      );
+    }
     for (const key of ["availableFromTurn", "requiredBeforeTurn"] as const) {
       const value = branch[key];
       if (
@@ -2849,6 +3116,8 @@ function checkPoliticalConfig(
     );
   }
   checkRelations(ctx, file, data);
+  checkMeters(ctx, file, data);
+  checkActions(ctx, file, data);
   checkFocusBranches(ctx, file, data);
   const refs = buildConditionRefs(ctx, questions, eventIds);
   checkCoalition(ctx, file, data, refs);
@@ -3272,6 +3541,22 @@ function collectPoliticalIds(ctx: Context, data: unknown) {
   };
   collect(data.focuses, ctx.focusIds);
   collect(data.relations, ctx.relationIds);
+  collect(data.meters, ctx.meterIds);
+  if (Array.isArray(data.actions)) {
+    data.actions.filter(isObject).forEach((action) => {
+      if (typeof action.id === "string") {
+        ctx.actionOptions.set(
+          action.id,
+          new Set(
+            (Array.isArray(action.options) ? action.options : [])
+              .filter(isObject)
+              .map((option) => option.id)
+              .filter((id): id is string => typeof id === "string"),
+          ),
+        );
+      }
+    });
+  }
 }
 
 function checkRelationStanding(
@@ -3555,6 +3840,8 @@ export function validateCampaign(
     eventIds: new Set(),
     focusIds: new Set(),
     relationIds: new Set(),
+    meterIds: new Set(),
+    actionOptions: new Map(),
     issueIds: new Set(),
     dormantParties: new Set(),
   };

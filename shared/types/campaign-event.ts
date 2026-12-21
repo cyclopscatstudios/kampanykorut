@@ -57,6 +57,41 @@ export interface ShiftRelationEffect {
 
 export type RelationEffect = SetRelationEffect | ShiftRelationEffect;
 
+export interface SetMeterEffect {
+  type: "set-meter";
+  meterId: string;
+  value: number;
+}
+
+export interface ShiftMeterEffect {
+  type: "shift-meter";
+  meterId: string;
+  delta: number;
+}
+
+export interface ResolveMeterEffect {
+  type: "resolve-meter";
+  meterId: string;
+}
+
+// Ends the campaign at once, without an election. The ending's text is in
+// the side's end results under `earlyEndings`.
+export interface EndCampaignEffect {
+  type: "end-campaign";
+  endingId: string;
+}
+
+export interface SetCountyStatusEffect {
+  type: "set-county-status";
+  megyekods: number[];
+  status: "seceded" | "active";
+}
+
+export type MeterEffect =
+  | SetMeterEffect
+  | ShiftMeterEffect
+  | ResolveMeterEffect;
+
 export type CampaignEventEffect =
   | RawEffect
   | ((
@@ -66,6 +101,9 @@ export type CampaignEventEffect =
       | ReplacePlayerCandidateEffect
       | SetSloganEffect
       | RelationEffect
+      | MeterEffect
+      | EndCampaignEffect
+      | SetCountyStatusEffect
     ) &
       GameModeScoped);
 
