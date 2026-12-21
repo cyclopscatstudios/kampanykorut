@@ -8,8 +8,8 @@ import {
 } from "@shared/domain/engine/GameMode";
 import { getParliamentaryConfig } from "@shared/domain/results/ElectionType";
 import { getMajorityThresholds } from "@shared/domain/results/Majority";
-import { getSeatedElectionConfig } from "@shared/domain/results/Secession";
 import { isProportionalElection } from "@shared/domain/results/ProportionalSeatCalculator";
+import { getSeatedElectionConfig } from "@shared/domain/results/Secession";
 import { isTwoRoundMixedElection } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
   CampaignConfig,

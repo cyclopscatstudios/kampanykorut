@@ -4,8 +4,8 @@ import { ResultModifier } from "@shared/domain/results/ResultModifier";
 import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTransformer/CandidateWithdrawalTransformer";
 import {
   CampaignEvent,
-  CampaignState,
   CampaignEventEffect,
+  CampaignState,
   CandidateListData,
   Decision,
   EffectType,

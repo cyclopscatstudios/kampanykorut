@@ -16,8 +16,8 @@ import {
   forPlayerSide,
   getGameMode,
   getParliamentaryConfig,
-  getSeatedElectionConfig,
   getPlayerVoteKey,
+  getSeatedElectionConfig,
   getVisibleParties,
   needsCoalitionOffer,
 } from "@shared/domain";

@@ -10,12 +10,6 @@ import {
 } from "@shared/domain/conditions/QuestionEligibility";
 import { resolveIssueStance } from "@shared/domain/political/Issues";
 import { applyMeterEffects } from "@shared/domain/political/Meters";
-import {
-  applySecession,
-  getSecededMegyekods,
-  setCountyStatus,
-  withoutSecededRows,
-} from "@shared/domain/results/Secession";
 import { getFailedFocusEffects } from "@shared/domain/political/PoliticalFocus";
 import { setRelations } from "@shared/domain/political/PoliticalRelations";
 import {
@@ -36,6 +30,12 @@ import {
   splitPartyListData,
   splitPartyListVotes,
 } from "@shared/domain/results/ResultTransformer/PartySplit";
+import {
+  applySecession,
+  getSecededMegyekods,
+  setCountyStatus,
+  withoutSecededRows,
+} from "@shared/domain/results/Secession";
 import {
   collectSecondRoundWithdrawals,
   getAffinity,
