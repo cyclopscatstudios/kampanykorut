@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "version": "0.1.0",
+    "author": "Bekó Dániel"
+  },
+  "listing": {
+    "id": "1850_kossuth",
+    "label": "1850: A független Magyarország",
+    "seoTitle": "1850 alternatív történelem választási játék: A független Magyarország | Kampánykörút",
+    "seoDescription": "Mi lett volna, ha 1849 győz? Stratégiai választási szimulátor Kossuth Lajos kampányával: választójog, nemzetiségek, köztársaság vagy monarchia.",
+    "description": "Alternatív történelem: a szabadságharc győzött, a pozsonyi békében Bécs elismerte Magyarország függetlenségét. 1850 tavaszán az első független országgyűlést választják. Kossuth Lajos kormányzóként vezeti a Függetlenségi Párt kampányát, és el kell döntenie, köztársaság vagy monarchia legyen az ország.",
+    "year": 1850,
+    "tags": ["alternate-history"],
+    "campaignBanner": "default-banner.webp",
+    "thinCampaignBanner": "default-banner-thin.webp",
+    "status": "draft",
+    "addedAt": "2026-12-21",
+    "defaultGameMode": "strategic"
+  },
+  "files": {
+    "electionConfig": "election_config.json",
+    "regions": "regions.json",
+    "voterEnvironmentConfig": "voter_environment_config.json",
+    "candidateListData": "valasztokeruletek.json",
+    "customPollsters": "custom_pollsters.json",
+    "playableSides": {
+      "fuggetlensegi": {
+        "kossuth_lajos": {
+          "questions": "fuggetlensegi/kossuth_lajos/questions.json",
+          "answerEffect": "fuggetlensegi/kossuth_lajos/answer_effects.json",
+          "politicalConfig": "fuggetlensegi/kossuth_lajos/political_config.json",
+          "campaignEvents": "fuggetlensegi/kossuth_lajos/campaign_events.json",
+          "advisorFeedback": "fuggetlensegi/kossuth_lajos/advisor_feedback.json",
+          "advisorFeedbackAssets": "fuggetlensegi/kossuth_lajos/advisor_feedback_assets.json",
+          "endResults": "fuggetlensegi/kossuth_lajos/end_results.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4236 @@
+[
+  {
+    "id": "gyozelem_ara",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": 0.3,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.35,
+              "nemzetisegi": -0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lanchid",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gorgei_kerese",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honvedek_nevjegyzeke",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.15,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cenzus_vita",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konzervativ_tiltakozas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "konzervativ": 0.1,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.1,
+              "konzervativ": -0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hivatali_nyelv",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "nemzetisegi": 0.25,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3,
+              "nemzetisegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kisebbsegi_torveny",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": -0.3,
+              "bekepart": 0.1,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "nemzetisegi": -0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": -0.25,
+              "konzervativ": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "nemzetisegi": -0.35,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemzetisegi_kuldottseg",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.25,
+              "nemzetisegi": -0.2,
+              "konzervativ": 0.1,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3,
+              "nemzetisegi": 0.25,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deak_ellenvetese",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "nemzetisegi": -0.15,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "nemzetisegi": -0.15,
+              "bekepart": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": 0.15,
+              "bekepart": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": -0.1,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vajdasag_gorgei",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.3,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": -0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vajdasag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.35,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "nemzetisegi": -0.1,
+              "bekepart": 0.15,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deli_nevjegyzek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": -0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "nemzetisegi": -0.2,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petofi_koztarsasag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "konzervativ": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kikialtas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3,
+              "konzervativ": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uj_alkotmany",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemesi_cimek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.25,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.1,
+              "konzervativ": -0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petofi_tiltakozik",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.15,
+              "konzervativ": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.1,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kozos_fellepes",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3,
+              "bekepart": -0.05,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tronjeloltek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "konzervativ": -0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyozo_gyules",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urberi_karparlas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elnoki_jogkor",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.05,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miniszteri_felelosseg",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magyar_kiraly",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.05,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "konzervativ": -0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "europai_kovetseg",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "konzervativ": -0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ideiglenes_kormany",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": 0.1,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elnokvalasztas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.1,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kormanyprogram",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "konzervativ": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemesseg_hangja",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "herceg_feltetelei",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyozo_tervezet",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gorgei_jelolt",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "honved": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "honved": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "honved": 0.05,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "honved": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batthyany_bejelentes",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "alkotmanyos": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "alkotmanyos": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "alkotmanyos": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.05,
+              "alkotmanyos": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cenki_level",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ki_hozta_a_beket",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "korona_ajanlat",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "radikalis": 0.05,
+              "kozeppart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "radikalis": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "kozeppart": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batthyany_jelolese",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coburg_meghivas",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gorgei_bevonul",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "honved": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "honved": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1,
+              "honved": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "honved": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vezetes_valsaga",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "francia_kapcsolat_deak",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "bekepart": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "francia_kapcsolat",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kiralyvalasztas_szabalya",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ideiglenes_hatalom",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.1,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honved_szavazatok",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "honved": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "honved": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "honved": 0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "honved": -0.05,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konzervativok_dontese",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "alkotmanyos": -0.1,
+              "konzervativ": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "alkotmanyos": -0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "alkotmanyos": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "alkotmanyos": -0.1,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "megyek_jogai",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "felsohaz_jogkore",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part_vezetese",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "kozeppart": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": 0.1,
+              "radikalis": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deak_tamadasa",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engedmenyek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deak_ajanlata",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15,
+              "honved": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05,
+              "honved": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ellenzek_ereje",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "nemzetisegi": -0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemzet_valasza",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.1,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koronazasi_hitlevel",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "nemzetisegi": -0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "nemzetisegi": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyozo_program",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kortesek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabornok_vagy_politikus",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "honved": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "honved": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "honved": -0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fogsag_emleke",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "alkotmanyos": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "alkotmanyos": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "alkotmanyos": 0.05,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hitel_vagy_fuggetlenseg",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "kozeppart": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a_haza_bolcse",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petofi_tisztelete",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "radikalis": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "radikalis": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "radikalis": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemesseg_es_nep",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25,
+              "konzervativ": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyos_garanciak",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utcai_mozgalom",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "radikalis": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1,
+              "radikalis": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "radikalis": 0.05,
+              "honved": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orszagjaras",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.05,
+              "nemzetisegi": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "nemzetisegi": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sajtoszabadsag",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.15,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidfo",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "honved": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "honved": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_lajos_vitaja",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "alkotmanyos": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "alkotmanyos": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_reformer",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "kozeppart": -0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utolso_vita",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harmadik_lajos",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "radikalis": -0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koronazasi_igeret",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "nemzetisegi": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "herceg_valasza",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mersekeltek_egysege",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "honved": -0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zaro_ajanlat",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.05,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utolso_korut",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": -0.05,
+              "konzervativ": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "nemzetisegi": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zarobeszed",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
