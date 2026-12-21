@@ -1,0 +1,48 @@
+[
+  {
+    "id": "pesti_hirlap",
+    "label": "Pesti Hírlap",
+    "errorMargin": {
+      "min": 1,
+      "max": 5
+    },
+    "bias": [
+      {
+        "type": "result",
+        "partyBias": {
+          "fuggetlensegi": 3,
+          "bekepart": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "budapesti_hirado",
+    "label": "Budapesti Híradó",
+    "errorMargin": {
+      "min": 1,
+      "max": 5
+    },
+    "bias": [
+      {
+        "type": "result",
+        "partyBias": {
+          "konzervativ": 3,
+          "fuggetlensegi": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "kozlony",
+    "label": "Közlöny",
+    "errorMargin": {
+      "min": 2,
+      "max": 6
+    }
+  },
+  {
+    "id": "all_pollsters",
+    "exclude": true
+  }
+]

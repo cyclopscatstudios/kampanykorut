@@ -71,6 +71,33 @@ describe("valasztokerulet_1945.json", () => {
   });
 });
 
+describe("valasztokerulet_1848.json", () => {
+  const districts = read("valasztokerulet_1848");
+
+  it("has the 24 districts keyed as megyekod 1-24, oevk 1", () => {
+    expect(districts.map((d) => [d.maz, d.evk])).toEqual(
+      Array.from({ length: 24 }, (_, i) => [
+        String(i + 1).padStart(2, "0"),
+        "01",
+      ]),
+    );
+  });
+
+  it("has closed polygons inside the Kingdom of Hungary and Transylvania", () => {
+    for (const district of districts) {
+      const ring = points(district.poligon);
+      expect(ring.length).toBeGreaterThan(3);
+      expect(ring[0]).toEqual(ring[ring.length - 1]);
+      for (const [lat, lon] of ring) {
+        expect(lat).toBeGreaterThan(44.5);
+        expect(lat).toBeLessThan(49.8);
+        expect(lon).toBeGreaterThan(15.9);
+        expect(lon).toBeLessThan(26.6);
+      }
+    }
+  });
+});
+
 describe("valasztokerulet_1990.json", () => {
   const districts = read("valasztokerulet_1990");
   const perCounty = [
