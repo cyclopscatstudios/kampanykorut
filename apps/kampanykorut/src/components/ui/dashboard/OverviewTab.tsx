@@ -2,7 +2,7 @@ import type {
   DashboardOverview,
   PublicEvent,
 } from "@logic/view/PoliticalDashboard";
-import type { FocusOverview } from "@shared/domain";
+import type { FocusOverview, MeterView } from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
 import { t } from "i18next";
@@ -13,10 +13,12 @@ import { focusStatusStyle } from "./focusStatusStyle";
 export function OverviewTab({
   overview,
   focus,
+  meters = [],
   onOpenFocuses,
 }: {
   overview: DashboardOverview;
   focus?: FocusOverview;
+  meters?: MeterView[];
   onOpenFocuses: () => void;
 }) {
   return (
@@ -27,6 +29,9 @@ export function OverviewTab({
       {focus && focus.branches.length > 0 && (
         <FocusTile focus={focus} onOpenFocuses={onOpenFocuses} />
       )}
+      {meters.map((meter) => (
+        <MeterTile key={meter.id} meter={meter} />
+      ))}
       <TurnTile turn={overview.turn} totalTurns={overview.totalTurns} />
       {overview.latestEvent ? (
         <EventTile event={overview.latestEvent} />
@@ -78,6 +83,42 @@ function FocusTile({
         <span className={`text-sm font-bold ${style.word}`}>
           {t(`politicalDashboard.focus.status.${selected.status}`)}
         </span>
+      </Tile>
+    </HoverDetail>
+  );
+}
+
+function MeterTile({ meter }: { meter: MeterView }) {
+  const share = (meter.value - meter.min) / (meter.max - meter.min);
+  const tone =
+    share >= 0.66
+      ? { text: "text-red-300", bar: "bg-red-500" }
+      : share >= 0.33
+        ? { text: "text-amber-200", bar: "bg-amber-400" }
+        : { text: "text-green-300", bar: "bg-green-500" };
+  return (
+    <HoverDetail id={`meter-${meter.id}`} detail={meter.description}>
+      <Tile label={meter.title}>
+        <span
+          className={`text-5xl font-extrabold ${tone.text}`}
+          data-testid={`meter-${meter.id}`}
+        >
+          {Math.round(meter.value)}%
+        </span>
+        <span
+          aria-hidden="true"
+          className="h-2 w-40 overflow-hidden rounded-full bg-slate-400/25"
+        >
+          <span
+            className={`block h-full rounded-full ${tone.bar}`}
+            style={{ width: `${Math.round(share * 100)}%` }}
+          />
+        </span>
+        {meter.outcome && (
+          <span className="text-sm font-bold text-slate-200">
+            {t(`politicalDashboard.meter.${meter.outcome}`)}
+          </span>
+        )}
       </Tile>
     </HoverDetail>
   );

@@ -60,8 +60,11 @@ function BranchSection({
   recommendedFocusIds: string[];
   onSelect: (focusId: string) => void;
 }) {
-  const schedule =
-    branch.state === "upcoming" || branch.state === "pending"
+  const schedule = branch.waitingFor
+    ? t("politicalDashboard.focus.afterCompletion", {
+        focus: branch.waitingFor.title,
+      })
+    : branch.state === "upcoming" || branch.state === "pending"
       ? t("politicalDashboard.focus.availableFrom", {
           turn: branch.availableFromTurn,
           article: getHungarianArticle(branch.availableFromTurn),

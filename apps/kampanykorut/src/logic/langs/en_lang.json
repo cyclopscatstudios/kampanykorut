@@ -277,6 +277,10 @@
     "turn": "Turn {{turn}}",
     "overview": "Overview",
     "progress": "Campaign progress",
+    "meter": {
+      "hit": "It happened",
+      "miss": "Averted"
+    },
     "latestEvent": "Latest event",
     "empty": {
       "title": "All quiet so far",
@@ -314,6 +318,7 @@
       "requiredBefore": "Choose a direction before turn {{turn}}, or you cannot move on.",
       "open": "Choose a focus",
       "pendingOn": "Depends on your choice in “{{branch}}”",
+      "afterCompletion": "You can choose a direction once this is completed: {{focus}}.",
       "pendingAfter": "After {{focus}}",
       "pendingCount": "{{count}} new directions open"
     },
