@@ -422,7 +422,7 @@ function WideHeader({
         )}
       </div>
       {state && config && (
-                <div className="text-center">
+        <div className="text-center">
           <TurnBadge
             currentTurn={state.turn}
             turns={getTotalTurns(state, config)}

@@ -47,18 +47,18 @@ export function getScopedEstimate({
   swingFactor,
   parties,
   nationalPercentages,
-    race,
+  race,
 }: {
   scope: EstimateScope;
   district?: Pick<CandidateListData, "partok" | "jeloltek">;
   swingFactor: SwingFactor;
   parties: RawParty[];
   nationalPercentages?: Record<string, number>;
-    race?: RaceView;
+  race?: RaceView;
 }): Estimate | null {
-    if (scope === "race") {
-        return race ? getRaceEstimate(race) : null;
-    }
+  if (scope === "race") {
+    return race ? getRaceEstimate(race) : null;
+  }
   if (scope === "national") {
     return getNationalEstimate(nationalPercentages, parties);
   }
@@ -68,33 +68,33 @@ export function getScopedEstimate({
 }
 
 export function getRaceEstimate(
-    race: RaceView,
-    margin = NATIONAL_MARGIN,
+  race: RaceView,
+  margin = NATIONAL_MARGIN,
 ): Estimate | null {
-    if (race.candidates.length === 0) {
-        return null;
-    }
-    const rows = [...race.candidates]
-        .sort((a, b) => b.share - a.share)
-        .map((candidate): EstimateRow => {
-            const percent = Math.round(candidate.share);
-            return {
-                partyId: candidate.id,
-                partyName: candidate.name,
-                shortName: candidate.name,
-                color: candidate.color,
-                percent,
-                low: Math.max(0, percent - margin),
-                high: Math.min(100, percent + margin),
-            };
-        });
-    const status = getStatus(rows, margin);
-    return {
-        rows,
-        margin,
-        status,
-        leader: status === "tossup" ? undefined : rows[0],
-    };
+  if (race.candidates.length === 0) {
+    return null;
+  }
+  const rows = [...race.candidates]
+    .sort((a, b) => b.share - a.share)
+    .map((candidate): EstimateRow => {
+      const percent = Math.round(candidate.share);
+      return {
+        partyId: candidate.id,
+        partyName: candidate.name,
+        shortName: candidate.name,
+        color: candidate.color,
+        percent,
+        low: Math.max(0, percent - margin),
+        high: Math.min(100, percent + margin),
+      };
+    });
+  const status = getStatus(rows, margin);
+  return {
+    rows,
+    margin,
+    status,
+    leader: status === "tossup" ? undefined : rows[0],
+  };
 }
 
 export function getMarginBySwing(swingFactorId: SwingFactorId) {

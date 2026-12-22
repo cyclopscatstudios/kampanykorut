@@ -1,9 +1,9 @@
 import {
-    buildActionOverview,
-    buildFinalOutcome,
-    buildMeterViews,
-    buildRaceRegions,
-    buildRaceViews,
+  buildActionOverview,
+  buildFinalOutcome,
+  buildMeterViews,
+  buildRaceRegions,
+  buildRaceViews,
 } from "@shared/domain";
 import type { CampaignState, HistoryItem } from "@shared/types";
 import { loadSide } from "./winningPaths";
@@ -132,7 +132,7 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
     expect(deakV3).toBeGreaterThan(deakV1);
   });
 
-    it("T04: Monarchy skips Vilmos's letter and averts the war risk meter to 0%", () => {
+  it("T04: Monarchy skips Vilmos's letter and averts the war risk meter to 0%", () => {
     const { result, snapshots } = runCampaign({
       focuses: [
         "regi_torvenyek",
@@ -141,23 +141,23 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
         "nemzeti_dinasztia",
       ],
       actions: ["batthyany_kiraly"],
-            answers: { gyozelem_ara: "B", petofi_tiltakozik: "B" },
+      answers: { gyozelem_ara: "B", petofi_tiltakozik: "B" },
     });
     expect(result.events).not.toContain("vilmos_levele");
-        const turn0 = snapshots.get("gyozelem_ara")!;
-        expect(buildMeterViews(turn0, side.config)[0]?.value).toBe(30);
-        expect(buildActionOverview(turn0, side.config)).toEqual({
-            hasActions: true,
-        });
-        const late = snapshots.get("zarobeszed")!;
-        expect(late.politicalDashboard?.meters?.haborus_esely).toMatchObject({
-            value: 0,
-            outcome: "miss",
-        });
-        expect(buildActionOverview(late, side.config).chosen).toMatchObject({
-            actionId: "nemzet_kiralya",
-            optionId: "batthyany_kiraly",
-        });
+    const turn0 = snapshots.get("gyozelem_ara")!;
+    expect(buildMeterViews(turn0, side.config)[0]?.value).toBe(30);
+    expect(buildActionOverview(turn0, side.config)).toEqual({
+      hasActions: true,
+    });
+    const late = snapshots.get("zarobeszed")!;
+    expect(late.politicalDashboard?.meters?.haborus_esely).toMatchObject({
+      value: 0,
+      outcome: "miss",
+    });
+    expect(buildActionOverview(late, side.config).chosen).toMatchObject({
+      actionId: "nemzet_kiralya",
+      optionId: "batthyany_kiraly",
+    });
   });
 
   it("T05: Standalone D1 omits Deák's Paris mission in D2 and D2 non-Deák choices add 0 war relief", () => {
@@ -331,27 +331,27 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
         nemzet_valasza: "A",
       },
     });
-        const atQ15 = run.snapshots.get("gorgei_jelolt")!;
-        expect(atQ15.candidates?.honved?.status).toBe("active");
+    const atQ15 = run.snapshots.get("gorgei_jelolt")!;
+    expect(atQ15.candidates?.honved?.status).toBe("active");
     expect(
-            atQ15.politicalDashboard?.races?.elnokvalasztas?.shares,
+      atQ15.politicalDashboard?.races?.elnokvalasztas?.shares,
     ).toBeDefined();
-        const proKossuthPoll = buildRaceViews(atQ15, side.config, {
-            fuggetlensegi: 0.55,
-            honved: 0.15,
-            bekepart: 0.15,
-            konzervativ: 0.1,
-            nemzetisegi: 0.05,
-        })[0];
-        const proGorgeiPoll = buildRaceViews(atQ15, side.config, {
-            fuggetlensegi: 0.25,
-            honved: 0.45,
-            bekepart: 0.15,
-            konzervativ: 0.1,
-            nemzetisegi: 0.05,
-        })[0];
-        expect(proKossuthPoll.playerShare).toBeGreaterThan(50);
-        expect(proGorgeiPoll.playerShare).toBeLessThan(50);
+    const proKossuthPoll = buildRaceViews(atQ15, side.config, {
+      fuggetlensegi: 0.55,
+      honved: 0.15,
+      bekepart: 0.15,
+      konzervativ: 0.1,
+      nemzetisegi: 0.05,
+    })[0];
+    const proGorgeiPoll = buildRaceViews(atQ15, side.config, {
+      fuggetlensegi: 0.25,
+      honved: 0.45,
+      bekepart: 0.15,
+      konzervativ: 0.1,
+      nemzetisegi: 0.05,
+    })[0];
+    expect(proKossuthPoll.playerShare).toBeGreaterThan(50);
+    expect(proGorgeiPoll.playerShare).toBeLessThan(50);
 
     const endSnapshot = run.snapshots.get("zarobeszed")!;
     const raceRegions = buildRaceRegions(

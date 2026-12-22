@@ -85,17 +85,17 @@
 }
 
 @keyframes race-bar-sweep {
-    from {
-        transform: scaleX(0);
-    }
+  from {
+    transform: scaleX(0);
+  }
 
-    to {
-        transform: scaleX(1);
-    }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .race-bar-sweep {
-    animation: race-bar-sweep 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: race-bar-sweep 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

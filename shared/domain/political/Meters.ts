@@ -54,7 +54,7 @@ export function applyMeterEffects(
     const max = definition?.max ?? DEFAULT_MAX;
     const span = Math.max(1, max - min);
     const start = current ?? {
-            value: clamp(definition?.initialValue ?? min, definition),
+      value: clamp(definition?.initialValue ?? min, definition),
       roll:
         min +
         Math.floor(Math.min(0.999999999999, Math.max(0, random())) * span),
@@ -93,20 +93,20 @@ export function buildMeterViews(
   const started = state.politicalDashboard?.meters ?? {};
   return getMeters(config).flatMap((meter) => {
     const current = started[meter.id];
-        if (!current && meter.initialValue === undefined) {
-            return [];
-        }
-        return [
-            {
-                id: meter.id,
-                title: meter.title,
-                description: meter.description,
-                icon: meter.icon,
-                value: current ? current.value : clamp(meter.initialValue!, meter),
-                min: meter.min ?? DEFAULT_MIN,
-                max: meter.max ?? DEFAULT_MAX,
-                outcome: current?.outcome,
-            },
-        ];
+    if (!current && meter.initialValue === undefined) {
+      return [];
+    }
+    return [
+      {
+        id: meter.id,
+        title: meter.title,
+        description: meter.description,
+        icon: meter.icon,
+        value: current ? current.value : clamp(meter.initialValue!, meter),
+        min: meter.min ?? DEFAULT_MIN,
+        max: meter.max ?? DEFAULT_MAX,
+        outcome: current?.outcome,
+      },
+    ];
   });
 }

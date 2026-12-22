@@ -3,10 +3,10 @@ import type {
   PublicEvent,
 } from "@logic/view/PoliticalDashboard";
 import type {
-    ActionOverview,
-    FocusOverview,
-    MeterView,
-    RaceView,
+  ActionOverview,
+  FocusOverview,
+  MeterView,
+  RaceView,
 } from "@shared/domain";
 import { Button } from "@shared/ui/Button";
 import { Icon } from "@shared/ui/Icon";
@@ -18,14 +18,14 @@ import { focusStatusStyle } from "./focusStatusStyle";
 export function OverviewTab({
   overview,
   focus,
-    action,
+  action,
   meters = [],
   races = [],
   onOpenFocuses,
 }: {
   overview: DashboardOverview;
   focus?: FocusOverview;
-    action?: ActionOverview;
+  action?: ActionOverview;
   meters?: MeterView[];
   races?: RaceView[];
   onOpenFocuses: () => void;
@@ -38,11 +38,11 @@ export function OverviewTab({
       {focus && focus.branches.length > 0 && (
         <FocusTile focus={focus} onOpenFocuses={onOpenFocuses} />
       )}
-            {action?.hasActions ? (
-                <ActionTile action={action} races={races} />
-            ) : (
-                races.map((race) => <RaceNoticeTile key={race.id} race={race} />)
-            )}
+      {action?.hasActions ? (
+        <ActionTile action={action} races={races} />
+      ) : (
+        races.map((race) => <RaceNoticeTile key={race.id} race={race} />)
+      )}
       {meters.map((meter) => (
         <MeterTile key={meter.id} meter={meter} />
       ))}
@@ -103,105 +103,105 @@ function FocusTile({
 }
 
 function ActionTile({
-    action,
-    races,
+  action,
+  races,
 }: {
-    action: ActionOverview;
-    races: RaceView[];
+  action: ActionOverview;
+  races: RaceView[];
 }) {
-    const chosen = action.chosen;
-    if (!chosen) {
-        return (
-            <Tile label={t("politicalDashboard.action.pendingLabel")}>
-                <Emblem className="bg-slate-400/8 text-slate-400 outline-2 outline-dashed outline-slate-500">
-                    <Icon name="signpost-2-fill" size={28} color="currentColor" />
-                </Emblem>
-                <span className="text-xl font-bold text-slate-50">
-                    {t("politicalDashboard.action.pendingTitle")}
-                </span>
-                <span className="text-sm text-slate-400">
-                    {t("politicalDashboard.action.pendingBody")}
-                </span>
-            </Tile>
-        );
-    }
-
-    const activeRace = races[0];
-    const detail = activeRace
-        ? `${chosen.description} ${activeRace.description}`
-        : chosen.description;
-
+  const chosen = action.chosen;
+  if (!chosen) {
     return (
-        <HoverDetail id={`action-${chosen.actionId}`} detail={detail}>
-            <Tile
-                label={chosen.actionTitle}
-                className="bg-blue-400/8 shadow-[inset_0_0_0_1px_rgba(96,165,250,0.28)]"
-            >
-                {chosen.opponent ? (
-                    <span
-                        aria-hidden="true"
-                        className="flex size-[72px] shrink-0 items-center justify-center rounded-full border-4 bg-[#1d2840] text-xl font-extrabold text-slate-50"
-                        style={{ borderColor: chosen.opponent.color }}
-                    >
-                        {chosen.opponent.initials}
-                    </span>
-                ) : (
-                    <Emblem className="bg-blue-400/12 text-blue-300 shadow-[inset_0_0_0_2px_currentColor]">
-                        <Icon name="flag-fill" size={28} color="currentColor" />
-                    </Emblem>
-                )}
-                <span
-                    className="text-xl font-bold text-slate-50"
-                    data-testid={`action-${chosen.actionId}`}
-                >
-                    {chosen.title}
-                </span>
-                <span className="text-sm font-medium text-blue-200">
-                    {chosen.caption}
-                </span>
-                {activeRace && (
-                    <span
-                        data-testid={`race-${activeRace.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/12 px-3 py-1 text-xs font-bold text-amber-200 shadow-[inset_0_0_0_1px_rgba(251,191,36,0.35)]"
-                    >
-                        <Icon
-                            name={activeRace.icon ?? "person-badge-fill"}
-                            size={14}
-                            color="currentColor"
-                        />
-                        {t("politicalDashboard.race.activeBadge", {
-                            title: activeRace.title,
-                        })}
-                    </span>
-                )}
-            </Tile>
-        </HoverDetail>
+      <Tile label={t("politicalDashboard.action.pendingLabel")}>
+        <Emblem className="bg-slate-400/8 text-slate-400 outline-2 outline-dashed outline-slate-500">
+          <Icon name="signpost-2-fill" size={28} color="currentColor" />
+        </Emblem>
+        <span className="text-xl font-bold text-slate-50">
+          {t("politicalDashboard.action.pendingTitle")}
+        </span>
+        <span className="text-sm text-slate-400">
+          {t("politicalDashboard.action.pendingBody")}
+        </span>
+      </Tile>
     );
+  }
+
+  const activeRace = races[0];
+  const detail = activeRace
+    ? `${chosen.description} ${activeRace.description}`
+    : chosen.description;
+
+  return (
+    <HoverDetail id={`action-${chosen.actionId}`} detail={detail}>
+      <Tile
+        label={chosen.actionTitle}
+        className="bg-blue-400/8 shadow-[inset_0_0_0_1px_rgba(96,165,250,0.28)]"
+      >
+        {chosen.opponent ? (
+          <span
+            aria-hidden="true"
+            className="flex size-[72px] shrink-0 items-center justify-center rounded-full border-4 bg-[#1d2840] text-xl font-extrabold text-slate-50"
+            style={{ borderColor: chosen.opponent.color }}
+          >
+            {chosen.opponent.initials}
+          </span>
+        ) : (
+          <Emblem className="bg-blue-400/12 text-blue-300 shadow-[inset_0_0_0_2px_currentColor]">
+            <Icon name="flag-fill" size={28} color="currentColor" />
+          </Emblem>
+        )}
+        <span
+          className="text-xl font-bold text-slate-50"
+          data-testid={`action-${chosen.actionId}`}
+        >
+          {chosen.title}
+        </span>
+        <span className="text-sm font-medium text-blue-200">
+          {chosen.caption}
+        </span>
+        {activeRace && (
+          <span
+            data-testid={`race-${activeRace.id}`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/12 px-3 py-1 text-xs font-bold text-amber-200 shadow-[inset_0_0_0_1px_rgba(251,191,36,0.35)]"
+          >
+            <Icon
+              name={activeRace.icon ?? "person-badge-fill"}
+              size={14}
+              color="currentColor"
+            />
+            {t("politicalDashboard.race.activeBadge", {
+              title: activeRace.title,
+            })}
+          </span>
+        )}
+      </Tile>
+    </HoverDetail>
+  );
 }
 
 function RaceNoticeTile({ race }: { race: RaceView }) {
-    return (
-        <HoverDetail id={`race-${race.id}`} detail={race.description}>
-            <Tile
-                label={race.title}
-                className="bg-amber-400/6 shadow-[inset_0_0_0_1px_rgba(253,230,138,0.3)]"
-            >
-                <Emblem className="bg-amber-400/12 text-amber-300 shadow-[inset_0_0_0_2px_currentColor]">
-                    <Icon
-                        name={race.icon ?? "person-badge-fill"}
-                        size={28}
-                        color="currentColor"
-                    />
-                </Emblem>
-                <span
-                    data-testid={`race-${race.id}`}
-                    className="text-xl font-bold text-slate-50"
-                >
-                    {t("politicalDashboard.race.activeBadge", { title: race.title })}
-                </span>
-            </Tile>
-        </HoverDetail>
-    );
+  return (
+    <HoverDetail id={`race-${race.id}`} detail={race.description}>
+      <Tile
+        label={race.title}
+        className="bg-amber-400/6 shadow-[inset_0_0_0_1px_rgba(253,230,138,0.3)]"
+      >
+        <Emblem className="bg-amber-400/12 text-amber-300 shadow-[inset_0_0_0_2px_currentColor]">
+          <Icon
+            name={race.icon ?? "person-badge-fill"}
+            size={28}
+            color="currentColor"
+          />
+        </Emblem>
+        <span
+          data-testid={`race-${race.id}`}
+          className="text-xl font-bold text-slate-50"
+        >
+          {t("politicalDashboard.race.activeBadge", { title: race.title })}
+        </span>
+      </Tile>
+    </HoverDetail>
+  );
 }
 
 function MeterTile({ meter }: { meter: MeterView }) {

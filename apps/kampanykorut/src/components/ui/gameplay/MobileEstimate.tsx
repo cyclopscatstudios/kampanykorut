@@ -24,7 +24,7 @@ interface MobileEstimateProps {
   nationalPercentages?: Record<string, number>;
   isCityMap: boolean;
   visitChange?: VisitChange;
-    race?: RaceView;
+  race?: RaceView;
 }
 
 export function CollapsibleEstimate({
@@ -34,12 +34,12 @@ export function CollapsibleEstimate({
   nationalPercentages,
   isCityMap,
   visitChange,
-    race,
+  race,
 }: MobileEstimateProps) {
   const [open, setOpen] = useState(false);
   const [scope, setScope] = useState<EstimateScope>("district");
-    const activeScope: EstimateScope =
-        scope === "race" && !race ? "district" : scope;
+  const activeScope: EstimateScope =
+    scope === "race" && !race ? "district" : scope;
   const summary = getScopedEstimate({
     scope: "district",
     district,
@@ -85,19 +85,19 @@ export function CollapsibleEstimate({
       {open && (
         <>
           <ScopeSwitch
-                        scope={activeScope}
+            scope={activeScope}
             onChange={setScope}
             isCityMap={isCityMap}
-                        hasRace={Boolean(race)}
+            hasRace={Boolean(race)}
           />
           <EstimateBody
-                        scope={activeScope}
+            scope={activeScope}
             district={district}
             swingFactor={swingFactor}
             parties={parties}
             nationalPercentages={nationalPercentages}
             visitChange={visitChange}
-                        race={race}
+            race={race}
           />
         </>
       )}
@@ -112,40 +112,40 @@ export function EstimateSheetContent({
   nationalPercentages,
   isCityMap,
   visitChange,
-    race,
+  race,
   isMayoral,
   onClose,
 }: MobileEstimateProps & { isMayoral: boolean; onClose: () => void }) {
   const [scope, setScope] = useState<EstimateScope>(
     district ? "district" : "national",
   );
-    const activeScope: EstimateScope =
-        scope === "race" && !race ? "national" : scope;
+  const activeScope: EstimateScope =
+    scope === "race" && !race ? "national" : scope;
   const estimate = getScopedEstimate({
-        scope: activeScope,
+    scope: activeScope,
     district,
     swingFactor,
     parties,
     nationalPercentages,
-        race,
+    race,
   });
-    const isRace = activeScope === "race";
-    const isNational = activeScope === "national";
+  const isRace = activeScope === "race";
+  const isNational = activeScope === "national";
 
-    const title = isRace
-        ? race?.title
-        : isNational
-            ? t(isCityMap ? "estimatePanel.cityTitle" : "estimatePanel.nationalTitle")
-            : district && getDistrictTitle(district, isCityMap);
-    const subtitle = isRace
-        ? t("estimatePanel.raceSubtitle")
-        : isNational
-            ? t(
-                isCityMap
-                    ? "estimatePanel.citySubtitle"
-                    : "estimatePanel.nationalSubtitle",
-            )
-            : t("estimatePanel.districtSubtitle");
+  const title = isRace
+    ? race?.title
+    : isNational
+      ? t(isCityMap ? "estimatePanel.cityTitle" : "estimatePanel.nationalTitle")
+      : district && getDistrictTitle(district, isCityMap);
+  const subtitle = isRace
+    ? t("estimatePanel.raceSubtitle")
+    : isNational
+      ? t(
+          isCityMap
+            ? "estimatePanel.citySubtitle"
+            : "estimatePanel.nationalSubtitle",
+        )
+      : t("estimatePanel.districtSubtitle");
 
   return (
     <div className="flex flex-col gap-3.5">
@@ -169,26 +169,26 @@ export function EstimateSheetContent({
         <div className="-mt-1">
           <StatusTag
             estimate={estimate}
-                        isNational={isNational || isRace}
-                        isMayoral={isMayoral || isRace}
+            isNational={isNational || isRace}
+            isMayoral={isMayoral || isRace}
           />
         </div>
       )}
       <ScopeSwitch
-                scope={activeScope}
+        scope={activeScope}
         onChange={setScope}
         isCityMap={isCityMap}
         districtDisabled={!district}
-                hasRace={Boolean(race)}
+        hasRace={Boolean(race)}
       />
       <EstimateBody
-                scope={activeScope}
+        scope={activeScope}
         district={district}
         swingFactor={swingFactor}
         parties={parties}
         nationalPercentages={nationalPercentages}
         visitChange={visitChange}
-                race={race}
+        race={race}
       />
       {!district && (
         <p className="text-center text-xs text-slate-300">
@@ -210,7 +210,7 @@ function EstimateBody({
   parties,
   nationalPercentages,
   visitChange,
-    race,
+  race,
 }: Omit<MobileEstimateProps, "isCityMap"> & { scope: EstimateScope }) {
   const estimate = getScopedEstimate({
     scope,
@@ -218,15 +218,15 @@ function EstimateBody({
     swingFactor,
     parties,
     nationalPercentages,
-        race,
+    race,
   });
-    const isRace = scope === "race";
+  const isRace = scope === "race";
   const isNational = scope === "national";
-    const deltas = isRace
-        ? undefined
-        : isNational
-            ? visitChange?.national
-            : district && visitChange?.districts[districtKey(district)]?.deltas;
+  const deltas = isRace
+    ? undefined
+    : isNational
+      ? visitChange?.national
+      : district && visitChange?.districts[districtKey(district)]?.deltas;
 
   if (!estimate) {
     return (
@@ -244,10 +244,10 @@ function EstimateBody({
             key={row.partyId}
             row={row}
             isLeader={estimate.leader?.partyId === row.partyId}
-                        showParty={!isNational && !isRace && !!row.candidateName}
+            showParty={!isNational && !isRace && !!row.candidateName}
             delta={deltas?.[row.partyId]}
             deltaDigits={isNational ? 1 : 0}
-                        partyNameOnly={isNational || isRace}
+            partyNameOnly={isNational || isRace}
             scale={getBarScale(estimate)}
           />
         ))}
@@ -266,26 +266,26 @@ function ScopeSwitch({
   onChange,
   isCityMap,
   districtDisabled,
-    hasRace,
+  hasRace,
 }: {
   scope: EstimateScope;
   onChange: (scope: EstimateScope) => void;
   isCityMap: boolean;
   districtDisabled?: boolean;
-    hasRace?: boolean;
+  hasRace?: boolean;
 }) {
-    const scopes: readonly EstimateScope[] = hasRace
-        ? (["district", "national", "race"] as const)
-        : (["district", "national"] as const);
+  const scopes: readonly EstimateScope[] = hasRace
+    ? (["district", "national", "race"] as const)
+    : (["district", "national"] as const);
   return (
     <div
       role="tablist"
-            className={classNames(
-                "grid gap-1 rounded-lg border border-white/8 bg-slate-950/45 p-0.75",
-                hasRace ? "grid-cols-3" : "grid-cols-2",
-            )}
+      className={classNames(
+        "grid gap-1 rounded-lg border border-white/8 bg-slate-950/45 p-0.75",
+        hasRace ? "grid-cols-3" : "grid-cols-2",
+      )}
     >
-            {scopes.map((option) => {
+      {scopes.map((option) => {
         const disabled = option === "district" && districtDisabled;
         return (
           <button

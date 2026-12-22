@@ -1,8 +1,8 @@
 import { StateEngine } from "@logic/application";
 import { getSeatCountView } from "@logic/view/SeatCountView";
 import {
-    buildRaceViews,
-    forPlayerSide,
+  buildRaceViews,
+  forPlayerSide,
   getParliamentaryConfig,
   getSecededMegyekods,
   getSecondRoundCampaignView,
@@ -111,20 +111,20 @@ export function GameView({
     return merged;
   }, [secondRound?.decided, secededMegyekods, candidateListData]);
 
-    const isCityMap = isCityDistrictMap(config.electionConfig);
-    const percentages = pollsData?.percentages ?? state.results?.percentages;
-    const nationalPercentages = isCityMap
-        ? percentages?.candidateListResults
-        : percentages?.partyListResults;
-    const estimatedRace = useMemo(
-        () =>
-            buildRaceViews(
-                state,
-                forPlayerSide(config, state.playerSide),
-                nationalPercentages,
-            )[0],
-        [state, config, nationalPercentages],
-    );
+  const isCityMap = isCityDistrictMap(config.electionConfig);
+  const percentages = pollsData?.percentages ?? state.results?.percentages;
+  const nationalPercentages = isCityMap
+    ? percentages?.candidateListResults
+    : percentages?.partyListResults;
+  const estimatedRace = useMemo(
+    () =>
+      buildRaceViews(
+        state,
+        forPlayerSide(config, state.playerSide),
+        nationalPercentages,
+      )[0],
+    [state, config, nationalPercentages],
+  );
 
   // The seat count is the reveal of the election night, so unlike the generic
   // counting animation it is shown on mobile too.
@@ -221,7 +221,7 @@ export function GameView({
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
-            race={estimatedRace}
+      race={estimatedRace}
     />
   ) : (
     <MobileMapView
@@ -241,7 +241,7 @@ export function GameView({
       isReturning={isReturning}
       mapOverlay={mapOverlay}
       visitChange={visitChange}
-            race={estimatedRace}
+      race={estimatedRace}
     />
   );
 }
