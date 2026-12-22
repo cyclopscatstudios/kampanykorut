@@ -6,7 +6,7 @@ import {
   getEndResultStory,
   getMajorityType,
   getParliamentaryConfig,
-    getPrimaryRaceView,
+  getPrimaryRaceView,
   getSeatedElectionConfig,
 } from "@shared/domain";
 import type {
@@ -163,13 +163,13 @@ export function buildShareCard({
       : base.outcome === "loss"
         ? base.winnerColor
         : DEADLOCK_COLOR;
-    const sideConfig = forPlayerSide(config, state.playerSide);
-    const primaryRace = getPrimaryRaceView(state, sideConfig);
+  const sideConfig = forPlayerSide(config, state.playerSide);
+  const primaryRace = getPrimaryRaceView(state, sideConfig);
   const asset = mayoral
     ? getMayoralEndResultAsset(endResults, mayoral.outcome, playerCandidateId)
-        : (primaryRace &&
-            endResults?.raceEndings?.[primaryRace.id]?.[primaryRace.outcome]) ||
-        endResults?.[outcomeToStory[base.outcome]];
+    : (primaryRace &&
+        endResults?.raceEndings?.[primaryRace.id]?.[primaryRace.outcome]) ||
+      endResults?.[outcomeToStory[base.outcome]];
   const campaignTitle = electionConfig.title;
 
   return {
@@ -244,14 +244,14 @@ function buildParliamentary(
     )?.allSeats ?? mandates.reduce((sum, m) => sum + m.totalSeats, 0);
   const noWinner = getMajorityType(winner.totalSeats, allSeats) === null;
   const finalOutcome = buildFinalOutcome(state, sideConfig, history);
-    const primaryRace = getPrimaryRaceView(state, sideConfig);
+  const primaryRace = getPrimaryRaceView(state, sideConfig);
   const outcome = storyToOutcome(
     getEndResultStory(
       finalOutcome?.outcome,
       winner.party === playerPartyId,
       noWinner,
       config.electionConfig.allowDeadlock,
-            primaryRace?.outcome,
+      primaryRace?.outcome,
     ),
   );
   const playerSeats =

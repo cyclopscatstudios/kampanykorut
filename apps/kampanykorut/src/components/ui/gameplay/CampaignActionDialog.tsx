@@ -134,7 +134,7 @@ function OptionCard({
           : "border border-blue-50/12 bg-blue-400/6",
       )}
     >
-            <div className="relative h-[170px] w-full bg-[#1d2840] md:h-[220px]">
+      <div className="relative h-[170px] w-full bg-[#1d2840] md:h-[220px]">
         <img
           src={option.imageUri}
           alt=""

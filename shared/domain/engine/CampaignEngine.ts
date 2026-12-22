@@ -115,7 +115,7 @@ import { AGGREGATE_POLLSTER_ID, PollsterEngine } from "./PollsterEngine";
 const log = createLogger("CampaignEngine");
 
 export class CampaignEngine {
-    random: () => number;
+  random: () => number;
 
   constructor(
     private readonly initialCandidateData: CandidateListData[],
@@ -136,9 +136,9 @@ export class CampaignEngine {
       "id" | "tone" | "label" | "labels"
     >[],
     private readonly politicalConfig?: PoliticalConfig,
-        random: () => number = () => 0,
+    random: () => number = () => 0,
   ) {
-        this.random = random;
+    this.random = random;
     log.debug("CampaignEngine initialized");
   }
 
@@ -382,7 +382,7 @@ export class CampaignEngine {
         isEnded: true,
       };
     }
-        const settled = this.isFirstRoundOver(afterEvents, position)
+    const settled = this.isFirstRoundOver(afterEvents, position)
       ? this.closeFirstRound(afterEvents, position, electionConfig, answers)
       : this.settle(
           afterEvents,
@@ -393,9 +393,9 @@ export class CampaignEngine {
           electionConfig,
           campaignStrategies,
         );
-        const session = settled.isEnded
-            ? this.recordRaces(settled, answers, electionConfig)
-            : settled;
+    const session = settled.isEnded
+      ? this.recordRaces(settled, answers, electionConfig)
+      : settled;
 
     const { polls, pollsterId } = this.getPollsForPollster(
       session,
@@ -727,45 +727,45 @@ export class CampaignEngine {
     };
   }
 
-    applyActionChoice(
-        current: CampaignState,
-        answers: Pick<HistoryItem, "questionId" | "answerId">[],
-        electionConfig: ElectionConfig,
-    ): CampaignState {
-        const mode = this.getGameMode(current);
-        const afterEvents = this.eventEngine.run(
-            filterByGameMode(this.campaignEvents ?? [], mode),
-            current,
-            answers,
-            electionConfig,
-            (state, effects) =>
-                this.applyEventEffects(state, effects, electionConfig),
-            this.relations,
-            mode,
-        );
-        const refreshed = this.refreshCurrentQuestion(
-            afterEvents,
-            answers,
-            electionConfig,
-        );
-        if (afterEvents.results === current.results) {
-            return refreshed;
-        }
-        const { polls, pollsterId } = this.getPollsForPollster(
-            refreshed,
-            electionConfig,
-            current.pollingOpnions?.selectedPollsterId,
-        );
-        return {
-            ...refreshed,
-            pollingOpnions: this.getPollProjection(
-                refreshed,
-                electionConfig,
-                polls,
-                pollsterId,
-            ),
-        };
+  applyActionChoice(
+    current: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    const mode = this.getGameMode(current);
+    const afterEvents = this.eventEngine.run(
+      filterByGameMode(this.campaignEvents ?? [], mode),
+      current,
+      answers,
+      electionConfig,
+      (state, effects) =>
+        this.applyEventEffects(state, effects, electionConfig),
+      this.relations,
+      mode,
+    );
+    const refreshed = this.refreshCurrentQuestion(
+      afterEvents,
+      answers,
+      electionConfig,
+    );
+    if (afterEvents.results === current.results) {
+      return refreshed;
     }
+    const { polls, pollsterId } = this.getPollsForPollster(
+      refreshed,
+      electionConfig,
+      current.pollingOpnions?.selectedPollsterId,
+    );
+    return {
+      ...refreshed,
+      pollingOpnions: this.getPollProjection(
+        refreshed,
+        electionConfig,
+        polls,
+        pollsterId,
+      ),
+    };
+  }
 
   refreshCurrentQuestion(
     current: CampaignState,

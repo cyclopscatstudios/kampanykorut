@@ -103,14 +103,14 @@ export function PoliticalDashboardPage() {
     }
   }, [state, stored, stateEngine]);
 
-    const meters = useMemo(
-        () => (state ? buildMeterViews(state, config) : []),
-        [state, config],
-    );
-    const races = useMemo(
-        () => (state ? buildRaceViews(state, config) : []),
-        [state, config],
-    );
+  const meters = useMemo(
+    () => (state ? buildMeterViews(state, config) : []),
+    [state, config],
+  );
+  const races = useMemo(
+    () => (state ? buildRaceViews(state, config) : []),
+    [state, config],
+  );
 
   if (!state || !overview) {
     return null;
@@ -224,8 +224,8 @@ export function PoliticalDashboardPage() {
             <OverviewTab
               overview={overview}
               focus={focusOverview}
-                            meters={meters}
-                            races={races}
+              meters={meters}
+              races={races}
               onOpenFocuses={() => setTab("focuses")}
             />
           )}

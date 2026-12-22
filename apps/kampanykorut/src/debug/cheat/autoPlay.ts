@@ -21,7 +21,7 @@ import {
   getPendingAction,
   getPlanWithdrawals,
   getPlayerVoteKey,
-    getPrimaryRaceOutcome,
+  getPrimaryRaceOutcome,
   getRecommendedPlan,
   isFocusRequired,
   needsCoalitionOffer,
@@ -189,18 +189,18 @@ function play(
   const strategies = getStrategies(setup, start.state);
   const playerKey = getPlayerVoteKey(electionConfig, start.state.playerSide);
   const history = [...start.history];
-    const choose = (from: CampaignState) => {
-        const withAction = pickAction(from, sideConfig, policy);
-        const afterAction =
-            withAction !== from
-                ? engine.applyActionChoice(withAction, history, electionConfig)
-                : from;
-        return engine.refreshCurrentQuestion(
-            pickFocusBranch(afterAction, sideConfig, policy, outcome),
+  const choose = (from: CampaignState) => {
+    const withAction = pickAction(from, sideConfig, policy);
+    const afterAction =
+      withAction !== from
+        ? engine.applyActionChoice(withAction, history, electionConfig)
+        : from;
+    return engine.refreshCurrentQuestion(
+      pickFocusBranch(afterAction, sideConfig, policy, outcome),
       history,
       electionConfig,
     );
-    };
+  };
   let state = choose(start.state);
 
   for (let step = 0; step < MAX_STEPS; step++) {
@@ -314,11 +314,11 @@ function pickAction(
     return state;
   }
   const option =
-        action.options.find(
-            (o) =>
-                policy.line?.actions?.includes(o.id) ||
-                policy.line?.focuses.includes(o.id),
-        ) ?? action.options[policy.focusIndex % action.options.length];
+    action.options.find(
+      (o) =>
+        policy.line?.actions?.includes(o.id) ||
+        policy.line?.focuses.includes(o.id),
+    ) ?? action.options[policy.focusIndex % action.options.length];
   return chooseAction(state, config, action.id, option.id);
 }
 
@@ -562,7 +562,7 @@ function getStory(setup: AutoPlaySetup, state: CampaignState): EndResultStory {
     winner?.party === state.playerSide?.partyId,
     getMajorityType(winner?.totalSeats ?? 0, allSeats) === null,
     config.electionConfig.allowDeadlock,
-        getPrimaryRaceOutcome(state, config),
+    getPrimaryRaceOutcome(state, config),
   );
 }
 

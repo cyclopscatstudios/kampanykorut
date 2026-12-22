@@ -64,7 +64,7 @@ interface MobileMapViewProps {
   visitBlocked?: boolean;
   decided?: boolean;
   decidedDistricts?: Set<string>;
-    secededMegyekods?: number[];
+  secededMegyekods?: number[];
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
@@ -83,7 +83,7 @@ export function MobileMapView({
   visitBlocked,
   decided,
   decidedDistricts,
-    secededMegyekods,
+  secededMegyekods,
   isReturning,
   mapOverlay,
   visitChange,
@@ -100,14 +100,14 @@ export function MobileMapView({
         candidateListData,
         decidedDistricts,
         electionConfig.parties,
-                secededMegyekods,
+        secededMegyekods,
       ),
-        [
-            candidateListData,
-            decidedDistricts,
-            electionConfig.parties,
-            secededMegyekods,
-        ],
+    [
+      candidateListData,
+      decidedDistricts,
+      electionConfig.parties,
+      secededMegyekods,
+    ],
   );
   const [view, setViewState] = useState<MobileView>(() => {
     try {

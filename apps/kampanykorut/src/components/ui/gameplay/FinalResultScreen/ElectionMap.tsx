@@ -1,8 +1,8 @@
 import { StateEngine } from "@logic/application";
 import {
-    getDecidingRoundRows,
-    getSecededMegyekods,
-    getWinnerMapRows,
+  getDecidingRoundRows,
+  getSecededMegyekods,
+  getWinnerMapRows,
 } from "@shared/domain";
 import { CampaignConfig, District, MayoralResult } from "@shared/types";
 import { useState } from "react";
@@ -34,13 +34,13 @@ export function ElectionMap({
   const [district, setDistrict] = useState<District | null>(null);
   const rows = state?.candidateListData;
   const results = state?.results;
-    const secededMegyekods = getSecededMegyekods(state ?? undefined);
+  const secededMegyekods = getSecededMegyekods(state ?? undefined);
   const mapRows = getWinnerMapRows(rows ?? [], results);
-    const secededFills = getSecededFills(mapRows, secededMegyekods);
+  const secededFills = getSecededFills(mapRows, secededMegyekods);
   const decidingRows = getDecidingRoundRows(rows ?? [], results);
-    const isDistrictSeceded = Boolean(
-        district && secededMegyekods.includes(district.megyekod),
-    );
+  const isDistrictSeceded = Boolean(
+    district && secededMegyekods.includes(district.megyekod),
+  );
   const selectDistrict = (picked: District) => {
     const row = decidingRows.find(
       (r) => r.megyekod === picked.megyekod && r.oevk === picked.oevk,
@@ -83,7 +83,7 @@ export function ElectionMap({
       district={district}
       regionSeats={region?.seats}
       twoRound={twoRound}
-            seceded={isDistrictSeceded}
+      seceded={isDistrictSeceded}
     />
   );
 
@@ -100,7 +100,7 @@ export function ElectionMap({
           selectedDistrict={district}
           className="max-md:!h-[300px]"
           electionConfig={config.electionConfig}
-                    fills={secededFills}
+          fills={secededFills}
         />
       </div>
       {isDesktop ? (

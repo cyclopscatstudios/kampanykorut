@@ -17,7 +17,7 @@ import {
   CoalitionPartner,
   Epilogue,
   GovernmentOutcome,
-    RaceOutcome,
+  RaceOutcome,
 } from "@shared/types";
 
 type CoalitionConfig = Pick<
@@ -333,13 +333,13 @@ export function getEndResultStory(
   playerWon: boolean,
   noWinner: boolean,
   allowDeadlock = true,
-    primaryRaceOutcome?: RaceOutcome,
+  primaryRaceOutcome?: RaceOutcome,
 ): EndResultStory {
-    if (primaryRaceOutcome) {
-        return primaryRaceOutcome === "won"
-            ? "playerSideVictory"
-            : "playerSideDefeat";
-    }
+  if (primaryRaceOutcome) {
+    return primaryRaceOutcome === "won"
+      ? "playerSideVictory"
+      : "playerSideDefeat";
+  }
   const story = pickEndResultStory(outcome, playerWon, noWinner);
   return story === "deadlock" && !allowDeadlock ? "playerSideDefeat" : story;
 }

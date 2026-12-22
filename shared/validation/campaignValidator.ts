@@ -105,8 +105,8 @@ interface Context {
   raceCandidates: Map<string, Set<string>>;
   actionOptions: Map<string, Set<string>>;
   dormantParties: Set<string>;
-    earlyEndings: Set<string>;
-    hasEndResults: boolean;
+  earlyEndings: Set<string>;
+  hasEndResults: boolean;
 }
 
 const isObject = (value: unknown): value is Json =>
@@ -2204,14 +2204,14 @@ function checkPlayableSides(
         const data = read(key);
         if (data !== undefined) {
           checkImageFields(ctx, String(paths[key]), data);
-                    if (key === "endResults" && isObject(data)) {
-                        ctx.hasEndResults = true;
-                        if (isObject(data.earlyEndings)) {
-                            Object.keys(data.earlyEndings).forEach((id) =>
-                                ctx.earlyEndings.add(id),
-                            );
-                        }
-                    }
+          if (key === "endResults" && isObject(data)) {
+            ctx.hasEndResults = true;
+            if (isObject(data.earlyEndings)) {
+              Object.keys(data.earlyEndings).forEach((id) =>
+                ctx.earlyEndings.add(id),
+              );
+            }
+          }
         }
       }
     }
@@ -2342,15 +2342,15 @@ function checkEventEffects(
           `${effectPath}/endingId`,
           "endingId must be a non-empty string",
         );
-            } else if (ctx.hasEndResults && !ctx.earlyEndings.has(effect.endingId)) {
-                report(
-                    ctx,
-                    "error",
-                    "effect-invalid",
-                    file,
-                    `${effectPath}/endingId`,
-                    `unknown early ending "${effect.endingId}"`,
-                );
+      } else if (ctx.hasEndResults && !ctx.earlyEndings.has(effect.endingId)) {
+        report(
+          ctx,
+          "error",
+          "effect-invalid",
+          file,
+          `${effectPath}/endingId`,
+          `unknown early ending "${effect.endingId}"`,
+        );
       }
     } else if (isObject(effect) && effect.type === "set-county-status") {
       checkCountyStatusEffect(ctx, file, effectPath, effect);
@@ -2503,12 +2503,12 @@ function checkRaces(
       seen.add(race.id);
     }
     checkConditionField(ctx, file, race.activeWhen, refs, `${path}/activeWhen`);
-        if (
-            race.decidesOutcome !== undefined &&
-            typeof race.decidesOutcome !== "boolean"
-        ) {
-            invalid(`${path}/decidesOutcome`, "decidesOutcome must be a boolean");
-        }
+    if (
+      race.decidesOutcome !== undefined &&
+      typeof race.decidesOutcome !== "boolean"
+    ) {
+      invalid(`${path}/decidesOutcome`, "decidesOutcome must be a boolean");
+    }
     if (!Array.isArray(race.candidates) || race.candidates.length < 2) {
       invalid(`${path}/candidates`, "candidates must list at least two");
       return;
@@ -4060,8 +4060,8 @@ export function validateCampaign(
     actionOptions: new Map(),
     issueIds: new Set(),
     dormantParties: new Set(),
-        earlyEndings: new Set(),
-        hasEndResults: false,
+    earlyEndings: new Set(),
+    hasEndResults: false,
   };
 
   for (const banner of ["campaignBanner", "thinCampaignBanner"] as const) {

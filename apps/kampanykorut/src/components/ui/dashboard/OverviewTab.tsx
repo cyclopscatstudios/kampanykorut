@@ -159,7 +159,7 @@ function RaceTile({ race }: { race: RaceView }) {
                   : "font-bold text-red-300"
               }
             >
-                            {`${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend).toLocaleString(i18next.language === "en" ? "en-US" : "hu-HU")}`}
+              {`${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend).toLocaleString(i18next.language === "en" ? "en-US" : "hu-HU")}`}
             </span>{" "}
             {t("politicalDashboard.race.trend")}
           </span>

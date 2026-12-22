@@ -10,7 +10,7 @@ import { useMemo } from "react";
 const formatLocale = () => (i18next.language === "en" ? "en-US" : "hu-HU");
 
 const percent = (value: number) =>
-    `${value.toLocaleString(formatLocale(), { maximumFractionDigits: 1 })}%`;
+  `${value.toLocaleString(formatLocale(), { maximumFractionDigits: 1 })}%`;
 
 const outcomeStyle = {
   won: "bg-green-400/8 text-green-200 shadow-[inset_0_0_0_2px_#4ade80]",
@@ -57,9 +57,9 @@ export function RaceResultPage({
   config: Pick<CampaignConfig, "politicalConfig" | "electionConfig">;
 }) {
   const t = useTranslate();
-    const summary = useMemo(
-        () => buildRaceResultSummary(race, state, config),
-        [race, state, config],
+  const summary = useMemo(
+    () => buildRaceResultSummary(race, state, config),
+    [race, state, config],
   );
 
   return (
@@ -77,12 +77,12 @@ export function RaceResultPage({
           />
           <span className="text-xl font-bold text-slate-50">{race.title}</span>
         </div>
-                {summary.ranked.map((candidate) => (
+        {summary.ranked.map((candidate) => (
           <div key={candidate.id} className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                                className="flex size-12 shrink-0 items-center justify-center rounded-full border-4 bg-[#1d2840] text-sm font-extrabold text-slate-50"
+                className="flex size-12 shrink-0 items-center justify-center rounded-full border-4 bg-[#1d2840] text-sm font-extrabold text-slate-50"
                 style={{ borderColor: candidate.color }}
               >
                 {candidate.initials}
@@ -91,7 +91,7 @@ export function RaceResultPage({
                 <span className="truncate text-base font-bold text-slate-50">
                   {candidate.name}
                 </span>
-                                {summary.winnerId === candidate.id && (
+                {summary.winnerId === candidate.id && (
                   <span className="text-xs font-bold text-green-300">
                     {t("endResult.race.elected")}
                   </span>
@@ -117,7 +117,7 @@ export function RaceResultPage({
         ))}
         <span className="border-t border-slate-400/12 pt-3 text-sm text-slate-300">
           {t("endResult.race.margin", {
-                        margin: summary.margin.toLocaleString(formatLocale(), {
+            margin: summary.margin.toLocaleString(formatLocale(), {
               maximumFractionDigits: 1,
             }),
           })}
@@ -126,7 +126,7 @@ export function RaceResultPage({
           {race.description}
         </p>
       </section>
-            {summary.regions.length > 0 && (
+      {summary.regions.length > 0 && (
         <section
           aria-label={t("endResult.race.regions")}
           className="flex flex-col gap-3 rounded-xl bg-[#161e30] p-5 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.16)]"
@@ -136,14 +136,14 @@ export function RaceResultPage({
               {t("endResult.race.regions")}
             </span>
             <span className="text-sm text-slate-300">
-                            {t("endResult.race.regionsWon", {
-                                won: summary.regionsWon,
-                                total: summary.regionsCounted,
-                            })}
+              {t("endResult.race.regionsWon", {
+                won: summary.regionsWon,
+                total: summary.regionsCounted,
+              })}
             </span>
           </div>
           <div className="grid grid-cols-4 gap-1.5 md:grid-cols-6">
-                        {summary.regions.map((region) => {
+            {summary.regions.map((region) => {
               const detail = region.seceded
                 ? t("endResult.race.seceded", { region: region.name })
                 : `${region.name}: ${percent(region.playerShare ?? 0)}`;
@@ -156,7 +156,7 @@ export function RaceResultPage({
                     style={{
                       backgroundColor: region.seceded
                         ? "#475569"
-                                                : (summary.colors[region.winnerId ?? ""] ?? "#475569"),
+                        : (summary.colors[region.winnerId ?? ""] ?? "#475569"),
                     }}
                   >
                     <span className="w-full truncate text-center text-[11px] font-bold text-slate-50">

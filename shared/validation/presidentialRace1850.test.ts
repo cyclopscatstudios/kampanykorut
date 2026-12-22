@@ -82,7 +82,7 @@ describe("1850 presidential race", () => {
       const lead = margin(race!);
       if (expected === "good") expect(lead).toBeGreaterThan(2);
       if (expected === "bad") expect(lead).toBeLessThan(-2);
-            if (expected === "even") expect(Math.abs(lead)).toBeLessThan(2);
+      if (expected === "even") expect(Math.abs(lead)).toBeLessThan(2);
     },
   );
 });

@@ -115,14 +115,14 @@ function evaluateLeaf(
       const race = context.getRace?.(condition.raceId);
       const share =
         race?.playerId !== undefined ? race.shares?.[race.playerId] : undefined;
-            if (share === undefined || race?.playerId === undefined) {
+      if (share === undefined || race?.playerId === undefined) {
         return false;
       }
-            const outcome = getRaceOutcome(race.shares ?? {}, race.playerId);
+      const outcome = getRaceOutcome(race.shares ?? {}, race.playerId);
       return (
         (condition.min === undefined || share >= condition.min) &&
         (condition.max === undefined || share <= condition.max) &&
-                (condition.outcome === undefined || condition.outcome === outcome)
+        (condition.outcome === undefined || condition.outcome === outcome)
       );
     }
     case "issue-position": {

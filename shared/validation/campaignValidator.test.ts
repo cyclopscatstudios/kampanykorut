@@ -1519,14 +1519,14 @@ describe("validateCampaign", () => {
         f["events.json"] = [
           { id: "e", conditions: [{ if: { type: "turn", min: 1 }, effects }] },
         ];
-                file(f, "side/end.json").earlyEndings = {
-                    war: {
-                        title: "War",
-                        subtitle: "No election",
-                        description: "Ended early",
-                        imageUri: "/images/win.png",
-                    },
-                };
+        file(f, "side/end.json").earlyEndings = {
+          war: {
+            title: "War",
+            subtitle: "No election",
+            description: "Ended early",
+            imageUri: "/images/win.png",
+          },
+        };
       };
       expect(
         validate(
@@ -1543,11 +1543,11 @@ describe("validateCampaign", () => {
               { type: "set-county-status", megyekods: [9], status: "gone" },
               { type: "set-county-status", megyekods: [] },
               { type: "end-campaign" },
-                            { type: "end-campaign", endingId: "missing_ending" },
+              { type: "end-campaign", endingId: "missing_ending" },
             ]),
           ),
         ),
-            ).toEqual(Array(6).fill("error:effect-invalid"));
+      ).toEqual(Array(6).fill("error:effect-invalid"));
     });
 
     it("checks branches that wait for a completed focus", () => {

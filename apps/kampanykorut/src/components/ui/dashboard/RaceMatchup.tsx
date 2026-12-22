@@ -1,7 +1,7 @@
 import {
-    getRaceMatchupCandidates,
-    type RaceCandidateView,
-    type RaceView,
+  getRaceMatchupCandidates,
+  type RaceCandidateView,
+  type RaceView,
 } from "@shared/domain";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import classNames from "classnames";
