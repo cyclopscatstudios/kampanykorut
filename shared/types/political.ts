@@ -80,7 +80,7 @@ export interface Meter {
   icon?: IconName;
   min?: number;
   max?: number;
-    initialValue?: number;
+  initialValue?: number;
 }
 
 export type MeterOutcome = "hit" | "miss";

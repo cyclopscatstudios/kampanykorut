@@ -87,7 +87,7 @@ describe("Meters", () => {
     expect(meter(after)).toEqual(meter(resolved));
   });
 
-    it("shows only the meters that have started unless initialValue is set", () => {
+  it("shows only the meters that have started unless initialValue is set", () => {
     const config = { politicalConfig: { meters: [war] } } as never;
 
     expect(buildMeterViews(start, config)).toEqual([]);
@@ -109,19 +109,19 @@ describe("Meters", () => {
       },
     ]);
 
-        const withInitial: Meter = { ...war, initialValue: 30 };
-        expect(
-            buildMeterViews(start, {
-                politicalConfig: { meters: [withInitial] },
-            } as never),
-        ).toMatchObject([{ id: "war", value: 30, outcome: undefined }]);
+    const withInitial: Meter = { ...war, initialValue: 30 };
+    expect(
+      buildMeterViews(start, {
+        politicalConfig: { meters: [withInitial] },
+      } as never),
+    ).toMatchObject([{ id: "war", value: 30, outcome: undefined }]);
 
-        const shifted = applyMeterEffects(
-            start,
-            [{ type: "shift-meter", meterId: "war", delta: 15 }],
-            [withInitial],
-            rolling(50),
-        );
-        expect(meter(shifted)).toMatchObject({ value: 45, roll: 50 });
+    const shifted = applyMeterEffects(
+      start,
+      [{ type: "shift-meter", meterId: "war", delta: 15 }],
+      [withInitial],
+      rolling(50),
+    );
+    expect(meter(shifted)).toMatchObject({ value: 45, roll: 50 });
   });
 });

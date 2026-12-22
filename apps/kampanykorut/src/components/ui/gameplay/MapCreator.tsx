@@ -54,7 +54,7 @@ interface MapCreatorProps {
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
-    race?: RaceView;
+  race?: RaceView;
 }
 
 export function MapCreator({
@@ -73,7 +73,7 @@ export function MapCreator({
   isReturning,
   mapOverlay,
   visitChange,
-    race,
+  race,
 }: MapCreatorProps) {
   const swingFactor = getSwingFactorByDistrict(selectedDistrict);
   const [view, setView] = useState<MapViewMode>("map");
@@ -189,7 +189,7 @@ export function MapCreator({
             changes={changes}
             fills={decidedFills}
             visitChange={visitChange?.change}
-                        race={race}
+            race={race}
           />
         )}
       </div>

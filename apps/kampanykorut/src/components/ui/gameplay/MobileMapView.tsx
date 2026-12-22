@@ -68,7 +68,7 @@ interface MobileMapViewProps {
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
-    race?: RaceView;
+  race?: RaceView;
 }
 
 export function MobileMapView({
@@ -88,7 +88,7 @@ export function MobileMapView({
   isReturning,
   mapOverlay,
   visitChange,
-    race,
+  race,
 }: MobileMapViewProps) {
   const changes = visitChange
     ? getMapChanges(visitChange.change, visitChange.partyId)
@@ -249,7 +249,7 @@ export function MobileMapView({
             isCityMap={isCityMap}
             isMayoral={isMayoralElection(electionConfig)}
             visitChange={visitChange?.change}
-                        race={race}
+            race={race}
             onClose={() => setIsSheetOpen(false)}
           />
         ) : (
@@ -263,7 +263,7 @@ export function MobileMapView({
               onClose={() => setIsSheetOpen(false)}
               issues={getAreaIssues(electionConfig, sheetData.megyekod)}
               visitChange={visitChange?.change}
-                            race={race}
+              race={race}
             />
           )
         )}
@@ -406,7 +406,7 @@ function DistrictSheetContent({
   onClose,
   issues,
   visitChange,
-    race,
+  race,
 }: {
   isCityMap: boolean;
   district: CandidateListData;
@@ -415,7 +415,7 @@ function DistrictSheetContent({
   nationalPercentages?: Record<string, number>;
   onClose: () => void;
   visitChange?: VisitChange;
-    race?: RaceView;
+  race?: RaceView;
 }) {
   const { leadingParty, swingFactor } = getDistrictInsight(district, parties);
 
@@ -490,7 +490,7 @@ function DistrictSheetContent({
           nationalPercentages={nationalPercentages}
           isCityMap={isCityMap}
           visitChange={visitChange}
-                    race={race}
+          race={race}
         />
       </div>
     </div>
