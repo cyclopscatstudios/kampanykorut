@@ -59,8 +59,8 @@ export function Menu({ trigger, children, align = "right" }: MenuProps) {
           <div
             className={[
               "absolute top-full z-50 mt-1 min-w-[200px]",
-                            "overflow-hidden rounded-md border border-[#4462aa] text-slate-100",
-                            "bg-[#161e30] shadow-lg",
+              "overflow-hidden rounded-md border border-[#4462aa] text-slate-100",
+              "bg-[#161e30] shadow-lg",
               align === "right" ? "right-0" : "left-0",
             ].join(" ")}
           >
@@ -101,7 +101,7 @@ export function SubMenu({ label, children, align = "right" }: SubMenuProps) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-                className="flex w-full items-center justify-between px-4 py-3 hover:bg-white/8"
+        className="flex w-full items-center justify-between px-4 py-3 hover:bg-white/8"
       >
         <span>{label}</span>
         <span>›</span>
@@ -115,7 +115,7 @@ export function SubMenu({ label, children, align = "right" }: SubMenuProps) {
               : "absolute left-full top-0 pl-1"
           }
         >
-                    <div className="min-w-50 overflow-hidden rounded-md border border-[#4462aa] bg-[#161e30] text-slate-100 shadow-lg">
+          <div className="min-w-50 overflow-hidden rounded-md border border-[#4462aa] bg-[#161e30] text-slate-100 shadow-lg">
             {children}
           </div>
         </div>
@@ -152,7 +152,7 @@ export function MenuItem({
       }}
       className={[
         "block w-full px-4 py-3 text-left",
-                "hover:bg-white/8",
+        "hover:bg-white/8",
         "disabled:cursor-not-allowed disabled:opacity-50",
       ].join(" ")}
     >

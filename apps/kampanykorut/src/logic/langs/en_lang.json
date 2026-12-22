@@ -375,9 +375,9 @@
       "countDown_other": "Support fell in {{count}} districts"
     },
     "mapControls": {
-        "zoomIn": "Zoom in",
-        "reset": "Show whole map",
-        "zoomOut": "Zoom out"
+      "zoomIn": "Zoom in",
+      "reset": "Show whole map",
+      "zoomOut": "Zoom out"
     },
     "race": {
       "activeBadge": "{{title}} is underway",

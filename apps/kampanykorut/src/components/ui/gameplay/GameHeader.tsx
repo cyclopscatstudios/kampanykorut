@@ -294,7 +294,7 @@ function NarrowMenu({
         <div className="flex items-center gap-2">
           <Icon
             name="file-earmark-arrow-down-fill"
-                        color={activeDialog === "saveGame" ? "white" : "lightBlue"}
+            color={activeDialog === "saveGame" ? "white" : "lightBlue"}
           />
           {t("gameMenuBar.save")}
         </div>
@@ -303,7 +303,7 @@ function NarrowMenu({
         <div className="flex items-center gap-2">
           <Icon
             name="file-earmark-arrow-up-fill"
-                        color={activeDialog === "savedGames" ? "white" : "lightBlue"}
+            color={activeDialog === "savedGames" ? "white" : "lightBlue"}
           />
           {t("gameMenuBar.load")}
         </div>
@@ -312,7 +312,7 @@ function NarrowMenu({
         <div className="flex items-center gap-2">
           <Icon
             name="gear-fill"
-                        color={activeDialog === "settings" ? "white" : "lightBlue"}
+            color={activeDialog === "settings" ? "white" : "lightBlue"}
           />
           {t("gameMenuBar.settings")}
         </div>
@@ -321,7 +321,7 @@ function NarrowMenu({
         <div className="flex items-center gap-2">
           <Icon
             name="bug-fill"
-                        color={activeDialog === "bugReporter" ? "white" : "lightBlue"}
+            color={activeDialog === "bugReporter" ? "white" : "lightBlue"}
           />
           {t("bugReporter.title")}
         </div>
@@ -330,7 +330,7 @@ function NarrowMenu({
         <div className="flex items-center gap-2">
           <Icon
             name="x-square-fill"
-                        color={activeDialog === "exit" ? "white" : "lightBlue"}
+            color={activeDialog === "exit" ? "white" : "lightBlue"}
           />
           {t("gameMenuBar.quit")}
         </div>
@@ -393,7 +393,7 @@ function WideHeader({
                       {pollster.label}
                     </div>
                     {pollsterData?.selectedPollsterId === pollster.id && (
-                                            <Icon name="check-lg" color="lightBlue" />
+                      <Icon name="check-lg" color="lightBlue" />
                     )}
                   </div>
                 </MenuItem>
@@ -409,7 +409,7 @@ function WideHeader({
                 <div className="flex justify-between items-center px-2 gap-2">
                   {t(`gameMenuBar.mapMenu.view.${view}`)}
                   {getMapView(settings) === view && (
-                                        <Icon name="check-lg" color="lightBlue" />
+                    <Icon name="check-lg" color="lightBlue" />
                   )}
                 </div>
               </MenuItem>
