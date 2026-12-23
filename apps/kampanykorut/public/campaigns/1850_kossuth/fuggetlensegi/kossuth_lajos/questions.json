@@ -996,9 +996,18 @@
     "title": "A cenki levél",
     "question": "Széchenyi nyílt levélben kérdezi meg, ki védi meg a kisebbségben maradtak jogait, ha a képviselőház egyetlen szavazással átírhatja a törvényeket. Mit felelsz?",
     "visibleIf": {
-      "type": "action-selected",
-      "actionId": "torvenyhozas_jovoje",
-      "optionId": "egykamaras"
+      "and": [
+        {
+          "type": "action-selected",
+          "actionId": "torvenyhozas_jovoje",
+          "optionId": "egykamaras"
+        },
+        {
+          "type": "focus-status",
+          "focusId": "cassandra_torveny",
+          "status": "completed"
+        }
+      ]
     },
     "possibleAnswers": [
       {
@@ -1020,9 +1029,48 @@
     ]
   },
   {
-    "id": "ki_hozta_a_beket",
-    "title": "Ki hozta el a békét?",
-    "question": "Deák hívei azt terjesztik, hogy a válságban ő mentette meg az országot. A tudósítások a közös fellépésről szólnak. Mit felelsz?",
+    "id": "cenki_level_delvidek",
+    "title": "A cenki levél",
+    "question": "Széchenyi nyílt levélben kérdezi meg, ki védi meg a kisebbségben maradtak jogait az egykamarás országgyűlésben, és számon kéri a délvidéki eseményeket. Mit felelsz?",
+    "visibleIf": {
+      "and": [
+        {
+          "type": "action-selected",
+          "actionId": "torvenyhozas_jovoje",
+          "optionId": "egykamaras"
+        },
+        {
+          "not": {
+            "type": "focus-status",
+            "focusId": "cassandra_torveny",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Helyi önkormányzati biztosítékokat és független bíróságokat ígérek a nemzetiségeknek."
+      },
+      {
+        "id": "B",
+        "label": "Alkotmánybíróságot javaslok a felsőház helyett."
+      },
+      {
+        "id": "C",
+        "label": "Azt felelem, hogy a nép akarata a legjobb biztosíték."
+      },
+      {
+        "id": "D",
+        "label": "Személyesen utazom Nagycenkre, és ott válaszolok."
+      }
+    ]
+  },
+  {
+    "id": "a_haza_bolcse",
+    "title": "A haza bölcse",
+    "question": "Deák hívei „a haza bölcsének” nevezik vezetőjüket. A plakátokon a te neved mellett a „forradalmár” szó áll. Hogyan válaszolsz?",
     "visibleIf": {
       "type": "action-selected",
       "actionId": "torvenyhozas_jovoje",
@@ -1031,19 +1079,19 @@
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Elismerem Deák érdemeit, és hozzáteszem, hogy a kormány vezette a tárgyalásokat."
+        "label": "Vállalom: a forradalom vezetője voltam, és most a béke vezetője leszek."
       },
       {
         "id": "B",
-        "label": "Kijelentem, hogy a békét a kormány határozottsága hozta el."
+        "label": "Deák bölcsességét dicsérem, és hozzáteszem, hogy a bölcsesség mellé tett is kell."
       },
       {
         "id": "C",
-        "label": "A vitát a felsőház jogköreire terelem."
+        "label": "A kampányt a kormány eredményeire építem: béke, föld, szabadság."
       },
       {
         "id": "D",
-        "label": "A tárgyalások iratait nyilvánosságra hozom."
+        "label": "Közös vitát ajánlok Deáknak a Pesti Vigadóban."
       }
     ]
   },
@@ -1815,30 +1863,78 @@
     ]
   },
   {
-    "id": "a_haza_bolcse",
-    "title": "A haza bölcse",
-    "question": "Deák hívei „a haza bölcsének” nevezik vezetőjüket. A plakátokon a te neved mellett a „forradalmár” szó áll. Hogyan válaszolsz?",
+    "id": "ki_hozta_a_beket",
+    "title": "Ki hozta el a békét?",
+    "question": "Deák párizsi küldetése után a hívei a közös fellépésről készült tudósításokat terjesztik, és neki tulajdonítják a békét. Mit felelsz?",
     "visibleIf": {
-      "type": "action-selected",
-      "actionId": "torvenyhozas_jovoje",
-      "optionId": "ketkamaras"
+      "and": [
+        {
+          "type": "action-selected",
+          "actionId": "torvenyhozas_jovoje",
+          "optionId": "ketkamaras"
+        },
+        {
+          "type": "answer-selected",
+          "questionId": "francia_kapcsolat_deak",
+          "answerId": "A"
+        }
+      ]
     },
     "possibleAnswers": [
       {
         "id": "A",
-        "label": "Vállalom: a forradalom vezetője voltam, és most a béke vezetője leszek."
+        "label": "Elismerem Deák érdemeit, és hozzáteszem, hogy a kormány vezette a tárgyalásokat."
       },
       {
         "id": "B",
-        "label": "Deák bölcsességét dicsérem, és hozzáteszem, hogy a bölcsesség mellé tett is kell."
+        "label": "Kijelentem, hogy a békét a kormány határozottsága hozta el."
       },
       {
         "id": "C",
-        "label": "A kampányt a kormány eredményeire építem: béke, föld, szabadság."
+        "label": "A vitát a felsőház jogköreire terelem."
       },
       {
         "id": "D",
-        "label": "Közös vitát ajánlok Deáknak a Pesti Vigadóban."
+        "label": "A tárgyalások iratait nyilvánosságra hozom."
+      }
+    ]
+  },
+  {
+    "id": "felsohaz_vitaja",
+    "title": "A felsőház vétójoga",
+    "question": "A béke fennmaradt, a vita pedig a kétkamarás országgyűlés hatásköreire fordul. Deák erős vétójogot követel a felsőháznak. Mit javasolsz?",
+    "visibleIf": {
+      "and": [
+        {
+          "type": "action-selected",
+          "actionId": "torvenyhozas_jovoje",
+          "optionId": "ketkamaras"
+        },
+        {
+          "not": {
+            "type": "answer-selected",
+            "questionId": "francia_kapcsolat_deak",
+            "answerId": "A"
+          }
+        }
+      ]
+    },
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "A felsőház egyszer visszaküldheti a törvényeket, utána a képviselőház dönt."
+      },
+      {
+        "id": "B",
+        "label": "A felsőház csak tanácsadó testület legyen, vétójog nélkül."
+      },
+      {
+        "id": "C",
+        "label": "Nyilvános alkotmányjogi vitát ajánlok Deáknak a két kamara egyensúlyáról."
+      },
+      {
+        "id": "D",
+        "label": "A részletszabályokat az új országgyűlés első ülésére halasztom."
       }
     ]
   },

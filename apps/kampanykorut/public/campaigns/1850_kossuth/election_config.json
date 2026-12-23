@@ -1,11 +1,11 @@
 {
-  "title": "A független Magyarország",
+  "title": "Mit kíván a magyar nemzet?",
   "year": "1850",
   "background": "/images/1850_kossuth/hatter.webp",
   "intro": {
     "title": "A független Magyarország",
-    "subtitle": "Magyarország · 1850. január 1.",
-    "text": "1849 nyarán a honvédsereg kiűzte az országból az osztrák és az orosz csapatokat. A pozsonyi békében Bécs elismerte Magyarország függetlenségét, cserébe a magyar kormány lemondott Horvátországról, és szabadon engedte az osztrák foglyokat. Batthyány Lajos hazatérhetett a fogságból.\n\n1850 telén vagy. Kormányzóként vezeted az országot, de a rendkívüli kormányzás ideje lejárt: tavasszal az első független országgyűlést választják. A Függetlenségi Párt a győzelem pártja, Deák Ferenc Békepártja viszont a nyugalom és a törvényesség nevében indul ellened.\n\nA kampányban el kell döntened, ki kapjon szavazati jogot, hogyan bánj a nemzetiségekkel, és köztársaság legyen-e az ország vagy monarchia. Minden döntésed új szövetségeseket és új ellenfeleket hoz."
+    "subtitle": "Magyarország · 1849. november",
+    "text": "1849 tavaszán a honvédsereg sikerei után a cár a nagyhatalmak nyomására elállt a katonai beavatkozástól, Bécs pedig nem bírta tovább a kétfrontos háborút. Szeptemberben brit közvetítéssel megszületett a pozsonyi béke: Ferenc József elismerte Magyarország függetlenségét és Erdély unióját, a magyar kormány cserébe lemondott Horvátországról és Szlavóniáról, Fiume pedig nemzetközi garanciákkal szabadkikötő lett. Október 6-án Batthyány Lajos hazatért a fogságból, és novemberben a Lánchíd megnyitására Széchenyi is visszatér.\n\nKormányzó-elnökként készülsz az 1850 tavaszi első független választásra. A Függetlenségi Párt a győzelem pártja, Deák Ferenc Békepártja viszont a rendkívüli kormányzás lezárását sürgeti.\n\nA kampányban el kell döntened, ki kapjon szavazati jogot, hogyan bánj a nemzetiségekkel, és köztársaság legyen-e az ország vagy monarchia. Minden döntésed új szövetségeseket és új ellenfeleket hoz."
   },
   "election": {
     "type": "proportional"
@@ -15,7 +15,7 @@
   "thresholdPercent": 0,
   "districtMap": "1848",
   "districtBoost": true,
-  "allowDeadlock": false,
+  "allowDeadlock": true,
   "randomAnswerOrder": true,
   "parties": [
     {

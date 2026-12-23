@@ -218,7 +218,7 @@
       },
       {
         "answerId": "B",
-        "text": "Gyors rend, mély seb. A szerb falvakban senki sem fog a kormányra szavazni."
+        "text": "Az ostromállapot elvágja a tárgyalást: a szerb falvak nem adják le a névjegyzéket, és a délvidéki mandátumok elvesznek."
       },
       {
         "answerId": "C",
@@ -718,7 +718,28 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős érv, ha van mögötte törvény. Ha nincs, Széchenyi kinevet."
+        "text": "Erős érv: a Cassandra-törvényre támaszkodva hiteles a kisebbségvédelem ígérete."
+      },
+      {
+        "answerId": "B",
+        "text": "Új gondolat. A jogászok érdeklődnek, a választók nem értik."
+      },
+      {
+        "answerId": "C",
+        "text": "A tömeg éljenez, a mérsékeltek Széchenyi felé fordulnak."
+      },
+      {
+        "answerId": "D",
+        "text": "Hosszú beszélgetés a kastélyban. Széchenyi meghallgat, de nem enged."
+      }
+    ]
+  },
+  {
+    "questionId": "cenki_level_delvidek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A délvidéki események árnyékában nehéz meggyőzni a mérsékelteket, de az önkormányzati ígéret csillapítja a vitát."
       },
       {
         "answerId": "B",
@@ -752,6 +773,27 @@
       {
         "answerId": "D",
         "text": "Merész lépés. Mindenki talál bennük érvet a maga igazára."
+      }
+    ]
+  },
+  {
+    "questionId": "felsohaz_vitaja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "Világos egyensúly: a megyék és a mérsékeltek elégedettek, a radikálisok kevésbé."
+      },
+      {
+        "answerId": "B",
+        "text": "Kemény határhúzás. A te táborod tapsol, Deák a fékek kiüresítését bírálja."
+      },
+      {
+        "answerId": "C",
+        "text": "Deák elfogadja a vitát: nyugodt, alkotmányjogi hangnemben csaptok össze."
+      },
+      {
+        "answerId": "D",
+        "text": "Halogatásnak tűnik. A bizonytalanok Deák határozott javaslatát figyelik."
       }
     ]
   },

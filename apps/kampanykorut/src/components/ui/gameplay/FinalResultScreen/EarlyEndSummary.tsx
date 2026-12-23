@@ -1,4 +1,4 @@
-import { buildMeterViews } from "@shared/domain";
+import { buildMeterViews, getTotalTurns } from "@shared/domain";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import type { Asset, CampaignConfig, CampaignState } from "@shared/types";
 import { Icon } from "@shared/ui/Icon";
@@ -18,7 +18,7 @@ export function EarlyEndSummary({
   const t = useTranslate();
   const remaining = Math.max(
     0,
-    (state.decisionCount ?? 0) - (state.earlyEnd?.turn ?? state.turn),
+    getTotalTurns(state, config) - (state.earlyEnd?.turn ?? state.turn),
   );
   const meters = buildMeterViews(state, config);
 

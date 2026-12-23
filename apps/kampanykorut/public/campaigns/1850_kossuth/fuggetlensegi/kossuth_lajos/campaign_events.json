@@ -1089,9 +1089,18 @@
     "conditions": [
       {
         "if": {
-          "type": "answer-selected",
-          "questionId": "cenki_level",
-          "answerId": "D"
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level",
+              "answerId": "D"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level_delvidek",
+              "answerId": "D"
+            }
+          ]
         },
         "effects": [
           {
@@ -1104,9 +1113,18 @@
       },
       {
         "if": {
-          "type": "answer-selected",
-          "questionId": "cenki_level",
-          "answerId": "C"
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level",
+              "answerId": "C"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level_delvidek",
+              "answerId": "C"
+            }
+          ]
         },
         "effects": [
           {
@@ -1126,31 +1144,49 @@
     "conditions": [
       {
         "if": {
-          "type": "answer-selected",
-          "questionId": "ki_hozta_a_beket",
-          "answerId": "A"
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "ki_hozta_a_beket",
+              "answerId": "A"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "felsohaz_vitaja",
+              "answerId": "C"
+            }
+          ]
         },
         "effects": [
           {
             "type": "shift-relation",
             "relationId": "deak",
             "steps": 1,
-            "description": "Nyilvánosan elismerted Deák érdemeit."
+            "description": "Nyilvánosan elismerted Deák érveit és szerepét."
           }
         ]
       },
       {
         "if": {
-          "type": "answer-selected",
-          "questionId": "ki_hozta_a_beket",
-          "answerId": "B"
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "ki_hozta_a_beket",
+              "answerId": "B"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "felsohaz_vitaja",
+              "answerId": "B"
+            }
+          ]
         },
         "effects": [
           {
             "type": "shift-relation",
             "relationId": "deak",
             "steps": -1,
-            "description": "Deák szerint a kormány kisajátítja a békét."
+            "description": "Deák szerint a kormány kizárná az ellenzéket az alkotmányos ellensúlyokból."
           }
         ]
       }
@@ -2264,6 +2300,42 @@
     ]
   },
   {
+    "id": "haborus_esely_korai_nyito",
+    "label": "Háborús esély: a pozsonyi béke visszhangja",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -5
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "haborus_esely_d1",
     "label": "Háborús esély: Vilmos levele",
     "once": true,
@@ -2337,34 +2409,6 @@
         "if": {
           "type": "answer-selected",
           "questionId": "francia_kapcsolat_deak",
-          "answerId": "B"
-        },
-        "effects": [
-          {
-            "type": "shift-meter",
-            "meterId": "haborus_esely",
-            "delta": -5
-          }
-        ]
-      },
-      {
-        "if": {
-          "type": "answer-selected",
-          "questionId": "francia_kapcsolat_deak",
-          "answerId": "C"
-        },
-        "effects": [
-          {
-            "type": "shift-meter",
-            "meterId": "haborus_esely",
-            "delta": -5
-          }
-        ]
-      },
-      {
-        "if": {
-          "type": "answer-selected",
-          "questionId": "francia_kapcsolat_deak",
           "answerId": "D"
         },
         "effects": [
@@ -2383,48 +2427,6 @@
     "once": true,
     "priority": 95,
     "conditions": [
-      {
-        "if": {
-          "type": "answer-selected",
-          "questionId": "francia_kapcsolat",
-          "answerId": "A"
-        },
-        "effects": [
-          {
-            "type": "shift-meter",
-            "meterId": "haborus_esely",
-            "delta": -5
-          }
-        ]
-      },
-      {
-        "if": {
-          "type": "answer-selected",
-          "questionId": "francia_kapcsolat",
-          "answerId": "B"
-        },
-        "effects": [
-          {
-            "type": "shift-meter",
-            "meterId": "haborus_esely",
-            "delta": -5
-          }
-        ]
-      },
-      {
-        "if": {
-          "type": "answer-selected",
-          "questionId": "francia_kapcsolat",
-          "answerId": "C"
-        },
-        "effects": [
-          {
-            "type": "shift-meter",
-            "meterId": "haborus_esely",
-            "delta": -10
-          }
-        ]
-      },
       {
         "if": {
           "type": "answer-selected",
@@ -2676,59 +2678,20 @@
               "max": 6
             },
             {
+              "type": "focus-selected",
+              "focusId": "regi_torvenyek"
+            },
+            {
               "or": [
                 {
-                  "and": [
-                    {
-                      "type": "focus-selected",
-                      "focusId": "regi_torvenyek"
-                    },
-                    {
-                      "or": [
-                        {
-                          "type": "answer-selected",
-                          "questionId": "gorgei_kerese",
-                          "answerId": "A"
-                        },
-                        {
-                          "type": "answer-selected",
-                          "questionId": "gorgei_kerese",
-                          "answerId": "B"
-                        }
-                      ]
-                    }
-                  ]
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "A"
                 },
                 {
-                  "or": [
-                    {
-                      "and": [
-                        {
-                          "type": "focus-selected",
-                          "focusId": "regi_torvenyek"
-                        },
-                        {
-                          "or": [
-                            {
-                              "type": "answer-selected",
-                              "questionId": "gorgei_kerese",
-                              "answerId": "C"
-                            },
-                            {
-                              "type": "answer-selected",
-                              "questionId": "gorgei_kerese",
-                              "answerId": "D"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "focus-status",
-                      "focusId": "kiterjesztett_valasztojog",
-                      "status": "failed"
-                    }
-                  ]
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "B"
                 }
               ]
             },
@@ -2790,6 +2753,117 @@
               "fuggetlensegi": -0.5,
               "nemzetisegi": 0.5
             }
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 6,
+              "max": 6
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "regi_torvenyek"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "focus-status",
+                  "focusId": "kiterjesztett_valasztojog",
+                  "status": "failed"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "egy_nemzet_egy_nyelv"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "cassandra_torveny"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "deak_ellenvetese",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-county-status",
+            "megyekods": [8, 9],
+            "status": "seceded"
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.7,
+              "bekepart": 0.4,
+              "nemzetisegi": 0.3
+            }
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
           }
         ]
       }
@@ -2850,6 +2924,11 @@
             "type": "set-county-status",
             "megyekods": [8, 9],
             "status": "active"
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -20
           }
         ]
       }
@@ -2862,51 +2941,6 @@
     }
   },
   {
-    "id": "petofi_kivalik",
-    "label": "Petőfi pártot alapít",
-    "once": true,
-    "priority": 100,
-    "conditions": [
-      {
-        "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 12,
-              "max": 12
-            },
-            {
-              "type": "focus-status",
-              "focusId": "alkotmanyos_monarchia",
-              "status": "completed"
-            },
-            {
-              "type": "relation",
-              "relationId": "petofi",
-              "tone": ["tense", "bad"]
-            }
-          ]
-        },
-        "effects": [
-          {
-            "type": "split-party",
-            "partyId": "radikalis",
-            "from": {
-              "fuggetlensegi": 0.12
-            }
-          }
-        ]
-      }
-    ],
-    "announcement": {
-      "title": "Petőfi pártot alapít",
-      "body": "Petőfi Sándor kilép a Függetlenségi Pártból, és megalapítja a Radikális Pártot. „Nem azért űztük el a Habsburgokat, hogy új királyt keressünk.”",
-      "icon": "pen-fill",
-      "imageUri": "/images/1850_kossuth/petofi_kivalik.webp",
-      "major": true
-    }
-  },
-  {
     "id": "honved_part",
     "label": "Megalakul a Honvéd Párt",
     "once": true,
@@ -2916,33 +2950,51 @@
         "if": {
           "and": [
             {
-              "type": "turn",
-              "min": 15
+              "type": "action-selected",
+              "actionId": "elnok_hatalma",
+              "optionId": "eros_elnok"
             },
+            {
+              "type": "answer-selected",
+              "questionId": "vajdasag_gorgei",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.18,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
             {
               "type": "action-selected",
               "actionId": "elnok_hatalma",
               "optionId": "eros_elnok"
             },
             {
-              "and": [
+              "type": "focus-selected",
+              "focusId": "regi_torvenyek"
+            },
+            {
+              "or": [
                 {
-                  "type": "focus-selected",
-                  "focusId": "regi_torvenyek"
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "A"
                 },
                 {
-                  "or": [
-                    {
-                      "type": "answer-selected",
-                      "questionId": "gorgei_kerese",
-                      "answerId": "A"
-                    },
-                    {
-                      "type": "answer-selected",
-                      "questionId": "gorgei_kerese",
-                      "answerId": "B"
-                    }
-                  ]
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "B"
                 }
               ]
             }
@@ -2962,10 +3014,6 @@
       {
         "if": {
           "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
             {
               "type": "action-selected",
               "actionId": "elnok_hatalma",
@@ -3017,17 +3065,9 @@
       },
       {
         "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
-            {
-              "type": "action-selected",
-              "actionId": "elnok_hatalma",
-              "optionId": "eros_elnok"
-            }
-          ]
+          "type": "action-selected",
+          "actionId": "elnok_hatalma",
+          "optionId": "eros_elnok"
         },
         "effects": [
           {
@@ -3059,10 +3099,6 @@
         "if": {
           "and": [
             {
-              "type": "turn",
-              "min": 15
-            },
-            {
               "type": "action-selected",
               "actionId": "elnok_hatalma",
               "optionId": "korlatozott_elnok"
@@ -3087,17 +3123,9 @@
       },
       {
         "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
-            {
-              "type": "action-selected",
-              "actionId": "elnok_hatalma",
-              "optionId": "korlatozott_elnok"
-            }
-          ]
+          "type": "action-selected",
+          "actionId": "elnok_hatalma",
+          "optionId": "korlatozott_elnok"
         },
         "effects": [
           {
@@ -3120,6 +3148,535 @@
     }
   },
   {
+    "id": "gorgei_jelolt_elnokvalasztas",
+    "label": "Elnökválasztás: A tábornok jelöltsége",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honved_szavazatok_elnokvalasztas",
+    "label": "Elnökválasztás: A honvédek szavazatai",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabornok_vagy_politikus_elnokvalasztas",
+    "label": "Elnökválasztás: Tábornok vagy politikus?",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidfo_elnokvalasztas",
+    "label": "Elnökválasztás: A komáromi hídfő",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batthyany_bejelentes_elnokvalasztas",
+    "label": "Elnökválasztás: Batthyány indul",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konzervativok_dontese_elnokvalasztas",
+    "label": "Elnökválasztás: A konzervatívok döntése",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fogsag_emleke_elnokvalasztas",
+    "label": "Elnökválasztás: A fogság emléke",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_lajos_vitaja_elnokvalasztas",
+    "label": "Elnökválasztás: Két Lajos vitája",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kozeppart_egykamaras",
     "label": "Széchenyi középpártja",
     "once": true,
@@ -3127,17 +3684,9 @@
     "conditions": [
       {
         "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
-            {
-              "type": "action-selected",
-              "actionId": "torvenyhozas_jovoje",
-              "optionId": "egykamaras"
-            }
-          ]
+          "type": "action-selected",
+          "actionId": "torvenyhozas_jovoje",
+          "optionId": "egykamaras"
         },
         "effects": [
           {
@@ -3168,46 +3717,9 @@
     "conditions": [
       {
         "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
-            {
-              "type": "action-selected",
-              "actionId": "nemzet_kiralya",
-              "optionId": "kossuth_kiraly"
-            },
-            {
-              "type": "event-triggered",
-              "eventId": "petofi_kivalik"
-            }
-          ]
-        },
-        "effects": [
-          {
-            "type": "split-party",
-            "partyId": "kozeppart",
-            "from": {
-              "konzervativ": 0.6,
-              "bekepart": 0.25
-            }
-          }
-        ]
-      },
-      {
-        "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
-            {
-              "type": "action-selected",
-              "actionId": "nemzet_kiralya",
-              "optionId": "kossuth_kiraly"
-            }
-          ]
+          "type": "action-selected",
+          "actionId": "nemzet_kiralya",
+          "optionId": "kossuth_kiraly"
         },
         "effects": [
           {
@@ -3246,17 +3758,14 @@
         "if": {
           "and": [
             {
-              "type": "turn",
-              "min": 15
-            },
-            {
               "type": "action-selected",
               "actionId": "europa_uralkodohazai",
               "optionId": "habsburg_istvan"
             },
             {
-              "type": "event-triggered",
-              "eventId": "petofi_kivalik"
+              "type": "answer-selected",
+              "questionId": "vajdasag_gorgei",
+              "answerId": "A"
             }
           ]
         },
@@ -3265,46 +3774,57 @@
             "type": "split-party",
             "partyId": "honved",
             "from": {
-              "fuggetlensegi": 0.2
+              "fuggetlensegi": 0.28
             }
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.6,
+              "honved": 0.6
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Petőfi az utcán szervezkedik a Habsburg-jelölés ellen."
           }
         ]
       },
       {
         "if": {
-          "and": [
-            {
-              "type": "turn",
-              "min": 15
-            },
-            {
-              "type": "action-selected",
-              "actionId": "europa_uralkodohazai",
-              "optionId": "habsburg_istvan"
-            }
-          ]
+          "type": "action-selected",
+          "actionId": "europa_uralkodohazai",
+          "optionId": "habsburg_istvan"
         },
         "effects": [
           {
             "type": "split-party",
             "partyId": "honved",
             "from": {
-              "fuggetlensegi": 0.2
+              "fuggetlensegi": 0.24
             }
           },
           {
-            "type": "split-party",
-            "partyId": "radikalis",
-            "from": {
-              "fuggetlensegi": 0.15
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.6,
+              "honved": 0.6
             }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Petőfi az utcán szervezkedik a Habsburg-jelölés ellen."
           }
         ]
       }
     ],
     "announcement": {
       "title": "Görgei és Petőfi ellened",
-      "body": "Egy Habsburg a trónon: Görgei megalapítja a Honvéd Pártot, Petőfi az utcán szervezkedik. A Függetlenségi Párt kettészakad.",
+      "body": "Egy Habsburg a trónon: Görgei megalapítja a Honvéd Pártot, Petőfi az utcán szervezkedik. A Függetlenségi Párt korábbi szövetségesei elfordulnak tőled.",
       "icon": "exclamation-octagon-fill",
       "imageUri": "/images/1850_kossuth/istvan_jelolese.webp",
       "major": true
@@ -3314,7 +3834,7 @@
     "id": "coburg_elfogad",
     "label": "Ágost herceg igent mond",
     "once": true,
-    "priority": 100,
+    "priority": -10,
     "conditions": [
       {
         "if": {
@@ -3359,7 +3879,7 @@
     "id": "coburg_elutasit",
     "label": "Ágost herceg nemet mond",
     "once": true,
-    "priority": 100,
+    "priority": -10,
     "conditions": [
       {
         "if": {
@@ -3441,8 +3961,21 @@
           {
             "type": "uniform-swing",
             "params": {
-              "fuggetlensegi": 0.3
+              "fuggetlensegi": -0.4,
+              "bekepart": 0.4
             }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": -1,
+            "description": "Széchenyi a kiterjesztett választójog miatt Deák mellé áll."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "A radikálisok üdvözlik a kiterjesztett választójogot."
           }
         ]
       }
@@ -3479,6 +4012,44 @@
     "conditions": [
       {
         "if": {
+          "and": [
+            {
+              "type": "focus-status",
+              "focusId": "cassandra_torveny",
+              "status": "completed"
+            },
+            {
+              "type": "focus-status",
+              "focusId": "kiterjesztett_valasztojog",
+              "status": "completed"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "bekepart": 0.9,
+              "nemzetisegi": -0.3,
+              "fuggetlensegi": 0.2
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "A kiterjesztett választójog és a Cassandra-törvény együtt a nemzetiségeket is melléd állítja."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "A radikálisok biztos támogatóid maradnak a kisebbségi jogok után."
+          }
+        ]
+      },
+      {
+        "if": {
           "type": "focus-status",
           "focusId": "cassandra_torveny",
           "status": "completed"
@@ -3487,7 +4058,8 @@
           {
             "type": "uniform-swing",
             "params": {
-              "fuggetlensegi": 0.3
+              "bekepart": 0.3,
+              "fuggetlensegi": 0.1
             }
           }
         ]
@@ -3535,6 +4107,15 @@
             "params": {
               "fuggetlensegi": 0.3
             }
+          },
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 0
+          },
+          {
+            "type": "resolve-meter",
+            "meterId": "haborus_esely"
           }
         ]
       }

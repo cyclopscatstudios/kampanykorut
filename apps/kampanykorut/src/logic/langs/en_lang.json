@@ -110,7 +110,8 @@
       "statistics": "Statistics",
       "history": "History",
       "achivements": "Badges",
-      "districts": "Districts"
+      "districts": "Districts",
+      "race": "Presidential race"
     },
     "actions": {
       "replay": "Play again",
@@ -156,7 +157,8 @@
       "regionSeats": "{{count}} seats in the region",
       "round": "Round {{round}}",
       "vacant": "The seat stays vacant",
-      "withdrawn": "withdrew"
+      "withdrawn": "withdrew",
+      "seceded": "This county seceded and did not take part in the election."
     },
     "achievements": {
       "completed": "Earned",
@@ -265,6 +267,28 @@
       "title": "The election never took place",
       "remaining_one": "{{count}} turn before the end",
       "remaining_other": "{{count}} turns before the end"
+    },
+    "race": {
+      "won": "You won",
+      "lost": "You lost",
+      "elected": "Elected",
+      "wonBy": "{{name}} won",
+      "tie": "Tie",
+      "margin": "Margin: {{margin}} points",
+      "marginShort": "+{{margin}} pp",
+      "majorityLine": "50%",
+      "regions": "By region",
+      "regionsWon": "You won {{won}} of {{total}} regions",
+      "regionsTally": "{{won}}–{{lost}} regions",
+      "regionsSecededCount": "{{count}} seceded",
+      "seceded": "{{region}}: seceded, did not vote",
+      "secededBadge": "Seceded, did not vote",
+      "closestBattle": "Closest battleground",
+      "filterAll": "All",
+      "filterWon": "Won",
+      "filterLost": "Lost",
+      "clickMapHint": "Select a region on the map or in the list.",
+      "regionsHint": "Each colour marks the region's winner; deeper shades show a wider lead."
     }
   },
   "gameHeader": {
@@ -330,6 +354,44 @@
     },
     "relations": {
       "new": "New"
+    },
+    "visitChange": {
+      "title": "Effect of your visit",
+      "subtitle": "Estimated change, based on the poll average",
+      "national": "{{party}} national list",
+      "city": "{{party}} city-wide result",
+      "gained_one": "Took the lead in {{count}} district",
+      "gained_other": "Took the lead in {{count}} districts",
+      "lost_one": "Lost the lead in {{count}} district",
+      "lost_other": "Lost the lead in {{count}} districts",
+      "noneToggle": "Why is there no change?",
+      "none": "The polls show no change larger than half a percentage point.",
+      "close": "Close summary",
+      "up": "up {{value}} percentage points",
+      "down": "down {{value}} percentage points",
+      "countUp_one": "Support rose in {{count}} district",
+      "countUp_other": "Support rose in {{count}} districts",
+      "countDown_one": "Support fell in {{count}} district",
+      "countDown_other": "Support fell in {{count}} districts"
+    },
+    "mapControls": {
+      "zoomIn": "Zoom in",
+      "reset": "Show whole map",
+      "zoomOut": "Zoom out"
+    },
+    "race": {
+      "activeBadge": "{{title}} is underway",
+      "lead": "You lead",
+      "tight": "Neck and neck",
+      "behind": "Behind",
+      "versus": "vs",
+      "trend": "vs. 2 turns ago",
+      "chip": "{{title}}, estimate: {{player}} {{playerShare}}%, {{rival}} {{rivalShare}}%. Click to open the overview."
+    },
+    "action": {
+      "pendingLabel": "Final move",
+      "pendingTitle": "No decision yet",
+      "pendingBody": "Once the focus is completed, this shows where the final stretch is heading."
     }
   },
   "gameMenuBar": {
@@ -425,7 +487,8 @@
     "scope": {
       "district": "District",
       "national": "National",
-      "city": "Citywide"
+      "city": "Citywide",
+      "race": "Presidential"
     },
     "status": {
       "safe": "Safe",
@@ -439,6 +502,7 @@
     "nationalSubtitle": "party list, estimated",
     "cityTitle": "Citywide estimate",
     "citySubtitle": "candidates, estimated",
+    "raceSubtitle": "presidential candidates, estimated",
     "margin": "Margin of error",
     "help": {
       "toggle": "What do the estimate figures mean?",
@@ -515,6 +579,9 @@
   },
   "toaster": {
     "focusSelectedEyebrow": "New political direction",
+    "focusCompletedEyebrow": "Focus completed",
+    "focusFailedEyebrow": "Focus failed",
+    "dismiss": "Dismiss notification",
     "settingsUpdated": "Settings updated successfully!",
     "storageQuotaExceeded": "Your browser storage is full, so the game could not be saved. You can keep playing, but progress may be lost if you reload the page.",
     "storageWriteFailed": "The game could not be saved in this browser. You can keep playing, but progress may be lost if you reload the page."

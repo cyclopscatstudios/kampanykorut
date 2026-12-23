@@ -31,10 +31,12 @@ export function HoverDetail({
   id,
   detail,
   children,
+  className,
 }: {
   id: string;
   detail: string;
   children: ReactNode;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const detailId = `${id}-detail`;
@@ -48,7 +50,10 @@ export function HoverDetail({
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
       onClick={() => setOpen((value) => !value)}
-      className="relative rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+      className={classNames(
+        "relative rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+        className,
+      )}
     >
       {children}
       <div

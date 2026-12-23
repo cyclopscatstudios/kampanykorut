@@ -1,11 +1,11 @@
-import { getParliamentaryConfig } from "@shared/domain/results/ElectionType";
-import { isProportionalElection } from "@shared/domain/results/ProportionalSeatCalculator";
 import {
   CampaignState,
   CandidateListData,
   ElectionConfig,
   SetCountyStatusEffect,
 } from "@shared/types";
+import { getParliamentaryConfig } from "./ElectionType";
+import { isProportionalElection } from "./ProportionalSeatCalculator";
 
 export function getSecededMegyekods(
   state: Pick<CampaignState, "secededMegyekods"> | undefined,

@@ -4,6 +4,8 @@ import type {
   GameMode,
   MeterOutcome,
   MeterState,
+  RaceOutcome,
+  RaceState,
   RelationTone,
 } from "./political";
 
@@ -74,6 +76,15 @@ export type MeterCondition = {
   outcome?: MeterOutcome | "open";
 };
 
+// The player's share in a head-to-head race, as recorded after the last turn.
+export type RaceCondition = {
+  type: "race";
+  raceId: string;
+  outcome?: RaceOutcome;
+  min?: number;
+  max?: number;
+};
+
 export type ActionSelectedCondition = {
   type: "action-selected";
   actionId: string;
@@ -122,6 +133,7 @@ export type LeafCondition =
   | FocusStatusCondition
   | MeterCondition
   | ActionSelectedCondition
+  | RaceCondition
   | RelationCondition
   | CoalitionPartnerCondition
   | IssuePositionCondition
@@ -145,6 +157,7 @@ export interface ConditionContext {
   selectedFocusIds?: string[];
   focusOutcomes?: Record<string, FocusOutcome>;
   getMeter?(meterId: string): MeterState | undefined;
+  getRace?(raceId: string): RaceState | undefined;
   chosenActions?: Record<string, string>;
   getRelationTone?(relationId: string): RelationTone | undefined;
   getIssuePosition?(issueId: string, party?: string): number | undefined;

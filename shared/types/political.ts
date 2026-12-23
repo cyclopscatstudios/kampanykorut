@@ -80,6 +80,7 @@ export interface Meter {
   icon?: IconName;
   min?: number;
   max?: number;
+  initialValue?: number;
 }
 
 export type MeterOutcome = "hit" | "miss";
@@ -110,6 +111,9 @@ export interface CampaignActionOption {
   imageUri: string;
   opponent?: ActionOpponent;
   tone?: ActionTone;
+  // The first matching entry overrides the tone, so it can follow earlier
+  // choices.
+  toneWhen?: { when: Condition; tone: ActionTone }[];
 }
 
 // A one-off, final choice that pops up as soon as `afterFocus` completes.
@@ -120,15 +124,53 @@ export interface CampaignAction {
   options: CampaignActionOption[];
 }
 
+// A head-to-head vote held beside the parliamentary election, such as a
+// presidential one. Each candidate gets the listed share of every party's
+// votes, plus the points events add with `shift-race`.
+export interface RaceCandidate {
+  id: string;
+  name: string;
+  initials?: string;
+  color?: string;
+  partyId?: string;
+  player?: boolean;
+  when?: Condition;
+  support: Record<string, number>;
+}
+
+export interface Race {
+  id: string;
+  title: string;
+  description: string;
+  icon?: IconName;
+  activeWhen?: Condition;
+  decidesOutcome?: boolean;
+  candidates: RaceCandidate[];
+}
+
+export interface RaceState {
+  bonus?: Record<string, number>;
+  playerId?: string;
+  candidateIds?: string[];
+  shares?: Record<string, number>;
+  history?: { turn: number; share: number }[];
+}
+
+export type RaceOutcome = "won" | "lost";
+
 export interface PoliticalConfig {
   gameMode?: GameMode;
   gameModes?: GameMode[];
+  // Explicit turn count for branching campaigns whose later slots unlock only
+  // after mandatory focuses or actions are chosen (so turn 0 shows e.g. 0/24).
+  totalTurns?: number;
   focuses?: PoliticalFocus[];
   focusBranches?: FocusBranch[];
   relationGroups?: RelationGroup[];
   relations?: Relation[];
   meters?: Meter[];
   actions?: CampaignAction[];
+  races?: Race[];
   coalition?: CoalitionConfig;
   epilogues?: Epilogue[];
 }
@@ -199,6 +241,7 @@ export interface PoliticalDashboardState {
   focusOutcomes?: Record<string, FocusOutcome>;
   meters?: Record<string, MeterState>;
   actions?: Record<string, { optionId: string; chosenAtTurn: number }>;
+  races?: Record<string, RaceState>;
 }
 
 export type FocusStatus =

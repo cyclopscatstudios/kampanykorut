@@ -1376,7 +1376,17 @@ describe("validateCampaign", () => {
       };
       expect(
         validate((f) => {
-          withPolitical(political({}))(f);
+          withPolitical(
+            political({
+              options: [
+                {
+                  ...option("a"),
+                  toneWhen: [{ when: { type: "turn", min: 1 }, tone: "good" }],
+                },
+                option("b"),
+              ],
+            }),
+          )(f);
           withEvent({
             type: "action-selected",
             actionId: "rush",
@@ -1396,6 +1406,7 @@ describe("validateCampaign", () => {
                     ...option("a"),
                     imageUri: "/images/nope.png",
                     tone: "great",
+                    toneWhen: [{ when: { type: "nope" }, tone: "good" }],
                     opponent: { name: "", partyId: "nobody" },
                   },
                 ],
@@ -1414,8 +1425,91 @@ describe("validateCampaign", () => {
         "error:action-invalid",
         "error:asset-missing",
         "error:action-invalid",
+        "error:condition-type-unknown",
         "error:action-invalid",
         "error:action-invalid",
+      ]);
+    });
+
+    it("checks races, their shifts and conditions", () => {
+      const candidate = (id: string, extra = {}) => ({
+        id,
+        name: id,
+        partyId: "party_a",
+        support: { party_a: 1 },
+        ...extra,
+      });
+      const race = (extra = {}) => ({
+        id: "president",
+        title: "Elnökválasztás",
+        description: "d",
+        candidates: [candidate("me", { player: true }), candidate("rival")],
+        ...extra,
+      });
+      const withEvent =
+        (effects: object[], condition: object) => (f: Files) => {
+          file(f, "manifest.json").files.campaignEvents = "events.json";
+          f["events.json"] = [
+            { id: "e", conditions: [{ if: condition, effects }] },
+          ];
+        };
+      expect(
+        validate((f) => {
+          withPolitical({ gameMode: "strategic", races: [race()] })(f);
+          withEvent(
+            [
+              {
+                type: "shift-race",
+                raceId: "president",
+                candidateId: "rival",
+                delta: 4,
+              },
+            ],
+            { type: "race", raceId: "president", outcome: "won" },
+          )(f);
+        }),
+      ).toEqual([]);
+      expect(
+        codes(
+          validate((f) => {
+            withPolitical({
+              gameMode: "strategic",
+              races: [
+                race({
+                  candidates: [
+                    candidate("me"),
+                    candidate("rival", { support: { nobody: -1 } }),
+                  ],
+                }),
+              ],
+            })(f);
+            withEvent(
+              [
+                {
+                  type: "shift-race",
+                  raceId: "senate",
+                  candidateId: "me",
+                  delta: 1,
+                },
+                {
+                  type: "shift-race",
+                  raceId: "president",
+                  candidateId: "ghost",
+                  delta: "x",
+                },
+              ],
+              { type: "race", raceId: "president", outcome: "tie" },
+            )(f);
+          }),
+        ),
+      ).toEqual([
+        "error:condition-invalid",
+        "error:unknown-race",
+        "error:unknown-race",
+        "error:race-invalid",
+        "error:race-invalid",
+        "error:race-invalid",
+        "error:race-invalid",
       ]);
     });
 
@@ -1425,6 +1519,14 @@ describe("validateCampaign", () => {
         f["events.json"] = [
           { id: "e", conditions: [{ if: { type: "turn", min: 1 }, effects }] },
         ];
+        file(f, "side/end.json").earlyEndings = {
+          war: {
+            title: "War",
+            subtitle: "No election",
+            description: "Ended early",
+            imageUri: "/images/win.png",
+          },
+        };
       };
       expect(
         validate(
@@ -1441,10 +1543,11 @@ describe("validateCampaign", () => {
               { type: "set-county-status", megyekods: [9], status: "gone" },
               { type: "set-county-status", megyekods: [] },
               { type: "end-campaign" },
+              { type: "end-campaign", endingId: "missing_ending" },
             ]),
           ),
         ),
-      ).toEqual(Array(5).fill("error:effect-invalid"));
+      ).toEqual(Array(6).fill("error:effect-invalid"));
     });
 
     it("checks branches that wait for a completed focus", () => {

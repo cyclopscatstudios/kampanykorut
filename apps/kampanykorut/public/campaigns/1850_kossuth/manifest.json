@@ -6,15 +6,15 @@
   },
   "listing": {
     "id": "1850_kossuth",
-    "label": "1850: A független Magyarország",
-    "seoTitle": "1850 alternatív történelem választási játék: A független Magyarország | Kampánykörút",
+    "label": "1850: Mit kíván a magyar nemzet?",
+    "seoTitle": "1850 alternatív történelem választási játék: Mit kíván a magyar nemzet? | Kampánykörút",
     "seoDescription": "Mi lett volna, ha 1849 győz? Stratégiai választási szimulátor Kossuth Lajos kampányával: választójog, nemzetiségek, köztársaság vagy monarchia.",
     "description": "Alternatív történelem: a szabadságharc győzött, a pozsonyi békében Bécs elismerte Magyarország függetlenségét. 1850 tavaszán az első független országgyűlést választják. Kossuth Lajos kormányzóként vezeti a Függetlenségi Párt kampányát, és el kell döntenie, köztársaság vagy monarchia legyen az ország.",
     "year": 1850,
     "tags": ["alternate-history"],
     "campaignBanner": "default-banner.webp",
     "thinCampaignBanner": "default-banner-thin.webp",
-    "status": "draft",
+    "status": "published",
     "addedAt": "2026-12-21",
     "defaultGameMode": "strategic"
   },
