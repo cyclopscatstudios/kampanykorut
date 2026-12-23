@@ -436,7 +436,7 @@
       "id": "arculat",
       "title": "Milyen párt legyen az MDF?",
       "focuses": ["nyugodt_ero", "nemzeti_megujulas"],
-      "availableFromTurn": 0,
+      "availableFromTurn": 1,
       "requiredBeforeTurn": 1
     },
     {

@@ -26,6 +26,9 @@ export interface FocusBranch {
   title?: string;
   focuses: string[];
   requires?: string;
+  // Opens only once the `requires` focus has completed; a failed one keeps
+  // the branch closed for good.
+  requiresCompleted?: boolean;
   availableFromTurn?: number;
   requiredBeforeTurn?: number;
 }
@@ -66,13 +69,108 @@ export interface Relation extends RelationStanding {
   pact?: { against: string; when?: Condition };
 }
 
+export type FocusOutcome = "completed" | "failed";
+
+// A visible 0–100 gauge, such as the chance of war. Event effects move it, and
+// `resolve-meter` draws against it once with the roll stored when it started.
+export interface Meter {
+  id: string;
+  title: string;
+  description: string;
+  icon?: IconName;
+  min?: number;
+  max?: number;
+  initialValue?: number;
+}
+
+export type MeterOutcome = "hit" | "miss";
+
+export interface MeterState {
+  value: number;
+  roll: number;
+  changedAtTurn: number;
+  outcome?: MeterOutcome;
+}
+
+export type ActionTone = "good" | "even" | "bad";
+
+export const ACTION_TONES: readonly ActionTone[] = ["good", "even", "bad"];
+
+export interface ActionOpponent {
+  name: string;
+  partyId?: string;
+  initials?: string;
+  color?: string;
+}
+
+export interface CampaignActionOption {
+  id: string;
+  title: string;
+  caption: string;
+  description: string;
+  imageUri: string;
+  opponent?: ActionOpponent;
+  tone?: ActionTone;
+  // The first matching entry overrides the tone, so it can follow earlier
+  // choices.
+  toneWhen?: { when: Condition; tone: ActionTone }[];
+}
+
+// A one-off, final choice that pops up as soon as `afterFocus` completes.
+export interface CampaignAction {
+  id: string;
+  title: string;
+  afterFocus: string;
+  options: CampaignActionOption[];
+}
+
+// A head-to-head vote held beside the parliamentary election, such as a
+// presidential one. Each candidate gets the listed share of every party's
+// votes, plus the points events add with `shift-race`.
+export interface RaceCandidate {
+  id: string;
+  name: string;
+  initials?: string;
+  color?: string;
+  partyId?: string;
+  player?: boolean;
+  when?: Condition;
+  support: Record<string, number>;
+}
+
+export interface Race {
+  id: string;
+  title: string;
+  description: string;
+  icon?: IconName;
+  activeWhen?: Condition;
+  decidesOutcome?: boolean;
+  candidates: RaceCandidate[];
+}
+
+export interface RaceState {
+  bonus?: Record<string, number>;
+  playerId?: string;
+  candidateIds?: string[];
+  shares?: Record<string, number>;
+  history?: { turn: number; share: number }[];
+}
+
+export type RaceOutcome = "won" | "lost";
+
 export interface PoliticalConfig {
   gameMode?: GameMode;
   gameModes?: GameMode[];
+  // Explicit turn count for branching campaigns whose later slots unlock only
+  // after mandatory focuses or actions are chosen (so turn 0 shows e.g. 0/24).
+  totalTurns?: number;
   focuses?: PoliticalFocus[];
   focusBranches?: FocusBranch[];
   relationGroups?: RelationGroup[];
   relations?: Relation[];
+  meters?: Meter[];
+  actions?: CampaignAction[];
+  races?: Race[];
   coalition?: CoalitionConfig;
   epilogues?: Epilogue[];
 }
@@ -140,6 +238,10 @@ export interface PoliticalDashboardState {
   >;
   seenRelationIds?: string[];
   seenFocusStatus?: string;
+  focusOutcomes?: Record<string, FocusOutcome>;
+  meters?: Record<string, MeterState>;
+  actions?: Record<string, { optionId: string; chosenAtTurn: number }>;
+  races?: Record<string, RaceState>;
 }
 
 export type FocusStatus =

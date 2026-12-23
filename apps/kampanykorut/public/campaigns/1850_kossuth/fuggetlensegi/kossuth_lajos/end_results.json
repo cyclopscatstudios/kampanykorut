@@ -1,0 +1,112 @@
+{
+  "playerSideVictory": {
+    "title": "Kossuth győzelme",
+    "subtitle": "A Függetlenségi Párt vezeti az első független országgyűlést",
+    "description": "A Függetlenségi Párt nyerte az első független országgyűlési választást. A győzelem pártja a béke idején is többséget kapott, és Kossuth Lajos vezetheti az országot az új alkotmány útján.",
+    "imageUri": "/images/1850_kossuth/kossuth_gyozelem.webp"
+  },
+  "playerSideDefeat": {
+    "title": "Ellenzékben a győztesek",
+    "subtitle": "Az ellenzék alakít kormányt",
+    "description": "A Függetlenségi Párt elvesztette az első független országgyűlési választást. A szabadságharc vezetője átadja a hatalmat, és ellenzékből figyeli, mit kezd az új kormány a győzelemmel.",
+    "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+  },
+  "playerSideDefeatBy": {
+    "bekepart": {
+      "title": "Ellenzékben a győztesek",
+      "subtitle": "Deák Ferenc alakít kormányt",
+      "description": "A Függetlenségi Párt elvesztette az első független országgyűlési választást. A szabadságharc vezetője átadja a hatalmat, és ellenzékből figyeli, mit kezd a béke kormánya a győzelemmel.",
+      "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+    },
+    "playerSideDefeat": {
+      "title": "Ellenzékben a győztesek",
+      "subtitle": "Az ellenzék alakít kormányt",
+      "description": "A Függetlenségi Párt elvesztette az első független országgyűlési választást. A szabadságharc vezetője átadja a hatalmat, és ellenzékből figyeli, mit kezd az új kormány a győzelemmel.",
+      "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+    },
+    "playerSideDefeatBy": {
+      "bekepart": {
+        "title": "Ellenzékben a győztesek",
+        "subtitle": "Deák Ferenc alakít kormányt",
+        "description": "A Függetlenségi Párt elvesztette az első független országgyűlési választást. A szabadságharc vezetője átadja a hatalmat, és ellenzékből figyeli, mit kezd a béke kormánya a győzelemmel.",
+        "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+      },
+      "kozeppart": {
+        "title": "Ellenzékben a győztesek",
+        "subtitle": "Széchenyi István alakít kormányt",
+        "description": "A Nemzeti Középpárt szerezte meg a legtöbb mandátumot. Széchenyi mérsékelt reformtábora átveszi a kormányzást, a Függetlenségi Párt ellenzékbe vonul.",
+        "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+      },
+      "honved": {
+        "title": "Ellenzékben a győztesek",
+        "subtitle": "Görgei Artúr tábora győzött",
+        "description": "A Honvéd Párt előretört a választáson. A szabadságharc hadvezére a parlamentben is legyőzte a kormányzót.",
+        "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+      },
+      "alkotmanyos": {
+        "title": "Ellenzékben a győztesek",
+        "subtitle": "Batthyány Lajos tábora győzött",
+        "description": "Az Alkotmányos Párt került az élre. Az első felelős miniszterelnök szövetsége vette át a kezdeményezést az új országgyűlésben.",
+        "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+      }
+    },
+    "deadlock": {
+      "title": "Elmaradt a többség",
+      "subtitle": "Nincs kormányképes többség",
+      "description": "Egyik párt sem szerzett többséget, és nem jött létre koalíció sem. Az új országgyűlés első heteit a pártok alkudozása tölti ki, Kossuth rendkívüli hatalma pedig ideiglenesen tovább él.",
+      "imageUri": "/images/1850_kossuth/kossuth_patthelyzet.webp"
+    },
+    "raceEndings": {
+      "elnokvalasztas": {
+        "won": {
+          "title": "Kossuth Lajos a köztársaság elnöke",
+          "subtitle": "Megnyerted a közvetlen elnökválasztást",
+          "description": "A választók közvetlenül téged bíztak meg a független Magyar Köztársaság elnöki tisztségével. A szabadságharc kormányzója a béke idején is az ország első embere marad.",
+          "imageUri": "/images/1850_kossuth/kossuth_gyozelem.webp"
+        },
+        "lost": {
+          "title": "Vereség az elnökválasztáson",
+          "subtitle": "Kihívód lett a köztársaság elnöke",
+          "description": "A közvetlen elnökválasztáson alulmaradtál. A köztársaság első elnöki székét az ellenfeled foglalja el, neked az országgyűlésben kell megkeresned a helyed.",
+          "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+        }
+      }
+    },
+    "alkotmanyos": {
+      "title": "Ellenzékben a győztesek",
+      "subtitle": "Batthyány Lajos tábora győzött",
+      "description": "Az Alkotmányos Párt került az élre. Az első felelős miniszterelnök szövetsége vette át a kezdeményezést az új országgyűlésben.",
+      "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+    }
+  },
+  "deadlock": {
+    "title": "Elmaradt a többség",
+    "subtitle": "Nincs kormányképes többség",
+    "description": "Egyik párt sem szerzett többséget, és nem jött létre koalíció sem. Az új országgyűlés első heteit a pártok alkudozása tölti ki, Kossuth rendkívüli hatalma pedig ideiglenesen tovább él.",
+    "imageUri": "/images/1850_kossuth/kossuth_patthelyzet.webp"
+  },
+  "raceEndings": {
+    "elnokvalasztas": {
+      "won": {
+        "title": "Kossuth Lajos a köztársaság elnöke",
+        "subtitle": "Megnyerted a közvetlen elnökválasztást",
+        "description": "A választók közvetlenül téged bíztak meg a független Magyar Köztársaság elnöki tisztségével. A szabadságharc kormányzója a béke idején is az ország első embere marad.",
+        "imageUri": "/images/1850_kossuth/kossuth_gyozelem.webp"
+      },
+      "lost": {
+        "title": "Vereség az elnökválasztáson",
+        "subtitle": "Kihívód lett a köztársaság elnöke",
+        "description": "A közvetlen elnökválasztáson alulmaradtál. A köztársaság első elnöki székét az ellenfeled foglalja el, neked az országgyűlésben kell megkeresned a helyed.",
+        "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
+      }
+    }
+  },
+  "earlyEndings": {
+    "masodik_szabadsagharc": {
+      "title": "A második szabadságharc",
+      "subtitle": "A választás elmarad",
+      "description": "Hajnalban a császári csapatok több ponton átlépték a magyar határt. Az országgyűlés határozatlan időre elhalasztotta a választásokat. Pesten tegnap még a jelöltek nevét kiáltották a kortesek, ma ugyanazokon az utcákon újra honvédeket toboroznak.",
+      "imageUri": "/images/1850_kossuth/masodik_szabadsagharc.webp"
+    }
+  }
+}

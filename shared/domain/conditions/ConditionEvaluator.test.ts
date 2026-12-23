@@ -377,3 +377,110 @@ describe("evaluateCondition", () => {
     expect(new Set(results).size).toBe(1);
   });
 });
+
+describe("action-selected condition", () => {
+  const ctx = context({ chosenActions: { rush: "limited" } });
+
+  it("checks the chosen option, or only that a choice was made", () => {
+    expect(
+      evaluateCondition(
+        { type: "action-selected", actionId: "rush", optionId: "limited" },
+        ctx,
+      ),
+    ).toBe(true);
+    expect(
+      evaluateCondition(
+        { type: "action-selected", actionId: "rush", optionId: "strong" },
+        ctx,
+      ),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "action-selected", actionId: "rush" }, ctx),
+    ).toBe(true);
+    expect(
+      evaluateCondition({ type: "action-selected", actionId: "crown" }, ctx),
+    ).toBe(false);
+  });
+});
+
+describe("focus-status and meter conditions", () => {
+  const ctx = context({
+    focusOutcomes: { republic: "completed", unicameral: "failed" },
+    getMeter: (id) =>
+      id === "war"
+        ? { value: 70, roll: 69, changedAtTurn: 9, outcome: "hit" }
+        : undefined,
+  });
+
+  it("reads the recorded outcome of a focus", () => {
+    expect(
+      evaluateCondition(
+        { type: "focus-status", focusId: "republic", status: "completed" },
+        ctx,
+      ),
+    ).toBe(true);
+    expect(
+      evaluateCondition(
+        { type: "focus-status", focusId: "unicameral", status: "completed" },
+        ctx,
+      ),
+    ).toBe(false);
+    expect(
+      evaluateCondition(
+        { type: "focus-status", focusId: "monarchy", status: "failed" },
+        ctx,
+      ),
+    ).toBe(false);
+  });
+
+  it("compares a meter's value and outcome", () => {
+    expect(
+      evaluateCondition(
+        { type: "meter", meterId: "war", min: 50, max: 70, outcome: "hit" },
+        ctx,
+      ),
+    ).toBe(true);
+    expect(
+      evaluateCondition(
+        { type: "meter", meterId: "war", outcome: "open" },
+        ctx,
+      ),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "meter", meterId: "peace", max: 100 }, ctx),
+    ).toBe(false);
+  });
+});
+
+describe("race condition", () => {
+  const ctx = context({
+    getRace: (id) =>
+      id === "president"
+        ? {
+            playerId: "kossuth",
+            shares: { kossuth: 48.5, gorgei: 42, batthyany: 9.5 },
+          }
+        : undefined,
+  });
+
+  it("reads the player's share and outcome", () => {
+    expect(
+      evaluateCondition(
+        { type: "race", raceId: "president", outcome: "won", min: 45 },
+        ctx,
+      ),
+    ).toBe(true);
+    expect(
+      evaluateCondition(
+        { type: "race", raceId: "president", outcome: "lost" },
+        ctx,
+      ),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "race", raceId: "president", max: 48 }, ctx),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "race", raceId: "senate", min: 0 }, ctx),
+    ).toBe(false);
+  });
+});

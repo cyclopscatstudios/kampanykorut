@@ -52,8 +52,8 @@ The events we send may cover, for example:
 
 - Which campaign and playable side you chose.
 - Whether the campaign started and loaded correctly.
-- How many turns you played and whether you finished the game.
-- The outcome of the game: win, loss or deadlock.
+- How many turns you played, which major campaign action you chose, and whether you finished the game.
+- The outcome of the game: win, loss, deadlock or early ending.
 - How long loading took.
 - Whether saving failed.
 - Which version of the game you used.

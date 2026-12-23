@@ -52,8 +52,8 @@ Az általunk küldött események például a következőkről szólhatnak:
 
 - Melyik kampányt és játszható oldalt választottad.
 - Elindult-e és megfelelően betöltődött-e a kampány.
-- Hányadik körig jutottál, illetve befejezted-e a játékot.
-- Mi lett a játék végeredménye: győzelem, vereség vagy patthelyzet.
+- Hányadik körig jutottál, milyen kampányirány-akciót választottál, illetve befejezted-e a játékot.
+- Mi lett a játék végeredménye: győzelem, vereség, patthelyzet vagy korai lezárás.
 - Mennyi ideig tartott a betöltés.
 - Előfordult-e mentési hiba.
 - Melyik játékverziót használtad.

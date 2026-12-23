@@ -1,4 +1,4 @@
-import { isMayoralElection } from "@shared/domain";
+import { isMayoralElection, type RaceView } from "@shared/domain";
 import { AreaIssueView, getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
@@ -64,9 +64,11 @@ interface MobileMapViewProps {
   visitBlocked?: boolean;
   decided?: boolean;
   decidedDistricts?: Set<string>;
+  secededMegyekods?: number[];
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
+  race?: RaceView;
 }
 
 export function MobileMapView({
@@ -82,9 +84,11 @@ export function MobileMapView({
   visitBlocked,
   decided,
   decidedDistricts,
+  secededMegyekods,
   isReturning,
   mapOverlay,
   visitChange,
+  race,
 }: MobileMapViewProps) {
   const changes = visitChange
     ? getMapChanges(visitChange.change, visitChange.partyId)
@@ -98,8 +102,14 @@ export function MobileMapView({
         candidateListData,
         decidedDistricts,
         electionConfig.parties,
+        secededMegyekods,
       ),
-    [candidateListData, decidedDistricts, electionConfig.parties],
+    [
+      candidateListData,
+      decidedDistricts,
+      electionConfig.parties,
+      secededMegyekods,
+    ],
   );
   const [view, setViewState] = useState<MobileView>(() => {
     try {
@@ -239,6 +249,7 @@ export function MobileMapView({
             isCityMap={isCityMap}
             isMayoral={isMayoralElection(electionConfig)}
             visitChange={visitChange?.change}
+            race={race}
             onClose={() => setIsSheetOpen(false)}
           />
         ) : (
@@ -252,6 +263,7 @@ export function MobileMapView({
               onClose={() => setIsSheetOpen(false)}
               issues={getAreaIssues(electionConfig, sheetData.megyekod)}
               visitChange={visitChange?.change}
+              race={race}
             />
           )
         )}
@@ -394,6 +406,7 @@ function DistrictSheetContent({
   onClose,
   issues,
   visitChange,
+  race,
 }: {
   isCityMap: boolean;
   district: CandidateListData;
@@ -402,6 +415,7 @@ function DistrictSheetContent({
   nationalPercentages?: Record<string, number>;
   onClose: () => void;
   visitChange?: VisitChange;
+  race?: RaceView;
 }) {
   const { leadingParty, swingFactor } = getDistrictInsight(district, parties);
 
@@ -476,6 +490,7 @@ function DistrictSheetContent({
           nationalPercentages={nationalPercentages}
           isCityMap={isCityMap}
           visitChange={visitChange}
+          race={race}
         />
       </div>
     </div>

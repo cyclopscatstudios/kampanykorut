@@ -1,3 +1,4 @@
+import { getRaceOutcome } from "@shared/domain/political/Races";
 import {
   CandidateRankCondition,
   Condition,
@@ -89,6 +90,41 @@ function evaluateLeaf(
       return context.triggeredEventIds.includes(condition.eventId);
     case "focus-selected":
       return context.selectedFocusIds?.includes(condition.focusId) ?? false;
+    case "focus-status":
+      return context.focusOutcomes?.[condition.focusId] === condition.status;
+    case "action-selected": {
+      const chosen = context.chosenActions?.[condition.actionId];
+      return (
+        chosen !== undefined &&
+        (condition.optionId === undefined || chosen === condition.optionId)
+      );
+    }
+    case "meter": {
+      const meter = context.getMeter?.(condition.meterId);
+      if (!meter) {
+        return false;
+      }
+      return (
+        (condition.min === undefined || meter.value >= condition.min) &&
+        (condition.max === undefined || meter.value <= condition.max) &&
+        (condition.outcome === undefined ||
+          (meter.outcome ?? "open") === condition.outcome)
+      );
+    }
+    case "race": {
+      const race = context.getRace?.(condition.raceId);
+      const share =
+        race?.playerId !== undefined ? race.shares?.[race.playerId] : undefined;
+      if (share === undefined || race?.playerId === undefined) {
+        return false;
+      }
+      const outcome = getRaceOutcome(race.shares ?? {}, race.playerId);
+      return (
+        (condition.min === undefined || share >= condition.min) &&
+        (condition.max === undefined || share <= condition.max) &&
+        (condition.outcome === undefined || condition.outcome === outcome)
+      );
+    }
     case "issue-position": {
       const position = context.getIssuePosition?.(
         condition.issueId,

@@ -9,6 +9,7 @@ import {
 import { getParliamentaryConfig } from "@shared/domain/results/ElectionType";
 import { getMajorityThresholds } from "@shared/domain/results/Majority";
 import { isProportionalElection } from "@shared/domain/results/ProportionalSeatCalculator";
+import { getSeatedElectionConfig } from "@shared/domain/results/Secession";
 import { isTwoRoundMixedElection } from "@shared/domain/results/TwoRoundMixedCalculator";
 import {
   CampaignConfig,
@@ -16,6 +17,7 @@ import {
   CoalitionPartner,
   Epilogue,
   GovernmentOutcome,
+  RaceOutcome,
 } from "@shared/types";
 
 type CoalitionConfig = Pick<
@@ -78,7 +80,9 @@ export function getMaxStrongCoalitionPartners(
 }
 
 function getSeatSetup(state: CampaignState, config: CoalitionConfig) {
-  const parliamentary = getParliamentaryConfig(config.electionConfig);
+  const parliamentary = getParliamentaryConfig(
+    getSeatedElectionConfig(config.electionConfig, state),
+  );
   const twoRound = isTwoRoundMixedElection(parliamentary);
   if (
     !(
@@ -186,7 +190,7 @@ export function needsCoalitionOffer(
   state: CampaignState,
   config: CoalitionConfig,
 ): boolean {
-  if (!state.isEnded || state.coalition) {
+  if (!state.isEnded || state.coalition || state.earlyEnd) {
     return false;
   }
   const view = buildCoalitionView(state, config);
@@ -329,7 +333,13 @@ export function getEndResultStory(
   playerWon: boolean,
   noWinner: boolean,
   allowDeadlock = true,
+  primaryRaceOutcome?: RaceOutcome,
 ): EndResultStory {
+  if (primaryRaceOutcome) {
+    return primaryRaceOutcome === "won"
+      ? "playerSideVictory"
+      : "playerSideDefeat";
+  }
   const story = pickEndResultStory(outcome, playerWon, noWinner);
   return story === "deadlock" && !allowDeadlock ? "playerSideDefeat" : story;
 }

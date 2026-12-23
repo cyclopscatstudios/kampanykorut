@@ -9,8 +9,10 @@ import {
   pickQuestionVariants,
 } from "@shared/domain/conditions/QuestionEligibility";
 import { resolveIssueStance } from "@shared/domain/political/Issues";
+import { applyMeterEffects } from "@shared/domain/political/Meters";
 import { getFailedFocusEffects } from "@shared/domain/political/PoliticalFocus";
 import { setRelations } from "@shared/domain/political/PoliticalRelations";
+import { applyRaceEffects, recordRaces } from "@shared/domain/political/Races";
 import {
   getParliamentaryConfig,
   isMayoralElection,
@@ -29,6 +31,12 @@ import {
   splitPartyListData,
   splitPartyListVotes,
 } from "@shared/domain/results/ResultTransformer/PartySplit";
+import {
+  applySecession,
+  getSecededMegyekods,
+  setCountyStatus,
+  withoutSecededRows,
+} from "@shared/domain/results/Secession";
 import {
   collectSecondRoundWithdrawals,
   getAffinity,
@@ -64,6 +72,7 @@ import {
   GameSettings,
   HistoryItem,
   IssueStanceParams,
+  MeterEffect,
   PartyListData,
   PartyListVotes,
   PoliticalConfig,
@@ -74,6 +83,7 @@ import {
   Relation,
   RelationEffect,
   SecondRoundDeal,
+  ShiftRaceEffect,
   SplitPartyEffect,
   Strategy,
   StrategyReward,
@@ -105,6 +115,8 @@ import { AGGREGATE_POLLSTER_ID, PollsterEngine } from "./PollsterEngine";
 const log = createLogger("CampaignEngine");
 
 export class CampaignEngine {
+  random: () => number;
+
   constructor(
     private readonly initialCandidateData: CandidateListData[],
     private readonly questions: RawQuestion[],
@@ -124,7 +136,9 @@ export class CampaignEngine {
       "id" | "tone" | "label" | "labels"
     >[],
     private readonly politicalConfig?: PoliticalConfig,
+    random: () => number = () => 0,
   ) {
+    this.random = random;
     log.debug("CampaignEngine initialized");
   }
 
@@ -314,6 +328,7 @@ export class CampaignEngine {
       partyListVotes,
       getInactiveCandidateIds(state),
       state.twoRound,
+      getSecededMegyekods(state),
     );
 
     const answered = {
@@ -335,7 +350,7 @@ export class CampaignEngine {
       { questionId: decision.questionId, answerId: decision.answerId },
     ];
 
-    const afterEvents = this.eventEngine.run(
+    const afterEventsRun = this.eventEngine.run(
       filterByGameMode(this.campaignEvents ?? [], mode),
       answered,
       answers,
@@ -345,6 +360,11 @@ export class CampaignEngine {
       this.relations,
       mode,
     );
+    const afterEvents = this.recordRaces(
+      afterEventsRun,
+      answers,
+      electionConfig,
+    );
 
     const position = this.getQuestionPosition(
       afterEvents,
@@ -352,7 +372,17 @@ export class CampaignEngine {
       electionConfig,
       this.getQuestionCursor(state) + 1,
     );
-    const session = this.isFirstRoundOver(afterEvents, position)
+    if (afterEvents.earlyEnd) {
+      return {
+        ...afterEvents,
+        currentQuestion: undefined,
+        answerEffects: undefined,
+        questionCursor: position.questionCursor,
+        decisionCount: position.decisionCount,
+        isEnded: true,
+      };
+    }
+    const settled = this.isFirstRoundOver(afterEvents, position)
       ? this.closeFirstRound(afterEvents, position, electionConfig, answers)
       : this.settle(
           afterEvents,
@@ -363,6 +393,9 @@ export class CampaignEngine {
           electionConfig,
           campaignStrategies,
         );
+    const session = settled.isEnded
+      ? this.recordRaces(settled, answers, electionConfig)
+      : settled;
 
     const { polls, pollsterId } = this.getPollsForPollster(
       session,
@@ -416,6 +449,7 @@ export class CampaignEngine {
       state.partyListVotes,
       getInactiveCandidateIds(state),
       this.planSecondRound(state, playerWithdrawals, electionConfig),
+      getSecededMegyekods(state),
     ).results?.twoRound;
   }
 
@@ -531,6 +565,7 @@ export class CampaignEngine {
         state.partyListVotes,
         getInactiveCandidateIds(state),
         nextTwoRound,
+        getSecededMegyekods(state),
       ),
     };
     const position = this.getQuestionPosition(
@@ -597,6 +632,7 @@ export class CampaignEngine {
       state.partyListVotes,
       getInactiveCandidateIds(state),
       firstRound,
+      getSecededMegyekods(state),
     );
     const deals = this.getPactDeals(
       { ...state, ...calculated },
@@ -686,15 +722,59 @@ export class CampaignEngine {
         strategyResult.partyListVotes,
         getInactiveCandidateIds(current),
         current.twoRound,
+        getSecededMegyekods(current),
+      ),
+    };
+  }
+
+  applyActionChoice(
+    current: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    const mode = this.getGameMode(current);
+    const afterEvents = this.eventEngine.run(
+      filterByGameMode(this.campaignEvents ?? [], mode),
+      current,
+      answers,
+      electionConfig,
+      (state, effects) =>
+        this.applyEventEffects(state, effects, electionConfig),
+      this.relations,
+      mode,
+    );
+    const refreshed = this.refreshCurrentQuestion(
+      afterEvents,
+      answers,
+      electionConfig,
+    );
+    if (afterEvents.results === current.results) {
+      return refreshed;
+    }
+    const { polls, pollsterId } = this.getPollsForPollster(
+      refreshed,
+      electionConfig,
+      current.pollingOpnions?.selectedPollsterId,
+    );
+    return {
+      ...refreshed,
+      pollingOpnions: this.getPollProjection(
+        refreshed,
+        electionConfig,
+        polls,
+        pollsterId,
       ),
     };
   }
 
   refreshCurrentQuestion(
-    state: CampaignState,
+    current: CampaignState,
     answers: Pick<HistoryItem, "questionId" | "answerId">[],
     electionConfig?: ElectionConfig,
   ): CampaignState {
+    const state = electionConfig
+      ? this.recordRaces(current, answers, electionConfig)
+      : current;
     if (
       state.isEnded ||
       !state.currentQuestion ||
@@ -770,21 +850,27 @@ export class CampaignEngine {
     const currentQuestion =
       index === undefined ? undefined : this.questions[index];
 
+    const counted =
+      state.turn +
+      (index === undefined
+        ? 0
+        : countEligibleQuestions(
+            this.questions,
+            index,
+            getContext,
+            state.questionVariants,
+            mode,
+          ));
+    const configured = this.politicalConfig?.totalTurns;
+
     return {
       currentQuestion,
       answerEffects: this.getAnswerEffects(this.answers, mode, currentQuestion),
       questionCursor: index ?? this.questions.length,
       decisionCount:
-        state.turn +
-        (index === undefined
-          ? 0
-          : countEligibleQuestions(
-              this.questions,
-              index,
-              getContext,
-              state.questionVariants,
-              mode,
-            )),
+        index === undefined || configured === undefined
+          ? counted
+          : Math.max(configured, counted),
       isEnded: index === undefined,
     };
   }
@@ -901,6 +987,9 @@ export class CampaignEngine {
       modified.partyListData,
       electionConfig,
       modified.partyListVotes,
+      undefined,
+      undefined,
+      getSecededMegyekods(state),
     );
 
     return {
@@ -1022,6 +1111,18 @@ export class CampaignEngine {
     };
   }
 
+  private recordRaces(
+    state: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    return recordRaces(
+      state,
+      { politicalConfig: this.politicalConfig, electionConfig },
+      answers,
+    );
+  }
+
   private applyEventEffects(
     state: CampaignState,
     allEffects: CampaignEventEffect[],
@@ -1031,6 +1132,8 @@ export class CampaignEngine {
     let current = state;
     let batch: RawEffect[] = [];
     const relations: RelationEffect[] = [];
+    const meters: MeterEffect[] = [];
+    const races: ShiftRaceEffect[] = [];
     const flush = () => {
       current = this.applyRawEffects(current, batch);
       batch = [];
@@ -1074,6 +1177,24 @@ export class CampaignEngine {
         effect.type === "shift-relation"
       ) {
         relations.push(effect);
+      } else if (effect.type === "end-campaign") {
+        current = current.earlyEnd
+          ? current
+          : {
+              ...current,
+              earlyEnd: { endingId: effect.endingId, turn: current.turn },
+            };
+      } else if (effect.type === "set-county-status") {
+        flush();
+        current = setCountyStatus(current, effect);
+      } else if (
+        effect.type === "set-meter" ||
+        effect.type === "shift-meter" ||
+        effect.type === "resolve-meter"
+      ) {
+        meters.push(effect);
+      } else if (effect.type === "shift-race") {
+        races.push(effect);
       } else if (effect.type === EffectType.IssueStance) {
         flush();
         current = this.applyIssueStances(
@@ -1087,11 +1208,21 @@ export class CampaignEngine {
     }
     flush();
 
+    const political = (target: CampaignState) =>
+      applyRaceEffects(
+        applyMeterEffects(
+          setRelations(target, relations, this.relations),
+          meters,
+          this.politicalConfig?.meters,
+          this.random,
+        ),
+        races,
+      );
     if (current === state) {
-      return setRelations(state, relations, this.relations);
+      return political(state);
     }
     return {
-      ...setRelations(current, relations, this.relations),
+      ...political(current),
       ...this.calculateResults(
         current.candidateListData,
         current.partyListData,
@@ -1099,6 +1230,7 @@ export class CampaignEngine {
         current.partyListVotes,
         getInactiveCandidateIds(current),
         current.twoRound,
+        getSecededMegyekods(current),
       ),
     };
   }
@@ -1362,7 +1494,31 @@ export class CampaignEngine {
     partyListVotes?: PartyListVotes,
     inactiveCandidateIds: string[] = [],
     twoRound?: TwoRoundState,
+    seceded: number[] = [],
   ): Pick<CampaignState, "results" | "mayoralResult"> {
+    if (seceded.length > 0) {
+      return this.calculateResults(
+        withoutSecededRows(candidateListData, seceded),
+        withoutSecededRows(partyListData, seceded),
+        applySecession(electionConfig, seceded, candidateListData),
+        partyListVotes,
+        inactiveCandidateIds,
+        twoRound && {
+          ...twoRound,
+          firstRound: twoRound.firstRound && {
+            ...twoRound.firstRound,
+            candidateListData: withoutSecededRows(
+              twoRound.firstRound.candidateListData,
+              seceded,
+            ),
+            partyListData: withoutSecededRows(
+              twoRound.firstRound.partyListData,
+              seceded,
+            ),
+          },
+        },
+      );
+    }
     const parliamentary = getParliamentaryConfig(electionConfig);
     if (isProportionalElection(parliamentary)) {
       if (!candidateListData) {

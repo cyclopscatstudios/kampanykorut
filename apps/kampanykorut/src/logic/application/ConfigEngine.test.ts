@@ -197,6 +197,7 @@ describe("ConfigEngine.getDistrictMapByType", () => {
     ["budapest-districts", "budapest_districts"],
     ["1945", "valasztokerulet_1945"],
     ["1990", "valasztokerulet_1990"],
+    ["1848", "valasztokerulet_1848"],
   ] as const)("loads the %s map from %s.json", async (type, file) => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")

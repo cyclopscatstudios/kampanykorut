@@ -1,0 +1,4216 @@
+[
+  {
+    "id": "gyozelem_ara_valasz",
+    "label": "A győzelem ára (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "A horvátok önrendelkezéséről mondott szavaidat a nemzetiségi vezetők is idézik."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -1,
+            "description": "A Szent Korona országainak egyesítéséről szóló ígéreted a nemzetiségeket is aggasztja."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lanchid_valasz",
+    "label": "Kézfogás a Lánchídon (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "lanchid",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": 2,
+            "description": "Széchenyi nem felejti el, hogy a Lánchídon a legnagyobb magyarnak nevezted."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "lanchid",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": -1,
+            "description": "Széchenyi szerint a beszéded a reformkor nemzedékének szólt, és nem jó értelemben."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Petőfi a nép akaratáról mondott szavaidat idézi a Pesti Divatlapban."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gorgei_kerese_valasz",
+    "label": "Görgei kérése (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_kerese",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": 2,
+            "description": "Görgei személyesen tartozik neked: a honvédek a te rendeleteddel szavazhatnak."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_kerese",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": 1,
+            "description": "Görgei elfogadta a kivételt a tisztek és a kitüntetettek számára."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_kerese",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -2,
+            "description": "Görgei kérését elutasítottad. A tábornok ezt személyes sértésnek veszi."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_kerese",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -1,
+            "description": "Görgei szerint földdel akartad megvenni a honvédek hallgatását."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honvedek_nevjegyzeke_valasz",
+    "label": "A honvédek a névjegyzékben (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honvedek_nevjegyzeke",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": 1,
+            "description": "A honvédek maguk írhatták össze a választóikat, ezt Görgei a hadsereg elismerésének tartja."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honvedek_nevjegyzeke",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deák szerint a megyékre bízott összeírás a törvényesség diadala."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cenzus_vita_valasz",
+    "label": "A cenzus védelmében (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "cenzus_vita",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Petőfi írhatta meg a kormány nyilatkozatát."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "cenzus_vita",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deák vezetheti a választójogi bizottságot."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "cenzus_vita",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Petőfi szerint a kormányzó a nemesek törvényét védi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konzervativ_tiltakozas_valasz",
+    "label": "A megyék tiltakozása (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativ_tiltakozas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": 1,
+            "description": "Kikérted Széchenyi tanácsát a választójog végrehajtásához."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativ_tiltakozas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": -1,
+            "description": "Széchenyi szerint a kormány semmibe veszi a megyék tiltakozását."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hivatali_nyelv_valasz",
+    "label": "Egy nemzet, egy nyelv (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hivatali_nyelv",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -2,
+            "description": "A kizárólagos magyar hivatali nyelvről szóló rendelet a nemzetiségek nyílt ellenállását váltja ki."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hivatali_nyelv",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -1,
+            "description": "A nemzetiségi vezetők szerint a megyei hivatalokból kiszorulnak a nyelveik."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hivatali_nyelv",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -1,
+            "description": "A nemzetiségek szerint az iskolai türelmi idő csak halasztás."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hivatali_nyelv",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -2,
+            "description": "A görögkeleti egyházak nem olvassák fel a nyelvrendeletet."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kisebbsegi_torveny_valasz",
+    "label": "A Cassandra-törvény (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kisebbsegi_torveny",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 2,
+            "description": "A Cassandra-törvény teljes nyelvhasználatot ad a nemzetiségeknek."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kisebbsegi_torveny",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "A községekben és az egyházakban szabad a nemzetiségek nyelve."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kisebbsegi_torveny",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "A nemzetiségek követei ülhetnek a vármegyei gyűlésekben."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kisebbsegi_torveny",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 2,
+            "description": "A nemzetiségi vezetők társszerzői a Cassandra-törvénynek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -1,
+            "description": "Deák szerint a kormány átvette, majd elrontotta az ő gondolatát."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemzetisegi_kuldottseg_valasz",
+    "label": "A küldöttség Budán (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetisegi_kuldottseg",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 2,
+            "description": "Visszavontad a nyelvrendeletet a nemzetiségi küldöttség kérésére."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzetisegi_kuldottseg",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -2,
+            "description": "Nem fogadtad a nemzetiségi küldöttséget."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deak_ellenvetese_valasz",
+    "label": "Deák ellenvetése (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_ellenvetese",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 2,
+            "description": "Deák terjeszthette elő a Cassandra-törvényt."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_ellenvetese",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -2,
+            "description": "A Cassandra-törvényt a választás utánra halasztottad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vajdasag_gorgei_valasz",
+    "label": "A karlócai határozat (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "vajdasag_gorgei",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": 1,
+            "description": "Görgei közvetítésével a Vajdaság visszatért, a tábornok tekintélye nő."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "vajdasag_gorgei",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -2,
+            "description": "Ostromállapotot hirdettél a déli megyékben."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vajdasag_valasz",
+    "label": "A karlócai határozat (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "vajdasag",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -2,
+            "description": "Honvédcsapatokkal tértél vissza a Vajdaságba."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "vajdasag",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "Területi önkormányzatot ajánlottál a szerb kerületeknek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deli_nevjegyzek_valasz",
+    "label": "Névjegyzék a Délvidéken (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deli_nevjegyzek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "Kétnyelvű biztosok írták össze a délvidéki választókat."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deli_nevjegyzek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": -1,
+            "description": "Felfüggesztetted a késlekedő nemzetiségi jegyzőket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petofi_koztarsasag_valasz",
+    "label": "Petőfi követelése (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_koztarsasag",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 2,
+            "description": "Kiálltál Petőfi köztársasági követelése mellett."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_koztarsasag",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Petőfi szerint az alkotmányos király dicsérete a forradalom elárulása."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_koztarsasag",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Petőfi a kormányzóval tárgyalt a köztársaságról."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kikialtas_valasz",
+    "label": "A köztársaság kikiáltása (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kikialtas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 2,
+            "description": "A Rákos mezején kikiáltott köztársaság Petőfi álmait idézi."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kikialtas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deák szerint az országgyűlés szavazása méltó a köztársasághoz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemesi_cimek_valasz",
+    "label": "A nemesi címek sorsa (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemesi_cimek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Eltörölted a nemesi címeket."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemesi_cimek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Petőfi szerint a köztársaság alkotmánya félkész maradt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uj_alkotmany_valasz",
+    "label": "Az alkotmányos monarchia (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "uj_alkotmany",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deák szerint a tervezet az 1848-as törvények szellemét követi."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "uj_alkotmany",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Petőfi szerint a vétójoggal új Habsburgot csinálsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petofi_tiltakozik_valasz",
+    "label": "Petőfi tiltakozása (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_tiltakozik",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Kimentél a tüntetőkhöz, és vitatkoztál Petőfi híveivel."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_tiltakozik",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 2,
+            "description": "Petőfi írhatja a monarchia alkotmányának jogokról szóló fejezetét."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_tiltakozik",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Betiltottad a radikálisok tüntetését."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kozos_fellepes_valasz",
+    "label": "Vilmos levele (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_fellepes",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 2,
+            "description": "Deákkal közös nyilatkozatot adtatok ki."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Petőfi szerint a közös nyilatkozat alku a hátuk mögött."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_fellepes",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Petőfi a Rákos mezején melletted szónokolt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tronjeloltek_valasz",
+    "label": "Ki üljön a trónra? (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tronjeloltek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "A népgyűléseken a koronát neked kiáltották, Petőfi ezt nem nézi jó szemmel."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tronjeloltek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "A főrendek javasolhatnak királyt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyozo_gyules_valasz",
+    "label": "Alkotmányozó választás (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "alkotmanyozo_gyules",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Elfogadtad Deák alkotmányozó nemzetgyűlésről szóló javaslatát."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elnoki_jogkor_valasz",
+    "label": "Az elnök jogkörei (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "elnoki_jogkor",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -1,
+            "description": "Görgei szerint a hadsereg főparancsnoksága nem politikusnak való."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magyar_kiraly_valasz",
+    "label": "Magyar király (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "magyar_kiraly",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Petőfi szerint a kormányzó a koronára vágyik."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": -1,
+            "description": "Széchenyi szerint a kormányzó a trónra készül."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemesseg_hangja_valasz",
+    "label": "A nemesség hangja (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemesseg_hangja",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Petőfi szerint a nemeseknek tett ígéret a forradalom elárulása."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "europai_kovetseg_valasz",
+    "label": "Követség Európába (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "europai_kovetseg",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -1,
+            "description": "Görgei szerint Habsburg-jelölt a honvédek sírjainak gyalázása."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ideiglenes_kormany_valasz",
+    "label": "Az ideiglenes kormány (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ideiglenes_kormany",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deák igazságügy-miniszter lett a kormányodban."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ideiglenes_kormany",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": 1,
+            "description": "Honvédtábornokok léptek a kormányba."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gorgei_jelolt_valasz",
+    "label": "A tábornok jelöltsége (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -1,
+            "description": "A honvédek szavazati jogát a tábornok ellen használtad."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -1,
+            "description": "Görgei szerint a hadügyminiszteri tárca ajánlata vesztegetés volt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cenki_level_valasz",
+    "label": "A cenki levél (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level",
+              "answerId": "D"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level_delvidek",
+              "answerId": "D"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": 1,
+            "description": "Nagycenkre utaztál, hogy Széchenyinek személyesen válaszolj."
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level",
+              "answerId": "C"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "cenki_level_delvidek",
+              "answerId": "C"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": -1,
+            "description": "Széchenyi szerint a nép akarata nem alkotmány."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ki_hozta_a_beket_valasz",
+    "label": "Ki hozta el a békét? (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "ki_hozta_a_beket",
+              "answerId": "A"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "felsohaz_vitaja",
+              "answerId": "C"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Nyilvánosan elismerted Deák érveit és szerepét."
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "type": "answer-selected",
+              "questionId": "ki_hozta_a_beket",
+              "answerId": "B"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "felsohaz_vitaja",
+              "answerId": "B"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -1,
+            "description": "Deák szerint a kormány kizárná az ellenzéket az alkotmányos ellensúlyokból."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "korona_ajanlat_valasz",
+    "label": "„Ha nekem ajánlják...” (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "korona_ajanlat",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Petőfinek ajánlottad fel a párt vezetését."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "korona_ajanlat",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": 1,
+            "description": "Tárgyalásra hívtad Széchenyit."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batthyany_jelolese_valasz",
+    "label": "Batthyány a trónra (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_jelolese",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Petőfi szerint a nemesség királyát jelölted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coburg_meghivas_valasz",
+    "label": "Ágost herceg levele (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "coburg_meghivas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Együttműködést ajánlottál Deáknak az alkotmányos garanciákról."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "coburg_meghivas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deák aláírását kéred a felkéréshez."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "coburg_meghivas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -1,
+            "description": "Deák szerint a kormányzó elriasztja a herceget."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gorgei_bevonul_valasz",
+    "label": "Görgei bevonul (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_bevonul",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deákkal közösen ítéltétek el Görgei jelenetét."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_bevonul",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": -1,
+            "description": "A parlamentben vitába szálltál Görgeivel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deak_tamadasa_valasz",
+    "label": "Deák támadása (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_tamadasa",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Közös nyilatkozatot ajánlottál Deáknak."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_tamadasa",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -2,
+            "description": "Deák múltját támadtad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engedmenyek_valasz",
+    "label": "Engedmények Deáknak (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "engedmenyek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 2,
+            "description": "Nyilvánosan elismerted Deák érdemeit."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "engedmenyek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Egyeztettél Deákkal az alkotmányos garanciákról."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "engedmenyek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -2,
+            "description": "Deák szerint a kormányzó végig támadja őt."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "engedmenyek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Az igazságügyi tárcát ajánlottad Deáknak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deak_ajanlata_valasz",
+    "label": "Deák ajánlata (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_ajanlata",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 2,
+            "description": "Elfogadtad Deák ajánlatát a közös kormányra."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_ajanlata",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Elfogadtad a közös kormány gondolatát."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "deak_ajanlata",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -2,
+            "description": "Elutasítottad Deák ajánlatát."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabornok_vagy_politikus_valasz",
+    "label": "Tábornok vagy politikus? (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "gorgei",
+            "steps": 1,
+            "description": "Elnökként Görgeit kérnéd fel hadügyminiszternek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petofi_tisztelete_valasz",
+    "label": "Petőfi tisztelete (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_tisztelete",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "Méltattad Petőfit a kampányban."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "petofi_tisztelete",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "A reakció szolgáinak nevezted a radikálisokat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyos_garanciak_valasz",
+    "label": "Alkotmányos garanciák (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "alkotmanyos_garanciak",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 2,
+            "description": "Deákkal közösen írtátok alá az alkotmányos garanciákat."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "alkotmanyos_garanciak",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -1,
+            "description": "Deák szerint a kormányzó nem vesz részt a garanciák kidolgozásában."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utcai_mozgalom_valasz",
+    "label": "Az utca hangja (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "utcai_mozgalom",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Deákkal közösen kértétek a nyugalmat."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "utcai_mozgalom",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -1,
+            "description": "Vitába szálltál a radikális tüntetőkkel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_reformer_valasz",
+    "label": "Két reformer (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_reformer",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": 1,
+            "description": "Elismerted Széchenyi érdemeit a kampány végén."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_reformer",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": 2,
+            "description": "Egységkormányt ajánlottál Széchenyinek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utolso_vita_valasz",
+    "label": "Az utolsó vita (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "utolso_vita",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Közös kormányt ajánlottál Deáknak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "herceg_valasza_valasz",
+    "label": "A herceg válasza (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "herceg_valasza",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "A herceg követének Deákkal közös várakozást üzentél."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "herceg_valasza",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -1,
+            "description": "Deák szerint a kormányzó elriasztja a herceget."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mersekeltek_egysege_valasz",
+    "label": "A mérsékeltek egysége (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mersekeltek_egysege",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Kimondtad, hogy Deákkal kormányzol."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "mersekeltek_egysege",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": -1,
+            "description": "Deák szerint a kormányzó egyedül akar kormányozni."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vezetes_valsaga_valasz",
+    "label": "A vezetés válsága (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "vezetes_valsaga",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Kormányzati együttműködést ajánlottál Deáknak."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "francia_kapcsolat_deak_valasz",
+    "label": "A francia kapcsolat (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "francia_kapcsolat_deak",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 2,
+            "description": "Deák a kormány és az ellenzék közös megbízottjaként tárgyalhat Párizsban."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zaro_ajanlat_valasz",
+    "label": "Az utolsó ajánlat (viszonyok)",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "zaro_ajanlat",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "deak",
+            "steps": 1,
+            "description": "Kimondtad, hogy Deákkal kormányoznál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vilmos_levele",
+    "label": "Vilmos porosz herceg levele",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "koztarsasag"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesi_cimek",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesi_cimek",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesi_cimek",
+                  "answerId": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": []
+      }
+    ],
+    "announcement": {
+      "title": "Vilmos herceg levele",
+      "body": "Vilmos porosz herceg nyílt levélben figyelmezteti Bécset: a magyar köztársaság kikiáltása veszélyes példa egész Európának. Bécsben a hadsereg visszavágást sürget. Ha a válság végéig nem sikerül megnyugtatni a nagyhatalmakat, újra háború lehet.",
+      "icon": "envelope-exclamation-fill",
+      "imageUri": "/images/1850_kossuth/vilmos_levele.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "haborus_esely_indul",
+    "label": "Háborús esély: kiinduló érték",
+    "once": true,
+    "priority": 99,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "and": [
+                {
+                  "type": "turn",
+                  "min": 10,
+                  "max": 10
+                },
+                {
+                  "type": "focus-selected",
+                  "focusId": "koztarsasag"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "type": "focus-selected",
+                  "focusId": "regi_torvenyek"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "gorgei_kerese",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "gorgei_kerese",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "and": [
+                {
+                  "type": "turn",
+                  "min": 10,
+                  "max": 10
+                },
+                {
+                  "type": "focus-selected",
+                  "focusId": "koztarsasag"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "regi_torvenyek"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "focus-status",
+                  "focusId": "kiterjesztett_valasztojog",
+                  "status": "failed"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 80
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "koztarsasag"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesi_cimek",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesi_cimek",
+                  "answerId": "B"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesi_cimek",
+                  "answerId": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_cassandra",
+    "label": "Háborús esély: Cassandra-törvény",
+    "once": true,
+    "priority": 98,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "and": [
+                {
+                  "type": "turn",
+                  "min": 10,
+                  "max": 10
+                },
+                {
+                  "type": "focus-selected",
+                  "focusId": "koztarsasag"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "focus-status",
+              "focusId": "cassandra_torveny",
+              "status": "completed"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_vajdasag",
+    "label": "Háborús esély: elszakadt Vajdaság",
+    "once": true,
+    "priority": 98,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "and": [
+                {
+                  "type": "turn",
+                  "min": 10,
+                  "max": 10
+                },
+                {
+                  "type": "focus-selected",
+                  "focusId": "koztarsasag"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "event-triggered",
+              "eventId": "karlocai_hatarozat"
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "vajdasag_visszater"
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_horvatorszag",
+    "label": "Háborús esély: a győzelem ára",
+    "once": true,
+    "priority": 98,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "answer-selected",
+              "questionId": "gyozelem_ara",
+              "answerId": "A"
+            },
+            {
+              "and": [
+                {
+                  "type": "turn",
+                  "min": 10,
+                  "max": 10
+                },
+                {
+                  "type": "focus-selected",
+                  "focusId": "koztarsasag"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -5
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "answer-selected",
+              "questionId": "gyozelem_ara",
+              "answerId": "D"
+            },
+            {
+              "and": [
+                {
+                  "type": "turn",
+                  "min": 10,
+                  "max": 10
+                },
+                {
+                  "type": "focus-selected",
+                  "focusId": "koztarsasag"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesi_cimek",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_korai_nyito",
+    "label": "Háborús esély: a pozsonyi béke visszhangja",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -5
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gyozelem_ara",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_d1",
+    "label": "Háborús esély: Vilmos levele",
+    "once": true,
+    "priority": 95,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_fellepes",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -15
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_fellepes",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_fellepes",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_d2_deak",
+    "label": "Háborús esély: Deák Párizsban",
+    "once": true,
+    "priority": 95,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "francia_kapcsolat_deak",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -25
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "francia_kapcsolat_deak",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_d2",
+    "label": "Háborús esély: a francia kapcsolat",
+    "once": true,
+    "priority": 95,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "francia_kapcsolat",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haborus_esely_d3",
+    "label": "Háborús esély: a nemzet válasza",
+    "once": true,
+    "priority": 95,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "answer-selected",
+              "questionId": "nemzet_valasza",
+              "answerId": "A"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "francia_kapcsolat_deak",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -40
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzet_valasza",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "answer-selected",
+              "questionId": "nemzet_valasza",
+              "answerId": "B"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "francia_kapcsolat_deak",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -5
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzet_valasza",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -10
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nemzet_valasza",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokeletes_diplomacia",
+    "label": "Három jó diplomáciai döntés",
+    "once": true,
+    "priority": 50,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "answer-selected",
+              "questionId": "kozos_fellepes",
+              "answerId": "A"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "francia_kapcsolat_deak",
+              "answerId": "A"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "nemzet_valasza",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valsag_vege",
+    "label": "A válság vége",
+    "once": true,
+    "priority": 40,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 18,
+              "max": 18
+            },
+            {
+              "type": "focus-status",
+              "focusId": "koztarsasag",
+              "status": "completed"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "resolve-meter",
+            "meterId": "haborus_esely"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "masodik_szabadsagharc",
+    "label": "Kitör a háború",
+    "once": true,
+    "priority": 30,
+    "conditions": [
+      {
+        "if": {
+          "type": "meter",
+          "meterId": "haborus_esely",
+          "outcome": "hit"
+        },
+        "effects": [
+          {
+            "type": "end-campaign",
+            "endingId": "masodik_szabadsagharc"
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Kitört a háború",
+      "body": "Az osztrák csapatok átlépik a Lajtát. A választás elmarad, az ország ismét fegyverben áll.",
+      "icon": "fire",
+      "imageUri": "/images/1850_kossuth/masodik_szabadsagharc.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "beke_marad",
+    "label": "A béke megmarad",
+    "once": true,
+    "priority": 30,
+    "conditions": [
+      {
+        "if": {
+          "type": "meter",
+          "meterId": "haborus_esely",
+          "outcome": "miss"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.5
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A béke megmarad",
+      "body": "Bécs visszavonja a csapatokat a határról. Vilmos herceg levele után a köztársaság kiállta az első próbát, a kampány folytatódhat.",
+      "icon": "peace-fill",
+      "imageUri": "/images/1850_kossuth/beke_marad.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "karlocai_hatarozat",
+    "label": "A karlócai határozat",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 6,
+              "max": 6
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "regi_torvenyek"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "B"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "egy_nemzet_egy_nyelv"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "cassandra_torveny"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "deak_ellenvetese",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-county-status",
+            "megyekods": [8, 9],
+            "status": "seceded"
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.5,
+              "nemzetisegi": 0.5
+            }
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 6,
+              "max": 6
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "regi_torvenyek"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "focus-status",
+                  "focusId": "kiterjesztett_valasztojog",
+                  "status": "failed"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "egy_nemzet_egy_nyelv"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemzetisegi_kuldottseg",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "cassandra_torveny"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "deak_ellenvetese",
+                      "answerId": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-county-status",
+            "megyekods": [8, 9],
+            "status": "seceded"
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.7,
+              "bekepart": 0.4,
+              "nemzetisegi": 0.3
+            }
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": 20
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A karlócai határozat",
+      "body": "A karlócai szerb nemzetgyűlés kimondja a Vajdaság elszakadását. Bács-Bodrog és Torontál megye nem küld névjegyzéket Pestre. Ha a választásig nem térnek vissza, a két megye mandátumai elvesznek.",
+      "icon": "signpost-split-fill",
+      "imageUri": "/images/1850_kossuth/karlocai_hatarozat.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "vajdasag_visszater",
+    "label": "A Vajdaság visszatér",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 7,
+              "max": 7
+            },
+            {
+              "type": "event-triggered",
+              "eventId": "karlocai_hatarozat"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "vajdasag_gorgei",
+                  "answerId": "A"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "vajdasag",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "vajdasag",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "set-county-status",
+            "megyekods": [8, 9],
+            "status": "active"
+          },
+          {
+            "type": "shift-meter",
+            "meterId": "haborus_esely",
+            "delta": -20
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "A Vajdaság visszatér",
+      "body": "Bács-Bodrog és Torontál megye ismét elküldi a névjegyzékeket. A déli kerületekben is lesz választás.",
+      "icon": "signpost-fill",
+      "imageUri": "/images/1850_kossuth/vajdasag_visszater.webp"
+    }
+  },
+  {
+    "id": "honved_part",
+    "label": "Megalakul a Honvéd Párt",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "action-selected",
+              "actionId": "elnok_hatalma",
+              "optionId": "eros_elnok"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "vajdasag_gorgei",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.18,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "action-selected",
+              "actionId": "elnok_hatalma",
+              "optionId": "eros_elnok"
+            },
+            {
+              "type": "focus-selected",
+              "focusId": "regi_torvenyek"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "A"
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "gorgei_kerese",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.15,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "action-selected",
+              "actionId": "elnok_hatalma",
+              "optionId": "eros_elnok"
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "type": "focus-selected",
+                      "focusId": "regi_torvenyek"
+                    },
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "gorgei_kerese",
+                          "answerId": "D"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "focus-status",
+                  "focusId": "kiterjesztett_valasztojog",
+                  "status": "failed"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.22,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "action-selected",
+          "actionId": "elnok_hatalma",
+          "optionId": "eros_elnok"
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.3,
+              "konzervativ": 0.05
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Megalakul a Honvéd Párt",
+      "body": "Görgei Artúr elvállalja az elnökjelöltséget, és a volt honvédtisztek pártot alapítanak mögötte. A táborokban a tábornok neve többet ér bármely kortesnótánál.",
+      "icon": "shield-fill",
+      "imageUri": "/images/1850_kossuth/honved_part.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "alkotmanyos_part",
+    "label": "Batthyány pártja",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "action-selected",
+              "actionId": "elnok_hatalma",
+              "optionId": "korlatozott_elnok"
+            },
+            {
+              "type": "focus-status",
+              "focusId": "kiterjesztett_valasztojog",
+              "status": "completed"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "alkotmanyos",
+            "from": {
+              "konzervativ": 0.8,
+              "bekepart": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "action-selected",
+          "actionId": "elnok_hatalma",
+          "optionId": "korlatozott_elnok"
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "alkotmanyos",
+            "from": {
+              "konzervativ": 0.3,
+              "bekepart": 0.25
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Batthyány Lajos indul",
+      "body": "Az osztrák fogságból hazatért első miniszterelnök bejelenti az indulását, és a konzervatívokból megalakul az Alkotmányos Párt. A köztársaság elnökét most két Lajos közül választják.",
+      "icon": "person-badge-fill",
+      "imageUri": "/images/1850_kossuth/alkotmanyos_part.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "gorgei_jelolt_elnokvalasztas",
+    "label": "Elnökválasztás: A tábornok jelöltsége",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "gorgei_jelolt",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honved_szavazatok_elnokvalasztas",
+    "label": "Elnökválasztás: A honvédek szavazatai",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "honved_szavazatok",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tabornok_vagy_politikus_elnokvalasztas",
+    "label": "Elnökválasztás: Tábornok vagy politikus?",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "tabornok_vagy_politikus",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidfo_elnokvalasztas",
+    "label": "Elnökválasztás: A komáromi hídfő",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "hidfo",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batthyany_bejelentes_elnokvalasztas",
+    "label": "Elnökválasztás: Batthyány indul",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "batthyany_bejelentes",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konzervativok_dontese_elnokvalasztas",
+    "label": "Elnökválasztás: A konzervatívok döntése",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "konzervativok_dontese",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fogsag_emleke_elnokvalasztas",
+    "label": "Elnökválasztás: A fogság emléke",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "fogsag_emleke",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket_lajos_vitaja_elnokvalasztas",
+    "label": "Elnökválasztás: Két Lajos vitája",
+    "once": true,
+    "priority": 90,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "ket_lajos_vitaja",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-race",
+            "raceId": "elnokvalasztas",
+            "candidateId": "kossuth",
+            "delta": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kozeppart_egykamaras",
+    "label": "Széchenyi középpártja",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "type": "action-selected",
+          "actionId": "torvenyhozas_jovoje",
+          "optionId": "egykamaras"
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "kozeppart",
+            "from": {
+              "konzervativ": 0.85,
+              "bekepart": 0.3,
+              "fuggetlensegi": 0.05
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Széchenyi színre lép",
+      "body": "A főrendiház megszüntetése után Széchenyi István körül felsorakoznak a konzervatívok. A Nemzeti Középpárt átveszi Deáktól az ellenzék vezetését.",
+      "icon": "people-fill",
+      "imageUri": "/images/1850_kossuth/kozeppart.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "harmadik_lajos_ellen",
+    "label": "Kossuth királysága ellen",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "type": "action-selected",
+          "actionId": "nemzet_kiralya",
+          "optionId": "kossuth_kiraly"
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "radikalis",
+            "from": {
+              "fuggetlensegi": 0.12
+            }
+          },
+          {
+            "type": "split-party",
+            "partyId": "kozeppart",
+            "from": {
+              "konzervativ": 0.6,
+              "bekepart": 0.25
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Két front",
+      "body": "Petőfi szerint a forradalom vezetője koronát keres, a radikálisok önálló listán indulnak. Széchenyi a konzervatívokkal együtt az önkoronázás ellen lép fel.",
+      "icon": "award-fill",
+      "imageUri": "/images/1850_kossuth/ket_front.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "istvan_jelolese",
+    "label": "István főherceg jelölése",
+    "once": true,
+    "priority": 100,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "action-selected",
+              "actionId": "europa_uralkodohazai",
+              "optionId": "habsburg_istvan"
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "vajdasag_gorgei",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.28
+            }
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.6,
+              "honved": 0.6
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Petőfi az utcán szervezkedik a Habsburg-jelölés ellen."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "action-selected",
+          "actionId": "europa_uralkodohazai",
+          "optionId": "habsburg_istvan"
+        },
+        "effects": [
+          {
+            "type": "split-party",
+            "partyId": "honved",
+            "from": {
+              "fuggetlensegi": 0.24
+            }
+          },
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.6,
+              "honved": 0.6
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": -2,
+            "description": "Petőfi az utcán szervezkedik a Habsburg-jelölés ellen."
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Görgei és Petőfi ellened",
+      "body": "Egy Habsburg a trónon: Görgei megalapítja a Honvéd Pártot, Petőfi az utcán szervezkedik. A Függetlenségi Párt korábbi szövetségesei elfordulnak tőled.",
+      "icon": "exclamation-octagon-fill",
+      "imageUri": "/images/1850_kossuth/istvan_jelolese.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "coburg_elfogad",
+    "label": "Ágost herceg igent mond",
+    "once": true,
+    "priority": -10,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 22,
+              "max": 22
+            },
+            {
+              "type": "action-selected",
+              "actionId": "europa_uralkodohazai",
+              "optionId": "coburg_agost"
+            },
+            {
+              "type": "relation",
+              "relationId": "deak",
+              "tone": ["good"]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 1.5,
+              "bekepart": -0.5
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Ágost herceg igent mond",
+      "body": "Coburg Ágost elfogadja a felkérést. Deák nyilatkozata szerint a herceg személye garancia az alkotmányra. A kampány hajrájában a kormány tekintélye megnő.",
+      "icon": "award-fill",
+      "imageUri": "/images/1850_kossuth/coburg_elfogad.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "coburg_elutasit",
+    "label": "Ágost herceg nemet mond",
+    "once": true,
+    "priority": -10,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 22,
+              "max": 22
+            },
+            {
+              "type": "action-selected",
+              "actionId": "europa_uralkodohazai",
+              "optionId": "coburg_agost"
+            },
+            {
+              "not": {
+                "type": "relation",
+                "relationId": "deak",
+                "tone": ["good"]
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -1.0,
+              "bekepart": 0.5
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Ágost herceg nemet mond",
+      "body": "Coburg Ágost udvariasan visszautasítja a felkérést: nem ülhet olyan trónra, amelyről a kormány és az ellenzék nem tud megegyezni. A trón üres marad.",
+      "icon": "x-octagon-fill",
+      "imageUri": "/images/1850_kossuth/coburg_elutasit.webp",
+      "major": true
+    }
+  },
+  {
+    "id": "regi_torvenyek_teljesult",
+    "label": "A régi törvények teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "regi_torvenyek",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kiterjesztett_valasztojog_teljesult",
+    "label": "Kiterjesztett választójog teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "kiterjesztett_valasztojog",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": -0.4,
+              "bekepart": 0.4
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szechenyi",
+            "steps": -1,
+            "description": "Széchenyi a kiterjesztett választójog miatt Deák mellé áll."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "A radikálisok üdvözlik a kiterjesztett választójogot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "egy_nemzet_egy_nyelv_teljesult",
+    "label": "Egy nemzet, egy nyelv teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "egy_nemzet_egy_nyelv",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cassandra_torveny_teljesult",
+    "label": "Cassandra-törvény teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-status",
+              "focusId": "cassandra_torveny",
+              "status": "completed"
+            },
+            {
+              "type": "focus-status",
+              "focusId": "kiterjesztett_valasztojog",
+              "status": "completed"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "bekepart": 0.9,
+              "nemzetisegi": -0.3,
+              "fuggetlensegi": 0.2
+            }
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nemzetisegek",
+            "steps": 1,
+            "description": "A kiterjesztett választójog és a Cassandra-törvény együtt a nemzetiségeket is melléd állítja."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "petofi",
+            "steps": 1,
+            "description": "A radikálisok biztos támogatóid maradnak a kisebbségi jogok után."
+          }
+        ]
+      },
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "cassandra_torveny",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "bekepart": 0.3,
+              "fuggetlensegi": 0.1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koztarsasag_teljesult",
+    "label": "Köztársaság teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "koztarsasag",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alkotmanyos_monarchia_teljesult",
+    "label": "Alkotmányos monarchia teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "alkotmanyos_monarchia",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          },
+          {
+            "type": "set-meter",
+            "meterId": "haborus_esely",
+            "value": 0
+          },
+          {
+            "type": "resolve-meter",
+            "meterId": "haborus_esely"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prezidencialis_teljesult",
+    "label": "Prezidenciális köztársaság teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "prezidencialis",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parlamentaris_teljesult",
+    "label": "Parlamentáris köztársaság teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "parlamentaris",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemzeti_dinasztia_teljesult",
+    "label": "Nemzeti dinasztia teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "nemzeti_dinasztia",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "europai_dinasztia_teljesult",
+    "label": "Európai dinasztia teljesült",
+    "once": true,
+    "priority": 10,
+    "conditions": [
+      {
+        "if": {
+          "type": "focus-status",
+          "focusId": "europai_dinasztia",
+          "status": "completed"
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.3
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "title": "Mit kíván a magyar nemzet?",
+  "year": "1850",
+  "background": "/images/1850_kossuth/hatter.webp",
+  "intro": {
+    "title": "A független Magyarország",
+    "subtitle": "Magyarország · 1849. november",
+    "text": "1849 tavaszán a honvédsereg sikerei után a cár a nagyhatalmak nyomására elállt a katonai beavatkozástól, Bécs pedig nem bírta tovább a kétfrontos háborút. Szeptemberben brit közvetítéssel megszületett a pozsonyi béke: Ferenc József elismerte Magyarország függetlenségét és Erdély unióját, a magyar kormány cserébe lemondott Horvátországról és Szlavóniáról, Fiume pedig nemzetközi garanciákkal szabadkikötő lett. Október 6-án Batthyány Lajos hazatért a fogságból, és novemberben a Lánchíd megnyitására Széchenyi is visszatér.\n\nKormányzó-elnökként készülsz az 1850 tavaszi első független választásra. A Függetlenségi Párt a győzelem pártja, Deák Ferenc Békepártja viszont a rendkívüli kormányzás lezárását sürgeti.\n\nA kampányban el kell döntened, ki kapjon szavazati jogot, hogyan bánj a nemzetiségekkel, és köztársaság legyen-e az ország vagy monarchia. Minden döntésed új szövetségeseket és új ellenfeleket hoz."
+  },
+  "election": {
+    "type": "proportional"
+  },
+  "listSeats": 40,
+  "allSeats": 400,
+  "thresholdPercent": 0,
+  "districtMap": "1848",
+  "districtBoost": true,
+  "allowDeadlock": true,
+  "randomAnswerOrder": true,
+  "parties": [
+    {
+      "id": "fuggetlensegi",
+      "name": "Függetlenségi Párt",
+      "shortName": "Függetlenségi",
+      "leader": "Kossuth Lajos",
+      "color": "#c0392b"
+    },
+    {
+      "id": "bekepart",
+      "name": "Békepárt",
+      "leader": "Deák Ferenc",
+      "color": "#20b2aa"
+    },
+    {
+      "id": "konzervativ",
+      "name": "Konzervatív Párt",
+      "shortName": "Konzervatívok",
+      "leader": "Dessewffy Emil",
+      "color": "#7f8c8d"
+    },
+    {
+      "id": "nemzetisegi",
+      "name": "Nemzetiségi Szövetség",
+      "shortName": "Nemzetiségiek",
+      "leader": "Eftimie Murgu",
+      "color": "#d4a017"
+    },
+    {
+      "id": "radikalis",
+      "name": "Radikális Párt",
+      "shortName": "Radikálisok",
+      "leader": "Petőfi Sándor",
+      "color": "#e67e22",
+      "dormant": true
+    },
+    {
+      "id": "honved",
+      "name": "Honvéd Párt",
+      "leader": "Görgei Artúr",
+      "color": "#6a994e",
+      "dormant": true
+    },
+    {
+      "id": "kozeppart",
+      "name": "Nemzeti Középpárt",
+      "shortName": "Középpárt",
+      "leader": "Széchenyi István",
+      "color": "#9d4edd",
+      "dormant": true
+    },
+    {
+      "id": "alkotmanyos",
+      "name": "Alkotmányos Párt",
+      "shortName": "Alkotmányosok",
+      "leader": "Batthyány Lajos",
+      "color": "#577590",
+      "dormant": true
+    }
+  ],
+  "partyListVotes": {
+    "fuggetlensegi": 236883,
+    "bekepart": 163357,
+    "konzervativ": 107132,
+    "nemzetisegi": 92457,
+    "_other": 39533
+  },
+  "playableSides": [
+    {
+      "id": "fuggetlensegi",
+      "label": "Függetlenségi Párt",
+      "description": "A szabadságharc győztes pártja Kossuth Lajos körül. A városokban, az Alföldön és a Székelyföldön erős, a nemesség és a nemzetiségek azonban bizalmatlanok vele. A tábora egyben tartja a radikális Petőfit és a hadsereg híveit, de egy rossz döntés után bármelyikük saját utat választhat.",
+      "mainCandidates": [
+        {
+          "id": "kossuth_lajos",
+          "label": "Kossuth Lajos",
+          "description": "A forradalom szónoka és a szabadságharc vezetője, 1849 óta Magyarország kormányzója. Nevét minden faluban ismerik. A pozsonyi béke óta azonban az ellenfelei azt kérdezik: kész-e átadni a rendkívüli hatalmat, és mit kezd a győzelemmel."
+        }
+      ],
+      "playableCandidates": ["kossuth_lajos"]
+    }
+  ],
+  "electionAssets": [
+    {
+      "id": "fuggetlensegi",
+      "candidateAssets": [
+        {
+          "id": "kossuth_lajos",
+          "portrait": "/images/1850_kossuth/kossuth_lajos.webp",
+          "slogan": "/images/1850_kossuth/fuggetlensegi_szlogen.webp"
+        }
+      ],
+      "party_logo": "/images/1850_kossuth/fuggetlensegi_logo.webp"
+    }
+  ]
+}

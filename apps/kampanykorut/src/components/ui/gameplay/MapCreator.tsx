@@ -1,4 +1,4 @@
-import { isCityDistrictMap } from "@shared/domain";
+import { isCityDistrictMap, type RaceView } from "@shared/domain";
 import {
   CandidateListData,
   CurrentView,
@@ -50,9 +50,11 @@ interface MapCreatorProps {
   visitBlocked?: boolean;
   decided?: boolean;
   decidedDistricts?: Set<string>;
+  secededMegyekods?: number[];
   isReturning?: boolean;
   mapOverlay?: ReactNode;
   visitChange?: VisitChangeView;
+  race?: RaceView;
 }
 
 export function MapCreator({
@@ -67,9 +69,11 @@ export function MapCreator({
   visitBlocked,
   decided,
   decidedDistricts,
+  secededMegyekods,
   isReturning,
   mapOverlay,
   visitChange,
+  race,
 }: MapCreatorProps) {
   const swingFactor = getSwingFactorByDistrict(selectedDistrict);
   const [view, setView] = useState<MapViewMode>("map");
@@ -95,8 +99,14 @@ export function MapCreator({
         candidateListData,
         decidedDistricts,
         electionConfig.parties,
+        secededMegyekods,
       ),
-    [candidateListData, decidedDistricts, electionConfig.parties],
+    [
+      candidateListData,
+      decidedDistricts,
+      electionConfig.parties,
+      secededMegyekods,
+    ],
   );
   const listChanges = visitChange
     ? getVisibleDeltas(visitChange.change, visitChange.partyId)
@@ -179,6 +189,7 @@ export function MapCreator({
             changes={changes}
             fills={decidedFills}
             visitChange={visitChange?.change}
+            race={race}
           />
         )}
       </div>

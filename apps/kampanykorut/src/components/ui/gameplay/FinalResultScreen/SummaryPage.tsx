@@ -2,10 +2,13 @@ import { ConfigEngine, StateEngine } from "@logic/application";
 import { getMajorityStatus } from "@logic/view/SeatCountView";
 import {
   buildFinalOutcome,
+  buildRaceViews,
   forPlayerSide,
   getEndResultStory,
   getMajorityType,
   getParliamentaryConfig,
+  getPrimaryRaceView,
+  getSeatedElectionConfig,
 } from "@shared/domain";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import { FinalResults, Mandate, RawParty } from "@shared/types";
@@ -16,7 +19,9 @@ import { useMediaQuery } from "usehooks-ts";
 import { Heading } from "../../Heading";
 import { ImageWrapper } from "../ImageWrapper";
 import { ParliamentHemicycle, type Party } from "../ParliamentHemicycle";
+import { EarlyEndSummary } from "./EarlyEndSummary";
 import { EpilogueCard, GovernmentOutcomeBadge } from "./GovernmentSummary";
+import { RaceOutcomeBadge } from "./RaceResult";
 
 export function SummaryPage({ results }: { results: FinalResults }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -33,8 +38,12 @@ export function SummaryPage({ results }: { results: FinalResults }) {
   );
 
   const allSeats =
-    getParliamentaryConfig(currentConfig?.electionConfig)?.allSeats ??
-    results.mandates.reduce((sum, m) => sum + m.totalSeats, 0);
+    getParliamentaryConfig(
+      getSeatedElectionConfig(
+        currentConfig?.electionConfig,
+        campaignState ?? undefined,
+      ),
+    )?.allSeats ?? results.mandates.reduce((sum, m) => sum + m.totalSeats, 0);
   const noWinner = getMajorityType(winner.totalSeats, allSeats) === null;
 
   const playerSideId = campaignState?.playerSide?.partyId;
@@ -57,19 +66,45 @@ export function SummaryPage({ results }: { results: FinalResults }) {
     [campaignState, currentConfig, campaignStateEngine],
   );
 
+  const race =
+    campaignState && currentConfig
+      ? buildRaceViews(campaignState, currentConfig)[0]
+      : undefined;
+  const primaryRace = getPrimaryRaceView(
+    campaignState ?? undefined,
+    currentConfig,
+  );
+
   const story = getEndResultStory(
     finalOutcome?.outcome,
     winner.party === playerSideId,
     noWinner,
     currentConfig?.electionConfig.allowDeadlock,
+    primaryRace?.outcome,
   );
-  const heroAssets = sideEndResults?.[story];
+  const heroAssets =
+    (primaryRace &&
+      sideEndResults?.raceEndings?.[primaryRace.id]?.[primaryRace.outcome]) ||
+    (story === "playerSideDefeat" &&
+      !primaryRace &&
+      sideEndResults?.playerSideDefeatBy?.[winner.party]) ||
+    sideEndResults?.[story];
 
   const parties = useMemo(
     () =>
       buildPartiesFromResults(results, currentConfig?.electionConfig.parties),
     [results, currentConfig?.electionConfig.parties],
   );
+
+  if (campaignState?.earlyEnd && currentConfig) {
+    return (
+      <EarlyEndSummary
+        state={campaignState}
+        config={currentConfig}
+        asset={sideEndResults?.earlyEndings?.[campaignState.earlyEnd.endingId]}
+      />
+    );
+  }
 
   return (
     <>
@@ -112,6 +147,7 @@ export function SummaryPage({ results }: { results: FinalResults }) {
           </div>
           <div className="flex basis-full flex-col gap-4 md:basis-1/2">
             {finalOutcome && <GovernmentOutcomeBadge outcome={finalOutcome} />}
+            {race && <RaceOutcomeBadge race={race} />}
             {finalOutcome?.epilogue && (
               <EpilogueCard epilogue={finalOutcome.epilogue} />
             )}
