@@ -1,4 +1,4 @@
-# A független Magyarország (stratégiai): győztes utak
+# Mit kíván a magyar nemzet? (stratégiai): győztes utak
 
 Minden fókuszúthoz egy válaszsor, amellyel mind a 4 fókusz teljesül, és létrejön a kormány. A `winningPaths.test.ts` ezeket játssza végig. Hangolás után: `UPDATE_WINNING_PATHS=1 yarn test winningPaths`.
 

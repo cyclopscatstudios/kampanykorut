@@ -18,7 +18,7 @@ export function EarlyEndSummary({
   const t = useTranslate();
   const remaining = Math.max(
     0,
-        getTotalTurns(state, config) - (state.earlyEnd?.turn ?? state.turn),
+    getTotalTurns(state, config) - (state.earlyEnd?.turn ?? state.turn),
   );
   const meters = buildMeterViews(state, config);
 

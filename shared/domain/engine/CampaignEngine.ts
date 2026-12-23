@@ -850,27 +850,27 @@ export class CampaignEngine {
     const currentQuestion =
       index === undefined ? undefined : this.questions[index];
 
-        const counted =
-            state.turn +
-            (index === undefined
-                ? 0
-                : countEligibleQuestions(
-                    this.questions,
-                    index,
-                    getContext,
-                    state.questionVariants,
-                    mode,
-                ));
-        const configured = this.politicalConfig?.totalTurns;
+    const counted =
+      state.turn +
+      (index === undefined
+        ? 0
+        : countEligibleQuestions(
+            this.questions,
+            index,
+            getContext,
+            state.questionVariants,
+            mode,
+          ));
+    const configured = this.politicalConfig?.totalTurns;
 
     return {
       currentQuestion,
       answerEffects: this.getAnswerEffects(this.answers, mode, currentQuestion),
       questionCursor: index ?? this.questions.length,
       decisionCount:
-                index === undefined || configured === undefined
-                    ? counted
-                    : Math.max(configured, counted),
+        index === undefined || configured === undefined
+          ? counted
+          : Math.max(configured, counted),
       isEnded: index === undefined,
     };
   }

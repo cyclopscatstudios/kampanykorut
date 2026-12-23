@@ -13,9 +13,9 @@ import {
   shouldOpenEdition,
 } from "@logic/view/Newspaper";
 import {
-    type FocusOutcomeChange,
-    forPlayerSide,
-    getNewFocusOutcomes,
+  type FocusOutcomeChange,
+  forPlayerSide,
+  getNewFocusOutcomes,
   getPendingAction,
   getPendingAnnouncement,
   hasCapitalInset,
@@ -70,25 +70,25 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     getAggregateProjection,
   } = useElectionState(campaignId);
   const { settings, updateSettings } = useSettings();
-    const { goToPoliticalDashboard } = useNavigation();
+  const { goToPoliticalDashboard } = useNavigation();
   const [isArchiveOpen, setIsArchiveOpen] = useState(false);
-    const pendingFocusToastsRef = useRef<FocusOutcomeChange[]>([]);
+  const pendingFocusToastsRef = useRef<FocusOutcomeChange[]>([]);
   const visitChange = useVisitChange(
     state,
     getAggregateProjection,
     isCityDistrictMap(config.electionConfig),
   );
   const commitAndTrackChange = (pending: PendingTurn) => {
-        const newOutcomes = getNewFocusOutcomes(
-            state,
-            pending.newGameState,
-            forPlayerSide(config, pending.newGameState.playerSide),
-        );
+    const newOutcomes = getNewFocusOutcomes(
+      state,
+      pending.newGameState,
+      forPlayerSide(config, pending.newGameState.playerSide),
+    );
     const result = commitTurn(pending);
     visitChange.onTurnCommitted(result);
-        if (newOutcomes.length > 0) {
-            pendingFocusToastsRef.current.push(...newOutcomes);
-        }
+    if (newOutcomes.length > 0) {
+      pendingFocusToastsRef.current.push(...newOutcomes);
+    }
     return result;
   };
   const { flow, dispatch, handleAnswer, handleAdvisorClose } = useGameFlow(
@@ -162,35 +162,35 @@ export function MainGameScreen({ campaignId }: { campaignId: string }) {
     !isIntroOpen &&
     flow.currentView === "MapView";
 
-    const isMapClearForToast =
-        !state.isEnded &&
-        flow.currentView === "MapView" &&
-        !isIntroOpen &&
-        !flow.pendingAdvisor &&
-        !pendingAnnouncement &&
-        !pendingAction &&
-        !isRoundBreakOpen &&
-        !isArrivalOpen &&
-        !isArchiveOpen;
+  const isMapClearForToast =
+    !state.isEnded &&
+    flow.currentView === "MapView" &&
+    !isIntroOpen &&
+    !flow.pendingAdvisor &&
+    !pendingAnnouncement &&
+    !pendingAction &&
+    !isRoundBreakOpen &&
+    !isArrivalOpen &&
+    !isArchiveOpen;
 
-    const openFocusesTab = useEffectEvent(() =>
-        goToPoliticalDashboard(campaignId, sessionId, "focuses"),
-    );
+  const openFocusesTab = useEffectEvent(() =>
+    goToPoliticalDashboard(campaignId, sessionId, "focuses"),
+  );
 
-    useEffect(() => {
-        if (!isMapClearForToast || pendingFocusToastsRef.current.length === 0) {
-            return;
-        }
-        const queued = pendingFocusToastsRef.current;
-        pendingFocusToastsRef.current = [];
-        for (const { focus, outcome } of queued) {
-            focusToast(focus, {
-                id: `focus-${outcome}-${focus.id}`,
-                status: outcome,
-                onClick: openFocusesTab,
-            });
-        }
-    }, [isMapClearForToast, state.turn]);
+  useEffect(() => {
+    if (!isMapClearForToast || pendingFocusToastsRef.current.length === 0) {
+      return;
+    }
+    const queued = pendingFocusToastsRef.current;
+    pendingFocusToastsRef.current = [];
+    for (const { focus, outcome } of queued) {
+      focusToast(focus, {
+        id: `focus-${outcome}-${focus.id}`,
+        status: outcome,
+        onClick: openFocusesTab,
+      });
+    }
+  }, [isMapClearForToast, state.turn]);
 
   const openArchive = () => {
     setIsArchiveOpen(true);

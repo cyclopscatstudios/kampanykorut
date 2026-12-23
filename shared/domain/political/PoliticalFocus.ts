@@ -135,28 +135,28 @@ export function getCurrentBranch(
 }
 
 export interface FocusOutcomeChange {
-    focus: PoliticalFocus;
-    outcome: FocusOutcome;
+  focus: PoliticalFocus;
+  outcome: FocusOutcome;
 }
 
 export function getNewFocusOutcomes(
-    previous: Pick<CampaignState, "politicalDashboard"> | undefined,
-    next: Pick<CampaignState, "politicalDashboard">,
-    config: BranchConfig,
+  previous: Pick<CampaignState, "politicalDashboard"> | undefined,
+  next: Pick<CampaignState, "politicalDashboard">,
+  config: BranchConfig,
 ): FocusOutcomeChange[] {
-    const prevOutcomes = previous?.politicalDashboard?.focusOutcomes ?? {};
-    const nextOutcomes = next.politicalDashboard?.focusOutcomes ?? {};
-    const focuses = new Map(getFocuses(config).map((f) => [f.id, f]));
-    const changes: FocusOutcomeChange[] = [];
-    for (const [id, outcome] of Object.entries(nextOutcomes)) {
-        if (prevOutcomes[id] !== outcome) {
-            const focus = focuses.get(id);
-            if (focus) {
-                changes.push({ focus, outcome });
-            }
-        }
+  const prevOutcomes = previous?.politicalDashboard?.focusOutcomes ?? {};
+  const nextOutcomes = next.politicalDashboard?.focusOutcomes ?? {};
+  const focuses = new Map(getFocuses(config).map((f) => [f.id, f]));
+  const changes: FocusOutcomeChange[] = [];
+  for (const [id, outcome] of Object.entries(nextOutcomes)) {
+    if (prevOutcomes[id] !== outcome) {
+      const focus = focuses.get(id);
+      if (focus) {
+        changes.push({ focus, outcome });
+      }
     }
-    return changes;
+  }
+  return changes;
 }
 
 export function getFocusOutcome(
@@ -415,10 +415,10 @@ export function autoSelectCompletedFocus(
   const kept = revisable ? selectedIds.slice(0, -1) : selectedIds;
   const dashboard = { ...state.politicalDashboard };
   delete dashboard.selectedFocusId;
-    const focusOutcomes =
-        completed.length === 1
-            ? { ...dashboard.focusOutcomes, [pick]: "completed" as const }
-            : dashboard.focusOutcomes;
+  const focusOutcomes =
+    completed.length === 1
+      ? { ...dashboard.focusOutcomes, [pick]: "completed" as const }
+      : dashboard.focusOutcomes;
   return {
     ...state,
     politicalDashboard: {
@@ -427,7 +427,7 @@ export function autoSelectCompletedFocus(
       selectedFocusIds: [...kept, pick],
       focusChosenAtTurn: revisable ? dashboard.focusChosenAtTurn : state.turn,
       focusLocked: true,
-            ...(focusOutcomes && { focusOutcomes }),
+      ...(focusOutcomes && { focusOutcomes }),
     },
   };
 }

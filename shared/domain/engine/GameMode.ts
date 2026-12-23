@@ -42,20 +42,20 @@ export function isStrategicMode(
 }
 
 export function getTotalTurns(
-    state: Pick<CampaignState, "decisionCount" | "playerSide"> &
-        Partial<Pick<CampaignState, "isEnded" | "earlyEnd">>,
-    config: Pick<CampaignConfig, "playableSides"> &
-        Partial<Pick<CampaignConfig, "politicalConfig">>,
+  state: Pick<CampaignState, "decisionCount" | "playerSide"> &
+    Partial<Pick<CampaignState, "isEnded" | "earlyEnd">>,
+  config: Pick<CampaignConfig, "playableSides"> &
+    Partial<Pick<CampaignConfig, "politicalConfig">>,
 ): number {
   const { partyId = "", candidateId = "" } = state.playerSide ?? {};
-    const side = config.playableSides?.[partyId]?.[candidateId];
-    const configured =
-        side?.politicalConfig?.totalTurns ?? config.politicalConfig?.totalTurns;
-    const live = state.decisionCount;
-    if (configured !== undefined && (!state.isEnded || state.earlyEnd)) {
-        return live !== undefined ? Math.max(configured, live) : configured;
-    }
-    return live ?? side?.questions?.length ?? 0;
+  const side = config.playableSides?.[partyId]?.[candidateId];
+  const configured =
+    side?.politicalConfig?.totalTurns ?? config.politicalConfig?.totalTurns;
+  const live = state.decisionCount;
+  if (configured !== undefined && (!state.isEnded || state.earlyEnd)) {
+    return live !== undefined ? Math.max(configured, live) : configured;
+  }
+  return live ?? side?.questions?.length ?? 0;
 }
 
 type ModeConfig = Pick<PoliticalConfig, "gameMode" | "gameModes">;

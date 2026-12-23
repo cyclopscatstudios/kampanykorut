@@ -3327,21 +3327,21 @@ function checkPoliticalConfig(
         : `gameMode or gameModes must name ${GAME_MODES.join(", ")}`,
     );
   }
-    if (
-        data.totalTurns !== undefined &&
-        (typeof data.totalTurns !== "number" ||
-            !Number.isInteger(data.totalTurns) ||
-            data.totalTurns < 1)
-    ) {
-        report(
-            ctx,
-            "error",
-            "total-turns-invalid",
-            file,
-            "/totalTurns",
-            "totalTurns must be a positive integer",
-        );
-    }
+  if (
+    data.totalTurns !== undefined &&
+    (typeof data.totalTurns !== "number" ||
+      !Number.isInteger(data.totalTurns) ||
+      data.totalTurns < 1)
+  ) {
+    report(
+      ctx,
+      "error",
+      "total-turns-invalid",
+      file,
+      "/totalTurns",
+      "totalTurns must be a positive integer",
+    );
+  }
   checkRelations(ctx, file, data);
   checkMeters(ctx, file, data);
   const refs = buildConditionRefs(ctx, questions, eventIds);

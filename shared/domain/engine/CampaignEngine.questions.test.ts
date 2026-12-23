@@ -269,26 +269,26 @@ describe("CampaignEngine question selection", () => {
     expect(refreshed.decisionCount).toBe(state.decisionCount);
   });
 
-    it("uses politicalConfig.totalTurns from turn 0 when branching questions are not yet unlocked", () => {
-        const chosen = { type: "focus-selected", focusId: "f" } as const;
-        const engine = new CampaignEngine(
-            districts,
-            [question("q1"), question("q2", { visibleIf: chosen }), question("q3")],
-            [],
-            container.resolve(ResultModifier),
-            container.resolve(EffectApplier),
-            container.resolve(MandateCalculator),
-            container.resolve(PollsterEngine),
-            container.resolve(MayoralResultCalculator),
-            container.resolve(CampaignEventEngine),
-            container.resolve(CandidateWithdrawalTransformer),
-            undefined,
-            undefined,
-            [],
-            undefined,
-            { gameMode: "strategic", totalTurns: 3 },
-        );
-        const initial = engine.createInitialState("budapest", null, config);
-        expect(initial.decisionCount).toBe(3);
-    });
+  it("uses politicalConfig.totalTurns from turn 0 when branching questions are not yet unlocked", () => {
+    const chosen = { type: "focus-selected", focusId: "f" } as const;
+    const engine = new CampaignEngine(
+      districts,
+      [question("q1"), question("q2", { visibleIf: chosen }), question("q3")],
+      [],
+      container.resolve(ResultModifier),
+      container.resolve(EffectApplier),
+      container.resolve(MandateCalculator),
+      container.resolve(PollsterEngine),
+      container.resolve(MayoralResultCalculator),
+      container.resolve(CampaignEventEngine),
+      container.resolve(CandidateWithdrawalTransformer),
+      undefined,
+      undefined,
+      [],
+      undefined,
+      { gameMode: "strategic", totalTurns: 3 },
+    );
+    const initial = engine.createInitialState("budapest", null, config);
+    expect(initial.decisionCount).toBe(3);
+  });
 });
