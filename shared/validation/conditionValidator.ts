@@ -8,6 +8,7 @@ export interface ConditionReferences {
   focusIds?: Set<string>;
   relationIds?: Set<string>;
   meterIds?: Set<string>;
+  raceIds?: Set<string>;
   actionOptions?: Map<string, Set<string>>;
   issueIds?: Set<string>;
 }
@@ -23,6 +24,7 @@ const STATUSES = ["active", "inactive", "dormant"];
 const TONES = ["good", "calm", "tense", "bad"];
 const FOCUS_OUTCOMES = ["completed", "failed"];
 const METER_OUTCOMES = ["hit", "miss", "open"];
+const RACE_OUTCOMES = ["won", "lost"];
 const COMBINATORS = ["and", "or", "not"] as const;
 
 type Json = Record<string, unknown>;
@@ -327,6 +329,44 @@ function check(
           "unknown-action",
           `${path}/optionId`,
           `unknown option "${String(condition.optionId)}" of action "${condition.actionId}"`,
+        );
+      }
+      return;
+    }
+    case "race": {
+      if (typeof condition.raceId !== "string") {
+        issue("condition-invalid", `${path}/raceId`, "raceId must be a string");
+      } else if (refs.raceIds && !refs.raceIds.has(condition.raceId)) {
+        issue(
+          "unknown-race",
+          `${path}/raceId`,
+          `unknown race "${condition.raceId}"`,
+        );
+      }
+      const { min, max, outcome } = condition;
+      if (min === undefined && max === undefined && outcome === undefined) {
+        issue("condition-invalid", path, "race needs min, max or outcome");
+      }
+      for (const [key, value] of Object.entries({ min, max })) {
+        if (
+          value !== undefined &&
+          (typeof value !== "number" || !Number.isFinite(value))
+        ) {
+          issue(
+            "condition-invalid",
+            `${path}/${key}`,
+            `${key} must be a number`,
+          );
+        }
+      }
+      if (
+        outcome !== undefined &&
+        (typeof outcome !== "string" || !RACE_OUTCOMES.includes(outcome))
+      ) {
+        issue(
+          "condition-invalid",
+          `${path}/outcome`,
+          `outcome must be one of ${RACE_OUTCOMES.join(", ")}`,
         );
       }
       return;

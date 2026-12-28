@@ -451,3 +451,36 @@ describe("focus-status and meter conditions", () => {
     ).toBe(false);
   });
 });
+
+describe("race condition", () => {
+  const ctx = context({
+    getRace: (id) =>
+      id === "president"
+        ? {
+            playerId: "kossuth",
+            shares: { kossuth: 48.5, gorgei: 42, batthyany: 9.5 },
+          }
+        : undefined,
+  });
+
+  it("reads the player's share and outcome", () => {
+    expect(
+      evaluateCondition(
+        { type: "race", raceId: "president", outcome: "won", min: 45 },
+        ctx,
+      ),
+    ).toBe(true);
+    expect(
+      evaluateCondition(
+        { type: "race", raceId: "president", outcome: "lost" },
+        ctx,
+      ),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "race", raceId: "president", max: 48 }, ctx),
+    ).toBe(false);
+    expect(
+      evaluateCondition({ type: "race", raceId: "senate", min: 0 }, ctx),
+    ).toBe(false);
+  });
+});

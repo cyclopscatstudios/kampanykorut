@@ -10,8 +10,9 @@ import {
 } from "@shared/domain/conditions/QuestionEligibility";
 import { resolveIssueStance } from "@shared/domain/political/Issues";
 import { applyMeterEffects } from "@shared/domain/political/Meters";
-import { getFailedFocusEffects } from "@shared/domain/political/PoliticalFocus";
+import { collectPendingFocusFailEffects } from "@shared/domain/political/PoliticalFocus";
 import { setRelations } from "@shared/domain/political/PoliticalRelations";
+import { applyRaceEffects, recordRaces } from "@shared/domain/political/Races";
 import {
   getParliamentaryConfig,
   isMayoralElection,
@@ -82,6 +83,7 @@ import {
   Relation,
   RelationEffect,
   SecondRoundDeal,
+  ShiftRaceEffect,
   SplitPartyEffect,
   Strategy,
   StrategyReward,
@@ -113,7 +115,7 @@ import { AGGREGATE_POLLSTER_ID, PollsterEngine } from "./PollsterEngine";
 const log = createLogger("CampaignEngine");
 
 export class CampaignEngine {
-  random: () => number = Math.random;
+  random: () => number;
 
   constructor(
     private readonly initialCandidateData: CandidateListData[],
@@ -134,7 +136,9 @@ export class CampaignEngine {
       "id" | "tone" | "label" | "labels"
     >[],
     private readonly politicalConfig?: PoliticalConfig,
+    random: () => number = () => 0,
   ) {
+    this.random = random;
     log.debug("CampaignEngine initialized");
   }
 
@@ -346,7 +350,7 @@ export class CampaignEngine {
       { questionId: decision.questionId, answerId: decision.answerId },
     ];
 
-    const afterEvents = this.eventEngine.run(
+    const afterEventsRun = this.eventEngine.run(
       filterByGameMode(this.campaignEvents ?? [], mode),
       answered,
       answers,
@@ -355,6 +359,17 @@ export class CampaignEngine {
         this.applyEventEffects(current, effects, electionConfig),
       this.relations,
       mode,
+    );
+    const afterFocusFails = this.applyFocusPenalties(
+      afterEventsRun,
+      answers,
+      electionConfig,
+      { includeIncomplete: false },
+    );
+    const afterEvents = this.recordRaces(
+      afterFocusFails,
+      answers,
+      electionConfig,
     );
 
     const position = this.getQuestionPosition(
@@ -373,7 +388,7 @@ export class CampaignEngine {
         isEnded: true,
       };
     }
-    const session = this.isFirstRoundOver(afterEvents, position)
+    const settled = this.isFirstRoundOver(afterEvents, position)
       ? this.closeFirstRound(afterEvents, position, electionConfig, answers)
       : this.settle(
           afterEvents,
@@ -384,6 +399,9 @@ export class CampaignEngine {
           electionConfig,
           campaignStrategies,
         );
+    const session = settled.isEnded
+      ? this.recordRaces(settled, answers, electionConfig)
+      : settled;
 
     const { polls, pollsterId } = this.getPollsForPollster(
       session,
@@ -670,18 +688,37 @@ export class CampaignEngine {
     state: CampaignState,
     answers: Pick<HistoryItem, "questionId" | "answerId">[],
     electionConfig: ElectionConfig,
+    { includeIncomplete = true }: { includeIncomplete?: boolean } = {},
   ): CampaignState {
     if (!this.politicalConfig || this.getGameMode(state) !== "strategic") {
       return state;
     }
-    const effects = getFailedFocusEffects(
+    const { focusIds, effects } = collectPendingFocusFailEffects(
       state,
       { politicalConfig: this.politicalConfig, electionConfig },
       answers,
+      { includeIncomplete },
     );
-    return effects.length
-      ? this.applyEventEffects(state, effects, electionConfig)
-      : state;
+    if (!effects.length) {
+      return state;
+    }
+    log.info("Applying focus fail effects", {
+      focusIds,
+      turn: state.turn,
+      timing: includeIncomplete ? "end" : "immediate",
+      effects,
+    });
+    const applied = this.applyEventEffects(state, effects, electionConfig);
+    const previousIds =
+      state.politicalDashboard?.appliedFailEffectFocusIds ?? [];
+    return {
+      ...applied,
+      politicalDashboard: {
+        ...applied.politicalDashboard,
+        seenEventIds: applied.politicalDashboard?.seenEventIds ?? [],
+        appliedFailEffectFocusIds: [...previousIds, ...focusIds],
+      },
+    };
   }
 
   private applyFinalStrategies(
@@ -715,11 +752,60 @@ export class CampaignEngine {
     };
   }
 
+  applyActionChoice(
+    current: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    const mode = this.getGameMode(current);
+    const afterEventsRun = this.eventEngine.run(
+      filterByGameMode(this.campaignEvents ?? [], mode),
+      current,
+      answers,
+      electionConfig,
+      (state, effects) =>
+        this.applyEventEffects(state, effects, electionConfig),
+      this.relations,
+      mode,
+    );
+    const afterEvents = this.applyFocusPenalties(
+      afterEventsRun,
+      answers,
+      electionConfig,
+      { includeIncomplete: false },
+    );
+    const refreshed = this.refreshCurrentQuestion(
+      afterEvents,
+      answers,
+      electionConfig,
+    );
+    if (afterEvents.results === current.results) {
+      return refreshed;
+    }
+    const { polls, pollsterId } = this.getPollsForPollster(
+      refreshed,
+      electionConfig,
+      current.pollingOpnions?.selectedPollsterId,
+    );
+    return {
+      ...refreshed,
+      pollingOpnions: this.getPollProjection(
+        refreshed,
+        electionConfig,
+        polls,
+        pollsterId,
+      ),
+    };
+  }
+
   refreshCurrentQuestion(
-    state: CampaignState,
+    current: CampaignState,
     answers: Pick<HistoryItem, "questionId" | "answerId">[],
     electionConfig?: ElectionConfig,
   ): CampaignState {
+    const state = electionConfig
+      ? this.recordRaces(current, answers, electionConfig)
+      : current;
     if (
       state.isEnded ||
       !state.currentQuestion ||
@@ -795,21 +881,27 @@ export class CampaignEngine {
     const currentQuestion =
       index === undefined ? undefined : this.questions[index];
 
+    const counted =
+      state.turn +
+      (index === undefined
+        ? 0
+        : countEligibleQuestions(
+            this.questions,
+            index,
+            getContext,
+            state.questionVariants,
+            mode,
+          ));
+    const configured = this.politicalConfig?.totalTurns;
+
     return {
       currentQuestion,
       answerEffects: this.getAnswerEffects(this.answers, mode, currentQuestion),
       questionCursor: index ?? this.questions.length,
       decisionCount:
-        state.turn +
-        (index === undefined
-          ? 0
-          : countEligibleQuestions(
-              this.questions,
-              index,
-              getContext,
-              state.questionVariants,
-              mode,
-            )),
+        index === undefined || configured === undefined
+          ? counted
+          : Math.max(configured, counted),
       isEnded: index === undefined,
     };
   }
@@ -1050,6 +1142,18 @@ export class CampaignEngine {
     };
   }
 
+  private recordRaces(
+    state: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig: ElectionConfig,
+  ): CampaignState {
+    return recordRaces(
+      state,
+      { politicalConfig: this.politicalConfig, electionConfig },
+      answers,
+    );
+  }
+
   private applyEventEffects(
     state: CampaignState,
     allEffects: CampaignEventEffect[],
@@ -1060,6 +1164,7 @@ export class CampaignEngine {
     let batch: RawEffect[] = [];
     const relations: RelationEffect[] = [];
     const meters: MeterEffect[] = [];
+    const races: ShiftRaceEffect[] = [];
     const flush = () => {
       current = this.applyRawEffects(current, batch);
       batch = [];
@@ -1119,6 +1224,8 @@ export class CampaignEngine {
         effect.type === "resolve-meter"
       ) {
         meters.push(effect);
+      } else if (effect.type === "shift-race") {
+        races.push(effect);
       } else if (effect.type === EffectType.IssueStance) {
         flush();
         current = this.applyIssueStances(
@@ -1133,11 +1240,14 @@ export class CampaignEngine {
     flush();
 
     const political = (target: CampaignState) =>
-      applyMeterEffects(
-        setRelations(target, relations, this.relations),
-        meters,
-        this.politicalConfig?.meters,
-        this.random,
+      applyRaceEffects(
+        applyMeterEffects(
+          setRelations(target, relations, this.relations),
+          meters,
+          this.politicalConfig?.meters,
+          this.random,
+        ),
+        races,
       );
     if (current === state) {
       return political(state);

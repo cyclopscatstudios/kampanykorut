@@ -25,6 +25,7 @@ import {
   canSelectFocus,
   selectFocus,
 } from "@shared/domain/political/PoliticalFocus";
+import { getPrimaryRaceOutcome } from "@shared/domain/political/Races";
 import { getPlayerVoteKey } from "@shared/domain/results/ElectionType";
 import { getMajorityThresholds } from "@shared/domain/results/Majority";
 import { MandateCalculator } from "@shared/domain/results/MandateCalculator";
@@ -32,8 +33,10 @@ import { MayoralResultCalculator } from "@shared/domain/results/MayoralResultCal
 import { ResultModifier } from "@shared/domain/results/ResultModifier";
 import { CandidateWithdrawalTransformer } from "@shared/domain/results/ResultTransformer/CandidateWithdrawalTransformer";
 import type {
+  CampaignConfig,
   CampaignState,
   Decision,
+  ElectionConfig,
   GameMode,
   GovernmentOutcome,
   HistoryItem,
@@ -171,7 +174,11 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
 
   function play(
     focuses: string[],
-    pick: (questionId: string, options: string[]) => string | undefined,
+    pick: (
+      questionId: string,
+      options: string[],
+      state: CampaignState,
+    ) => string | undefined,
     actions: string[] = [],
   ): LineResult {
     let state: CampaignState = {
@@ -197,15 +204,17 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
           action.options.find((o) => actions.includes(o.id)) ??
           action.options[0];
         state = chooseAction(state, config, action.id, option.id);
+        state = engine.applyActionChoice(state, history, electionConfig);
+      } else {
+        state = engine.refreshCurrentQuestion(state, history, electionConfig);
       }
-      state = engine.refreshCurrentQuestion(state, history, electionConfig);
     };
 
     pickFocuses();
     while (!state.isEnded) {
       const question = state.currentQuestion!;
       const options = question.possibleAnswers.map((a) => a.id);
-      let answerId = pick(question.id, options);
+      let answerId = pick(question.id, options, state);
       if (!answerId || !options.includes(answerId)) {
         missingAnswers.push(question.id);
         answerId = options[0];
@@ -244,26 +253,29 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
 
     const governments: Government[] = [];
     const mayoral = state.mayoralResult;
+    const primaryRace = getPrimaryRaceOutcome(state, config);
     const outcome = mayoral
       ? getMayoralOutcome(state)
       : (getGovernmentOutcome(state, config) ?? getClassicOutcome(state));
-    if (outcome === "single-majority") {
-      governments.push({ partners: [], outcome });
-    } else if (!mayoral && needsCoalitionOffer(state, config)) {
-      const ids = buildCoalitionView(state, config)!.partners.map(
-        (p) => p.partyId,
-      );
-      for (const partners of partnerSets(ids)) {
-        const result = buildCoalitionResult(
-          submitCoalitionOffer(state, config, history, partners),
-          config,
+    if (primaryRace !== "lost") {
+      if (outcome === "single-majority") {
+        governments.push({ partners: [], outcome });
+      } else if (!mayoral && needsCoalitionOffer(state, config)) {
+        const ids = buildCoalitionView(state, config)!.partners.map(
+          (p) => p.partyId,
         );
-        if (
-          result &&
-          result.responses.every((r) => r.accepted) &&
-          STRONG.includes(result.outcome)
-        ) {
-          governments.push({ partners, outcome: result.outcome });
+        for (const partners of partnerSets(ids)) {
+          const result = buildCoalitionResult(
+            submitCoalitionOffer(state, config, history, partners),
+            config,
+          );
+          if (
+            result &&
+            result.responses.every((r) => r.accepted) &&
+            STRONG.includes(result.outcome)
+          ) {
+            governments.push({ partners, outcome: result.outcome });
+          }
         }
       }
     }
@@ -331,7 +343,17 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
       ),
     );
 
-  return { play, playLine, party: playerKey, strategyTarget };
+  return {
+    play,
+    playLine,
+    party: playerKey,
+    strategyTarget,
+    config: { politicalConfig, electionConfig } as Pick<
+      CampaignConfig,
+      "politicalConfig" | "electionConfig"
+    >,
+    electionConfig: electionConfig as ElectionConfig,
+  };
 }
 
 const govKey = (g: Government) => `${g.outcome}:${g.partners.join("+")}`;

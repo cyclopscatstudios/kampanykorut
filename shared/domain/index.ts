@@ -16,6 +16,7 @@ export * from "./political/Issues";
 export * from "./political/Meters";
 export * from "./political/PoliticalFocus";
 export * from "./political/PoliticalRelations";
+export * from "./political/Races";
 export * from "./results/ElectionType";
 export * from "./results/Majority";
 export * from "./results/MandateCalculator";

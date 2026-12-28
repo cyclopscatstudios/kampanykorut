@@ -1,4 +1,29 @@
-import { CampaignAction, CampaignConfig, CampaignState } from "@shared/types";
+import {
+  CampaignAction,
+  CampaignConfig,
+  CampaignState,
+  Condition,
+} from "@shared/types";
+import { initialsOf } from "./Races";
+
+export interface ActionChoiceView {
+  actionId: string;
+  actionTitle: string;
+  optionId: string;
+  title: string;
+  caption: string;
+  description: string;
+  opponent?: {
+    name: string;
+    initials: string;
+    color: string;
+  };
+}
+
+export interface ActionOverview {
+  hasActions: boolean;
+  chosen?: ActionChoiceView;
+}
 
 export function getActions(
   config: Pick<CampaignConfig, "politicalConfig"> | undefined,
@@ -50,6 +75,74 @@ export function chooseAction(
         ...dashboard.actions,
         [actionId]: { optionId, chosenAtTurn: state.turn },
       },
+    },
+  };
+}
+
+export function resolveActionTones(
+  action: CampaignAction,
+  check: (condition: Condition) => boolean,
+): CampaignAction {
+  return {
+    ...action,
+    options: action.options.map((option) => {
+      const { toneWhen, ...rest } = option;
+      const matched = toneWhen?.find((entry) => check(entry.when));
+      return matched ? { ...rest, tone: matched.tone } : rest;
+    }),
+  };
+}
+
+export function buildActionOverview(
+  state: CampaignState,
+  config:
+    | (Pick<CampaignConfig, "politicalConfig"> &
+        Partial<Pick<CampaignConfig, "electionConfig">>)
+    | undefined,
+): ActionOverview {
+  const actions = getActions(config);
+  if (actions.length === 0) {
+    return { hasActions: false };
+  }
+  const recorded = state.politicalDashboard?.actions ?? {};
+  const picked = actions
+    .flatMap((action) => {
+      const entry = recorded[action.id];
+      const option = entry
+        ? action.options.find((o) => o.id === entry.optionId)
+        : undefined;
+      return entry && option
+        ? [{ action, option, chosenAtTurn: entry.chosenAtTurn }]
+        : [];
+    })
+    .sort((a, b) => b.chosenAtTurn - a.chosenAtTurn)[0];
+
+  if (!picked) {
+    return { hasActions: true };
+  }
+
+  const opponent = picked.option.opponent;
+  const partyColor = opponent?.partyId
+    ? config?.electionConfig?.parties.find((p) => p.id === opponent.partyId)
+        ?.color
+    : undefined;
+
+  return {
+    hasActions: true,
+    chosen: {
+      actionId: picked.action.id,
+      actionTitle: picked.action.title,
+      optionId: picked.option.id,
+      title: picked.option.title,
+      caption: picked.option.caption,
+      description: picked.option.description,
+      opponent: opponent
+        ? {
+            name: opponent.name,
+            initials: opponent.initials ?? initialsOf(opponent.name),
+            color: opponent.color ?? partyColor ?? "#64748b",
+          }
+        : undefined,
     },
   };
 }

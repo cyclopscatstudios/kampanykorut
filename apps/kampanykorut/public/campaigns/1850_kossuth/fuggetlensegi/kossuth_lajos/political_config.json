@@ -1,75 +1,151 @@
 {
   "gameMode": "strategic",
+  "totalTurns": 24,
   "focuses": [
     {
       "id": "regi_torvenyek",
-      "title": "A régi törvények",
+      "title": "Régi törvények",
       "summary": "Maradjon az 1848-as választójog",
-      "description": "Az 1848-as törvények szerint csak a vagyonnal vagy képzettséggel bírók szavazhatnak. Megtartod a biztosabb induló előnyödet, a konzervatívok melletted állnak. Görgei Artúr azonban kivételt kér a honvédeknek, és a válaszod sokáig elkísér.",
+      "description": "Az áprilisi törvényekkel a nemzet a népképviselet útjára lépett. A közügyekben való részvételhez azonban megkívántatik a kellő műveltség vagy az anyagi függetlenség. A negyvennyolcas vívmányok megőrzése elegendő biztosítéka a polgári fejlődésnek.",
       "icon": "journal-bookmark-fill",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "cenzus_vita",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "cenzus_vita",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "cenzus_vita",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "cenzus_vita",
+                "answerId": "D"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "cenzus_vita",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "cenzus_vita",
-            "answerId": "D"
+            "not": {
+              "and": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "cenzus_vita",
+                  "answerId": "D"
+                },
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -5.0,
+                    "bekepart": 5.0
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "cenzus_vita",
-        "answerId": "C"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "cenzus_vita",
+            "answerId": "C"
+          },
+          {
+            "and": [
+              {
+                "type": "answer-selected",
+                "questionId": "cenzus_vita",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "gorgei",
+                "tone": ["tense", "bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
           "type": "uniform-swing",
           "params": {
-            "fuggetlensegi": -1.5,
-            "bekepart": 1.0
+            "fuggetlensegi": -5.0,
+            "bekepart": 5.0
           }
         }
       ]
     },
     {
       "id": "kiterjesztett_valasztojog",
-      "title": "Kiterjesztett választójog",
-      "summary": "Szavazzanak a honvédek és a dolgozó férfiak",
-      "description": "Minden honvéd és minden önálló keresettel bíró férfi szavazhat. Az előnyöd csökken, a radikálisok rokonszenveznek veled, a konzervatívok és Széchenyi Deák mellé állnak. Görgei önálló szövetséges marad, hiszen nem kellett szívességet kérnie.",
+      "title": "A nép szava",
+      "summary": "Választójog fegyver és munka jogán",
+      "description": "A nemzet szabadságát azok is vérükkel védelmezték, akiknek a törvény mindeddig nem adott szót az ország dolgaiban. Ideje beváltani a márciusi ifjak ígéretét, s a választójogot kiterjeszteni minden honvédre és minden önálló keresettel bíró férfira.",
       "icon": "people-fill",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "konzervativ_tiltakozas",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "konzervativ_tiltakozas",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "konzervativ_tiltakozas",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "konzervativ_tiltakozas",
+                "answerId": "C"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "konzervativ_tiltakozas",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "konzervativ_tiltakozas",
-            "answerId": "C"
+            "not": {
+              "and": [
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "konzervativ": 1.0
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "konzervativ_tiltakozas",
-        "answerId": "D"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "konzervativ_tiltakozas",
+            "answerId": "D"
+          },
+          {
+            "and": [
+              {
+                "type": "answer-selected",
+                "questionId": "konzervativ_tiltakozas",
+                "answerId": "A"
+              },
+              {
+                "type": "relation",
+                "relationId": "arisztokracia",
+                "tone": ["bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -83,33 +159,68 @@
     },
     {
       "id": "egy_nemzet_egy_nyelv",
-      "title": "Egy nemzet, egy nyelv",
-      "summary": "A magyar legyen az egyetlen hivatali nyelv",
-      "description": "A megyék, a bíróságok és az iskolák hivatali nyelve a magyar lesz. A pesti utca ünnepel, a nemzetiségi vezetők tiltakoznak. Ha a régi választójog is megmarad, a délvidéki válság elszakadásig fajulhat.",
+      "title": "Bábel-törvény",
+      "summary": "Egy nemzet, egy nyelv",
+      "description": "Bábel tornya is akkor omlott össze, midőn építői többé nem értették egymás szavát. A magyar haza nem juthat ugyanezen sorsra. A Kárpátok között egy politikai nemzet él, melynek egyetlen államnyelve a magyar. E nyelven intéztessenek a vármegyék dolgai, szolgáltassék igazság, s neveltessék a haza következő nemzedéke.",
       "icon": "translate",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "nemzetisegi_kuldottseg",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "nemzetisegi_kuldottseg",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nemzetisegi_kuldottseg",
+                "answerId": "C"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nemzetisegi_kuldottseg",
+                "answerId": "D"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "nemzetisegi_kuldottseg",
-            "answerId": "C"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "nemzetisegi_kuldottseg",
-            "answerId": "D"
+            "not": {
+              "and": [
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "nemzetisegi": 0.5
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "nemzetisegi_kuldottseg",
-        "answerId": "B"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "nemzetisegi_kuldottseg",
+            "answerId": "B"
+          },
+          {
+            "and": [
+              {
+                "type": "answer-selected",
+                "questionId": "nemzetisegi_kuldottseg",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "kossuth_megitelese",
+                "tone": ["tense", "bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -124,32 +235,73 @@
     {
       "id": "cassandra_torveny",
       "title": "Cassandra-törvény",
-      "summary": "Törvény a kisebbségek jogairól",
-      "description": "A kormány törvényben biztosít kisebbségi jogokat. Deák rövid távon erősödik, mert a gondolat az övé is. Kiterjesztett választójog mellett a nemzetiségek és a radikálisok egyaránt melléd állnak.",
+      "summary": "Egy haza, sok nemzet",
+      "description": "Trója népe sem hallgatott Cassandra intelmeire, mígnem késő lett. A magyar haza sem maradhat szabad, ha a kebelében élő népek szabadságát megtagadja. Biztosíttassék hát törvényben minden nemzetiség számára anyanyelvének használata, iskoláinak fenntartása és kultúrájának szabad ápolása. Legyen e hon minden népének közös hazája.",
       "icon": "shield-check",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "deak_ellenvetese",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "deak_ellenvetese",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "deak_ellenvetese",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "deak_ellenvetese",
+                "answerId": "D"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "deak_ellenvetese",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "deak_ellenvetese",
-            "answerId": "D"
+            "type": "relation",
+            "relationId": "nemzetisegek",
+            "tone": ["good", "calm", "tense"]
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "deak_ellenvetese",
-        "answerId": "C"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "deak_ellenvetese",
+            "answerId": "C"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "deak_ellenvetese",
+                    "answerId": "A"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "deak_ellenvetese",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "deak_ellenvetese",
+                    "answerId": "D"
+                  }
+                ]
+              },
+              {
+                "type": "relation",
+                "relationId": "nemzetisegek",
+                "tone": ["bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -163,33 +315,96 @@
     },
     {
       "id": "koztarsasag",
-      "title": "Köztársaság",
-      "summary": "Mondd ki a köztársaságot",
-      "description": "A Habsburgok trónfosztása után a köztársaság a forradalom folytatása. Petőfi és a radikálisok melléd állnak. A kikiáltás után azonban megérkezik Vilmos porosz herceg levele, és megjelenik a háború veszélye.",
+      "title": "Vive la République !",
+      "summary": "Minden hatalom forrása a nép",
+      "description": "A nemzet lerázta magáról a Habsburg-ház igáját, de mi végre vívta ki szabadságát, ha most újabb urat keres maga fölé? Franciaország példáját követve kiáltassék ki a Magyar Köztársaság, töröltessenek el az örökletes címek, s a haza legfőbb méltóságára is a nép akaratából emeltessék arra érdemes polgár.",
       "icon": "bank2",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "nemesi_cimek",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "nemesi_cimek",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nemesi_cimek",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nemesi_cimek",
+                "answerId": "C"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "nemesi_cimek",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "nemesi_cimek",
-            "answerId": "C"
+            "not": {
+              "and": [
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -2.0,
+                    "bekepart": 1.0
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "nemesi_cimek",
-        "answerId": "D"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "nemesi_cimek",
+            "answerId": "D"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "petofi_tiltakozik",
+                    "answerId": "A"
+                  },
+                  {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "uj_alkotmany",
+                        "answerId": "B"
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "petofi_tiltakozik",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "nemzeti_egyseg",
+                        "tone": ["tense", "bad"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "kikialtas",
+                "answerId": "C"
+              },
+              {
+                "type": "relation",
+                "relationId": "arisztokracia",
+                "tone": ["bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -203,33 +418,73 @@
     },
     {
       "id": "alkotmanyos_monarchia",
-      "title": "Alkotmányos monarchia",
+      "title": "Vivat Rex!",
       "summary": "Választott király, felelős kormány",
-      "description": "Az országgyűlés választ királyt, aki felelős kormány mellett uralkodik. Az európai udvarok megnyugszanak, a háború veszélye elmarad. Petőfi és a radikálisok szerint viszont a forradalmat árulod el.",
+      "description": "A nemzet a Habsburg-házat fosztotta meg trónjától, s nem Szent István koronájától kívánt megválni. A magyar királyság nyolcszáz esztendős hagyománya megfér a polgári szabadsággal. Illesse hát az országgyűlést a szabad királyválasztás joga, az uralkodó esküdjék fel az alkotmányra, s az ország dolgait a nemzetnek felelős kormány intézze.",
       "icon": "award-fill",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "petofi_tiltakozik",
-            "answerId": "B"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "petofi_tiltakozik",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "petofi_tiltakozik",
+                "answerId": "C"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "petofi_tiltakozik",
+                "answerId": "D"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "petofi_tiltakozik",
-            "answerId": "C"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "petofi_tiltakozik",
-            "answerId": "D"
+            "not": {
+              "and": [
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -2.0,
+                    "bekepart": 1.0
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "petofi_tiltakozik",
-        "answerId": "A"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "petofi_tiltakozik",
+            "answerId": "A"
+          },
+          {
+            "and": [
+              {
+                "type": "answer-selected",
+                "questionId": "uj_alkotmany",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "petofi_tiltakozik",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "nemzeti_egyseg",
+                "tone": ["tense", "bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -243,33 +498,113 @@
     },
     {
       "id": "prezidencialis",
-      "title": "Prezidenciális köztársaság",
-      "summary": "Az elnök vezeti az országot",
-      "description": "Az elnököt a nép választja, és ő vezeti a kormányt. Ha a fókusz teljesül, eldöntheted, mennyi hatalma legyen az elnöknek, és ebből derül ki, ki indul ellened.",
+      "title": "Washington példája",
+      "summary": "A nép választott elnöke",
+      "description": "Az amerikai szabadságharc megmutatta, hogy szabad nemzet élén korona nélkül is állhat erős vezető. A Magyar Köztársaság elnökét közvetlenül a nép válassza, s az ő kezében egyesüljön a végrehajtó hatalom. Tetteiről a nemzetnek tartozzék számadással.",
       "icon": "person-badge-fill",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "elnokvalasztas",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "elnokvalasztas",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "elnokvalasztas",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "elnokvalasztas",
+                "answerId": "D"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "elnokvalasztas",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "elnokvalasztas",
-            "answerId": "D"
+            "not": {
+              "and": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "elnoki_jogkor",
+                  "answerId": "D"
+                },
+                {
+                  "type": "relation",
+                  "relationId": "kossuth_megitelese",
+                  "tone": ["tense", "bad"]
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "elnokvalasztas",
-        "answerId": "C"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "elnokvalasztas",
+            "answerId": "C"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "elnokvalasztas",
+                    "answerId": "C"
+                  },
+                  {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "type": "answer-selected",
+                            "questionId": "elnokvalasztas",
+                            "answerId": "A"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "elnokvalasztas",
+                            "answerId": "B"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "elnokvalasztas",
+                            "answerId": "D"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "elnoki_jogkor",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "kossuth_megitelese",
+                        "tone": ["tense", "bad"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "elnoki_jogkor",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "kossuth_megitelese",
+                "tone": ["tense", "bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -283,33 +618,87 @@
     },
     {
       "id": "parlamentaris",
-      "title": "Parlamentáris köztársaság",
-      "summary": "A kormány az országgyűlésnek felel",
-      "description": "A kormányt az országgyűlés többsége alakítja, te miniszterelnök szeretnél lenni. Ha a fókusz teljesül, eldöntheted, hány kamarája legyen az országgyűlésnek, és ebből derül ki, ki lesz a fő ellenfeled.",
+      "title": "Batthyány öröksége",
+      "summary": "A nemzetgyűlésnek felelős kormány",
+      "description": "Az áprilisi törvények független, felelős kormányt adtak a hazának. Tartsa meg e rendet az ifjú köztársaság is: az ország kormányzásával az országgyűlés többségének bizalmát élvező miniszterelnök bízassék meg, s kormánya mindaddig maradhasson hivatalában, míg e bizalmat bírja.",
       "icon": "building-fill",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "kormanyprogram",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "kormanyprogram",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "kormanyprogram",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "kormanyprogram",
+                "answerId": "C"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "kormanyprogram",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "kormanyprogram",
-            "answerId": "C"
+            "not": {
+              "and": [
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "bekepart": 1.0
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "kormanyprogram",
-        "answerId": "D"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "kormanyprogram",
+            "answerId": "D"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "kormanyprogram",
+                    "answerId": "A"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "kormanyprogram",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "kormanyprogram",
+                    "answerId": "C"
+                  }
+                ]
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "miniszteri_felelosseg",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "deak",
+                "tone": ["bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -323,33 +712,113 @@
     },
     {
       "id": "nemzeti_dinasztia",
-      "title": "Nemzeti dinasztia",
-      "summary": "Magyar ember üljön a trónra",
-      "description": "A király magyar főúr lesz, akit az új országgyűlés választ. Ha a fókusz teljesül, megnevezheted a jelöltet, és ebből derül ki, ki lesz a fő ellenfeled.",
+      "title": "A Duna jegén",
+      "summary": "Magyar koronát magyar főre!",
+      "description": "Midőn őseink a Duna jegén királlyá kiáltották Hunyadi Mátyást, a nemzet saját fiai közül emelt uralkodót maga fölé. Három évszázadnyi idegen uralom után ismét magyar főt ékesítsen Szent István koronája. Válasszon hát az országgyűlés olyan férfiút, ki a szabadság ügyében szerzett érdemeivel méltónak bizonyult egy új magyar királyi ház megalapítására.",
       "icon": "flag-fill",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "nemesseg_hangja",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "nemesseg_hangja",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nemesseg_hangja",
+                "answerId": "C"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "nemesseg_hangja",
+                "answerId": "D"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "nemesseg_hangja",
-            "answerId": "C"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "nemesseg_hangja",
-            "answerId": "D"
+            "not": {
+              "and": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "magyar_kiraly",
+                  "answerId": "D"
+                },
+                {
+                  "type": "relation",
+                  "relationId": "arisztokracia",
+                  "tone": ["bad"]
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "nemesseg_hangja",
-        "answerId": "B"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "nemesseg_hangja",
+            "answerId": "B"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "kormanyprogram",
+                    "answerId": "D"
+                  },
+                  {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "type": "answer-selected",
+                            "questionId": "kormanyprogram",
+                            "answerId": "A"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "kormanyprogram",
+                            "answerId": "B"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "kormanyprogram",
+                            "answerId": "C"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "miniszteri_felelosseg",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "deak",
+                        "tone": ["bad"]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "magyar_kiraly",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "arisztokracia",
+                "tone": ["bad"]
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -363,33 +832,281 @@
     },
     {
       "id": "europai_dinasztia",
-      "title": "Európai dinasztia",
-      "summary": "Egy uralkodóház hercege a trónon",
-      "description": "Egy európai uralkodóház hercege kapja a koronát, és vele a nagyhatalmak jóindulatát. Ha a fókusz teljesül, megnevezheted a jelöltet, és ezzel Deák szerepét is eldöntöd.",
+      "title": "A belga példa",
+      "summary": "Európai herceget a magyar trónra!",
+      "description": "Midőn a belgák kivívták függetlenségüket, Európa fejedelmi házai között kerestek királyt új hazájuk élére. Kövessük példájukat, s ajánljuk fel Szent István koronáját egy olyan hercegnek, ki rokoni kötelékei révén a magyar szabadság ügyét Európa leghatalmasabb udvaraiban is képviselheti.",
       "icon": "globe-europe-africa",
       "completeWhen": {
-        "or": [
+        "and": [
           {
-            "type": "answer-selected",
-            "questionId": "herceg_feltetelei",
-            "answerId": "A"
+            "or": [
+              {
+                "type": "answer-selected",
+                "questionId": "herceg_feltetelei",
+                "answerId": "A"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "herceg_feltetelei",
+                "answerId": "B"
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "herceg_feltetelei",
+                "answerId": "C"
+              }
+            ]
           },
           {
-            "type": "answer-selected",
-            "questionId": "herceg_feltetelei",
-            "answerId": "B"
-          },
-          {
-            "type": "answer-selected",
-            "questionId": "herceg_feltetelei",
-            "answerId": "C"
+            "not": {
+              "and": [
+                {
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "bekepart": 1.0
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "failWhen": {
-        "type": "answer-selected",
-        "questionId": "herceg_feltetelei",
-        "answerId": "D"
+        "or": [
+          {
+            "type": "answer-selected",
+            "questionId": "herceg_feltetelei",
+            "answerId": "D"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "type": "answer-selected",
+                    "questionId": "herceg_feltetelei",
+                    "answerId": "A"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "herceg_feltetelei",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "herceg_feltetelei",
+                    "answerId": "C"
+                  }
+                ]
+              },
+              {
+                "type": "answer-selected",
+                "questionId": "europai_kovetseg",
+                "answerId": "D"
+              },
+              {
+                "type": "relation",
+                "relationId": "becs",
+                "tone": ["bad"]
+              }
+            ]
+          },
+          {
+            "id": "nemzeti_dinasztia",
+            "title": "A Duna jegén",
+            "summary": "Magyar koronát magyar főre!",
+            "description": "Midőn őseink a Duna jegén királlyá kiáltották Hunyadi Mátyást, a nemzet saját fiai közül emelt uralkodót maga fölé. Három évszázadnyi idegen uralom után ismét magyar főt ékesítsen Szent István koronája. Válasszon hát az országgyűlés olyan férfiút, ki a szabadság ügyében szerzett érdemeivel méltónak bizonyult egy új magyar királyi ház megalapítására.",
+            "icon": "flag-fill",
+            "completeWhen": {
+              "and": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesseg_hangja",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesseg_hangja",
+                      "answerId": "C"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesseg_hangja",
+                      "answerId": "D"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "magyar_kiraly",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "arisztokracia",
+                        "tone": ["bad"]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "failWhen": {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesseg_hangja",
+                  "answerId": "B"
+                },
+                {
+                  "and": [
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemesseg_hangja",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemesseg_hangja",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemesseg_hangja",
+                          "answerId": "D"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "magyar_kiraly",
+                      "answerId": "D"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "arisztokracia",
+                      "tone": ["bad"]
+                    }
+                  ]
+                }
+              ]
+            },
+            "failEffects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "fuggetlensegi": -1.5,
+                  "konzervativ": 1.0
+                }
+              }
+            ]
+          },
+          {
+            "id": "europai_dinasztia",
+            "title": "A belga példa",
+            "summary": "Európai herceget a magyar trónra!",
+            "description": "Midőn a belgák kivívták függetlenségüket, Európa fejedelmi házai között kerestek királyt új hazájuk élére. Kövessük példájukat, s ajánljuk fel Szent István koronáját egy olyan hercegnek, ki rokoni kötelékei révén a magyar szabadság ügyét Európa leghatalmasabb udvaraiban is képviselheti.",
+            "icon": "globe-europe-africa",
+            "completeWhen": {
+              "and": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "herceg_feltetelei",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "herceg_feltetelei",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "herceg_feltetelei",
+                      "answerId": "C"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "europai_kovetseg",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "becs",
+                        "tone": ["bad"]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "failWhen": {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "herceg_feltetelei",
+                  "answerId": "D"
+                },
+                {
+                  "and": [
+                    {
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "herceg_feltetelei",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "herceg_feltetelei",
+                          "answerId": "B"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "herceg_feltetelei",
+                          "answerId": "C"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "europai_kovetseg",
+                      "answerId": "D"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "becs",
+                      "tone": ["bad"]
+                    }
+                  ]
+                }
+              ]
+            },
+            "failEffects": [
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "fuggetlensegi": -1.5,
+                  "bekepart": 1.0
+                }
+              }
+            ]
+          }
+        ]
       },
       "failEffects": [
         {
@@ -407,8 +1124,8 @@
       "id": "valasztojog",
       "title": "Ki kap szavazatot?",
       "focuses": ["regi_torvenyek", "kiterjesztett_valasztojog"],
-      "availableFromTurn": 3,
-      "requiredBeforeTurn": 3
+      "availableFromTurn": 1,
+      "requiredBeforeTurn": 1
     },
     {
       "id": "nemzetisegek",
@@ -441,6 +1158,13 @@
       "requiresCompleted": true,
       "availableFromTurn": 13,
       "requiredBeforeTurn": 13
+    },
+    {
+      "id": "kampanyhajra",
+      "title": "A kampány hajrája",
+      "focuses": ["nep_mozgositasa", "mersekelt_osszefogas"],
+      "availableFromTurn": 19,
+      "requiredBeforeTurn": 19
     }
   ],
   "relationGroups": [
@@ -453,6 +1177,16 @@
       "id": "tarsadalom",
       "title": "Társadalom",
       "icon": "people-fill"
+    },
+    {
+      "id": "kozhangulat",
+      "title": "Közhangulat",
+      "icon": "chat-quote-fill"
+    },
+    {
+      "id": "kulfold",
+      "title": "Külföld",
+      "icon": "globe-europe-africa"
     }
   ],
   "relations": [
@@ -530,6 +1264,66 @@
         "tense": "Gyanakszik",
         "bad": "Ellenálló"
       }
+    },
+    {
+      "id": "kossuth_megitelese",
+      "name": "Kossuth személyes megítélése",
+      "groupId": "kozhangulat",
+      "icon": "award-fill",
+      "tone": "good",
+      "label": "Nagy tekintélyű",
+      "description": "A szabadságharc győzelme után a neved minden faluban ismert. A kampányban eldől, államférfiként vagy hatalmát féltő vezérként tekintenek rád.",
+      "labels": {
+        "good": "Nagy tekintélyű",
+        "calm": "Vitatott",
+        "tense": "Megkopott",
+        "bad": "Megrendült"
+      }
+    },
+    {
+      "id": "nemzeti_egyseg",
+      "name": "Nemzeti egység",
+      "groupId": "kozhangulat",
+      "icon": "shield-check",
+      "tone": "calm",
+      "label": "Törékeny",
+      "description": "A győzelem lendülete még összetartja az országot, de a választójog, a nemzetiségek és az államforma vitája könnyen táborokra szakíthatja.",
+      "labels": {
+        "good": "Szilárd",
+        "calm": "Törékeny",
+        "tense": "Megosztott",
+        "bad": "Szétesett"
+      }
+    },
+    {
+      "id": "arisztokracia",
+      "name": "Arisztokrácia",
+      "groupId": "tarsadalom",
+      "icon": "bank2",
+      "tone": "tense",
+      "label": "Bizalmatlan",
+      "description": "A főrendek és nagybirtokosok az úrbéri kárpótlást, a nemesi címek sorsát és a felsőház jövőjét figyelik.",
+      "labels": {
+        "good": "Támogató",
+        "calm": "Kiváró",
+        "tense": "Bizalmatlan",
+        "bad": "Ellenséges"
+      }
+    },
+    {
+      "id": "becs",
+      "name": "Bécs",
+      "groupId": "kulfold",
+      "icon": "building-fill",
+      "tone": "tense",
+      "label": "Feszült",
+      "description": "A pozsonyi béke óta a császári udvar elismeri Magyarország függetlenségét, de gyanakvással figyeli minden lépésed. Ahogy a háború esélye nő, úgy romlik a viszony is.",
+      "labels": {
+        "good": "Megnyugodott",
+        "calm": "Hűvös",
+        "tense": "Feszült",
+        "bad": "Ellenséges"
+      }
     }
   ],
   "meters": [
@@ -537,7 +1331,8 @@
       "id": "haborus_esely",
       "title": "Esély a háborúra",
       "icon": "exclamation-triangle-fill",
-      "description": "Vilmos porosz herceg levele után Bécs fegyveres beavatkozást fontolgat. A döntéseid folyamatosan változtatják az esélyt. A válság végén dől el, hogy kitör-e a háború. Ha három jó döntést hozol, a béke biztos."
+      "initialValue": 30,
+      "description": "A pozsonyi béke törékeny, Bécs és a nagyhatalmak minden lépésedet figyelik. A döntéseid folyamatosan változtatják a háborús veszélyt. Köztársaság esetén a válság végén dől el, hogy kitör-e a háború, alkotmányos monarchiával a nagyhatalmak megnyugszanak."
     }
   ],
   "actions": [
@@ -556,7 +1351,42 @@
             "name": "Görgei Artúr",
             "partyId": "honved"
           },
-          "tone": "even"
+          "tone": "even",
+          "toneWhen": [
+            {
+              "when": {
+                "and": [
+                  {
+                    "type": "focus-selected",
+                    "focusId": "regi_torvenyek"
+                  },
+                  {
+                    "or": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "gorgei_kerese",
+                        "answerId": "A"
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "gorgei_kerese",
+                        "answerId": "B"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "tone": "good"
+            },
+            {
+              "when": {
+                "type": "focus-status",
+                "focusId": "kiterjesztett_valasztojog",
+                "status": "completed"
+              },
+              "tone": "bad"
+            }
+          ]
         },
         {
           "id": "korlatozott_elnok",
@@ -568,7 +1398,17 @@
             "name": "Batthyány Lajos",
             "partyId": "alkotmanyos"
           },
-          "tone": "good"
+          "tone": "good",
+          "toneWhen": [
+            {
+              "when": {
+                "type": "focus-status",
+                "focusId": "kiterjesztett_valasztojog",
+                "status": "completed"
+              },
+              "tone": "bad"
+            }
+          ]
         }
       ]
     },
@@ -662,6 +1502,72 @@
             "partyId": "honved"
           },
           "tone": "bad"
+        }
+      ]
+    }
+  ],
+  "races": [
+    {
+      "id": "elnokvalasztas",
+      "title": "Elnökválasztás",
+      "icon": "person-badge-fill",
+      "description": "A köztársaság elnökét a nép közvetlenül választja, az országgyűlési választással egy napon. Az elnökválasztás eredménye nem függ a parlamenti többségtől.",
+      "decidesOutcome": true,
+      "activeWhen": {
+        "type": "action-selected",
+        "actionId": "elnok_hatalma"
+      },
+      "candidates": [
+        {
+          "id": "kossuth",
+          "name": "Kossuth Lajos",
+          "initials": "KL",
+          "partyId": "fuggetlensegi",
+          "player": true,
+          "support": {
+            "fuggetlensegi": 1.0,
+            "radikalis": 0.9,
+            "nemzetisegi": 0.3,
+            "bekepart": 0.25,
+            "konzervativ": 0.65,
+            "kozeppart": 0.3
+          }
+        },
+        {
+          "id": "gorgei",
+          "name": "Görgei Artúr",
+          "initials": "GA",
+          "partyId": "honved",
+          "when": {
+            "type": "action-selected",
+            "actionId": "elnok_hatalma",
+            "optionId": "eros_elnok"
+          },
+          "support": {
+            "honved": 1.45,
+            "konzervativ": 0.85,
+            "bekepart": 0.65,
+            "nemzetisegi": 0.5,
+            "kozeppart": 0.3
+          }
+        },
+        {
+          "id": "batthyany",
+          "name": "Batthyány Lajos",
+          "initials": "BL",
+          "partyId": "alkotmanyos",
+          "when": {
+            "type": "action-selected",
+            "actionId": "elnok_hatalma",
+            "optionId": "korlatozott_elnok"
+          },
+          "support": {
+            "alkotmanyos": 1.65,
+            "konzervativ": 0.2,
+            "bekepart": 0.6,
+            "nemzetisegi": 0.5,
+            "kozeppart": 0.4
+          }
         }
       ]
     }
@@ -908,57 +1814,135 @@
             }
           ]
         },
-        "acceptReason": "A konzervatívok a választott király mellett állnak, és kész a közös kormányra. Igent mondanak.",
+        "acceptReason": "A konzervatívok a választott király mellett állnak, és készek a közös kormányra. Igent mondanak.",
         "rejectReason": "A konzervatívok nem lépnek kormányra a Függetlenségi Párttal.",
-        "weight": 2
+        "weight": 2,
+        "weightWhen": [
+          {
+            "when": {
+              "type": "action-selected",
+              "actionId": "nemzet_kiralya",
+              "optionId": "batthyany_kiraly"
+            },
+            "weight": 1
+          }
+        ]
       }
     ]
   },
   "epilogues": [
     {
-      "id": "haboru_utan",
-      "title": "Elveszett mandátumok",
-      "icon": "map",
-      "body": "A Vajdaság kerületei nem szavaztak. Az új országgyűlés első feladata a délvidéki válság rendezése lesz.",
-      "outcomes": [
-        "single-majority",
-        "coalition",
-        "weak-coalition",
-        "opposition",
-        "failed"
-      ],
+      "id": "koztarsasag_elnoke",
+      "title": "A köztársaság elnöke",
+      "icon": "person-badge-fill",
+      "body": "Az elnökválasztáson te győzöl, és az új országgyűlés többsége is mögötted áll. Kossuth Lajos a független Magyar Köztársaság első elnöke, a kormány a te programodat hajtja végre.",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "type": "race",
+        "raceId": "elnokvalasztas",
+        "outcome": "won"
+      }
+    },
+    {
+      "id": "elnok_ellenzeki_tobbseggel",
+      "title": "Elnök ellenzéki többséggel",
+      "icon": "person-badge",
+      "body": "A nép téged választ elnöknek, az országgyűlés többségét azonban az ellenzék szerzi meg. A köztársaság első éveiben minden törvényről alkudnod kell a képviselőkkel.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "type": "race",
+        "raceId": "elnokvalasztas",
+        "outcome": "won"
+      }
+    },
+    {
+      "id": "gorgei_elnok",
+      "title": "Görgei elnök, Kossuth-többség",
+      "icon": "shield-fill",
+      "body": "Görgei Artúr nyeri az elnökválasztást, és ő nevezi ki a minisztereket. Az országgyűlés többsége a tiéd, így minden költségvetésről veled kell megegyeznie.",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
       "when": {
         "and": [
           {
-            "type": "event-triggered",
-            "eventId": "karlocai_hatarozat"
+            "type": "race",
+            "raceId": "elnokvalasztas",
+            "outcome": "lost"
           },
           {
-            "not": {
-              "type": "event-triggered",
-              "eventId": "vajdasag_visszater"
-            }
+            "type": "action-selected",
+            "actionId": "elnok_hatalma",
+            "optionId": "eros_elnok"
           }
         ]
       }
     },
     {
-      "id": "koztarsasag_elnoke",
-      "title": "A köztársaság elnöke",
+      "id": "batthyany_elnok",
+      "title": "Batthyány elnök, Kossuth-kormány",
       "icon": "person-badge-fill",
-      "body": "Az új országgyűlés többsége mögötted áll, és az elnökválasztáson is te győzöl. Kossuth Lajos a független Magyar Köztársaság első elnöke.",
+      "body": "Batthyány Lajos, az első felelős miniszterelnök lesz a köztársaság elnöke, az országot ő képviseli. A kormányt az országgyűlés többségével te alakítod.",
       "outcomes": ["single-majority", "coalition", "weak-coalition"],
       "when": {
-        "or": [
+        "and": [
           {
-            "type": "action-selected",
-            "actionId": "elnok_hatalma",
-            "optionId": "eros_elnok"
+            "type": "race",
+            "raceId": "elnokvalasztas",
+            "outcome": "lost"
           },
           {
             "type": "action-selected",
             "actionId": "elnok_hatalma",
             "optionId": "korlatozott_elnok"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kettos_vereseg",
+      "title": "Kettős vereség",
+      "icon": "x-octagon-fill",
+      "body": "Az elnökválasztást és az országgyűlési választást is elveszíted. A köztársaság, amelyet kikiáltottál, megmarad, de már mások vezetik.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "and": [
+          {
+            "type": "race",
+            "raceId": "elnokvalasztas",
+            "outcome": "lost"
+          },
+          {
+            "or": [
+              {
+                "type": "action-selected",
+                "actionId": "elnok_hatalma",
+                "optionId": "eros_elnok"
+              },
+              {
+                "type": "action-selected",
+                "actionId": "elnok_hatalma",
+                "optionId": "korlatozott_elnok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ket_reformer",
+      "title": "A két reformer",
+      "icon": "people-fill",
+      "body": "A parlamentáris egységkormányban Széchenyi István az államfő, te pedig a kormányfő leszel. A Lánchíd pesti hídfőjénél kezet fogtatok, most együtt vezetitek az országot.",
+      "outcomes": ["coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "torvenyhozas_jovoje",
+            "optionId": "egykamaras"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "kozeppart"
           }
         ]
       }
@@ -991,6 +1975,48 @@
       "body": "Az új országgyűlés felajánlja neked Szent István koronáját. Petőfi a karzatról nézi a szavazást, és nem tapsol.",
       "outcomes": ["single-majority", "coalition", "weak-coalition"],
       "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "nemzet_kiralya",
+            "optionId": "kossuth_kiraly"
+          },
+          {
+            "not": {
+              "type": "coalition-partner",
+              "partyId": "kozeppart"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tobbseg_korona_nelkul",
+      "title": "Többség, korona nélkül",
+      "icon": "building-fill",
+      "body": "A parlamenti többséghez Széchenyi pártjára volt szükséged, aki feltételül szabta, hogy lemondj a koronáról. Kormányt alakítasz, de Szent István koronája a teremben marad.",
+      "outcomes": ["coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "nemzet_kiralya",
+            "optionId": "kossuth_kiraly"
+          },
+          {
+            "type": "coalition-partner",
+            "partyId": "kozeppart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kossuth_korona_elbukott",
+      "title": "A korona elmarad",
+      "icon": "x-octagon-fill",
+      "body": "A királyi jelölés megosztotta a táborodat, Széchenyi pártja és az ellenzék megakadályozza a koronázást. A kormányzó ellenzékbe vonul.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
         "type": "action-selected",
         "actionId": "nemzet_kiralya",
         "optionId": "kossuth_kiraly"
@@ -1000,8 +2026,20 @@
       "id": "batthyany_kiraly",
       "title": "Batthyány király",
       "icon": "award-fill",
-      "body": "Az országgyűlés Batthyány Lajost választja királlyá, te pedig a kormány élére állsz. Az első miniszterelnök a trónon, a forradalom vezetője a kormányban.",
+      "body": "Az országgyűlés Batthyány Lajost, az első miniszterelnököt választja királlyá, te pedig a kormány élére állsz.",
       "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "type": "action-selected",
+        "actionId": "nemzet_kiralya",
+        "optionId": "batthyany_kiraly"
+      }
+    },
+    {
+      "id": "batthyany_tronon_ellenzek",
+      "title": "Batthyány a trónon, Deák a kormányban",
+      "icon": "award-fill",
+      "body": "Az országgyűlés a jelöltedet, Batthyány Lajost választja királlyá, a kormányalakítási megbízást azonban Deák Ferenc kapja.",
+      "outcomes": ["opposition", "failed"],
       "when": {
         "type": "action-selected",
         "actionId": "nemzet_kiralya",
@@ -1032,7 +2070,7 @@
       "id": "kiralycsinalo",
       "title": "A királycsináló",
       "icon": "globe-europe-africa",
-      "body": "Ágost herceg trónra lép, de a választást Deák nyeri, és ő alakít kormányt. A korona a te érdemed, a hatalom az övé.",
+      "body": "Ágost herceg a te jelöltedként lép trónra, de a választást Deák nyeri, és ő alakít kormányt.",
       "outcomes": ["opposition", "failed"],
       "when": {
         "and": [
@@ -1049,6 +2087,46 @@
       }
     },
     {
+      "id": "coburg_ures_tron_gyozelem",
+      "title": "Üres trón, Kossuth-kormány",
+      "icon": "building-fill",
+      "body": "Ágost herceg nemet mondott a magyar koronára, a választók mégis neked szavaztak többséget. Kormányt alakítasz, de új uralkodót kell keresni a trónra.",
+      "outcomes": ["single-majority", "coalition", "weak-coalition"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "europa_uralkodohazai",
+            "optionId": "coburg_agost"
+          },
+          {
+            "type": "event-triggered",
+            "eventId": "coburg_elutasit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coburg_ures_tron_vereseg",
+      "title": "Visszautasított korona",
+      "icon": "x-octagon-fill",
+      "body": "A herceg elutasítása után a választás is elúszott. Az új országgyűlés Deák vezetésével indul újra az uralkodókeresésnek.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "and": [
+          {
+            "type": "action-selected",
+            "actionId": "europa_uralkodohazai",
+            "optionId": "coburg_agost"
+          },
+          {
+            "type": "event-triggered",
+            "eventId": "coburg_elutasit"
+          }
+        ]
+      }
+    },
+    {
       "id": "deak_kossuth",
       "title": "Deák–Kossuth-kormány",
       "icon": "people-fill",
@@ -1058,6 +2136,30 @@
         "type": "action-selected",
         "actionId": "europa_uralkodohazai",
         "optionId": "habsburg_istvan"
+      }
+    },
+    {
+      "id": "istvan_alku_nelkul",
+      "title": "Alku nélkül",
+      "icon": "x-octagon-fill",
+      "body": "A Habsburg-jelölés elidegenítette a régi szövetségeseidet, és Deákkal sem jött létre a közös többség. A választást megtartották, de Kossuth-kormány nem alakulhat.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "type": "action-selected",
+        "actionId": "europa_uralkodohazai",
+        "optionId": "habsburg_istvan"
+      }
+    },
+    {
+      "id": "koztarsasag_atyja_szechenyi",
+      "title": "A köztársaság atyja",
+      "icon": "bank2",
+      "body": "A béke fennmarad, Széchenyi és a mérsékeltek többséget szereznek, te pedig átadod a kormányzást. A választási vereség mellett a függetlenség megőrzése a te érdemed.",
+      "outcomes": ["opposition", "failed"],
+      "when": {
+        "type": "action-selected",
+        "actionId": "torvenyhozas_jovoje",
+        "optionId": "egykamaras"
       }
     },
     {
@@ -1089,6 +2191,33 @@
             "type": "focus-status",
             "focusId": "alkotmanyos_monarchia",
             "status": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "haboru_utan",
+      "title": "Elveszett mandátumok",
+      "icon": "map",
+      "body": "A Vajdaság kerületei nem szavaztak. Az új országgyűlés első feladata a délvidéki válság rendezése lesz.",
+      "outcomes": [
+        "single-majority",
+        "coalition",
+        "weak-coalition",
+        "opposition",
+        "failed"
+      ],
+      "when": {
+        "and": [
+          {
+            "type": "event-triggered",
+            "eventId": "karlocai_hatarozat"
+          },
+          {
+            "not": {
+              "type": "event-triggered",
+              "eventId": "vajdasag_visszater"
+            }
           }
         ]
       }

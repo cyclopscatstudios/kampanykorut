@@ -1913,6 +1913,60 @@
     ]
   },
   {
+    "id": "cenki_level_delvidek",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.05,
+              "nemzetisegi": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "kozeppart": -0.05,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "kozeppart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ki_hozta_a_beket",
     "answers": [
       {
@@ -1958,6 +2012,59 @@
             "type": "uniform-swing",
             "params": {
               "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "felsohaz_vitaja",
+    "answers": [
+      {
+        "id": "A",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.2,
+              "bekepart": -0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.15,
+              "bekepart": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "fuggetlensegi": 0.1,
               "bekepart": 0.05
             }
           }

@@ -1,3 +1,4 @@
+import { initialsOf } from "@shared/domain";
 import { useTranslate } from "@shared/logic/hooks/useTranslateLang";
 import type {
   ActionTone,
@@ -133,7 +134,7 @@ function OptionCard({
           : "border border-blue-50/12 bg-blue-400/6",
       )}
     >
-      <div className="relative h-[170px] w-full bg-[#26324d] md:h-[220px]">
+      <div className="relative h-[170px] w-full bg-[#1d2840] md:h-[220px]">
         <img
           src={option.imageUri}
           alt=""
@@ -190,13 +191,4 @@ function OptionCard({
       </div>
     </button>
   );
-}
-
-function initialsOf(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase())
-    .join("");
 }

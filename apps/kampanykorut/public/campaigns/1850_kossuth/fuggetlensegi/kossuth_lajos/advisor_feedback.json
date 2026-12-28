@@ -29,7 +29,7 @@
       },
       {
         "answerId": "B",
-        "text": "Szép beszéd, mindenki a magáénak érzi. Széchenyi szerint a hidat nem a függetlenség építette, hanem a hitel."
+        "text": "Mindenki a magáénak érzi a beszédet. Széchenyi szerint a hidat nem a függetlenség építette, hanem a hitel."
       },
       {
         "answerId": "C",
@@ -67,7 +67,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Gyors és biztos, a megyék azonban a kormánybiztosokban Bécs régi módszereit látják."
+        "text": "Az összeírás gyorsan és biztosan halad, a megyék azonban a kormánybiztosokban Bécs régi módszereit látják."
       },
       {
         "answerId": "B",
@@ -155,7 +155,7 @@
       },
       {
         "answerId": "B",
-        "text": "Mérsékelt lépés: a szerbek többet akartak, a magyar megyék kevesebbet."
+        "text": "A szerbek többet akartak, a magyar megyék kevesebbet."
       },
       {
         "answerId": "C",
@@ -218,7 +218,7 @@
       },
       {
         "answerId": "B",
-        "text": "Gyors rend, mély seb. A szerb falvakban senki sem fog a kormányra szavazni."
+        "text": "Az ostromállapot elvágja a tárgyalást: a szerb falvak nem adják le a névjegyzéket, és a délvidéki mandátumok elvesznek."
       },
       {
         "answerId": "C",
@@ -281,7 +281,7 @@
       },
       {
         "answerId": "B",
-        "text": "Óvatos válasz. A radikálisok csalódottak, de a mérsékeltek megnyugszanak."
+        "text": "Az óvatos válasz megnyugtatja a mérsékelteket, a radikálisok viszont csalódottak."
       },
       {
         "answerId": "C",
@@ -298,7 +298,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Törvényes és lassú. Deák szerint ez az egyetlen méltó út, és a vita napokig tart."
+        "text": "A vita napokig tart. Deák szerint ez az egyetlen méltó út, mert ez a törvényes."
       },
       {
         "answerId": "B",
@@ -306,11 +306,11 @@
       },
       {
         "answerId": "C",
-        "text": "Minden megyében külön csata. Néhány megye vonakodik, de a többség igent mond."
+        "text": "Minden megyében külön csatát kell megvívni. Néhány vonakodik, de a többség igent mond."
       },
       {
         "answerId": "D",
-        "text": "Ünnepélyes és jelképes. Debrecen tombol, Pozsonyban hallgatnak."
+        "text": "Debrecen tombol, Pozsonyban hallgatnak."
       }
     ]
   },
@@ -327,11 +327,11 @@
       },
       {
         "answerId": "C",
-        "text": "Különös újítás. A tömegnek tetszik, a jogászok fejüket rázzák."
+        "text": "A tömegnek tetszik az újítás, a jogászok a fejüket csóválják."
       },
       {
         "answerId": "D",
-        "text": "A régi tan új tartalommal. Mindenki a magáénak érzi, a részleteken majd vitatkoznak."
+        "text": "A régi tant mindenki a magáénak érzi, a részleteken majd vitatkoznak."
       }
     ]
   },
@@ -344,7 +344,7 @@
       },
       {
         "answerId": "B",
-        "text": "Okos középút: a grófok grófok maradnak, de ugyanúgy adóznak, mint a polgárok."
+        "text": "A grófok grófok maradnak, de ugyanúgy adóznak, mint a polgárok."
       },
       {
         "answerId": "C",
@@ -365,7 +365,7 @@
       },
       {
         "answerId": "B",
-        "text": "Kemény este. A tömeg egy része elmegy, a másik része maradt és tapsolt."
+        "text": "A tömeg egy része faképnél hagy. Aki ott maradt, a végén tapsolt."
       },
       {
         "answerId": "C",
@@ -386,7 +386,7 @@
       },
       {
         "answerId": "B",
-        "text": "Világos beszéd, egyedül vállalva. Deák félreáll, Párizsban ezt is észreveszik."
+        "text": "Egyedül vállaltad a felelősséget. Deák félreáll, és ezt Párizsban is észreveszik."
       },
       {
         "answerId": "C",
@@ -403,7 +403,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Lassú, rendezett munka. Deák szerint végre valami, amit nem a tömeg dönt el."
+        "text": "Lassan, de rendben halad a munka. Deák szerint végre valami, amit nem a tömeg dönt el."
       },
       {
         "answerId": "B",
@@ -424,15 +424,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Deák elégedett, és a kampány az ő terepére került. Te most mindkét államforma híveit meg kell nyerd."
+        "text": "Deák elégedett, és a kampány az ő terepére került. Most mindkét államforma híveit meg kell nyerned."
       },
       {
         "answerId": "B",
-        "text": "Világos program. A tervezet minden pontja támadási felület lesz."
+        "text": "Tudják, mit akarsz, ezért a tervezet minden pontját támadni fogják."
       },
       {
         "answerId": "C",
-        "text": "Újszerű ötlet, sokan nem is értik. A jogászok szerint nincs rá törvény."
+        "text": "Sokan nem is értik az ötletet, a jogászok szerint pedig nincs rá törvény."
       },
       {
         "answerId": "D",
@@ -449,15 +449,15 @@
       },
       {
         "answerId": "B",
-        "text": "A parasztok éljeneznek, a nemesség felháborodik. Logikus, csak éppen senki sem fizet szívesen."
+        "text": "A parasztok éljeneznek, a nemesség felháborodik: ők fizetnék meg a saját kárpótlásukat."
       },
       {
         "answerId": "C",
-        "text": "Biztonságos, de mindkét fél azt hiszi, hogy a másik nyert."
+        "text": "Most senkit sem sértesz meg, de mindkét fél azt hiszi, hogy a másik nyert."
       },
       {
         "answerId": "D",
-        "text": "Föld a pénz helyett. A birtokosok elfogadják, a honvédek kérdezik, nekik mi marad."
+        "text": "A birtokosok pénz helyett a földet is elfogadják. A honvédek kérdezik, nekik mi marad."
       }
     ]
   },
@@ -466,19 +466,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Amerikai minta. A tömegnek tetszik, Deák szerint a nép előtti felelősség senki előtti felelősség."
+        "text": "A tömegnek tetszik az amerikai minta. Deák szerint aki a nép előtt felel, az senki előtt sem felel."
       },
       {
         "answerId": "B",
-        "text": "Kiegyensúlyozott tervezet. A jogászok elégedettek."
+        "text": "A jogászok elégedettek, mert egyik hatalom sem nőhet a másik fölé."
       },
       {
         "answerId": "C",
-        "text": "A hatalom korlátja. Ellenfeleid szerint ezzel azt ismerted be, hogy tartani kell tőled."
+        "text": "Az ellenfeleid szerint ezzel azt ismerted be, hogy tartani kell tőled."
       },
       {
         "answerId": "D",
-        "text": "Erős elnök, erős kéz. Görgei szerint a hadsereg vezetése nem politikusnak való."
+        "text": "Görgei szerint a hadsereg vezetése nem politikusnak való."
       }
     ]
   },
@@ -487,11 +487,11 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Angol minta. A kormány erős lesz, amíg a többsége kitart, és egy pillanat alatt gyenge, ha nem."
+        "text": "Az angol minta szerint a kormány addig erős, amíg a többsége kitart. Utána egy pillanat alatt megbukhat."
       },
       {
         "answerId": "B",
-        "text": "Okos megoldás, a stabil kormányokat védi. Deák szerint ez is az ő ötlete volt."
+        "text": "Nehezebb lesz kormányt buktatni. Deák szerint ez is az ő ötlete volt."
       },
       {
         "answerId": "C",
@@ -499,7 +499,7 @@
       },
       {
         "answerId": "D",
-        "text": "Erős kormányfő, gyenge parlament. A radikálisok gyanakodva figyelnek."
+        "text": "A kormányfő erős lesz, a parlament gyenge. A radikálisok gyanakodva figyelnek."
       }
     ]
   },
@@ -508,7 +508,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Őszinte szavak. Petőfi és Széchenyi is ugyanazt hallja ki belőlük, és egyikük sem örül."
+        "text": "Petőfi és Széchenyi is ugyanazt hallja ki a szavaidból, és egyikük sem örül."
       },
       {
         "answerId": "B",
@@ -520,7 +520,7 @@
       },
       {
         "answerId": "D",
-        "text": "Ügyes válasz, de a lapok tovább találgatnak."
+        "text": "Kitértél a válasz elől, a lapok tovább találgatnak."
       }
     ]
   },
@@ -533,7 +533,7 @@
       },
       {
         "answerId": "B",
-        "text": "Merész lépés. A honvédek felhördülnek, a konzervatívok bólogatnak."
+        "text": "A honvédek felhördülnek, a konzervatívok bólogatnak."
       },
       {
         "answerId": "C",
@@ -541,7 +541,7 @@
       },
       {
         "answerId": "D",
-        "text": "Lassabb, de törvényes. Deák szerint így kell."
+        "text": "Lassabban haladsz, de törvényesen. Deák szerint így kell."
       }
     ]
   },
@@ -558,7 +558,7 @@
       },
       {
         "answerId": "C",
-        "text": "Határozott lépés. A kampány most már a kormányról szól."
+        "text": "A kampány most már az államforma helyett a kormányról szól."
       },
       {
         "answerId": "D",
@@ -571,7 +571,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Egyszerű és népszerű. A vidéki megyék szerint Pest dönt helyettük."
+        "text": "Népszerű javaslat, mert mindenki érti. A vidéki megyék szerint viszont Pest dönt helyettük."
       },
       {
         "answerId": "B",
@@ -579,11 +579,11 @@
       },
       {
         "answerId": "C",
-        "text": "Deák szerint ez a legtisztább megoldás. A prezidenciális köztársaság lényege elveszett."
+        "text": "Deák ezt tartja a legtisztább megoldásnak. Csakhogy így nem a nép választ elnököt, és oda a prezidenciális köztársaság lényege."
       },
       {
         "answerId": "D",
-        "text": "Francia minta. Hosszabb kampány, de világos döntés."
+        "text": "A francia mintával hosszabb lesz a kampány, de a végén többség áll az elnök mögött."
       }
     ]
   },
@@ -604,7 +604,7 @@
       },
       {
         "answerId": "D",
-        "text": "Nyitott ajtó. A választók nem tudják, mire szavaznak."
+        "text": "A partnerek örülnek. A választók nem tudják, mire szavaznak."
       }
     ]
   },
@@ -617,11 +617,11 @@
       },
       {
         "answerId": "B",
-        "text": "Elvhű válasz. A nemesség a konzervatívok felé fordul, a nemzeti dinasztia támogatói megfogyatkoznak."
+        "text": "A nemesség a konzervatívok felé fordul, a nemzeti dinasztiának kevesebb támogatója marad."
       },
       {
         "answerId": "C",
-        "text": "Részleges alku. Dessewffy elfogadja, de jelzi, hogy figyelni fog."
+        "text": "Dessewffy elfogadja a fél alkut, de jelzi, hogy figyelni fog."
       },
       {
         "answerId": "D",
@@ -638,7 +638,7 @@
       },
       {
         "answerId": "B",
-        "text": "Okos válasz. A herceg tanácsadói elégedettek."
+        "text": "A herceg tanácsadói elégedettek."
       },
       {
         "answerId": "C",
@@ -646,7 +646,7 @@
       },
       {
         "answerId": "D",
-        "text": "Óvatos. Az udvar szerint a magyar kormány nem tudja, mit akar."
+        "text": "Az udvar szerint a magyar kormány nem tudja, mit akar."
       }
     ]
   },
@@ -655,11 +655,11 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Demokratikus, de bizonytalan. Mindenki azt olvas ki belőle, amit akar."
+        "text": "Mindenki azt olvas ki a két változatból, amit akar."
       },
       {
         "answerId": "B",
-        "text": "Világos ígéret. A konzervatívok összezárnak."
+        "text": "Mindenki tudja, mit ígérsz. A konzervatívok összezárnak."
       },
       {
         "answerId": "C",
@@ -667,7 +667,7 @@
       },
       {
         "answerId": "D",
-        "text": "Okos kitérés. Deák szerint a kormányzó már a kérdést sem meri feltenni."
+        "text": "Deák szerint a kormányzó már a kérdést sem meri feltenni."
       }
     ]
   },
@@ -676,7 +676,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Lovagias gesztus. A honvédek értékelik, a hívek egy része szerint túl udvarias vagy."
+        "text": "A honvédek értékelik a gesztust, a hívek egy része szerint túl udvarias vagy."
       },
       {
         "answerId": "B",
@@ -697,15 +697,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Elegáns. A választók egy része úgy dönt, hogy akkor mindegy."
+        "text": "A választók egy része úgy dönt, hogy akkor mindegy, melyikőtök nyer."
       },
       {
         "answerId": "B",
-        "text": "Kemény, de igaz. Batthyány hívei szerint egy fogoly ellen kampányolni méltatlan."
+        "text": "Igazad van, de Batthyány hívei szerint egy volt fogoly ellen így kampányolni méltatlan."
       },
       {
         "answerId": "C",
-        "text": "A vita napja nagy esemény lesz. Mindkettőtök tábora készül."
+        "text": "A vitára mindkettőtök tábora készül."
       },
       {
         "answerId": "D",
@@ -718,11 +718,32 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős érv, ha van mögötte törvény. Ha nincs, Széchenyi kinevet."
+        "text": "A Cassandra-törvénnyel a hátad mögött hiteles a kisebbségvédelem ígérete."
       },
       {
         "answerId": "B",
-        "text": "Új gondolat. A jogászok érdeklődnek, a választók nem értik."
+        "text": "A jogászokat érdekli a gondolat, a választók nem értik."
+      },
+      {
+        "answerId": "C",
+        "text": "A tömeg éljenez, a mérsékeltek Széchenyi felé fordulnak."
+      },
+      {
+        "answerId": "D",
+        "text": "Hosszú beszélgetés a kastélyban. Széchenyi meghallgat, de nem enged."
+      }
+    ]
+  },
+  {
+    "questionId": "cenki_level_delvidek",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A délvidéki események árnyékában nehéz meggyőzni a mérsékelteket, de az önkormányzati ígéret csillapítja a vitát."
+      },
+      {
+        "answerId": "B",
+        "text": "A jogászokat érdekli a gondolat, a választók nem értik."
       },
       {
         "answerId": "C",
@@ -739,7 +760,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Nagyvonalú. Deák hívei bólogatnak, a te híveid kevésbé."
+        "text": "Deák hívei bólogatnak, a te híveid kevésbé."
       },
       {
         "answerId": "B",
@@ -747,11 +768,32 @@
       },
       {
         "answerId": "C",
-        "text": "Témaváltás. Deák szerint a kormányzó nem mer a békéről beszélni."
+        "text": "Deák szerint a kormányzó nem mer a békéről beszélni."
       },
       {
         "answerId": "D",
-        "text": "Merész lépés. Mindenki talál bennük érvet a maga igazára."
+        "text": "Az iratokban mindenki talál érvet a maga igazára."
+      }
+    ]
+  },
+  {
+    "questionId": "felsohaz_vitaja",
+    "answers": [
+      {
+        "answerId": "A",
+        "text": "A megyék és a mérsékeltek elégedettek, a radikálisok kevésbé."
+      },
+      {
+        "answerId": "B",
+        "text": "A táborod tapsol. Deák szerint így nem marad, ami féken tartsa a képviselőházat."
+      },
+      {
+        "answerId": "C",
+        "text": "Deák elfogadja a vitát: nyugodt, alkotmányjogi hangnemben csaptok össze."
+      },
+      {
+        "answerId": "D",
+        "text": "Halogatásnak látszik, a bizonytalanok közben Deák határozott javaslatát figyelik."
       }
     ]
   },
@@ -760,7 +802,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "A nagygyűléseken tömegek. A radikálisok minden állomáson ott vannak a tér másik oldalán."
+        "text": "Tömegek várnak a nagygyűléseken. A radikálisok minden állomáson ott vannak a tér másik oldalán."
       },
       {
         "answerId": "B",
@@ -785,7 +827,7 @@
       },
       {
         "answerId": "B",
-        "text": "Megható történet. Deák szerint a szenvedés nem alkotmányos érv."
+        "text": "Sokakat meghat a történet. Deák szerint a szenvedés nem alkotmányos érv."
       },
       {
         "answerId": "C",
@@ -806,7 +848,7 @@
       },
       {
         "answerId": "B",
-        "text": "Ígéret, garancia nélkül. A herceg tanácsadói nem nyugszanak meg."
+        "text": "Ígéretet kaptak, garanciát nem. A herceg tanácsadói nem nyugszanak meg."
       },
       {
         "answerId": "C",
@@ -814,7 +856,7 @@
       },
       {
         "answerId": "D",
-        "text": "Büszke válasz. A herceg hallgat."
+        "text": "A herceg nem válaszol."
       }
     ]
   },
@@ -823,11 +865,11 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Drámai jelenet. A lapok másnap mindkettőtök beszédét közlik."
+        "text": "A lapok másnap mindkettőtök beszédét közlik."
       },
       {
         "answerId": "B",
-        "text": "Méltóságteljes, de Görgei uralja a napot."
+        "text": "Méltósággal vonultál ki, de a nap Görgeié."
       },
       {
         "answerId": "C",
@@ -835,7 +877,7 @@
       },
       {
         "answerId": "D",
-        "text": "Bátor lépés. Néhány tiszt megmarad melletted, a többség Görgeivel tart."
+        "text": "Néhány tiszt kitart melletted, a többség Görgeivel tart."
       }
     ]
   },
@@ -844,15 +886,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Alázatos. A hívek egy része erőt várt volna."
+        "text": "A hívek egy része erőt várt volna tőled."
       },
       {
         "answerId": "B",
-        "text": "Erős lista. Az ellenfelek a hiányzó alkotmányt hozzák fel."
+        "text": "A listára nehéz mit mondani, ezért az ellenfelek a hiányzó alkotmányt hozzák fel."
       },
       {
         "answerId": "C",
-        "text": "Ügyes váltás. Nem mindenki követi."
+        "text": "Sikerült témát váltani, de nem mindenki követ."
       },
       {
         "answerId": "D",
@@ -869,7 +911,7 @@
       },
       {
         "answerId": "B",
-        "text": "Szép levél. Párizs udvariasan válaszol, kötelezettség nélkül."
+        "text": "Párizs udvariasan válaszol a levélre, de semmire sem kötelezi el magát."
       },
       {
         "answerId": "C",
@@ -877,7 +919,7 @@
       },
       {
         "answerId": "D",
-        "text": "Büszke szavak. Bécsben fellélegeznek."
+        "text": "A büszke elutasítás hallatán Bécsben fellélegeznek."
       }
     ]
   },
@@ -886,7 +928,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Szép levél. Párizs udvariasan válaszol, kötelezettség nélkül."
+        "text": "Párizs udvariasan válaszol a levélre, de semmire sem kötelezi el magát."
       },
       {
         "answerId": "B",
@@ -898,7 +940,7 @@
       },
       {
         "answerId": "D",
-        "text": "Büszke szavak. Bécsben fellélegeznek."
+        "text": "A büszke elutasítás hallatán Bécsben fellélegeznek."
       }
     ]
   },
@@ -907,15 +949,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős legitimitás, nehéz cél. Deák szerint helyes."
+        "text": "Aki ennyi szavazatot kap, annak nehéz kétségbe vonni a jogát. Csakhogy ennyit nehéz összeszedni."
       },
       {
         "answerId": "B",
-        "text": "Egyszerű és veszélyes. Az ellenfelek szerint a király a párt királya lesz."
+        "text": "Az ellenfelek szerint így a király egyetlen párt királya lesz."
       },
       {
         "answerId": "C",
-        "text": "Okos kompromisszum."
+        "text": "Mindkét oldal talál benne valamit. A jogászok már a második forduló szabályait fogalmazzák."
       },
       {
         "answerId": "D",
@@ -928,19 +970,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Világos. A pártok tudják, mi a tét."
+        "text": "A pártok tudják, mi a tét: aki nyer, az kormányoz."
       },
       {
         "answerId": "B",
-        "text": "Megosztott hatalom. Deák elfogadja."
+        "text": "Deák elfogadja a helyet. A híveid azt kérdezik, ki dönt, ha hárman háromfelé húznak."
       },
       {
         "answerId": "C",
-        "text": "Parlamentáris megoldás. A kormányzói tekintély eltűnik."
+        "text": "Az ország vezetése a parlamenté lesz, a kormányzó tekintélye elvész."
       },
       {
         "answerId": "D",
-        "text": "Erős, de gyanús. Az ellenfelek diktatúrát kiáltanak."
+        "text": "A híveid megkönnyebbülnek. Az ellenfelek diktatúrát kiáltanak."
       }
     ]
   },
@@ -957,11 +999,11 @@
       },
       {
         "answerId": "C",
-        "text": "Elvhű javaslat. Görgei szerint a honvédek nem szavazógépek."
+        "text": "A polgárok bólogatnak. Görgei szerint a honvéd is polgár, nem lehet elhallgattatni."
       },
       {
         "answerId": "D",
-        "text": "Népszerű ígéret. A kincstár már most üres."
+        "text": "Tapsolnak az ígéretnek. A kincstár már most üres."
       }
     ]
   },
@@ -974,11 +1016,11 @@
       },
       {
         "answerId": "B",
-        "text": "Az ajánlat vonzó. Batthyány szerint a kormányzó megvásárolja a támogatást."
+        "text": "Dessewffy hajlik rá. Batthyány szerint a kormányzó megvásárolja a támogatást."
       },
       {
         "answerId": "C",
-        "text": "Büszke válasz. A konzervatívok Batthyány felé fordulnak."
+        "text": "Dessewffy üres kézzel tér haza. A konzervatívok Batthyány felé fordulnak."
       },
       {
         "answerId": "D",
@@ -999,11 +1041,11 @@
       },
       {
         "answerId": "C",
-        "text": "Okos kompromisszum. Deák szerint is jó."
+        "text": "A megyék a saját gyűlésüket kapják, a parlament a közös ügyeket. Deák is rábólint."
       },
       {
         "answerId": "D",
-        "text": "Kísérlet. Ahol bevezetik, ott népszerű, máshol gyanús."
+        "text": "Ahol bevezetik, ott népszerű, máshol gyanakodva nézik."
       }
     ]
   },
@@ -1012,19 +1054,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Demokratikusabb felsőház. A főnemesek felháborodnak."
+        "text": "A főnemesek felháborodnak, hogy a megyék választanának a helyükre."
       },
       {
         "answerId": "B",
-        "text": "Hagyományos, de korlátozott. Deák szerint ez a helyes út."
+        "text": "Deák szerint ez a helyes út: a hagyomány megmarad, de nem béníthatja meg az országot."
       },
       {
         "answerId": "C",
-        "text": "Újszerű javaslat. Az Akadémia lelkes, a nemesség sértődött."
+        "text": "Az Akadémia lelkes, a nemesség sértődött."
       },
       {
         "answerId": "D",
-        "text": "Technikai javaslat. A választók többsége nem érti, mi a tét."
+        "text": "A választók többsége nem érti, mi a tét."
       }
     ]
   },
@@ -1037,15 +1079,15 @@
       },
       {
         "answerId": "B",
-        "text": "Diplomatikus döntés. A hívek egy része szerint túl korán engedsz el mindent."
+        "text": "A hívek egy része szerint túl korán engedsz el mindent."
       },
       {
         "answerId": "C",
-        "text": "Őszinte. Az ellenfeleid zsarnokot kiáltanak."
+        "text": "Legalább őszinte voltál. Az ellenfeleid zsarnokot kiáltanak."
       },
       {
         "answerId": "D",
-        "text": "Demokratikus megoldás. A pártgyűlés hosszú és zajos lesz."
+        "text": "A pártgyűlés hosszú és zajos lesz."
       }
     ]
   },
@@ -1058,7 +1100,7 @@
       },
       {
         "answerId": "B",
-        "text": "Világos beszéd. Deák szerint ez a népszavazás kijátszása."
+        "text": "A választók legalább tudják, mire szavaznak. Deák szerint ez a népszavazás kijátszása."
       },
       {
         "answerId": "C",
@@ -1066,7 +1108,7 @@
       },
       {
         "answerId": "D",
-        "text": "Kemény támadás. Deák hívei felháborodnak, de néhány bizonytalan választó elgondolkodik."
+        "text": "Deák hívei felháborodnak, de néhány bizonytalan választó elgondolkodik."
       }
     ]
   },
@@ -1083,11 +1125,11 @@
       },
       {
         "answerId": "C",
-        "text": "Világos verseny. A herceg válasza egyre késik."
+        "text": "A híveid örülnek a harcnak. A herceg válasza egyre késik."
       },
       {
         "answerId": "D",
-        "text": "Merész ajánlat. Deák nem válaszol azonnal, de a lapok szerint gondolkodik."
+        "text": "Deák nem válaszol azonnal, de a lapok szerint gondolkodik."
       }
     ]
   },
@@ -1100,11 +1142,11 @@
       },
       {
         "answerId": "B",
-        "text": "Félig alku. Deák szerint a választók nem fogják érteni."
+        "text": "Deák szerint a választók nem fogják érteni a fél alkut."
       },
       {
         "answerId": "C",
-        "text": "Büszke döntés. Deák vállat von: alku nélkül nem lesz kormányod."
+        "text": "A pártgyűlés tapsol. Deák vállat von: alku nélkül nem lesz kormányod."
       },
       {
         "answerId": "D",
@@ -1117,19 +1159,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "A legerősebb érvem. A választók emlékeznek a háborúra."
+        "text": "Ez a legerősebb érved: a választók emlékeznek a háborúra."
       },
       {
         "answerId": "B",
-        "text": "Konkrét ígéretek. A birtokosok aggódnak."
+        "text": "A parasztok és a honvédek végre konkrét ígéretet hallanak. A birtokosok aggódnak."
       },
       {
         "answerId": "C",
-        "text": "Újszerű. A magyar megyékben sokan nem értik."
+        "text": "A magyar megyékben sokan nem értik, miért ez lett a fő üzenet."
       },
       {
         "answerId": "D",
-        "text": "Hatékony támadás. A választók a pozitív programot hiányolják."
+        "text": "A támadás célba talál, de a választók azt is hallani akarják, te mit tennél."
       }
     ]
   },
@@ -1142,7 +1184,7 @@
       },
       {
         "answerId": "B",
-        "text": "Óvatos. A hívek egy része erőt várt volna."
+        "text": "A terem elhallgat. A hívek egy része erőt várt volna."
       },
       {
         "answerId": "C",
@@ -1150,7 +1192,7 @@
       },
       {
         "answerId": "D",
-        "text": "Erőt mutatsz. Bécsben ezt is kihívásnak olvashatják."
+        "text": "Bécsben ezt is kihívásnak olvashatják."
       }
     ]
   },
@@ -1163,7 +1205,7 @@
       },
       {
         "answerId": "B",
-        "text": "Új hang. A nemzetiségi vezetők figyelnek."
+        "text": "A nemzetiségi vezetők felfigyelnek rá."
       },
       {
         "answerId": "C",
@@ -1171,7 +1213,7 @@
       },
       {
         "answerId": "D",
-        "text": "Liberális ígéretek. A katolikus egyház óvatos."
+        "text": "A liberálisok elégedettek, a katolikus egyház óvatos."
       }
     ]
   },
@@ -1180,19 +1222,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős jelszó. Mindenki egyetért vele, ezért senki sem érzi különlegesnek."
+        "text": "Mindenki egyetért a jelszóval, ezért senki sem érzi különlegesnek."
       },
       {
         "answerId": "B",
-        "text": "Demokratikus. A konzervatívok szerint veszélyes."
+        "text": "A konzervatívok szerint veszélyes a népre bízni a döntést."
       },
       {
         "answerId": "C",
-        "text": "Modern program. A falvakban kevéssé érdekes."
+        "text": "A városokban olvassák, a falvakban kevéssé érdekes."
       },
       {
         "answerId": "D",
-        "text": "A falvak melletted. A birtokosok ellened."
+        "text": "A falvak melletted állnak, a birtokosok ellened."
       }
     ]
   },
@@ -1201,7 +1243,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Tiszta kampány. Néhány megyében a többiek ökre győz."
+        "text": "A te kampányod tiszta marad, néhány megyében a többiek sült ökre győz."
       },
       {
         "answerId": "B",
@@ -1209,7 +1251,7 @@
       },
       {
         "answerId": "C",
-        "text": "Középút. A falvakban mérsékelt lelkesedés."
+        "text": "Az ebédet megeszik, a falvak lelkesedése mérsékelt."
       },
       {
         "answerId": "D",
@@ -1222,15 +1264,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős mondat. A honvédek egy része megsértődik."
+        "text": "A mondat megmarad az emberek fejében. A honvédek egy része megsértődik."
       },
       {
         "answerId": "B",
-        "text": "Kettős üzenet. Mindkét tábor talál benne valamit."
+        "text": "Mindkét tábor talál a válaszban valamit, ami neki szól."
       },
       {
         "answerId": "C",
-        "text": "Meglepő ajánlat. A honvédek szerint ez a tábornok elismerése."
+        "text": "Erre senki sem számított. A honvédek a tábornok elismerését látják benne."
       },
       {
         "answerId": "D",
@@ -1243,19 +1285,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Igaz és erős érv. Batthyány maga is elismeri."
+        "text": "Az érved igaz, Batthyány maga is elismeri."
       },
       {
         "answerId": "B",
-        "text": "Méltóságteljes. A vita a te hallgatásod nélkül is folytatódik."
+        "text": "Te hallgatsz, a vita folytatódik."
       },
       {
         "answerId": "C",
-        "text": "Közös gyász. A kampány egy napra elhallgat."
+        "text": "A kampány egy napra elhallgat."
       },
       {
         "answerId": "D",
-        "text": "Kemény mondat. Sokan sértésnek veszik."
+        "text": "Sokan sértésnek veszik."
       }
     ]
   },
@@ -1285,15 +1327,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős önazonosság. A mérsékeltek egy része Deák felé fordul."
+        "text": "A híveid a régi Kossuthot hallják. A mérsékeltek egy része Deák felé fordul."
       },
       {
         "answerId": "B",
-        "text": "Elegáns. A lapok idézik."
+        "text": "A lapok idézik a mondatot. Deák hívei is elmosolyodnak rajta."
       },
       {
         "answerId": "C",
-        "text": "Világos. Az ellenfelek a hiányokat sorolják."
+        "text": "A három szó felkerül a plakátokra. Az ellenfelek a hiányokat sorolják."
       },
       {
         "answerId": "D",
@@ -1310,11 +1352,11 @@
       },
       {
         "answerId": "B",
-        "text": "Éles szavak. A radikálisok még hangosabbak lesznek."
+        "text": "A radikálisok ettől csak még hangosabbak lesznek."
       },
       {
         "answerId": "C",
-        "text": "Merész érvelés. Kevesen hiszik el, de sokan meghallgatják."
+        "text": "Kevesen hiszik el, de sokan meghallgatják."
       },
       {
         "answerId": "D",
@@ -1327,15 +1369,15 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Igaz és erős. A parasztok emlékeznek."
+        "text": "A parasztok emlékeznek rá, hogy ez igaz."
       },
       {
         "answerId": "B",
-        "text": "Megnyugtató. A nemesség egy része megsértődik."
+        "text": "A falvak megnyugszanak, a nemesség egy része megsértődik."
       },
       {
         "answerId": "C",
-        "text": "Népszerű ígéret. A nemesség aggódik."
+        "text": "A zselléreknek tetszik az ígéret, a nemesség aggódik."
       },
       {
         "answerId": "D",
@@ -1352,7 +1394,7 @@
       },
       {
         "answerId": "B",
-        "text": "Világos, de magányos. A herceg tanácsadói Deák aláírását hiányolják."
+        "text": "A nyilatkozat alatt egyetlen név áll. A herceg tanácsadói Deák aláírását keresik."
       },
       {
         "answerId": "C",
@@ -1360,7 +1402,7 @@
       },
       {
         "answerId": "D",
-        "text": "Szép mondat. A herceg tanácsadói nem nyugszanak meg."
+        "text": "A herceg tanácsadói papírt szeretnének látni."
       }
     ]
   },
@@ -1369,7 +1411,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Kemény este. Néhányan meghallgatnak, a többség fütyül."
+        "text": "Néhányan meghallgatnak, a többség fütyül."
       },
       {
         "answerId": "B",
@@ -1390,11 +1432,11 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Merész lépés. Zalában hűvös fogadtatás, Somogyban lelkes."
+        "text": "Zalában, Deák megyéjében hűvösen fogadnak, Somogyban lelkesen."
       },
       {
         "answerId": "B",
-        "text": "Új terep. A városok kíváncsiak."
+        "text": "A városokban kíváncsi tömeg vár. Nem mindenki érti a beszédet, de végighallgatják."
       },
       {
         "answerId": "C",
@@ -1402,7 +1444,7 @@
       },
       {
         "answerId": "D",
-        "text": "Biztos tömegek. A bizonytalan megyék máshol döntenek."
+        "text": "Itt mindenhol tömeg fogad, de a választás a bizonytalan megyékben dől el."
       }
     ]
   },
@@ -1411,7 +1453,7 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Elvhű döntés. A cikkek tovább jelennek meg."
+        "text": "A Budapesti Híradó másnap is támad. Senki sem mondhatja, hogy félsz tőle."
       },
       {
         "answerId": "B",
@@ -1423,7 +1465,7 @@
       },
       {
         "answerId": "D",
-        "text": "Vita a lapokban. A választók élvezik."
+        "text": "A választók élvezik a lapokban folyó vitát."
       }
     ]
   },
@@ -1432,19 +1474,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Merész lépés. A honvédek látják, hogy nem félsz a tábornoktól."
+        "text": "Görgei helyet szorít az emelvényen. A honvédek látják, hogy nem félsz a tábornoktól."
       },
       {
         "answerId": "B",
-        "text": "Biztonságos. Komárom Görgeié marad."
+        "text": "A pesti gyűlésen csupa ismerős arc. Komárom Görgeié marad."
       },
       {
         "answerId": "C",
-        "text": "Jelképes. A Tiszántúl melletted áll."
+        "text": "Debrecen ünnepel, a Tiszántúl melletted áll. Komáromban közben Görgei beszél."
       },
       {
         "answerId": "D",
-        "text": "Csendes kampány. A lapok nem írnak róla, a falvak emlékezni fognak."
+        "text": "A lapok nem írnak róla, a falvak emlékezni fognak."
       }
     ]
   },
@@ -1453,19 +1495,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős zárás. Batthyány hívei szerint a háború nem politikai érdem."
+        "text": "A közönség tapsol. Batthyány hívei szerint a háború nem politikai érdem."
       },
       {
         "answerId": "B",
-        "text": "Közvetlen, személyes. A vidék melletted áll."
+        "text": "Személyes választ adtál, a vidék melletted áll."
       },
       {
         "answerId": "C",
-        "text": "Nagyvonalú. Batthyány megköszöni."
+        "text": "Batthyány megköszöni, és kezet nyújt."
       },
       {
         "answerId": "D",
-        "text": "Meglepő pozíció. Mindkét szél gyanakszik."
+        "text": "Középen állsz, és mindkét szélen gyanakodnak rád."
       }
     ]
   },
@@ -1474,19 +1516,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Nagyvonalú zárás. A mérsékeltek egy része visszatér."
+        "text": "A mérsékeltek egy része visszatér hozzád."
       },
       {
         "answerId": "B",
-        "text": "Világos. A konzervatívok Széchenyi mögé zárnak."
+        "text": "A gyűlés zúg a tetszéstől. A konzervatívok Széchenyi mögé zárnak."
       },
       {
         "answerId": "C",
-        "text": "Meglepő ajánlat. Széchenyi nem utasítja el."
+        "text": "Széchenyi nem utasítja el az ajánlatot."
       },
       {
         "answerId": "D",
-        "text": "Jelképes. A tömeg emlékszik a kézfogásra."
+        "text": "A hídfőnél hosszan éljeneznek. A tömeg emlékszik a kézfogásra."
       }
     ]
   },
@@ -1495,11 +1537,11 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Erős válasz. Deák hívei szerint a kormányzó még mindig forradalmár."
+        "text": "Deák hívei szerint a kormányzó még mindig forradalmár."
       },
       {
         "answerId": "B",
-        "text": "Meglepő egyetértés. A választók a különbséget keresik."
+        "text": "A választók keresik, miben különböztök."
       },
       {
         "answerId": "C",
@@ -1507,7 +1549,7 @@
       },
       {
         "answerId": "D",
-        "text": "Nagyvonalú ajánlat. Deák elgondolkodik."
+        "text": "Deák nem mond nemet, csak elgondolkodik."
       }
     ]
   },
@@ -1516,19 +1558,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Szép mondat. Sokan elhiszik."
+        "text": "Sokan elhiszik."
       },
       {
         "answerId": "B",
-        "text": "Jogi garancia. A mérsékeltek megnyugszanak."
+        "text": "Az eskü ígérete megnyugtatja a mérsékelteket."
       },
       {
         "answerId": "C",
-        "text": "Kitérő. A lapok tovább találgatnak."
+        "text": "A hallgatásodat is megírják. A lapok tovább találgatnak."
       },
       {
         "answerId": "D",
-        "text": "Meglepő fordulat. A radikálisok elgondolkodnak."
+        "text": "Még a radikálisok is elgondolkodnak rajta."
       }
     ]
   },
@@ -1537,19 +1579,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Megnyugtató. Deák nem talál benne kivetnivalót."
+        "text": "Deák nem talál benne kivetnivalót."
       },
       {
         "answerId": "B",
-        "text": "Nagyvonalú. A nemzetiségek egy része melléd áll."
+        "text": "A nemzetiségek egy része melléd áll."
       },
       {
         "answerId": "C",
-        "text": "Népszerű. A birtokosok aggódnak."
+        "text": "A falvakban éljeneznek. A birtokosok aggódnak."
       },
       {
         "answerId": "D",
-        "text": "Jelképes. Pozsony megsértődik."
+        "text": "Pest készülődik, Pozsony megsértődik."
       }
     ]
   },
@@ -1562,15 +1604,15 @@
       },
       {
         "answerId": "B",
-        "text": "Udvarias, de semleges."
+        "text": "A követ udvariasan feljegyzi. Semmi újat nem hallott."
       },
       {
         "answerId": "C",
-        "text": "Szép üzenet. A herceg tanácsadói a lapokat olvassák."
+        "text": "A herceg tanácsadói közben a pesti lapokat olvassák, és azokban mást látnak."
       },
       {
         "answerId": "D",
-        "text": "Büszke üzenet. A herceg sértődékeny."
+        "text": "A herceg sértődékeny, és a követ szó szerint átadja az üzenetet."
       }
     ]
   },
@@ -1579,19 +1621,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Világos válasz. A radikálisok elfordulnak."
+        "text": "A mérsékeltek fellélegeznek, a radikálisok elfordulnak."
       },
       {
         "answerId": "B",
-        "text": "Büszke. Deák szerint ez a mondat a közös kormány végét jelenti."
+        "text": "A pártod tapsol. Deák szerint ez a mondat a közös kormány végét jelenti."
       },
       {
         "answerId": "C",
-        "text": "Nyitott ajtó. Senki sem tudja, kinek szól."
+        "text": "Az ajtó nyitva áll, de senki sem tudja, kinek szól."
       },
       {
         "answerId": "D",
-        "text": "Merész ajánlat. Deák aggódik."
+        "text": "A táborokban találgatják, komolyan gondoltad-e. Deák aggódik."
       }
     ]
   },
@@ -1600,19 +1642,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "Világos válasz. A radikálisok elfordulnak."
+        "text": "A mérsékelt lapok az első oldalon hozzák. A radikálisok elfordulnak."
       },
       {
         "answerId": "B",
-        "text": "Alázatos. Sokan erőt vártak."
+        "text": "Tisztességes válasz, de sokan erőt vártak."
       },
       {
         "answerId": "C",
-        "text": "Büszke. Deák szerint ez a mondat sokat elárul."
+        "text": "A pártgyűlés felállva tapsol. Deák szerint ez a mondat sokat elárul."
       },
       {
         "answerId": "D",
-        "text": "Nyitott ajtó."
+        "text": "Mindenki magára értheti. A lapok azt kérdezik, kivel kezdenéd."
       }
     ]
   },
@@ -1625,7 +1667,7 @@
       },
       {
         "answerId": "B",
-        "text": "Kemény napok. Néhány bizonytalan választót meggyőzöl."
+        "text": "Nehéz terep, de néhány bizonytalan választót meggyőzöl."
       },
       {
         "answerId": "C",
@@ -1633,7 +1675,7 @@
       },
       {
         "answerId": "D",
-        "text": "Államférfiúi kép. A kampány a pártra marad."
+        "text": "Államférfinak látszol, a kampány a pártra marad."
       }
     ]
   },
@@ -1642,19 +1684,19 @@
     "answers": [
       {
         "answerId": "A",
-        "text": "A tömeg a tizenkét pontot kiáltja. Szép zárás."
+        "text": "A tömeg a tizenkét pontot kiáltja vissza."
       },
       {
         "answerId": "B",
-        "text": "Komoly, felelős hang. A mérsékeltek is bólogatnak."
+        "text": "A mérsékeltek is bólogatnak."
       },
       {
         "answerId": "C",
-        "text": "Csendes, erős zárás."
+        "text": "A tér elcsendesedik, a taps csak utána jön."
       },
       {
         "answerId": "D",
-        "text": "Alázatos mondat. A hívek szerint ennél többet érdemelnek."
+        "text": "A hívek szerint ennél többet érdemelnél."
       }
     ]
   }

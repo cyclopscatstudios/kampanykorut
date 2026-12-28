@@ -134,6 +134,31 @@ export function getCurrentBranch(
   return undefined;
 }
 
+export interface FocusOutcomeChange {
+  focus: PoliticalFocus;
+  outcome: FocusOutcome;
+}
+
+export function getNewFocusOutcomes(
+  previous: Pick<CampaignState, "politicalDashboard"> | undefined,
+  next: Pick<CampaignState, "politicalDashboard">,
+  config: BranchConfig,
+): FocusOutcomeChange[] {
+  const prevOutcomes = previous?.politicalDashboard?.focusOutcomes ?? {};
+  const nextOutcomes = next.politicalDashboard?.focusOutcomes ?? {};
+  const focuses = new Map(getFocuses(config).map((f) => [f.id, f]));
+  const changes: FocusOutcomeChange[] = [];
+  for (const [id, outcome] of Object.entries(nextOutcomes)) {
+    if (prevOutcomes[id] !== outcome) {
+      const focus = focuses.get(id);
+      if (focus) {
+        changes.push({ focus, outcome });
+      }
+    }
+  }
+  return changes;
+}
+
 export function getFocusOutcome(
   state: Pick<CampaignState, "politicalDashboard">,
   focusId: string,
@@ -327,6 +352,10 @@ export function selectFocus(
       ),
     );
   }
+  if (dashboard.appliedFailEffectFocusIds) {
+    dashboard.appliedFailEffectFocusIds =
+      dashboard.appliedFailEffectFocusIds.filter((id) => kept.includes(id));
+  }
   return {
     ...state,
     politicalDashboard: {
@@ -390,6 +419,10 @@ export function autoSelectCompletedFocus(
   const kept = revisable ? selectedIds.slice(0, -1) : selectedIds;
   const dashboard = { ...state.politicalDashboard };
   delete dashboard.selectedFocusId;
+  const focusOutcomes =
+    completed.length === 1
+      ? { ...dashboard.focusOutcomes, [pick]: "completed" as const }
+      : dashboard.focusOutcomes;
   return {
     ...state,
     politicalDashboard: {
@@ -398,8 +431,42 @@ export function autoSelectCompletedFocus(
       selectedFocusIds: [...kept, pick],
       focusChosenAtTurn: revisable ? dashboard.focusChosenAtTurn : state.turn,
       focusLocked: true,
+      ...(focusOutcomes && { focusOutcomes }),
     },
   };
+}
+
+export function collectPendingFocusFailEffects(
+  state: CampaignState,
+  config: FocusConfig,
+  answers: Answers,
+  { includeIncomplete = false }: { includeIncomplete?: boolean } = {},
+): { focusIds: string[]; effects: RawEffect[] } {
+  const alreadyApplied = new Set(
+    state.politicalDashboard?.appliedFailEffectFocusIds ?? [],
+  );
+  const outcomes = getFocusOutcomes(state);
+  const failed = buildFocusOverview(state, config, answers).selected.filter(
+    (f) =>
+      !alreadyApplied.has(f.id) &&
+      (f.status === "failed" ||
+        outcomes[f.id] === "failed" ||
+        (includeIncomplete && f.status !== "completed")),
+  );
+  if (failed.length === 0) {
+    return { focusIds: [], effects: [] };
+  }
+  const byId = new Map(getFocuses(config).map((f) => [f.id, f]));
+  const focusIds: string[] = [];
+  const effects: RawEffect[] = [];
+  for (const item of failed) {
+    const focusEffects = byId.get(item.id)?.failEffects ?? [];
+    if (focusEffects.length > 0) {
+      focusIds.push(item.id);
+      effects.push(...focusEffects);
+    }
+  }
+  return { focusIds, effects };
 }
 
 export function getFailedFocusEffects(
@@ -407,14 +474,9 @@ export function getFailedFocusEffects(
   config: FocusConfig,
   answers: Answers,
 ): RawEffect[] {
-  const failed = new Set(
-    buildFocusOverview(state, config, answers)
-      .selected.filter((f) => f.status !== "completed")
-      .map((f) => f.id),
-  );
-  return getFocuses(config).flatMap((f) =>
-    failed.has(f.id) ? (f.failEffects ?? []) : [],
-  );
+  return collectPendingFocusFailEffects(state, config, answers, {
+    includeIncomplete: true,
+  }).effects;
 }
 
 export function buildFocusOverview(
@@ -534,7 +596,7 @@ export function buildFocusOverview(
         }
         const status =
           id === choice
-            ? getChosenStatus(focus, holds)
+            ? (outcomes[id] ?? getChosenStatus(focus, holds))
             : choice
               ? branch.id === revisable?.id
                 ? "available"

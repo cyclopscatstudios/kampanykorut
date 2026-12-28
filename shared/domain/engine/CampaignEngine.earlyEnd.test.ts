@@ -13,7 +13,6 @@ import {
   RawQuestion,
 } from "@shared/types";
 import { container } from "tsyringe";
-import { describe, expect, it } from "vitest";
 import { CampaignEngine } from "./CampaignEngine";
 import { CampaignEventEngine } from "./CampaignEventEngine";
 import { EffectApplier } from "./EffectApplier";

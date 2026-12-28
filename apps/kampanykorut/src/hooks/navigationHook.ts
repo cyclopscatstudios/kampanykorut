@@ -15,8 +15,15 @@ export function useNavigation() {
     navigate(`/game/${campaignId}?sessionId=${sessionId}`);
   };
 
-  const goToPoliticalDashboard = (campaignId: string, sessionId: string) => {
-    navigate(`/game/${campaignId}/dashboard?sessionId=${sessionId}`);
+  const goToPoliticalDashboard = (
+    campaignId: string,
+    sessionId: string,
+    tab?: "overview" | "focuses" | "relations" | "chronicle",
+  ) => {
+    const query = tab
+      ? `sessionId=${sessionId}&tab=${tab}`
+      : `sessionId=${sessionId}`;
+    navigate(`/game/${campaignId}/dashboard?${query}`);
   };
 
   const goToMainMenu = () => {

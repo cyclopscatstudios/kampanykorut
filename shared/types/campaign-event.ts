@@ -87,6 +87,13 @@ export interface SetCountyStatusEffect {
   status: "seceded" | "active";
 }
 
+export interface ShiftRaceEffect {
+  type: "shift-race";
+  raceId: string;
+  candidateId: string;
+  delta: number;
+}
+
 export type MeterEffect =
   | SetMeterEffect
   | ShiftMeterEffect
@@ -102,6 +109,7 @@ export type CampaignEventEffect =
       | SetSloganEffect
       | RelationEffect
       | MeterEffect
+      | ShiftRaceEffect
       | EndCampaignEffect
       | SetCountyStatusEffect
     ) &
