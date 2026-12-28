@@ -38,11 +38,11 @@
                   "answerId": "D"
                 },
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -5.0,
-                        "bekepart": 5.0
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -5.0,
+                    "bekepart": 5.0
+                  }
                 }
               ]
             }
@@ -113,11 +113,11 @@
             "not": {
               "and": [
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "konzervativ": 1.0
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "konzervativ": 1.0
+                  }
                 }
               ]
             }
@@ -188,11 +188,11 @@
             "not": {
               "and": [
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "nemzetisegi": 0.5
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "nemzetisegi": 0.5
+                  }
                 }
               ]
             }
@@ -277,51 +277,28 @@
             "and": [
               {
                 "or": [
-                    {
-                        "type": "answer-selected",
-                        "questionId": "deak_ellenvetese",
-                        "answerId": "C"
-                    },
-                    {
-                        "and": [
-                            {
-                                "or": [
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "deak_ellenvetese",
-                                        "answerId": "A"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "deak_ellenvetese",
-                                        "answerId": "B"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "deak_ellenvetese",
-                                        "answerId": "D"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "relation",
-                                "relationId": "nemzetisegek",
-                                "tone": [
-                                    "bad"
-                                ]
-                            }
-                        ]
-                    }
+                  {
+                    "type": "answer-selected",
+                    "questionId": "deak_ellenvetese",
+                    "answerId": "A"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "deak_ellenvetese",
+                    "answerId": "B"
+                  },
+                  {
+                    "type": "answer-selected",
+                    "questionId": "deak_ellenvetese",
+                    "answerId": "D"
+                  }
                 ]
-            },
-            "failEffects": [
-                {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "nemzetisegi": 1.0
-                    }
-                }
+              },
+              {
+                "type": "relation",
+                "relationId": "nemzetisegek",
+                "tone": ["bad"]
+              }
             ]
           }
         ]
@@ -367,11 +344,11 @@
             "not": {
               "and": [
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -2.0,
-                        "bekepart": 1.0
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -2.0,
+                    "bekepart": 1.0
+                  }
                 }
               ]
             }
@@ -389,33 +366,30 @@
             "and": [
               {
                 "or": [
-                    {
+                  {
+                    "type": "answer-selected",
+                    "questionId": "petofi_tiltakozik",
+                    "answerId": "A"
+                  },
+                  {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "uj_alkotmany",
+                        "answerId": "B"
+                      },
+                      {
                         "type": "answer-selected",
                         "questionId": "petofi_tiltakozik",
-                        "answerId": "A"
-                    },
-                    {
-                        "and": [
-                            {
-                                "type": "answer-selected",
-                                "questionId": "uj_alkotmany",
-                                "answerId": "B"
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "petofi_tiltakozik",
-                                "answerId": "D"
-                            },
-                            {
-                                "type": "relation",
-                                "relationId": "nemzeti_egyseg",
-                                "tone": [
-                                    "tense",
-                                    "bad"
-                                ]
-                            }
-                        ]
-                    }
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "nemzeti_egyseg",
+                        "tone": ["tense", "bad"]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -473,11 +447,11 @@
             "not": {
               "and": [
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -2.0,
-                        "bekepart": 1.0
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -2.0,
+                    "bekepart": 1.0
+                  }
                 }
               ]
             }
@@ -578,47 +552,44 @@
             "and": [
               {
                 "or": [
-                    {
-                        "type": "answer-selected",
-                        "questionId": "elnokvalasztas",
-                        "answerId": "C"
-                    },
-                    {
-                        "and": [
-                            {
-                                "or": [
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "elnokvalasztas",
-                                        "answerId": "A"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "elnokvalasztas",
-                                        "answerId": "B"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "elnokvalasztas",
-                                        "answerId": "D"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "elnoki_jogkor",
-                                "answerId": "D"
-                            },
-                            {
-                                "type": "relation",
-                                "relationId": "kossuth_megitelese",
-                                "tone": [
-                                    "tense",
-                                    "bad"
-                                ]
-                            }
+                  {
+                    "type": "answer-selected",
+                    "questionId": "elnokvalasztas",
+                    "answerId": "C"
+                  },
+                  {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "type": "answer-selected",
+                            "questionId": "elnokvalasztas",
+                            "answerId": "A"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "elnokvalasztas",
+                            "answerId": "B"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "elnokvalasztas",
+                            "answerId": "D"
+                          }
                         ]
-                    }
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "elnoki_jogkor",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "kossuth_megitelese",
+                        "tone": ["tense", "bad"]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -676,11 +647,11 @@
             "not": {
               "and": [
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "bekepart": 1.0
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "bekepart": 1.0
+                  }
                 }
               ]
             }
@@ -795,46 +766,44 @@
             "and": [
               {
                 "or": [
-                    {
-                        "type": "answer-selected",
-                        "questionId": "kormanyprogram",
-                        "answerId": "D"
-                    },
-                    {
-                        "and": [
-                            {
-                                "or": [
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "kormanyprogram",
-                                        "answerId": "A"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "kormanyprogram",
-                                        "answerId": "B"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "kormanyprogram",
-                                        "answerId": "C"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "miniszteri_felelosseg",
-                                "answerId": "D"
-                            },
-                            {
-                                "type": "relation",
-                                "relationId": "deak",
-                                "tone": [
-                                    "bad"
-                                ]
-                            }
+                  {
+                    "type": "answer-selected",
+                    "questionId": "kormanyprogram",
+                    "answerId": "D"
+                  },
+                  {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "type": "answer-selected",
+                            "questionId": "kormanyprogram",
+                            "answerId": "A"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "kormanyprogram",
+                            "answerId": "B"
+                          },
+                          {
+                            "type": "answer-selected",
+                            "questionId": "kormanyprogram",
+                            "answerId": "C"
+                          }
                         ]
-                    }
+                      },
+                      {
+                        "type": "answer-selected",
+                        "questionId": "miniszteri_felelosseg",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "deak",
+                        "tone": ["bad"]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -892,11 +861,11 @@
             "not": {
               "and": [
                 {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "bekepart": 1.0
-                    }
+                  "type": "uniform-swing",
+                  "params": {
+                    "fuggetlensegi": -1.5,
+                    "bekepart": 1.0
+                  }
                 }
               ]
             }
@@ -942,207 +911,199 @@
                 "tone": ["bad"]
               }
             ]
-        },
-        {
+          },
+          {
             "id": "nemzeti_dinasztia",
             "title": "A Duna jegén",
             "summary": "Magyar koronát magyar főre!",
             "description": "Midőn őseink a Duna jegén királlyá kiáltották Hunyadi Mátyást, a nemzet saját fiai közül emelt uralkodót maga fölé. Három évszázadnyi idegen uralom után ismét magyar főt ékesítsen Szent István koronája. Válasszon hát az országgyűlés olyan férfiút, ki a szabadság ügyében szerzett érdemeivel méltónak bizonyult egy új magyar királyi ház megalapítására.",
             "icon": "flag-fill",
             "completeWhen": {
-                "and": [
+              "and": [
+                {
+                  "or": [
                     {
-                        "or": [
-                            {
-                                "type": "answer-selected",
-                                "questionId": "nemesseg_hangja",
-                                "answerId": "A"
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "nemesseg_hangja",
-                                "answerId": "C"
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "nemesseg_hangja",
-                                "answerId": "D"
-                            }
-                        ]
+                      "type": "answer-selected",
+                      "questionId": "nemesseg_hangja",
+                      "answerId": "A"
                     },
                     {
-                        "not": {
-                            "and": [
-                                {
-                                    "type": "answer-selected",
-                                    "questionId": "magyar_kiraly",
-                                    "answerId": "D"
-                                },
-                                {
-                                    "type": "relation",
-                                    "relationId": "arisztokracia",
-                                    "tone": [
-                                        "bad"
-                                    ]
-                                }
-                            ]
-                        }
+                      "type": "answer-selected",
+                      "questionId": "nemesseg_hangja",
+                      "answerId": "C"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nemesseg_hangja",
+                      "answerId": "D"
                     }
-                ]
+                  ]
+                },
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "magyar_kiraly",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "arisztokracia",
+                        "tone": ["bad"]
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             "failWhen": {
-                "or": [
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "nemesseg_hangja",
+                  "answerId": "B"
+                },
+                {
+                  "and": [
                     {
-                        "type": "answer-selected",
-                        "questionId": "nemesseg_hangja",
-                        "answerId": "B"
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemesseg_hangja",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemesseg_hangja",
+                          "answerId": "C"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "nemesseg_hangja",
+                          "answerId": "D"
+                        }
+                      ]
                     },
                     {
-                        "and": [
-                            {
-                                "or": [
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "nemesseg_hangja",
-                                        "answerId": "A"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "nemesseg_hangja",
-                                        "answerId": "C"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "nemesseg_hangja",
-                                        "answerId": "D"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "magyar_kiraly",
-                                "answerId": "D"
-                            },
-                            {
-                                "type": "relation",
-                                "relationId": "arisztokracia",
-                                "tone": [
-                                    "bad"
-                                ]
-                            }
-                        ]
+                      "type": "answer-selected",
+                      "questionId": "magyar_kiraly",
+                      "answerId": "D"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "arisztokracia",
+                      "tone": ["bad"]
                     }
-                ]
+                  ]
+                }
+              ]
             },
             "failEffects": [
-                {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "konzervativ": 1.0
-                    }
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "fuggetlensegi": -1.5,
+                  "konzervativ": 1.0
                 }
+              }
             ]
-        },
-        {
+          },
+          {
             "id": "europai_dinasztia",
             "title": "A belga példa",
             "summary": "Európai herceget a magyar trónra!",
             "description": "Midőn a belgák kivívták függetlenségüket, Európa fejedelmi házai között kerestek királyt új hazájuk élére. Kövessük példájukat, s ajánljuk fel Szent István koronáját egy olyan hercegnek, ki rokoni kötelékei révén a magyar szabadság ügyét Európa leghatalmasabb udvaraiban is képviselheti.",
             "icon": "globe-europe-africa",
             "completeWhen": {
-                "and": [
+              "and": [
+                {
+                  "or": [
                     {
-                        "or": [
-                            {
-                                "type": "answer-selected",
-                                "questionId": "herceg_feltetelei",
-                                "answerId": "A"
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "herceg_feltetelei",
-                                "answerId": "B"
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "herceg_feltetelei",
-                                "answerId": "C"
-                            }
-                        ]
+                      "type": "answer-selected",
+                      "questionId": "herceg_feltetelei",
+                      "answerId": "A"
                     },
                     {
-                        "not": {
-                            "and": [
-                                {
-                                    "type": "answer-selected",
-                                    "questionId": "europai_kovetseg",
-                                    "answerId": "D"
-                                },
-                                {
-                                    "type": "relation",
-                                    "relationId": "becs",
-                                    "tone": [
-                                        "bad"
-                                    ]
-                                }
-                            ]
-                        }
+                      "type": "answer-selected",
+                      "questionId": "herceg_feltetelei",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "herceg_feltetelei",
+                      "answerId": "C"
                     }
-                ]
+                  ]
+                },
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "type": "answer-selected",
+                        "questionId": "europai_kovetseg",
+                        "answerId": "D"
+                      },
+                      {
+                        "type": "relation",
+                        "relationId": "becs",
+                        "tone": ["bad"]
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             "failWhen": {
-                "or": [
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "herceg_feltetelei",
+                  "answerId": "D"
+                },
+                {
+                  "and": [
                     {
-                        "type": "answer-selected",
-                        "questionId": "herceg_feltetelei",
-                        "answerId": "D"
+                      "or": [
+                        {
+                          "type": "answer-selected",
+                          "questionId": "herceg_feltetelei",
+                          "answerId": "A"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "herceg_feltetelei",
+                          "answerId": "B"
+                        },
+                        {
+                          "type": "answer-selected",
+                          "questionId": "herceg_feltetelei",
+                          "answerId": "C"
+                        }
+                      ]
                     },
                     {
-                        "and": [
-                            {
-                                "or": [
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "herceg_feltetelei",
-                                        "answerId": "A"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "herceg_feltetelei",
-                                        "answerId": "B"
-                                    },
-                                    {
-                                        "type": "answer-selected",
-                                        "questionId": "herceg_feltetelei",
-                                        "answerId": "C"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "answer-selected",
-                                "questionId": "europai_kovetseg",
-                                "answerId": "D"
-                            },
-                            {
-                                "type": "relation",
-                                "relationId": "becs",
-                                "tone": [
-                                    "bad"
-                                ]
-                            }
-                        ]
+                      "type": "answer-selected",
+                      "questionId": "europai_kovetseg",
+                      "answerId": "D"
+                    },
+                    {
+                      "type": "relation",
+                      "relationId": "becs",
+                      "tone": ["bad"]
                     }
-                ]
+                  ]
+                }
+              ]
             },
             "failEffects": [
-                {
-                    "type": "uniform-swing",
-                    "params": {
-                        "fuggetlensegi": -1.5,
-                        "bekepart": 1.0
-                    }
+              {
+                "type": "uniform-swing",
+                "params": {
+                  "fuggetlensegi": -1.5,
+                  "bekepart": 1.0
                 }
+              }
             ]
           }
         ]

@@ -360,16 +360,16 @@ export class CampaignEngine {
       this.relations,
       mode,
     );
-        const afterFocusFails = this.applyFocusPenalties(
+    const afterFocusFails = this.applyFocusPenalties(
       afterEventsRun,
       answers,
       electionConfig,
-            { includeIncomplete: false },
-        );
-        const afterEvents = this.recordRaces(
-            afterFocusFails,
-            answers,
-            electionConfig,
+      { includeIncomplete: false },
+    );
+    const afterEvents = this.recordRaces(
+      afterFocusFails,
+      answers,
+      electionConfig,
     );
 
     const position = this.getQuestionPosition(
@@ -688,37 +688,37 @@ export class CampaignEngine {
     state: CampaignState,
     answers: Pick<HistoryItem, "questionId" | "answerId">[],
     electionConfig: ElectionConfig,
-        { includeIncomplete = true }: { includeIncomplete?: boolean } = {},
+    { includeIncomplete = true }: { includeIncomplete?: boolean } = {},
   ): CampaignState {
     if (!this.politicalConfig || this.getGameMode(state) !== "strategic") {
       return state;
     }
-        const { focusIds, effects } = collectPendingFocusFailEffects(
+    const { focusIds, effects } = collectPendingFocusFailEffects(
       state,
       { politicalConfig: this.politicalConfig, electionConfig },
       answers,
-            { includeIncomplete },
+      { includeIncomplete },
     );
-        if (!effects.length) {
-            return state;
-        }
-        log.info("Applying focus fail effects", {
-            focusIds,
-            turn: state.turn,
-            timing: includeIncomplete ? "end" : "immediate",
-            effects,
-        });
-        const applied = this.applyEventEffects(state, effects, electionConfig);
-        const previousIds =
-            state.politicalDashboard?.appliedFailEffectFocusIds ?? [];
-        return {
-            ...applied,
-            politicalDashboard: {
-                ...applied.politicalDashboard,
-                seenEventIds: applied.politicalDashboard?.seenEventIds ?? [],
-                appliedFailEffectFocusIds: [...previousIds, ...focusIds],
-            },
-        };
+    if (!effects.length) {
+      return state;
+    }
+    log.info("Applying focus fail effects", {
+      focusIds,
+      turn: state.turn,
+      timing: includeIncomplete ? "end" : "immediate",
+      effects,
+    });
+    const applied = this.applyEventEffects(state, effects, electionConfig);
+    const previousIds =
+      state.politicalDashboard?.appliedFailEffectFocusIds ?? [];
+    return {
+      ...applied,
+      politicalDashboard: {
+        ...applied.politicalDashboard,
+        seenEventIds: applied.politicalDashboard?.seenEventIds ?? [],
+        appliedFailEffectFocusIds: [...previousIds, ...focusIds],
+      },
+    };
   }
 
   private applyFinalStrategies(
@@ -758,7 +758,7 @@ export class CampaignEngine {
     electionConfig: ElectionConfig,
   ): CampaignState {
     const mode = this.getGameMode(current);
-        const afterEventsRun = this.eventEngine.run(
+    const afterEventsRun = this.eventEngine.run(
       filterByGameMode(this.campaignEvents ?? [], mode),
       current,
       answers,
@@ -768,12 +768,12 @@ export class CampaignEngine {
       this.relations,
       mode,
     );
-        const afterEvents = this.applyFocusPenalties(
-            afterEventsRun,
-            answers,
-            electionConfig,
-            { includeIncomplete: false },
-        );
+    const afterEvents = this.applyFocusPenalties(
+      afterEventsRun,
+      answers,
+      electionConfig,
+      { includeIncomplete: false },
+    );
     const refreshed = this.refreshCurrentQuestion(
       afterEvents,
       answers,

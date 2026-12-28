@@ -25,20 +25,20 @@
       "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
     },
     "raceEndings": {
-        "elnokvalasztas": {
-            "won": {
-                "title": "Kossuth Lajos a köztársaság elnöke",
-                "subtitle": "Megnyerted a közvetlen elnökválasztást",
-                "description": "A választók közvetlenül téged bíztak meg a független Magyar Köztársaság elnöki tisztségével. A szabadságharc kormányzója a béke idején is az ország első embere marad.",
-                "imageUri": "/images/1850_kossuth/kossuth_gyozelem.webp"
-            },
-            "lost": {
-                "title": "Vereség az elnökválasztáson",
-                "subtitle": "Kihívód lett a köztársaság elnöke",
-                "description": "A közvetlen elnökválasztáson alulmaradtál. A köztársaság első elnöki székét az ellenfeled foglalja el, neked az országgyűlésben kell megkeresned a helyed.",
-                "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
-            }
+      "elnokvalasztas": {
+        "won": {
+          "title": "Kossuth Lajos a köztársaság elnöke",
+          "subtitle": "Megnyerted a közvetlen elnökválasztást",
+          "description": "A választók közvetlenül téged bíztak meg a független Magyar Köztársaság elnöki tisztségével. A szabadságharc kormányzója a béke idején is az ország első embere marad.",
+          "imageUri": "/images/1850_kossuth/kossuth_gyozelem.webp"
+        },
+        "lost": {
+          "title": "Vereség az elnökválasztáson",
+          "subtitle": "Kihívód lett a köztársaság elnöke",
+          "description": "A közvetlen elnökválasztáson alulmaradtál. A köztársaság első elnöki székét az ellenfeled foglalja el, neked az országgyűlésben kell megkeresned a helyed.",
+          "imageUri": "/images/1850_kossuth/kossuth_vereseg.webp"
         }
+      }
     },
     "alkotmanyos": {
       "title": "Ellenzékben a győztesek",

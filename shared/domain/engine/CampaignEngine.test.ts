@@ -784,103 +784,103 @@ describe("CampaignEngine failed focus penalty", () => {
     expect(share(failing, ["other"])).toBe(share(failing, []));
   });
 
-    it("applies failEffects immediately when failWhen triggers and does not repeat them at the end", () => {
-        const q1 = {
-            id: "q_first",
-            question: "First?",
-            possibleAnswers: [{ id: "A", label: "A" }],
-        };
-        const twoTurnEngine = new CampaignEngine(
-            mockCandidateListData,
-            [q1, lastQuestion],
-            [],
-            container.resolve(ResultModifier),
-            container.resolve(EffectApplier),
-            container.resolve(MandateCalculator),
-            container.resolve(PollsterEngine),
-            container.resolve(MayoralResultCalculator),
-            container.resolve(CampaignEventEngine),
-            container.resolve(CandidateWithdrawalTransformer),
-            mockPartyListData,
-            undefined,
-            undefined,
-            undefined,
-            {
-                gameMode: "strategic",
-                focuses: [
-                    {
-                        id: "reform",
-                        title: "Reform",
-                        summary: "",
-                        description: "",
-                        failWhen: {
-                            type: "answer-selected",
-                            questionId: "q_first",
-                            answerId: "A",
-                        },
-                        failEffects: [penalty],
-                    },
-                ],
+  it("applies failEffects immediately when failWhen triggers and does not repeat them at the end", () => {
+    const q1 = {
+      id: "q_first",
+      question: "First?",
+      possibleAnswers: [{ id: "A", label: "A" }],
+    };
+    const twoTurnEngine = new CampaignEngine(
+      mockCandidateListData,
+      [q1, lastQuestion],
+      [],
+      container.resolve(ResultModifier),
+      container.resolve(EffectApplier),
+      container.resolve(MandateCalculator),
+      container.resolve(PollsterEngine),
+      container.resolve(MayoralResultCalculator),
+      container.resolve(CampaignEventEngine),
+      container.resolve(CandidateWithdrawalTransformer),
+      mockPartyListData,
+      undefined,
+      undefined,
+      undefined,
+      {
+        gameMode: "strategic",
+        focuses: [
+          {
+            id: "reform",
+            title: "Reform",
+            summary: "",
+            description: "",
+            failWhen: {
+              type: "answer-selected",
+              questionId: "q_first",
+              answerId: "A",
             },
-        );
-        const neutral = {
-            effects: [
-                { type: EffectType.UniformSwing as const, params: { party_a: 0 } },
-            ],
-        };
-        const startWithFocus = {
-            ...campaignState,
-            turn: 0,
-            currentQuestion: q1,
-            politicalDashboard: { seenEventIds: [], selectedFocusIds: ["reform"] },
-        };
-        const startWithoutFocus = {
-            ...campaignState,
-            turn: 0,
-            currentQuestion: q1,
-            politicalDashboard: { seenEventIds: [], selectedFocusIds: [] },
-        };
+            failEffects: [penalty],
+          },
+        ],
+      },
+    );
+    const neutral = {
+      effects: [
+        { type: EffectType.UniformSwing as const, params: { party_a: 0 } },
+      ],
+    };
+    const startWithFocus = {
+      ...campaignState,
+      turn: 0,
+      currentQuestion: q1,
+      politicalDashboard: { seenEventIds: [], selectedFocusIds: ["reform"] },
+    };
+    const startWithoutFocus = {
+      ...campaignState,
+      turn: 0,
+      currentQuestion: q1,
+      politicalDashboard: { seenEventIds: [], selectedFocusIds: [] },
+    };
 
-        const afterTurn1Failed = twoTurnEngine.processTurn(
-            startWithFocus,
-            { questionId: "q_first", answerId: "A", ...neutral },
-            [],
-            { showAdvisorFeedback: false, language: "en" },
-            mockElectionConfig,
-        );
-        const afterTurn1Clean = twoTurnEngine.processTurn(
-            startWithoutFocus,
-            { questionId: "q_first", answerId: "A", ...neutral },
-            [],
-            { showAdvisorFeedback: false, language: "en" },
-            mockElectionConfig,
-        );
+    const afterTurn1Failed = twoTurnEngine.processTurn(
+      startWithFocus,
+      { questionId: "q_first", answerId: "A", ...neutral },
+      [],
+      { showAdvisorFeedback: false, language: "en" },
+      mockElectionConfig,
+    );
+    const afterTurn1Clean = twoTurnEngine.processTurn(
+      startWithoutFocus,
+      { questionId: "q_first", answerId: "A", ...neutral },
+      [],
+      { showAdvisorFeedback: false, language: "en" },
+      mockElectionConfig,
+    );
 
-        expect(afterTurn1Failed.isEnded).toBe(false);
-        expect(
-            afterTurn1Failed.politicalDashboard?.appliedFailEffectFocusIds,
-        ).toEqual(["reform"]);
-        expect(
-            afterTurn1Failed.results!.percentages.candidateListResults.party_a,
-        ).toBeLessThan(
-            afterTurn1Clean.results!.percentages.candidateListResults.party_a,
-        );
+    expect(afterTurn1Failed.isEnded).toBe(false);
+    expect(
+      afterTurn1Failed.politicalDashboard?.appliedFailEffectFocusIds,
+    ).toEqual(["reform"]);
+    expect(
+      afterTurn1Failed.results!.percentages.candidateListResults.party_a,
+    ).toBeLessThan(
+      afterTurn1Clean.results!.percentages.candidateListResults.party_a,
+    );
 
-        const afterTurn2Failed = twoTurnEngine.processTurn(
-            afterTurn1Failed,
-            { questionId: "q_last", answerId: "A", ...neutral },
-            [{ questionId: "q_first", answerId: "A" } as never],
-            { showAdvisorFeedback: false, language: "en" },
-            mockElectionConfig,
-        );
-        expect(afterTurn2Failed.isEnded).toBe(true);
-        expect(
-            afterTurn2Failed.results!.percentages.candidateListResults.party_a,
-        ).toBeCloseTo(
-            afterTurn1Failed.results!.percentages.candidateListResults.party_a,
-            6,
-        );
-    });
+    const afterTurn2Failed = twoTurnEngine.processTurn(
+      afterTurn1Failed,
+      { questionId: "q_last", answerId: "A", ...neutral },
+      [{ questionId: "q_first", answerId: "A" } as never],
+      { showAdvisorFeedback: false, language: "en" },
+      mockElectionConfig,
+    );
+    expect(afterTurn2Failed.isEnded).toBe(true);
+    expect(
+      afterTurn2Failed.results!.percentages.candidateListResults.party_a,
+    ).toBeCloseTo(
+      afterTurn1Failed.results!.percentages.candidateListResults.party_a,
+      6,
+    );
+  });
 });
 
 describe("CampaignEngine.getFinalResults majority", () => {

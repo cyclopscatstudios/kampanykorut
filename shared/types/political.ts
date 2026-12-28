@@ -239,7 +239,7 @@ export interface PoliticalDashboardState {
   seenRelationIds?: string[];
   seenFocusStatus?: string;
   focusOutcomes?: Record<string, FocusOutcome>;
-    appliedFailEffectFocusIds?: string[];
+  appliedFailEffectFocusIds?: string[];
   meters?: Record<string, MeterState>;
   actions?: Record<string, { optionId: string; chosenAtTurn: number }>;
   races?: Record<string, RaceState>;

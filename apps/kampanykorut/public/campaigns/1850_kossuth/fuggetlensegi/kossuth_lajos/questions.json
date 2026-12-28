@@ -824,128 +824,116 @@
           "focusId": "koztarsasag",
           "status": "completed"
         },
-        "possibleAnswers": [
-            {
-                "id": "A",
-                "label": "Bizalmi szavazást kérek az országgyűléstől."
-            },
-            {
-                "id": "B",
-                "label": "Deákot hívom a kormányba igazságügy-miniszternek."
-            },
-            {
-                "id": "C",
-                "label": "Kiírom a választás napját, és a kampányt a kormány programjára építem."
-            },
-            {
-                "id": "D",
-                "label": "A kormányt honvédtábornokokkal egészítem ki."
-            }
-        ]
+        {
+          "type": "answer-selected",
+          "questionId": "kozos_fellepes",
+          "answerId": "A"
+        }
+      ]
     },
-    {
-        "id": "francia_kapcsolat_deak",
-        "title": "A francia kapcsolat",
-        "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Deák kész a kormány és az ellenzék közös megbízottjaként Párizsba utazni. Kit küldesz?",
-        "visibleIf": {
-            "and": [
-                {
-                    "type": "focus-status",
-                    "focusId": "koztarsasag",
-                    "status": "completed"
-                },
-                {
-                    "type": "answer-selected",
-                    "questionId": "kozos_fellepes",
-                    "answerId": "A"
-                }
-            ]
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Deákot, a kormány és az ellenzék közös megbízottjaként."
+      },
+      {
+        "id": "B",
+        "label": "Személyesen írok levelet Louis-Napoléonnak."
+      },
+      {
+        "id": "C",
+        "label": "Batthyány Kázmér külügyminisztert küldöm."
+      },
+      {
+        "id": "D",
+        "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
+      }
+    ]
+  },
+  {
+    "id": "francia_kapcsolat",
+    "title": "A francia kapcsolat",
+    "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Kit bízol meg a tárgyalással?",
+    "visibleIf": {
+      "and": [
+        {
+          "type": "focus-status",
+          "focusId": "koztarsasag",
+          "status": "completed"
         },
-        "possibleAnswers": [
-            {
-                "id": "A",
-                "label": "Deákot, a kormány és az ellenzék közös megbízottjaként."
-            },
-            {
-                "id": "B",
-                "label": "Személyesen írok levelet Louis-Napoléonnak."
-            },
-            {
-                "id": "C",
-                "label": "Batthyány Kázmér külügyminisztert küldöm."
-            },
-            {
-                "id": "D",
-                "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
-            }
-        ]
+        {
+          "not": {
+            "type": "answer-selected",
+            "questionId": "kozos_fellepes",
+            "answerId": "A"
+          }
+        }
+      ]
     },
-    {
-        "id": "francia_kapcsolat",
-        "title": "A francia kapcsolat",
-        "question": "A brit kormány kivár. Louis-Napoléon Bonaparte francia elnököt arról kell meggyőzni, hogy Magyarország egy kormányváltás után is tartja magát a vállalásaihoz. Kit bízol meg a tárgyalással?",
-        "visibleIf": {
-            "and": [
-                {
-                    "type": "focus-status",
-                    "focusId": "koztarsasag",
-                    "status": "completed"
-                },
-                {
-                    "not": {
-                        "type": "answer-selected",
-                        "questionId": "kozos_fellepes",
-                        "answerId": "A"
-                    }
-                }
-            ]
-        },
-        "possibleAnswers": [
-            {
-                "id": "A",
-                "label": "Személyesen írok levelet Louis-Napoléonnak."
-            },
-            {
-                "id": "B",
-                "label": "Batthyány Kázmér külügyminisztert küldöm."
-            },
-            {
-                "id": "C",
-                "label": "Teleki László párizsi követre bízom."
-            },
-            {
-                "id": "D",
-                "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
-            }
-        ]
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Személyesen írok levelet Louis-Napoléonnak."
+      },
+      {
+        "id": "B",
+        "label": "Batthyány Kázmér külügyminisztert küldöm."
+      },
+      {
+        "id": "C",
+        "label": "Teleki László párizsi követre bízom."
+      },
+      {
+        "id": "D",
+        "label": "Elutasítom a külföldi segítséget, a nemzet maga védi meg magát."
+      }
+    ]
+  },
+  {
+    "id": "kiralyvalasztas_szabalya",
+    "title": "A királyválasztás szabálya",
+    "question": "Az országgyűlés választja a királyt, de a szükséges többség még nyitott. Az ellenfelek egyszerű többséget, a te tanácsadóid kétharmadot javasolnak. Mit javasolsz?",
+    "visibleIf": {
+      "type": "focus-status",
+      "focusId": "alkotmanyos_monarchia",
+      "status": "completed"
     },
-    {
-        "id": "kiralyvalasztas_szabalya",
-        "title": "A királyválasztás szabálya",
-        "question": "Az országgyűlés választja a királyt, de a szükséges többség még nyitott. Az ellenfelek egyszerű többséget, a te tanácsadóid kétharmadot javasolnak. Mit javasolsz?",
-        "visibleIf": {
-            "type": "focus-status",
-            "focusId": "alkotmanyos_monarchia",
-            "status": "completed"
+    "possibleAnswers": [
+      {
+        "id": "A",
+        "label": "Kétharmados többséget: a királyt az egész nemzet válassza."
+      },
+      {
+        "id": "B",
+        "label": "Egyszerű többséget: a választás győztese döntsön."
+      },
+      {
+        "id": "C",
+        "label": "Két fordulót: ha nincs kétharmad, egyszerű többség dönt."
+      },
+      {
+        "id": "D",
+        "label": "A vármegyék is szavazzanak, nemcsak a parlament."
+      }
+    ]
+  },
+  {
+    "id": "ideiglenes_hatalom",
+    "title": "Az ideiglenes hatalom",
+    "question": "Mivel az államforma nem dőlt el, a kormányzói hatalom a választás után megszűnik. Ki vezesse az országot az alkotmány elfogadásáig?",
+    "visibleIf": {
+      "or": [
+        {
+          "type": "focus-status",
+          "focusId": "koztarsasag",
+          "status": "failed"
         },
-        "possibleAnswers": [
-            {
-                "id": "A",
-                "label": "Kétharmados többséget: a királyt az egész nemzet válassza."
-            },
-            {
-                "id": "B",
-                "label": "Egyszerű többséget: a választás győztese döntsön."
-            },
-            {
-                "id": "C",
-                "label": "Két fordulót: ha nincs kétharmad, egyszerű többség dönt."
-            },
-            {
-                "id": "D",
-                "label": "A vármegyék is szavazzanak, nemcsak a parlament."
-            }
-        ]
+        {
+          "type": "focus-status",
+          "focusId": "alkotmanyos_monarchia",
+          "status": "failed"
+        }
+      ]
     },
     "possibleAnswers": [
       {

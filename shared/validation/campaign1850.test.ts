@@ -156,7 +156,7 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
       value: 0,
       outcome: "miss",
     });
-        expect(late.politicalDashboard?.relations?.becs?.tone).toBe("good");
+    expect(late.politicalDashboard?.relations?.becs?.tone).toBe("good");
     expect(buildActionOverview(late, side.config).chosen).toMatchObject({
       actionId: "nemzet_kiralya",
       optionId: "batthyany_kiraly",
@@ -210,17 +210,17 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
       snapshots.get("kozos_fellepes")?.politicalDashboard?.meters?.haborus_esely
         ?.value;
     expect(atD1).toBe(100);
-        expect(
-            snapshots.get("kozos_fellepes")?.politicalDashboard?.relations?.becs
-                ?.tone,
-        ).toBe("bad");
+    expect(
+      snapshots.get("kozos_fellepes")?.politicalDashboard?.relations?.becs
+        ?.tone,
+    ).toBe("bad");
     expect(result.events).toContain("tokeletes_diplomacia");
     expect(result.events).not.toContain("masodik_szabadsagharc");
     const afterCrisis =
       snapshots.get("zarobeszed")?.politicalDashboard?.meters?.haborus_esely;
-        expect(
-            snapshots.get("zarobeszed")?.politicalDashboard?.relations?.becs?.tone,
-        ).toBe("good");
+    expect(
+      snapshots.get("zarobeszed")?.politicalDashboard?.relations?.becs?.tone,
+    ).toBe("good");
     expect(afterCrisis?.value).toBe(0);
     expect(afterCrisis?.outcome).toBe("miss");
   });
@@ -441,73 +441,73 @@ describe("1850 Kossuth campaign spec invariants (T01–T15)", () => {
     ).toBe(true);
   });
 
-    it("T16: 5-branch focus pacing spreads focuses across the full 24 turns and evaluates multi-signal relation conditions", () => {
-        // Antagonizing the aristocracy at Lánchíd (C) + steamrolling the counties (A)
-        // pushes arisztokracia to "bad" and fails kiterjesztett_valasztojog on turn 4,
-        // applying its failEffects immediately.
-        const failedF1 = runCampaign({
-            focuses: [
-                "kiterjesztett_valasztojog",
-                "cassandra_torveny",
-                "alkotmanyos_monarchia",
-                "nemzeti_dinasztia",
-                "nep_mozgositasa",
-            ],
-            actions: ["batthyany_kiraly"],
-            answers: {
-                lanchid: "C",
-                konzervativ_tiltakozas: "A",
-                petofi_tiltakozik: "B",
-                sajtoszabadsag: "C",
-            },
-        });
-        expect(failedF1.seenQuestions).toHaveLength(24);
-        expect(failedF1.seenQuestions.indexOf("cenzus_vita")).toBe(-1);
-        expect(failedF1.seenQuestions.indexOf("konzervativ_tiltakozas")).toBe(3);
-        expect(failedF1.seenQuestions.indexOf("sajtoszabadsag")).toBe(19);
-        expect(
-            failedF1.snapshots.get("hivatali_nyelv") ??
-            failedF1.snapshots.get("kisebbsegi_torveny"),
-        ).toBeDefined();
-        expect(
-            failedF1.snapshots.get("kisebbsegi_torveny")?.politicalDashboard
-                ?.focusOutcomes?.kiterjesztett_valasztojog,
-        ).toBe("failed");
-        expect(
-            failedF1.snapshots.get("kisebbsegi_torveny")?.politicalDashboard
-                ?.appliedFailEffectFocusIds,
-        ).toContain("kiterjesztett_valasztojog");
-        // Banning the press on turn 20 fails nep_mozgositasa immediately before turn 24.
-        expect(
-            failedF1.snapshots.get("utolso_korut")?.politicalDashboard?.focusOutcomes
-                ?.nep_mozgositasa,
-        ).toBe("failed");
-
-        // Clean run completes all 5 focuses including the 5th finale fork.
-        const clean = runCampaign({
-            focuses: [
-                "kiterjesztett_valasztojog",
-                "cassandra_torveny",
-                "alkotmanyos_monarchia",
-                "nemzeti_dinasztia",
-                "mersekelt_osszefogas",
-            ],
-            actions: ["batthyany_kiraly"],
-            answers: {
-                lanchid: "A",
-                konzervativ_tiltakozas: "B",
-                petofi_tiltakozik: "B",
-                sajtoszabadsag: "A",
-                zarobeszed: "D",
-            },
-        });
-        expect(clean.seenQuestions).toHaveLength(24);
-        expect(clean.result.focuses).toEqual([
-            { id: "kiterjesztett_valasztojog", status: "completed" },
-            { id: "cassandra_torveny", status: "completed" },
-            { id: "alkotmanyos_monarchia", status: "completed" },
-            { id: "nemzeti_dinasztia", status: "completed" },
-            { id: "mersekelt_osszefogas", status: "completed" },
-        ]);
+  it("T16: 5-branch focus pacing spreads focuses across the full 24 turns and evaluates multi-signal relation conditions", () => {
+    // Antagonizing the aristocracy at Lánchíd (C) + steamrolling the counties (A)
+    // pushes arisztokracia to "bad" and fails kiterjesztett_valasztojog on turn 4,
+    // applying its failEffects immediately.
+    const failedF1 = runCampaign({
+      focuses: [
+        "kiterjesztett_valasztojog",
+        "cassandra_torveny",
+        "alkotmanyos_monarchia",
+        "nemzeti_dinasztia",
+        "nep_mozgositasa",
+      ],
+      actions: ["batthyany_kiraly"],
+      answers: {
+        lanchid: "C",
+        konzervativ_tiltakozas: "A",
+        petofi_tiltakozik: "B",
+        sajtoszabadsag: "C",
+      },
     });
+    expect(failedF1.seenQuestions).toHaveLength(24);
+    expect(failedF1.seenQuestions.indexOf("cenzus_vita")).toBe(-1);
+    expect(failedF1.seenQuestions.indexOf("konzervativ_tiltakozas")).toBe(3);
+    expect(failedF1.seenQuestions.indexOf("sajtoszabadsag")).toBe(19);
+    expect(
+      failedF1.snapshots.get("hivatali_nyelv") ??
+        failedF1.snapshots.get("kisebbsegi_torveny"),
+    ).toBeDefined();
+    expect(
+      failedF1.snapshots.get("kisebbsegi_torveny")?.politicalDashboard
+        ?.focusOutcomes?.kiterjesztett_valasztojog,
+    ).toBe("failed");
+    expect(
+      failedF1.snapshots.get("kisebbsegi_torveny")?.politicalDashboard
+        ?.appliedFailEffectFocusIds,
+    ).toContain("kiterjesztett_valasztojog");
+    // Banning the press on turn 20 fails nep_mozgositasa immediately before turn 24.
+    expect(
+      failedF1.snapshots.get("utolso_korut")?.politicalDashboard?.focusOutcomes
+        ?.nep_mozgositasa,
+    ).toBe("failed");
+
+    // Clean run completes all 5 focuses including the 5th finale fork.
+    const clean = runCampaign({
+      focuses: [
+        "kiterjesztett_valasztojog",
+        "cassandra_torveny",
+        "alkotmanyos_monarchia",
+        "nemzeti_dinasztia",
+        "mersekelt_osszefogas",
+      ],
+      actions: ["batthyany_kiraly"],
+      answers: {
+        lanchid: "A",
+        konzervativ_tiltakozas: "B",
+        petofi_tiltakozik: "B",
+        sajtoszabadsag: "A",
+        zarobeszed: "D",
+      },
+    });
+    expect(clean.seenQuestions).toHaveLength(24);
+    expect(clean.result.focuses).toEqual([
+      { id: "kiterjesztett_valasztojog", status: "completed" },
+      { id: "cassandra_torveny", status: "completed" },
+      { id: "alkotmanyos_monarchia", status: "completed" },
+      { id: "nemzeti_dinasztia", status: "completed" },
+      { id: "mersekelt_osszefogas", status: "completed" },
+    ]);
+  });
 });
