@@ -186,7 +186,13 @@ function play(
   const strategies = getStrategies(setup, start.state);
   const playerKey = getPlayerVoteKey(electionConfig, start.state.playerSide);
   const history = [...start.history];
-  let state = pickFocus(start.state, sideConfig, policy, outcome);
+  const choose = (from: CampaignState) =>
+    engine.refreshCurrentQuestion(
+      pickFocus(from, sideConfig, policy, outcome),
+      history,
+      electionConfig,
+    );
+  let state = choose(start.state);
 
   for (let step = 0; step < MAX_STEPS; step++) {
     if (state.isEnded) break;
@@ -199,7 +205,7 @@ function play(
         electionConfig,
         strategies,
       );
-      state = pickFocus(state, sideConfig, policy, outcome);
+      state = choose(state);
       continue;
     }
     const question = state.currentQuestion;
@@ -266,7 +272,7 @@ function play(
       turn: state.turn,
       results: state.results!,
     });
-    state = pickFocus(state, sideConfig, policy, outcome);
+    state = choose(state);
   }
 
   const reached =

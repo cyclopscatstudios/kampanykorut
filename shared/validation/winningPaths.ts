@@ -184,6 +184,7 @@ export function loadSide(campaign: string, side: string, gameMode?: GameMode) {
           state = selectFocus(state, config, focus);
         }
       }
+      state = engine.refreshCurrentQuestion(state, history, electionConfig);
     };
 
     pickFocuses();

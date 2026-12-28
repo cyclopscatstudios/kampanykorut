@@ -2776,6 +2776,16 @@ function checkFocusBranches(ctx: Context, file: string, data: Json) {
         `${path}/requiredBeforeTurn`,
         "a branch cannot be required before it opens",
       );
+    } else if (
+      Number.isInteger(branch.availableFromTurn) &&
+      Number.isInteger(branch.requiredBeforeTurn) &&
+      branch.availableFromTurn === branch.requiredBeforeTurn &&
+      (branch.requiredBeforeTurn as number) % 2 === 0
+    ) {
+      invalid(
+        `${path}/requiredBeforeTurn`,
+        "focuses are chosen on the map, so the branch must open on an odd turn",
+      );
     }
     if (Array.isArray(branch.focuses)) {
       branch.focuses.forEach((id) => {

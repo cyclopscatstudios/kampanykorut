@@ -690,6 +690,37 @@ export class CampaignEngine {
     };
   }
 
+  refreshCurrentQuestion(
+    state: CampaignState,
+    answers: Pick<HistoryItem, "questionId" | "answerId">[],
+    electionConfig?: ElectionConfig,
+  ): CampaignState {
+    if (
+      state.isEnded ||
+      !state.currentQuestion ||
+      state.twoRound?.awaitingSecondRound
+    ) {
+      return state;
+    }
+    const last = answers.at(-1);
+    const from = last
+      ? this.questions.findIndex((q) => q.id === last.questionId) + 1
+      : 0;
+    const position = this.getQuestionPosition(
+      state,
+      answers,
+      electionConfig,
+      from,
+    );
+    if (
+      !position.currentQuestion ||
+      position.currentQuestion.id === state.currentQuestion.id
+    ) {
+      return state;
+    }
+    return { ...state, ...position };
+  }
+
   private getQuestionCursor(state: CampaignState) {
     if (state.questionCursor !== undefined) {
       return state.questionCursor;

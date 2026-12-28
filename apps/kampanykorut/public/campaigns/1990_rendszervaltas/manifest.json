@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "listing": {
     "id": "1990_rendszervaltas",
@@ -15,7 +15,8 @@
     "campaignBanner": "banner.webp",
     "thinCampaignBanner": "banner-thin.webp",
     "status": "published",
-    "addedAt": "2026-12-03"
+    "addedAt": "2026-12-03",
+    "updatedAt": "2026-12-28"
   },
   "files": {
     "electionConfig": "election_config.json",

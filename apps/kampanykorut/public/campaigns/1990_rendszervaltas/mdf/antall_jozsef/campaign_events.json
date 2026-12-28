@@ -133,6 +133,29 @@
               "max": 16
             },
             {
+              "type": "event-triggered",
+              "eventId": "csurka_kivalik"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "szdsz": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 16,
+              "max": 16
+            },
+            {
               "or": [
                 {
                   "type": "answer-selected",
@@ -234,6 +257,12 @@
                   "answerId": "D"
                 }
               ]
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "kisgazda_kulonut"
+              }
             }
           ]
         },
@@ -1909,8 +1938,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 12,
-              "max": 14
+              "min": 10,
+              "max": 10
             },
             {
               "type": "focus-selected",
@@ -1936,14 +1965,14 @@
             "relationId": "csurka",
             "tone": "bad",
             "label": "Kivált",
-            "description": "Csurka István és hívei kiléptek, és Nemzeti Út néven saját listát állítanak."
+            "description": "Csurka István és hívei kiléptek, és Magyar Út néven saját listát állítanak."
           }
         ]
       }
     ],
     "announcement": {
       "title": "Kivált a Csurka-szárny",
-      "body": "Csurka István szerint az SZDSZ-szel kötött szövetség a rendszerváltás elárulása. Híveivel kilép, és Nemzeti Út néven saját listát állít. Vidéken sok MDF-szervezet követi.",
+      "body": "A paktum híre után Csurka István szerint az MDF elárulta a rendszerváltást. Híveivel kilép, és Magyar Út néven saját listát állít, amíg a jelöltállítás még nyitva van. Vidéken sok MDF-szervezet követi.",
       "icon": "scissors",
       "major": true
     },
@@ -1960,8 +1989,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 12,
-              "max": 12
+              "min": 10,
+              "max": 10
             },
             {
               "type": "focus-selected",
@@ -1970,6 +1999,12 @@
             {
               "type": "focus-selected",
               "focusId": "nagykoalicio"
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "csurka_kivalik"
+              }
             }
           ]
         },
@@ -2010,7 +2045,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 22
+              "min": 23,
+              "max": 24
             },
             {
               "type": "relation",
@@ -2053,7 +2089,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 14
+              "min": 13,
+              "max": 14
             },
             {
               "type": "relation",
@@ -2091,7 +2128,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 14
+              "min": 13,
+              "max": 14
             },
             {
               "type": "relation",
@@ -2128,12 +2166,19 @@
           "and": [
             {
               "type": "turn",
-              "min": 15
+              "min": 15,
+              "max": 15
             },
             {
               "type": "relation",
               "relationId": "hataron_tul",
               "tone": ["good"]
+            },
+            {
+              "not": {
+                "type": "event-triggered",
+                "eventId": "mszp_kiesik"
+              }
             }
           ]
         },
@@ -2170,7 +2215,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 20
+              "min": 19,
+              "max": 20
             },
             {
               "type": "relation",
@@ -2207,7 +2253,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 17
+              "min": 17,
+              "max": 18
             },
             {
               "type": "relation",
@@ -2218,6 +2265,12 @@
               "not": {
                 "type": "event-triggered",
                 "eventId": "kisgazdak_ellepnek"
+              }
+            },
+            {
+              "not": {
+                "type": "focus-selected",
+                "focusId": "nagykoalicio"
               }
             }
           ]
@@ -2250,7 +2303,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 20
+              "min": 21,
+              "max": 22
             },
             {
               "type": "focus-selected",
@@ -2297,7 +2351,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 20
+              "min": 21,
+              "max": 22
             },
             {
               "type": "focus-selected",
@@ -2339,7 +2394,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 20
+              "min": 21,
+              "max": 22
             },
             {
               "type": "focus-selected",
@@ -2383,7 +2439,8 @@
           "and": [
             {
               "type": "turn",
-              "min": 16
+              "min": 15,
+              "max": 15
             },
             {
               "type": "focus-selected",
@@ -2418,6 +2475,1872 @@
       "imageUri": "/images/1990_rendszervaltas/mszp_esemeny.webp",
       "icon": "door-closed-fill",
       "major": true
+    },
+    "priority": 10
+  },
+  {
+    "id": "csurka_mozgalom",
+    "gameModes": ["strategic"],
+    "label": "Csurka mozgalmat indít",
+    "once": true,
+    "priority": 50,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "turn",
+              "min": 17,
+              "max": 18
+            },
+            {
+              "type": "answer-selected",
+              "questionId": "szdsz_ultimatum",
+              "answerId": "A"
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": -0.4
+            }
+          },
+          {
+            "type": "turnout-change",
+            "params": {
+              "mdf": -0.03
+            }
+          }
+        ]
+      }
+    ],
+    "announcement": {
+      "title": "Csurka mozgalmat indít",
+      "body": "A kizárt Csurka István a Magyar Fórumban Magyar Út néven mozgalmat hirdet, és a választás utánra új pártot ígér. A második fordulóban új jelölttel már nem indulhat, de arra kéri a híveit, hogy ne szavazzanak az SZDSZ-szel szövetkező MDF jelöltjeire. Vidéken sok MDF-szavazó otthon marad.",
+      "icon": "/images/1990_rendszervaltas/csurka_badge.webp",
+      "major": true
     }
+  },
+  {
+    "id": "v_polgari_korzetek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_korzetek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_korzetek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Hátrébb léptél, ahol a kisgazdák erősek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_korzetek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_korzetek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_korzetek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Előre rögzítettétek a visszalépéseket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_korzetek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_korzetek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_korzetek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "Nem kötöttél előre megállapodást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_korzetek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_korzetek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_korzetek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "A KDNP-vel külön megegyeztél."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdákat kihagytad a megállapodásból."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_nagygyules_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_nagygyules A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_nagygyules",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Együtt álltatok színpadra."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Együtt álltatok színpadra."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_nagygyules_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_nagygyules B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_nagygyules",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Együtt álltatok színpadra."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_nagygyules_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_nagygyules C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_nagygyules",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "Nem jöttél el személyesen."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_polgari_nagygyules_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: polgari_nagygyules D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "polgari_nagygyules",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "Lemondtad a közös gyűlést."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": -1,
+            "description": "Lemondtad a közös gyűlést."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_bejelentes_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_bejelentes A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_bejelentes",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Együtt léptetek a nyilvánosság elé."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -1,
+            "description": "Az MSZP boszorkányüldözést emleget."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_bejelentes_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_bejelentes B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_bejelentes",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Írásban rögzítettétek a közös fellépést."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_bejelentes_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_bejelentes C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_bejelentes",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint letagadtad a megállapodást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_bejelentes_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_bejelentes D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_bejelentes",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "A paktum titokban maradt."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "A tagság a sajtóból értesül."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_tagsag_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_tagsag A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_tagsag",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "Személyesen magyaráztad el a paktumot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_tagsag_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_tagsag B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_tagsag",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -2,
+            "description": "Nyilvánosan rendre utasítottad."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Az SZDSZ elismeri a határozottságot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_tagsag_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_tagsag C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_tagsag",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "Szűkítetted a paktumot."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint visszakoztál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_tagsag_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_tagsag D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_tagsag",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "Csurka szerint semmibe veszed a tagságot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_apak_kivalt_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: apak_kivalt A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "apak_kivalt",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Elítélted az írást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_apak_kivalt_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: apak_kivalt C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "apak_kivalt",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -2,
+            "description": "Visszautasítottad a számonkérést."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -1,
+            "description": "A nyugati sajtó szerint az MDF nem határolódik el."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_apak_kivalt_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: apak_kivalt D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "apak_kivalt",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Közös nyilatkozatot adtatok ki."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_szovetsegesek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_szovetsegesek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_szovetsegesek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Kárpótlást ígértél a földért."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Ígéretet tettél az egyházi iskolákra."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_szovetsegesek_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_szovetsegesek C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_szovetsegesek",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "A KDNP-nek ígéretet tettél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_szovetsegesek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_szovetsegesek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_szovetsegesek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Együtt kértétek a támogatást."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kisgazdák szerint a liberálisokkal együtt házalsz."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_hatarai_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_hatarai A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_hatarai",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 2,
+            "description": "Közös kormányt ígértél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_hatarai_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_hatarai C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_hatarai",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -2,
+            "description": "Lejárónak nevezted a paktumot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_paktum_hatarai_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: paktum_hatarai D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "paktum_hatarai",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Kormányt ajánlottál, de a vezetést megtartod."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jobbkozep_jeloltek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jobbkozep_jeloltek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jobbkozep_jeloltek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Közös plakátok."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Közös plakátok."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jobbkozep_jeloltek_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jobbkozep_jeloltek B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jobbkozep_jeloltek",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Együtt jártátok a körzeteket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jobbkozep_jeloltek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jobbkozep_jeloltek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jobbkozep_jeloltek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "Csak a saját jelöltjeidnek kértél támogatást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jobbkozep_miniszterek_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jobbkozep_miniszterek A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jobbkozep_miniszterek",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Tárcát ígértél."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Tárcát ígértél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_jobbkozep_miniszterek_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: jobbkozep_miniszterek D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "jobbkozep_miniszterek",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": -1,
+            "description": "A kulcstárcákat magadnak tartod."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": -1,
+            "description": "A kulcstárcákat magadnak tartod."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_csurka_korut_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: csurka_korut A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "csurka_korut",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "Csurka a falvakat járja."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_csurka_korut_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: csurka_korut B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "csurka_korut",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "Csurka a nagy tereken beszél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_csurka_korut_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: csurka_korut C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "csurka_korut",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "hataron_tul",
+            "steps": 1,
+            "description": "Kiálltál a határon túliak mellett."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_csurka_korut_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: csurka_korut D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "csurka_korut",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "Csurkát csak a rádióba engedted."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_csurka_hangja_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: csurka_hangja B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "csurka_hangja",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": 1,
+            "description": "A beszédei a lapban is megjelennek."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": -1,
+            "description": "A nyugati sajtó a radikális hangot idézi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_csurka_hangja_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: csurka_hangja C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "csurka_hangja",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "Csurka nem szereti, ha cenzúrázzák."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_tartalom_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_tartalom A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_tartalom",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "mszp",
+            "steps": -1,
+            "description": "A program az állampárt felelősségével kezdődik."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_tartalom_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_tartalom B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_tartalom",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Közösen írjátok az új alkotmányos rendet."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "nyugat",
+            "steps": 1,
+            "description": "A nyugati sajtó stabil demokráciát lát."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_tartalom_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_tartalom C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_tartalom",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "A gazdaságon összevesztetek."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_tartalom_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_tartalom D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_tartalom",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ szerint a program üres."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_bemutatas_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_bemutatas A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_bemutatas",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Együtt mutattátok be."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "csurka",
+            "steps": -1,
+            "description": "A radikálisok szerint Antall Kis János mellé állt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_bemutatas_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_bemutatas B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_bemutatas",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": 1,
+            "description": "Közös szórólap."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_bemutatas_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_bemutatas C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_bemutatas",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Külön mutattátok be."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_kozos_program_bemutatas_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: kozos_program_bemutatas D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "kozos_program_bemutatas",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Elhalasztottad a bemutatást."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nyitott_ajto_kisgazdak_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nyitott_ajto_kisgazdak A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nyitott_ajto_kisgazdak",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Tárgyalást ajánlottál."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "kdnp",
+            "steps": 1,
+            "description": "Tárgyalást ajánlottál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nyitott_ajto_kisgazdak_b",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nyitott_ajto_kisgazdak B",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nyitott_ajto_kisgazdak",
+          "answerId": "B"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "A földkérdésről is beszéltél."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nyitott_ajto_kisgazdak_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nyitott_ajto_kisgazdak D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nyitott_ajto_kisgazdak",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "fkgp",
+            "steps": 1,
+            "description": "Bocsánatot kértél."
+          },
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -2,
+            "description": "Az SZDSZ szerint megtagadtad a paktumot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nyitott_ajto_szdsz_a",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nyitott_ajto_szdsz A",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nyitott_ajto_szdsz",
+          "answerId": "A"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Az SZDSZ kevesli a választ."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nyitott_ajto_szdsz_c",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nyitott_ajto_szdsz C",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nyitott_ajto_szdsz",
+          "answerId": "C"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -2,
+            "description": "Lejárónak nevezted a paktumot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v_nyitott_ajto_szdsz_d",
+    "gameModes": ["strategic"],
+    "label": "Viszonyok: nyitott_ajto_szdsz D",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "type": "answer-selected",
+          "questionId": "nyitott_ajto_szdsz",
+          "answerId": "D"
+        },
+        "effects": [
+          {
+            "type": "shift-relation",
+            "relationId": "szdsz",
+            "steps": -1,
+            "description": "Nem válaszoltál."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nyugodt_ero_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Nyugodt erő",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nyugodt_ero"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "partidentitas",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "partidentitas",
+                      "answerId": "D"
+                    }
+                  ]
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "jelszo",
+                  "answerId": "A"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "szdsz": -0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemzeti_megujulas_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Nemzeti megújulás",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nemzeti_megujulas"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "partidentitas",
+                      "answerId": "B"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "partidentitas",
+                      "answerId": "C"
+                    }
+                  ]
+                },
+                {
+                  "type": "answer-selected",
+                  "questionId": "jelszo",
+                  "answerId": "B"
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "fkgp": -0.12,
+              "szdsz": -0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kerekasztal_utja_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Békés átmenet",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "kerekasztal_utja"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "atmenet",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "atmenet",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "allambiztonsag",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "allambiztonsag",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.32,
+              "mszp": -0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elszamoltatas_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Elszámoltatás",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "elszamoltatas"
+            },
+            {
+              "or": [
+                {
+                  "type": "answer-selected",
+                  "questionId": "atmenet",
+                  "answerId": "C"
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "allambiztonsag",
+                      "answerId": "C"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "allambiztonsag",
+                      "answerId": "D"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.32,
+              "mszp": -0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "polgari_blokk_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Polgári blokk",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "polgari_blokk"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "polgari_korzetek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "polgari_korzetek",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "polgari_nagygyules",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "polgari_nagygyules",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.4,
+              "fkgp": -0.08,
+              "kdnp": -0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nagykoalicio_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Antikommunista paktum",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nagykoalicio"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "paktum_bejelentes",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "paktum_bejelentes",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "paktum_tagsag",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "paktum_tagsag",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.32,
+              "szdsz": 0.12,
+              "mszp": -0.24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jobbkozep_kormany_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Jobbközép kormány",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "jobbkozep_kormany"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "jobbkozep_jeloltek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "jobbkozep_jeloltek",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "jobbkozep_miniszterek",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "jobbkozep_miniszterek",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemzeti_egyseg_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Nemzeti egység",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nemzeti_egyseg"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "csurka_korut",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "csurka_korut",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "csurka_hangja",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "csurka_hangja",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kozos_program_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Közös program",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "kozos_program"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "kozos_program_tartalom",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "kozos_program_tartalom",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "kozos_program_bemutatas",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "kozos_program_bemutatas",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nyitott_ajto_teljesult",
+    "gameModes": ["strategic"],
+    "label": "Teljesült fókusz: Nyitott ajtó",
+    "once": true,
+    "conditions": [
+      {
+        "if": {
+          "and": [
+            {
+              "type": "focus-selected",
+              "focusId": "nyitott_ajto"
+            },
+            {
+              "or": [
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nyitott_ajto_kisgazdak",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nyitott_ajto_kisgazdak",
+                      "answerId": "B"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nyitott_ajto_szdsz",
+                      "answerId": "A"
+                    },
+                    {
+                      "type": "answer-selected",
+                      "questionId": "nyitott_ajto_szdsz",
+                      "answerId": "B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "type": "uniform-swing",
+            "params": {
+              "mdf": 0.24
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

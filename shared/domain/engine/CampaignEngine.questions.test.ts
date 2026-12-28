@@ -245,4 +245,27 @@ describe("CampaignEngine question selection", () => {
     expect(next.isEnded).toBe(true);
     expect(next.questionCursor).toBe(questions.length);
   });
+
+  it("swaps the next question when a focus chosen after the last answer changes what is visible", () => {
+    const chosen = { type: "focus-selected", focusId: "f" } as const;
+    const engine = createEngine([
+      question("q1"),
+      question("own", { visibleIf: chosen }),
+      question("generic", { visibleIf: { not: chosen } }),
+      question("q2"),
+    ]);
+    const { state } = play(["stay"], engine);
+    expect(state.currentQuestion?.id).toBe("generic");
+    const history = [{ questionId: "q1", answerId: "stay" }];
+    expect(engine.refreshCurrentQuestion(state, history, config)).toBe(state);
+
+    const focused: CampaignState = {
+      ...state,
+      politicalDashboard: { selectedFocusIds: ["f"], seenEventIds: [] },
+    };
+    const refreshed = engine.refreshCurrentQuestion(focused, history, config);
+
+    expect(refreshed.currentQuestion?.id).toBe("own");
+    expect(refreshed.decisionCount).toBe(state.decisionCount);
+  });
 });

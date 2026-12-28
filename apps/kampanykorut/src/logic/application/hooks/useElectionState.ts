@@ -68,12 +68,16 @@ export function useElectionState(campaignId: string) {
       playerCandidateId,
     });
     try {
-      return campaignEngine.createInitialState(
-        campaignId,
-        currentState,
+      return campaignEngine.refreshCurrentQuestion(
+        campaignEngine.createInitialState(
+          campaignId,
+          currentState,
+          config.electionConfig,
+          playerSideId,
+          config.version,
+        ),
+        currentHistory ?? [],
         config.electionConfig,
-        playerSideId,
-        config.version,
       );
     } catch (error) {
       track("campaign_load_failed", {
@@ -143,7 +147,7 @@ export function useElectionState(campaignId: string) {
         ...(currentHistory ?? []),
         { questionId: decision.questionId, answerId: decision.answerId },
       ];
-      newGameState = autoSelectCompletedFocus(
+      const focused = autoSelectCompletedFocus(
         publishNewspaperEdition(
           played,
           sideConfig,
@@ -157,6 +161,11 @@ export function useElectionState(campaignId: string) {
         ),
         sideConfig,
         answers,
+      );
+      newGameState = campaignEngine.refreshCurrentQuestion(
+        focused,
+        answers,
+        config.electionConfig,
       );
     } catch (error) {
       log.error("Failed to process turn", {

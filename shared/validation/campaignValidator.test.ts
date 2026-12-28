@@ -988,6 +988,22 @@ describe("validateCampaign", () => {
         "warning:/focusBranches",
         "error:/focuses/4/excludes",
       ]);
+      expect(
+        validate(
+          withPolitical({
+            gameMode: "strategic",
+            focuses,
+            focusBranches: [
+              {
+                id: "first",
+                focuses: ["a", "b"],
+                availableFromTurn: 2,
+                requiredBeforeTurn: 2,
+              },
+            ],
+          }),
+        ).map((d) => `${d.severity}:${d.path}`),
+      ).toContain("error:/focusBranches/0/requiredBeforeTurn");
     });
 
     it("accepts coalition partners and epilogues", () => {
