@@ -60,7 +60,11 @@ function recordingApply() {
               ? e.partyId
               : "slogan" in e
                 ? e.slogan
-                : e.relationId,
+                : "meterId" in e
+                  ? e.meterId
+                  : "relationId" in e
+                    ? e.relationId
+                    : e.type,
       ),
     );
     return { ...current };

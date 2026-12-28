@@ -107,6 +107,7 @@ export type ElectionConfig =
   | MayoralElectionConfig;
 
 // "2011" / "2024": OEVK map by the year it was adopted; "budapest-districts": the 23 Budapest districts;
+// "1848": 24 multi-member districts of the 1848 counties, Transylvania included and Croatia-Slavonia left out, keyed as megyekod 1-24, oevk 1.
 // "1945": 16 multi-member districts modelled on the 1945 election, keyed as megyekod 1-16, oevk 1.
 // "1990": the 176 single-member districts of 1990-2011 (2/1990. MT rendelet), keyed by county code and district number.
 export type DistrictMapType =
@@ -114,6 +115,7 @@ export type DistrictMapType =
   | "2024"
   | "budapest-districts"
   | "1945"
+  | "1848"
   | "1990";
 
 export type RawParty = {

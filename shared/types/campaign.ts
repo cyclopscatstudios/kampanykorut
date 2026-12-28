@@ -35,6 +35,8 @@ export interface CampaignState {
   questionVariants?: QuestionVariants;
   decisionCount?: number;
   isEnded: boolean;
+  earlyEnd?: { endingId: string; turn: number };
+  secededMegyekods?: number[];
   advisorFeedback?: AnswerFeedback;
   pollingOpnions?: PollingOpinions;
   campaignView?: CampaignView;

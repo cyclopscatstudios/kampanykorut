@@ -91,6 +91,7 @@ export function createCampaignEngine(
     candidateConfig?.campaignEvents ?? config.campaignEvents,
     (candidateConfig?.politicalConfig ?? config.politicalConfig)?.relations,
     candidateConfig?.politicalConfig ?? config.politicalConfig,
+    () => Math.random(),
   );
 
   return { campaignEngine, configEngine };

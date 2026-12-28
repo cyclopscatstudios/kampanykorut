@@ -1284,6 +1284,296 @@ describe("validateCampaign", () => {
       ).toEqual(["warning:relation-labels-incomplete"]);
     });
 
+    it("accepts meters, their changes and conditions, and reports bad ones", () => {
+      const war = {
+        id: "war",
+        title: "Esély a háborúra",
+        description: "A válság végén sorsolás dönt.",
+      };
+      const withEvent =
+        (effects: object[], condition: object) => (f: Files) => {
+          file(f, "manifest.json").files.campaignEvents = "events.json";
+          f["events.json"] = [
+            { id: "e", conditions: [{ if: condition, effects }] },
+          ];
+        };
+      expect(
+        validate((f) => {
+          withPolitical({ gameMode: "strategic", meters: [war] })(f);
+          withEvent(
+            [
+              { type: "set-meter", meterId: "war", value: 60 },
+              { type: "shift-meter", meterId: "war", delta: -15 },
+              { type: "resolve-meter", meterId: "war" },
+            ],
+            { type: "meter", meterId: "war", min: 50, outcome: "open" },
+          )(f);
+        }),
+      ).toEqual([]);
+
+      expect(
+        codes(
+          validate((f) => {
+            withPolitical({
+              gameMode: "strategic",
+              meters: [war, { ...war, min: 100 }],
+            })(f);
+            withEvent(
+              [
+                { type: "shift-meter", meterId: "peace", delta: 0 },
+                { type: "set-meter", meterId: "war" },
+              ],
+              { type: "meter", meterId: "war", outcome: "boom" },
+            )(f);
+          }),
+        ),
+      ).toEqual([
+        "error:condition-invalid",
+        "error:unknown-meter",
+        "error:meter-invalid",
+        "error:meter-invalid",
+        "error:meter-invalid",
+        "error:meter-invalid",
+      ]);
+    });
+
+    it("checks actions and conditions on their options", () => {
+      const option = (id: string) => ({
+        id,
+        title: id,
+        caption: "c",
+        description: "d",
+        imageUri: "/images/win.png",
+        opponent: { name: "Deák Ferenc", partyId: "party_b" },
+        tone: "even",
+      });
+      const political = (action: object) => ({
+        gameMode: "strategic",
+        focuses: [{ id: "f", title: "f", summary: "f", description: "f" }],
+        actions: [
+          {
+            id: "rush",
+            title: "Merre?",
+            afterFocus: "f",
+            options: [option("a"), option("b")],
+            ...action,
+          },
+        ],
+      });
+      const withEvent = (condition: object) => (f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          {
+            id: "e",
+            conditions: [
+              {
+                if: condition,
+                effects: [{ type: "uniform-swing", params: { party_a: 1 } }],
+              },
+            ],
+          },
+        ];
+      };
+      expect(
+        validate((f) => {
+          withPolitical(
+            political({
+              options: [
+                {
+                  ...option("a"),
+                  toneWhen: [{ when: { type: "turn", min: 1 }, tone: "good" }],
+                },
+                option("b"),
+              ],
+            }),
+          )(f);
+          withEvent({
+            type: "action-selected",
+            actionId: "rush",
+            optionId: "a",
+          })(f);
+        }),
+      ).toEqual([]);
+      expect(
+        codes(
+          validate((f) => {
+            withPolitical(
+              political({
+                afterFocus: "x",
+                options: [
+                  option("a"),
+                  {
+                    ...option("a"),
+                    imageUri: "/images/nope.png",
+                    tone: "great",
+                    toneWhen: [{ when: { type: "nope" }, tone: "good" }],
+                    opponent: { name: "", partyId: "nobody" },
+                  },
+                ],
+              }),
+            )(f);
+            withEvent({
+              type: "action-selected",
+              actionId: "rush",
+              optionId: "c",
+            })(f);
+          }),
+        ),
+      ).toEqual([
+        "error:unknown-action",
+        "error:action-invalid",
+        "error:action-invalid",
+        "error:asset-missing",
+        "error:action-invalid",
+        "error:condition-type-unknown",
+        "error:action-invalid",
+        "error:action-invalid",
+      ]);
+    });
+
+    it("checks races, their shifts and conditions", () => {
+      const candidate = (id: string, extra = {}) => ({
+        id,
+        name: id,
+        partyId: "party_a",
+        support: { party_a: 1 },
+        ...extra,
+      });
+      const race = (extra = {}) => ({
+        id: "president",
+        title: "Elnökválasztás",
+        description: "d",
+        candidates: [candidate("me", { player: true }), candidate("rival")],
+        ...extra,
+      });
+      const withEvent =
+        (effects: object[], condition: object) => (f: Files) => {
+          file(f, "manifest.json").files.campaignEvents = "events.json";
+          f["events.json"] = [
+            { id: "e", conditions: [{ if: condition, effects }] },
+          ];
+        };
+      expect(
+        validate((f) => {
+          withPolitical({ gameMode: "strategic", races: [race()] })(f);
+          withEvent(
+            [
+              {
+                type: "shift-race",
+                raceId: "president",
+                candidateId: "rival",
+                delta: 4,
+              },
+            ],
+            { type: "race", raceId: "president", outcome: "won" },
+          )(f);
+        }),
+      ).toEqual([]);
+      expect(
+        codes(
+          validate((f) => {
+            withPolitical({
+              gameMode: "strategic",
+              races: [
+                race({
+                  candidates: [
+                    candidate("me"),
+                    candidate("rival", { support: { nobody: -1 } }),
+                  ],
+                }),
+              ],
+            })(f);
+            withEvent(
+              [
+                {
+                  type: "shift-race",
+                  raceId: "senate",
+                  candidateId: "me",
+                  delta: 1,
+                },
+                {
+                  type: "shift-race",
+                  raceId: "president",
+                  candidateId: "ghost",
+                  delta: "x",
+                },
+              ],
+              { type: "race", raceId: "president", outcome: "tie" },
+            )(f);
+          }),
+        ),
+      ).toEqual([
+        "error:condition-invalid",
+        "error:unknown-race",
+        "error:unknown-race",
+        "error:race-invalid",
+        "error:race-invalid",
+        "error:race-invalid",
+        "error:race-invalid",
+      ]);
+    });
+
+    it("checks early endings and county status changes", () => {
+      const withEffects = (effects: object[]) => (f: Files) => {
+        file(f, "manifest.json").files.campaignEvents = "events.json";
+        f["events.json"] = [
+          { id: "e", conditions: [{ if: { type: "turn", min: 1 }, effects }] },
+        ];
+        file(f, "side/end.json").earlyEndings = {
+          war: {
+            title: "War",
+            subtitle: "No election",
+            description: "Ended early",
+            imageUri: "/images/win.png",
+          },
+        };
+      };
+      expect(
+        validate(
+          withEffects([
+            { type: "set-county-status", megyekods: [1], status: "seceded" },
+            { type: "end-campaign", endingId: "war" },
+          ]),
+        ),
+      ).toEqual([]);
+      expect(
+        codes(
+          validate(
+            withEffects([
+              { type: "set-county-status", megyekods: [9], status: "gone" },
+              { type: "set-county-status", megyekods: [] },
+              { type: "end-campaign" },
+              { type: "end-campaign", endingId: "missing_ending" },
+            ]),
+          ),
+        ),
+      ).toEqual(Array(6).fill("error:effect-invalid"));
+    });
+
+    it("checks branches that wait for a completed focus", () => {
+      const tree = (branch: object) => ({
+        gameMode: "strategic",
+        focuses: ["a", "b", "c", "d"].map((id) => ({
+          id,
+          title: id,
+          summary: id,
+          description: id,
+        })),
+        focusBranches: [
+          { id: "first", focuses: ["a", "b"] },
+          { id: "second", focuses: ["c", "d"], ...branch },
+        ],
+      });
+      expect(
+        validate(
+          withPolitical(tree({ requires: "a", requiresCompleted: true })),
+        ),
+      ).toEqual([]);
+      expect(
+        codes(validate(withPolitical(tree({ requiresCompleted: true })))),
+      ).toEqual(["error:focus-branch-invalid"]);
+    });
+
     it("reports a config that is not an object", () => {
       expect(codes(validate(withPolitical([])))).toEqual([
         "error:political-config-invalid",

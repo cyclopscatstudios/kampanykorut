@@ -77,6 +77,8 @@ export class ConfigEngine extends Emitter<CampaignConfig> {
         return "budapest_districts";
       case "1945":
         return "valasztokerulet_1945";
+      case "1848":
+        return "valasztokerulet_1848";
       case "1990":
         return "valasztokerulet_1990";
       default:

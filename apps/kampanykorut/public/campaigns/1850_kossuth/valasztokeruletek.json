@@ -1,0 +1,338 @@
+[
+  {
+    "megyekod": 1,
+    "megye": "Pest-Pilis-Solt-Kiskun",
+    "oevk": 1,
+    "telepules": "Pest-Pilis-Solt-Kiskun",
+    "valasztopolgar": 74400,
+    "partok": {
+      "fuggetlensegi": 25326,
+      "bekepart": 16517,
+      "konzervativ": 6607,
+      "nemzetisegi": 2202,
+      "_other": 4404
+    }
+  },
+  {
+    "megyekod": 2,
+    "megye": "Heves és a Jászkun kerület",
+    "oevk": 1,
+    "telepules": "Heves és a Jászkun kerület",
+    "valasztopolgar": 38400,
+    "partok": {
+      "fuggetlensegi": 14776,
+      "bekepart": 6820,
+      "konzervativ": 3978,
+      "nemzetisegi": 852,
+      "_other": 1989
+    }
+  },
+  {
+    "megyekod": 3,
+    "megye": "Fejér, Komárom és Esztergom",
+    "oevk": 1,
+    "telepules": "Fejér, Komárom és Esztergom",
+    "valasztopolgar": 31200,
+    "partok": {
+      "fuggetlensegi": 7850,
+      "bekepart": 9235,
+      "konzervativ": 4156,
+      "nemzetisegi": 462,
+      "_other": 1385
+    }
+  },
+  {
+    "megyekod": 4,
+    "megye": "Győr, Moson és Sopron",
+    "oevk": 1,
+    "telepules": "Győr, Moson és Sopron",
+    "valasztopolgar": 28800,
+    "partok": {
+      "fuggetlensegi": 5967,
+      "bekepart": 8525,
+      "konzervativ": 5115,
+      "nemzetisegi": 639,
+      "_other": 1066
+    }
+  },
+  {
+    "megyekod": 5,
+    "megye": "Vas és Zala",
+    "oevk": 1,
+    "telepules": "Vas és Zala",
+    "valasztopolgar": 48000,
+    "partok": {
+      "fuggetlensegi": 10656,
+      "bekepart": 15629,
+      "konzervativ": 6394,
+      "nemzetisegi": 1066,
+      "_other": 1776
+    }
+  },
+  {
+    "megyekod": 6,
+    "megye": "Veszprém és Somogy",
+    "oevk": 1,
+    "telepules": "Veszprém és Somogy",
+    "valasztopolgar": 38400,
+    "partok": {
+      "fuggetlensegi": 10230,
+      "bekepart": 10798,
+      "konzervativ": 5115,
+      "nemzetisegi": 568,
+      "_other": 1705
+    }
+  },
+  {
+    "megyekod": 7,
+    "megye": "Baranya és Tolna",
+    "oevk": 1,
+    "telepules": "Baranya és Tolna",
+    "valasztopolgar": 36000,
+    "partok": {
+      "fuggetlensegi": 9058,
+      "bekepart": 9590,
+      "konzervativ": 3730,
+      "nemzetisegi": 2664,
+      "_other": 1598
+    }
+  },
+  {
+    "megyekod": 8,
+    "megye": "Bács-Bodrog",
+    "oevk": 1,
+    "telepules": "Bács-Bodrog",
+    "valasztopolgar": 38400,
+    "partok": {
+      "fuggetlensegi": 8525,
+      "bekepart": 6252,
+      "konzervativ": 2842,
+      "nemzetisegi": 9093,
+      "_other": 1705
+    }
+  },
+  {
+    "megyekod": 9,
+    "megye": "Torontál",
+    "oevk": 1,
+    "telepules": "Torontál",
+    "valasztopolgar": 31200,
+    "partok": {
+      "fuggetlensegi": 6003,
+      "bekepart": 4618,
+      "konzervativ": 2309,
+      "nemzetisegi": 8773,
+      "_other": 1385
+    }
+  },
+  {
+    "megyekod": 10,
+    "megye": "Temes és Krassó",
+    "oevk": 1,
+    "telepules": "Temes és Krassó",
+    "valasztopolgar": 36000,
+    "partok": {
+      "fuggetlensegi": 6394,
+      "bekepart": 5861,
+      "konzervativ": 3197,
+      "nemzetisegi": 9590,
+      "_other": 1598
+    }
+  },
+  {
+    "megyekod": 11,
+    "megye": "Csongrád, Csanád, Békés és Arad",
+    "oevk": 1,
+    "telepules": "Csongrád, Csanád, Békés és Arad",
+    "valasztopolgar": 43200,
+    "partok": {
+      "fuggetlensegi": 15984,
+      "bekepart": 7033,
+      "konzervativ": 3197,
+      "nemzetisegi": 3836,
+      "_other": 1918
+    }
+  },
+  {
+    "megyekod": 12,
+    "megye": "Bihar",
+    "oevk": 1,
+    "telepules": "Bihar",
+    "valasztopolgar": 33600,
+    "partok": {
+      "fuggetlensegi": 11935,
+      "bekepart": 5470,
+      "konzervativ": 2486,
+      "nemzetisegi": 3481,
+      "_other": 1492
+    }
+  },
+  {
+    "megyekod": 13,
+    "megye": "Szabolcs, Hajdú és Szatmár",
+    "oevk": 1,
+    "telepules": "Szabolcs, Hajdú és Szatmár",
+    "valasztopolgar": 43200,
+    "partok": {
+      "fuggetlensegi": 17263,
+      "bekepart": 6394,
+      "konzervativ": 3836,
+      "nemzetisegi": 2557,
+      "_other": 1918
+    }
+  },
+  {
+    "megyekod": 14,
+    "megye": "Borsod, Abaúj, Torna és Gömör",
+    "oevk": 1,
+    "telepules": "Borsod, Abaúj, Torna és Gömör",
+    "valasztopolgar": 40800,
+    "partok": {
+      "fuggetlensegi": 13888,
+      "bekepart": 7246,
+      "konzervativ": 5435,
+      "nemzetisegi": 1812,
+      "_other": 1812
+    }
+  },
+  {
+    "megyekod": 15,
+    "megye": "Zemplén, Ung, Bereg, Ugocsa és Máramaros",
+    "oevk": 1,
+    "telepules": "Zemplén, Ung, Bereg, Ugocsa és Máramaros",
+    "valasztopolgar": 45600,
+    "partok": {
+      "fuggetlensegi": 12823,
+      "bekepart": 6074,
+      "konzervativ": 5399,
+      "nemzetisegi": 7424,
+      "_other": 2025
+    }
+  },
+  {
+    "megyekod": 16,
+    "megye": "Sáros és Szepes",
+    "oevk": 1,
+    "telepules": "Sáros és Szepes",
+    "valasztopolgar": 26400,
+    "partok": {
+      "fuggetlensegi": 5079,
+      "bekepart": 3516,
+      "konzervativ": 5861,
+      "nemzetisegi": 3907,
+      "_other": 1172
+    }
+  },
+  {
+    "megyekod": 17,
+    "megye": "Liptó, Árva, Turóc és Zólyom",
+    "oevk": 1,
+    "telepules": "Liptó, Árva, Turóc és Zólyom",
+    "valasztopolgar": 21600,
+    "partok": {
+      "fuggetlensegi": 3836,
+      "bekepart": 2557,
+      "konzervativ": 4156,
+      "nemzetisegi": 4476,
+      "_other": 959
+    }
+  },
+  {
+    "megyekod": 18,
+    "megye": "Trencsén és Nyitra",
+    "oevk": 1,
+    "telepules": "Trencsén és Nyitra",
+    "valasztopolgar": 50400,
+    "partok": {
+      "fuggetlensegi": 8205,
+      "bekepart": 7459,
+      "konzervativ": 10443,
+      "nemzetisegi": 8951,
+      "_other": 2238
+    }
+  },
+  {
+    "megyekod": 19,
+    "megye": "Pozsony",
+    "oevk": 1,
+    "telepules": "Pozsony",
+    "valasztopolgar": 26400,
+    "partok": {
+      "fuggetlensegi": 5470,
+      "bekepart": 5470,
+      "konzervativ": 5861,
+      "nemzetisegi": 1563,
+      "_other": 1172
+    }
+  },
+  {
+    "megyekod": 20,
+    "megye": "Bars, Hont és Nógrád",
+    "oevk": 1,
+    "telepules": "Bars, Hont és Nógrád",
+    "valasztopolgar": 36000,
+    "partok": {
+      "fuggetlensegi": 10123,
+      "bekepart": 6926,
+      "konzervativ": 5861,
+      "nemzetisegi": 2131,
+      "_other": 1598
+    }
+  },
+  {
+    "megyekod": 21,
+    "megye": "Partium",
+    "oevk": 1,
+    "telepules": "Partium",
+    "valasztopolgar": 14400,
+    "partok": {
+      "fuggetlensegi": 4262,
+      "bekepart": 1918,
+      "konzervativ": 1066,
+      "nemzetisegi": 2771,
+      "_other": 639
+    }
+  },
+  {
+    "megyekod": 22,
+    "megye": "Kolozs, Doboka, Belső-Szolnok és Beszterce",
+    "oevk": 1,
+    "telepules": "Kolozs, Doboka, Belső-Szolnok és Beszterce",
+    "valasztopolgar": 24000,
+    "partok": {
+      "fuggetlensegi": 6038,
+      "bekepart": 2842,
+      "konzervativ": 2842,
+      "nemzetisegi": 4973,
+      "_other": 1066
+    }
+  },
+  {
+    "megyekod": 23,
+    "megye": "Székelyföld",
+    "oevk": 1,
+    "telepules": "Székelyföld",
+    "valasztopolgar": 24000,
+    "partok": {
+      "fuggetlensegi": 11722,
+      "bekepart": 2131,
+      "konzervativ": 1776,
+      "nemzetisegi": 710,
+      "_other": 1421
+    }
+  },
+  {
+    "megyekod": 24,
+    "megye": "Királyföld, Fehér és Hunyad",
+    "oevk": 1,
+    "telepules": "Királyföld, Fehér és Hunyad",
+    "valasztopolgar": 33600,
+    "partok": {
+      "fuggetlensegi": 5470,
+      "bekepart": 4476,
+      "konzervativ": 5470,
+      "nemzetisegi": 7956,
+      "_other": 1492
+    }
+  }
+]

@@ -1,4 +1,4 @@
-import { isMayoralElection } from "@shared/domain";
+import { isMayoralElection, type RaceView } from "@shared/domain";
 import { getAreaIssues } from "@shared/domain/political/Issues";
 import {
   CandidateListData,
@@ -33,6 +33,7 @@ interface MapSidePanelProps {
   changes?: Record<string, MapChange>;
   fills?: Record<string, string>;
   visitChange?: VisitChange;
+  race?: RaceView;
 }
 
 export function MapSidePanel({
@@ -49,6 +50,7 @@ export function MapSidePanel({
   changes,
   fills,
   visitChange,
+  race,
 }: MapSidePanelProps) {
   const hasCapital = capitalCity.length > 0;
   const [tab, setTab] = useState<SidePanelTab>("estimate");
@@ -125,6 +127,7 @@ export function MapSidePanel({
             isCityMap={isCityMap}
             isMayoral={isMayoralElection(electionConfig)}
             visitChange={visitChange}
+            race={race}
             issues={
               district ? getAreaIssues(electionConfig, district.megyekod) : []
             }

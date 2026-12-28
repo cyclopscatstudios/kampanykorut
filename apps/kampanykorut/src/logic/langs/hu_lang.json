@@ -109,7 +109,8 @@
       "statistics": "Statisztikák",
       "history": "Előzmények",
       "achivements": "Jelvények",
-      "districts": "Kerületek"
+      "districts": "Kerületek",
+      "race": "Elnök­választás"
     },
     "actions": {
       "replay": "Újrajátszás",
@@ -155,7 +156,8 @@
       "regionSeats": "A régió {{count}} mandátuma",
       "round": "{{round}}. forduló",
       "vacant": "A mandátum betöltetlen maradt",
-      "withdrawn": "visszalépett"
+      "withdrawn": "visszalépett",
+      "seceded": "A megye kivált, nem vett részt a választáson."
     },
     "achievements": {
       "completed": "Megszerezve",
@@ -258,6 +260,34 @@
         },
         "ctaButton": "Játssz ingyen →"
       }
+    },
+    "earlyEnd": {
+      "label": "A kampány véget ért",
+      "title": "A választás elmaradt",
+      "remaining_one": "{{count}} körrel a vége előtt",
+      "remaining_other": "{{count}} körrel a vége előtt"
+    },
+    "race": {
+      "won": "Megnyerted",
+      "lost": "Elvesztetted",
+      "elected": "Megválasztva",
+      "wonBy": "{{name}} győzött",
+      "tie": "Döntetlen",
+      "margin": "Különbség: {{margin}} százalékpont",
+      "marginShort": "+{{margin}} pp",
+      "majorityLine": "50%",
+      "regions": "Régiók szerint",
+      "regionsWon": "{{won}} / {{total}} régióban nyertél",
+      "regionsTally": "{{won}}–{{lost}} régió",
+      "regionsSecededCount": "{{count}} kivált",
+      "seceded": "{{region}}: kivált, nem szavazott",
+      "secededBadge": "Kivált, nem szavazott",
+      "closestBattle": "Legszorosabb csata",
+      "filterAll": "Mind",
+      "filterWon": "Nyert",
+      "filterLost": "Vesztett",
+      "clickMapHint": "Kattints egy régióra a térképen vagy a listában.",
+      "regionsHint": "A szín a régió nyertese, a sötétebb árnyalat nagyobb fölényt jelez."
     }
   },
   "gameHeader": {
@@ -276,6 +306,10 @@
     "turn": "{{turn}}. forduló",
     "overview": "Áttekintés",
     "progress": "Kampány állása",
+    "meter": {
+      "hit": "Bekövetkezett",
+      "miss": "Elmaradt"
+    },
     "latestEvent": "Legutóbbi esemény",
     "empty": {
       "title": "Még csend van",
@@ -313,11 +347,46 @@
       "requiredBefore": "{{article}} {{turn}}. kör előtt válassz irányt, különben nem haladhatsz tovább.",
       "open": "Fókusz választása",
       "pendingOn": "Az előző döntésedtől függ: „{{branch}}”",
+      "afterCompletion": "Irányt akkor választhatsz, ha teljesül ez: {{focus}}.",
       "pendingAfter": "{{focus}} után",
       "pendingCount": "{{count}} új irány nyílik"
     },
     "relations": {
       "new": "Új"
+    },
+    "visitChange": {
+      "title": "A látogatás hatása",
+      "subtitle": "Becsült változás a felmérések átlaga alapján",
+      "national": "{{party}} országos lista",
+      "city": "{{party}} fővárosi eredménye",
+      "gained": "Átvetted a vezetést {{count}} körzetben",
+      "lost": "Elvesztetted a vezetést {{count}} körzetben",
+      "noneToggle": "Miért nincs változás?",
+      "none": "A felmérések nem mutatnak fél százalékpontnál nagyobb változást.",
+      "close": "Összefoglaló bezárása",
+      "up": "{{value}} százalékponttal nőtt",
+      "down": "{{value}} százalékponttal csökkent",
+      "countUp": "{{count}} körzetben nőtt a támogatottság",
+      "countDown": "{{count}} körzetben csökkent a támogatottság"
+    },
+    "mapControls": {
+      "zoomIn": "Nagyítás",
+      "reset": "Teljes térkép",
+      "zoomOut": "Kicsinyítés"
+    },
+    "race": {
+      "activeBadge": "{{title}} is zajlik",
+      "lead": "Vezetsz",
+      "tight": "Fej fej mellett",
+      "behind": "Hátrányban",
+      "versus": "vs",
+      "trend": "2 körrel ezelőtthöz képest",
+      "chip": "{{title}}, becslés: {{player}} {{playerShare}}%, {{rival}} {{rivalShare}}%. Kattintásra az áttekintés nyílik."
+    },
+    "action": {
+      "pendingLabel": "Döntő lépés",
+      "pendingTitle": "Még nincs döntés",
+      "pendingBody": "A fókusz teljesülése után itt látod, merre indul a hajrá."
     }
   },
   "gameMenuBar": {
@@ -409,7 +478,8 @@
     "scope": {
       "district": "Körzet",
       "national": "Országos",
-      "city": "Fővárosi"
+      "city": "Fővárosi",
+      "race": "Elnöki"
     },
     "status": {
       "safe": "Biztos",
@@ -423,6 +493,7 @@
     "nationalSubtitle": "pártlista, becsült",
     "cityTitle": "Fővárosi becslés",
     "citySubtitle": "jelöltek, becsült",
+    "raceSubtitle": "elnökjelöltek, becsült",
     "margin": "Hibahatár",
     "help": {
       "toggle": "Mit jelentenek a becslés adatai?",
@@ -499,6 +570,9 @@
   },
   "toaster": {
     "focusSelectedEyebrow": "Új politikai irány",
+    "focusCompletedEyebrow": "Fókusz teljesült",
+    "focusFailedEyebrow": "Fókusz meghiúsult",
+    "dismiss": "Értesítés bezárása",
     "settingsUpdated": "Beállítások sikeresen frissültek!",
     "storageQuotaExceeded": "A böngésző tárhelye megtelt, ezért a játékállást nem sikerült menteni. A játék folytatható, de az oldal újratöltésekor a haladás elveszhet.",
     "storageWriteFailed": "A játékállást nem sikerült menteni ebben a böngészőben. A játék folytatható, de az oldal újratöltésekor a haladás elveszhet."
@@ -1059,5 +1133,17 @@
     "bugHint": "Hibát találtál? Jelentsd be a GitHubon",
     "privacy": "Adatvédelem",
     "privacyHint": "Adatkezelési tájékoztató"
+  },
+  "campaignAction": {
+    "focusCompleted": "Teljesült fókusz: {{focus}}",
+    "opponent": "Fő ellenfél",
+    "final": "Végleges döntés: ezzel indul a hajrá.",
+    "pick": "Válassz egyet",
+    "confirm": "Döntök: {{option}}",
+    "tone": {
+      "good": "Te indulsz előnyből",
+      "even": "Kiegyenlített",
+      "bad": "Ő indul előnyből"
+    }
   }
 }

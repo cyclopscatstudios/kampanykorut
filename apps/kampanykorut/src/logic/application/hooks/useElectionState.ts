@@ -12,17 +12,22 @@ import {
 import {
   acknowledgeAnnouncement as acknowledge,
   autoSelectCompletedFocus,
+  chooseAction,
   createConditionCheck,
   forPlayerSide,
   getGameMode,
   getParliamentaryConfig,
   getPlayerVoteKey,
+  getPrimaryRaceOutcome,
+  getSeatedElectionConfig,
   getVisibleParties,
   needsCoalitionOffer,
+  resolveActionTones,
 } from "@shared/domain";
 import { createLogger } from "@shared/logger";
 import {
   Answer,
+  CampaignAction,
   CampaignState,
   Decision,
   District,
@@ -204,23 +209,30 @@ export function useElectionState(campaignId: string) {
 
   const finishCampaign = () => {
     const finalResults = getFinalResults();
+    const sideConfig = forPlayerSide(config, gameState.playerSide);
+    const primaryRaceOutcome = getPrimaryRaceOutcome(gameState, sideConfig);
     trackOnce(sessionId, "campaign_finished", {
       ...runProperties,
-      outcome: finalResults?.mayoralResult
-        ? getMayoralCampaignOutcome(
-            finalResults.mayoralResult.outcome,
-            playerCandidateId,
-          )
-        : getCampaignOutcome(
-            finalResults?.winnerParty?.party,
-            Boolean(finalResults?.winnerParty?.hasMajority),
-            playerSideId,
-            needsCoalitionOffer(
-              gameState,
-              forPlayerSide(config, gameState.playerSide),
-            ),
-          ),
-      majority_type: finalResults?.winnerParty?.majorityType ?? null,
+      outcome: gameState.earlyEnd
+        ? "early_end"
+        : primaryRaceOutcome
+          ? primaryRaceOutcome === "won"
+            ? "win"
+            : "loss"
+          : finalResults?.mayoralResult
+            ? getMayoralCampaignOutcome(
+                finalResults.mayoralResult.outcome,
+                playerCandidateId,
+              )
+            : getCampaignOutcome(
+                finalResults?.winnerParty?.party,
+                Boolean(finalResults?.winnerParty?.hasMajority),
+                playerSideId,
+                needsCoalitionOffer(gameState, sideConfig),
+              ),
+      majority_type: gameState.earlyEnd
+        ? null
+        : (finalResults?.winnerParty?.majorityType ?? null),
       turns: gameState.turn,
     });
     goToFinalResults(campaignId, sessionId);
@@ -264,6 +276,45 @@ export function useElectionState(campaignId: string) {
     saveSession("campaignState", next);
   };
 
+  const resolveAction = (action: CampaignAction) => {
+    const sideConfig = forPlayerSide(config, gameState.playerSide);
+    return resolveActionTones(
+      action,
+      createConditionCheck(
+        gameState,
+        currentHistory ?? [],
+        config.electionConfig,
+        sideConfig.politicalConfig?.relations,
+        getGameMode(sideConfig, gameState),
+      ),
+    );
+  };
+
+  const chooseCampaignAction = (actionId: string, optionId: string) => {
+    const chosen = chooseAction(
+      gameState,
+      forPlayerSide(config, gameState.playerSide),
+      actionId,
+      optionId,
+    );
+    if (chosen === gameState) {
+      return;
+    }
+    commitState(
+      campaignEngine.applyActionChoice(
+        chosen,
+        currentHistory ?? [],
+        config.electionConfig,
+      ),
+    );
+    track("campaign_action_chosen", {
+      ...runProperties,
+      action_id: actionId,
+      option_id: optionId,
+      turn: gameState.turn,
+    });
+  };
+
   const markNewspaperAsRead = () => {
     const next = markNewspaperRead(gameState);
     if (next === gameState) {
@@ -289,7 +340,9 @@ export function useElectionState(campaignId: string) {
   const getFinalResults = () => {
     return campaignEngine.getFinalResults(
       gameState,
-      getParliamentaryConfig(config.electionConfig)?.allSeats,
+      getParliamentaryConfig(
+        getSeatedElectionConfig(config.electionConfig, gameState),
+      )?.allSeats,
     );
   };
 
@@ -369,6 +422,8 @@ export function useElectionState(campaignId: string) {
     startSecondRound,
     getFinalResults,
     acknowledgeAnnouncement,
+    chooseCampaignAction,
+    resolveAction,
     markNewspaperRead: markNewspaperAsRead,
     markIntroSeen: markIntroAsSeen,
     getMapDataByPolls: getListDataByPollProjection,

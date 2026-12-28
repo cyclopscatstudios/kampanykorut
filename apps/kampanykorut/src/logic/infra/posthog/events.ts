@@ -13,7 +13,7 @@ export type LoadDurationBucket = "<1s" | "1-3s" | "3-10s" | ">10s";
 
 export type CampaignOutcome = "win" | "loss" | "deadlock";
 
-export type FinishOutcome = CampaignOutcome | "coalition_needed";
+export type FinishOutcome = CampaignOutcome | "coalition_needed" | "early_end";
 
 export interface AnalyticsEvents {
   landing_exited: {
@@ -50,6 +50,11 @@ export interface AnalyticsEvents {
     outcome: FinishOutcome;
     majority_type: "simple" | "supermajority" | null;
     turns: number;
+  };
+  campaign_action_chosen: RunProperties & {
+    action_id: string;
+    option_id: string;
+    turn: number;
   };
   coalition_resolved: RunProperties & {
     government: "coalition" | "weak-coalition" | "failed";

@@ -1,5 +1,6 @@
 import {
   getParliamentaryConfig,
+  getSeatedElectionConfig,
   getTwoRoundSeatTiers,
   isProportionalElection,
 } from "@shared/domain";
@@ -24,6 +25,7 @@ const SupportChart = lazy(() =>
 
 export function Overview({
   results,
+  state,
   config,
   playerSide,
   largestVictories,
@@ -42,7 +44,9 @@ export function Overview({
 }) {
   const party = results.mandates.find((party) => party.party === playerSide);
   const percentage = results.percentages.partyListResults[playerSide];
-  const seatConfig = getParliamentaryConfig(config.electionConfig);
+  const seatConfig = getParliamentaryConfig(
+    getSeatedElectionConfig(config.electionConfig, state ?? undefined),
+  );
   const proportional = isProportionalElection(seatConfig);
   const tiers = getTwoRoundSeatTiers(results, playerSide);
   const seatTiles = tiers

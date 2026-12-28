@@ -759,6 +759,7 @@ exports[`createCampaignEngine > should create a new campaign engine instance 1`]
       ],
     },
     "questions": [],
+    "random": [Function],
     "relations": undefined,
     "resultModifier": ResultModifier {
       "districtVoteTransformer": DistrictVoteTransformer {
