@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.2](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.10.1...kampanykorut-v0.10.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **1990:** tie focuses to their own questions, fix the Csurka line and event timing ([b59cc96](https://github.com/cyclopscatstudios/kampanykorut/commit/b59cc96e79254a7485b3401d12e8c1f7d0097dcc))
+* **engine:** refresh the current question after a focus is chosen ([e7078b3](https://github.com/cyclopscatstudios/kampanykorut/commit/e7078b3ff1d772f59c3429bec7bc29ff28614ded))
+
 ## [0.10.1](https://github.com/cyclopscatstudios/kampanykorut/compare/kampanykorut-v0.10.0...kampanykorut-v0.10.1) (2026-12-18)
 
 
